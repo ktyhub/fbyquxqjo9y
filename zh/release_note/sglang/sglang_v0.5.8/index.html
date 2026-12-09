@@ -1,0 +1,1120 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sglang v0.5.8 — STAGS NextStack</title><meta name="description" content="sglang v0.5.8 release notes"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/sglang/sglang_v0.5.8/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/sglang/0.5.8"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/sglang/sglang_v0.5.8/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/sglang/0.5.8"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="sglang v0.5.8 — STAGS NextStack"><meta property="og:description" content="sglang v0.5.8 release notes"><meta property="og:url" content="https://www.stags.cn/zh/release_note/sglang/sglang_v0.5.8/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/sglang/sglang_v0.5.8/#article","headline":"sglang v0.5.8 release notes","datePublished":"2026-01-23","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/sgl-project/sglang"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/sglang/0.5.8/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/sglang/sglang_v0.5.8/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/sglang/0.5.8/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/sglang/0.5.8/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/sglang/0.5.8/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/sglang/0.5.8/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/sglang/0.5.8/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/sglang/0.5.8/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/sglang/0.5.8/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/sglang/0.5.8/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/sglang/0.5.8/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/sglang/0.5.8/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/sglang/0.5.8/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/sglang/0.5.8/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/sglang/0.5.8/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/sglang/0.5.8/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/sglang/0.5.8/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/sglang/0.5.8/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/sglang/0.5.8/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/sglang/0.5.8/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/sglang/0.5.8/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/sglang/0.5.8/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/sglang/0.5.8/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/sglang/0.5.8/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/sglang/0.5.8/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/sglang/0.5.8/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/sglang/0.5.8/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/sglang/0.5.8/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/sglang/0.5.8/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/sglang/0.5.8/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/sglang/0.5.8/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/sglang/0.5.8/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/sglang/0.5.8/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/sglang/0.5.8/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/sglang/0.5.8/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/sglang" data-astro-cid-leljebqj>sglang</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>sglang</span> v0.5.8 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj> <span class="by-origin" data-astro-cid-leljebqj> 内容来自上游发布说明，未经人工改写 </span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span class="k" data-astro-cid-leljebqj>上游仓库</span> <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener" data-astro-cid-leljebqj>sgl-project/sglang ↗</a>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>42606 字 · 107 分钟阅读</span>  <span class="by-mode mode-mirror" data-astro-cid-leljebqj>发布记录</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--patch" data-astro-cid-leljebqj>修订</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2026年1月23日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/sglang/sglang_v0.5.8/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>     <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：sglang v0.5.8" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">sglang v0.5.8 · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">新模型与扩散加速</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">扩散模型提速</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">旧版</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">所有主要扩散模型全面提速达 </text>
+<rect x="493.3" y="54" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="70" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">新模型支持</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">有限</text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">GLM 4.7 Flash（</text>
+<text x="776.7" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#17247</text>
+<rect x="804.7" y="54" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">文档与示例</text>
+<text x="818.7" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">长上下文与分解部署</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="202" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">分块管道并行</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">接近线性缩放的超长百万令牌上</text>
+<rect x="493.3" y="186" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">EPD 分解</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">视觉语言模型弹性编码器缩放</text>
+<rect x="804.7" y="186" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">服务编排</text>
+<text x="818.7" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">GLM4-MoE 与注意</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">GLM4-MoE 优化</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">TTFT 高</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">生产优化 TTFT 提升 6</text>
+<rect x="493.3" y="318" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="334" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Flash Attent</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持 FA4 解码内核（#1</text>
+<text x="776.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16034</text>
+<rect x="804.7" y="318" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">核心引擎</text>
+<text x="818.7" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">DeepSeek V3.</text>
+<rect x="182.0" y="450" width="922.0" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">上下文并行</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">基础</text>
+<text x="1088.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">融合 MoE、多批次和 FP</text>
+<text x="1088.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13959</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">扩散加速 1.5 倍、百万令牌上下文与 GLM4-MoE TTFT +65% 是重要性能版本，建议有对应模型/长上下文需求的用户升级。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="sglang-v058">sglang v0.5.8</h1>
+<h1 id="亮点">亮点</h1>
+<ul>
+<li>所有主要扩散型号 <a href="https://lmsys.org/blog/2026-01-16-sglang-diffusion/">https://lmsys.org/blog/2026-01-16-sglang-diffusion/</a> 全面提速高达 1.5 倍</li>
+<li>接近线性缩放，具有超长百万令牌上下文 <a href="https://lmsys.org/blog/2026-01-15-chunked-pipeline/">https://lmsys.org/blog/2026-01-15-chunked-pipeline/</a> 的分块管道并行性</li>
+<li>优化 GLM4-MoE 进行生产：TTFT <a href="https://lmsys.org/blog/2026-01-21-novita-glm4/">https://lmsys.org/blog/2026-01-21-novita-glm4/</a> 速度提高 65%</li>
+<li>EPD 分解：视觉语言模型 <a href="https://lmsys.org/blog/2026-01-12-epd/">https://lmsys.org/blog/2026-01-12-epd/</a> 的弹性编码器缩放</li>
+</ul>
+
+<h2 id="新模型支持">新模型支持</h2>
+<ul>
+<li>第 0 天对 GLM 4.7 闪存的支持：#17247</li>
+<li>LFM2 模型支持：#16890</li>
+<li>Qwen3-VL-Embedding 和 Qwen3-VL-Reranker 模型支持：#16635、#16403</li>
+<li>DeepSeek V3.2 NVFP4：<a href="https://huggingface.co/nvidia/DeepSeek-V3.2-NVFP4">https://huggingface.co/nvidia/DeepSeek-V3.2-NVFP4</a></li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> black-forest-labs/FLUX.2-klein-9B</li>
+</ul>
+<h2 id="deepseek-v32-优化">DeepSeek V3.2 优化</h2>
+<ul>
+<li>上下文并行优化，支持融合 MoE、多批次和 FP8 KV 缓存：#13959</li>
+</ul>
+<h2 id="闪光注意-4">闪光注意 4</h2>
+<ul>
+<li>支持 Flash Attention 4 解码内核：#16034</li>
+</ul>
+<h2 id="sglang-扩散">SGLang-扩散</h2>
+<ul>
+<li>使用扩散器后端运行 sglang-diffusion</li>
+<li>功能：多 LoRA 推理、SLA 注意后端、CLI 中的预热开关、ComfyUI 插件</li>
+<li>所有型号的性能改进</li>
+</ul>
+<h2 id="依赖关系">依赖关系</h2>
+<ul>
+<li>sql 内核更新为 0.3.21：#17075</li>
+<li>Cutedsl 更新为 4.3.4：#17075</li>
+<li>添加了 tvm-ffi 和 quack-kernels 的依赖项：#17075</li>
+<li>Flashinfer 更新为 0.6.1：#15551</li>
+<li>月饼传输引擎更新为 0.3.8.post1：#16792</li>
+</ul>
+<h2 id="安全">安全</h2>
+<ul>
+<li>修复了 urllib 和 gpgv 漏洞：#17439</li>
+</ul>
+<h1 id="改变了什么">改变了什么</h1>
+<ul>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/13710">#13710</a>中通过@iforgetmyname重构自定义allreduce逻辑</li>
+<li>[文档] <a href="https://github.com/sgl-project/sglang/pull/14321">#14321</a> 中 @Fridge003 更新 DeepSeek-V3.2 文档</li>
+<li>功能/支持 <a href="https://github.com/sgl-project/sglang/pull/14195">#14195</a> 中 @baonudesifeizhai 的蒸馏 vae 通用功能</li>
+<li>[性能] 通过 @Johnsonms 在 <a href="https://github.com/sgl-project/sglang/pull/13812">#13812</a> 中使用 Fused Triton 内核优化 NSA 索引器 K/S 缓冲区访问</li>
+<li>通过 @mickqian 在 <a href="https://github.com/sgl-project/sglang/pull/14329">#14329</a> 中更新多式联运的 CODEOWNERS</li>
+<li>[bug修复]在<a href="https://github.com/sgl-project/sglang/pull/14266">#14266</a>中@jinke446在容器环境中使用npu phy id</li>
+<li>[模型网关] <a href="https://github.com/sgl-project/sglang/pull/13350">#13350</a> 中@slin1237 的多模态初始化</li>
+<li>[文档] 在 <a href="https://github.com/sgl-project/sglang/pull/14336">#14336</a> 中修复 @Fridge003 的 DeepSeek V32 文档</li>
+<li>同步注意力，deepseek 文档，作者：@b8zhong，<a href="https://github.com/sgl-project/sglang/pull/14335">#14335</a></li>
+<li>[PD] 支持@ShangmingCai在<a href="https://github.com/sgl-project/sglang/pull/14265">#14265</a>中解码pp进行PD分解</li>
+<li>[model-gateway] 在<a href="https://github.com/sgl-project/sglang/pull/14344">#14344</a>中添加@slin1237的图像处理器和变压器结构</li>
+<li>[CPU] 在 <a href="https://github.com/sgl-project/sglang/pull/12441">#12441</a> 中支持 @Valentine233 为 Qwen3-Next 设计的 chunk_lated_delta_rule 内核</li>
+<li>[bugfix] 修复 @yuhyao 在 <a href="https://github.com/sgl-project/sglang/pull/14333">#14333</a> 中 —deepep-mode=auto 时禁用预填充 tbo 的问题</li>
+<li>[CI] 更新 <a href="https://github.com/sgl-project/sglang/pull/14347">#14347</a> 中 @ch-wan 的一些单元测试的估计运行时间</li>
+<li>[NPU] 错误修复：w_vc 需要连续的 NPU batch_matmul_transpose 操作（@ZhengdQin 在 <a href="https://github.com/sgl-project/sglang/pull/13980">#13980</a> 中）</li>
+<li>[bugfix] NpuFuseEPMoE 在 <a href="https://github.com/sgl-project/sglang/pull/14295">#14295</a> 中缺少 @chenxu140 的初始化参数</li>
+<li>[Ascend] 修复 AscendAttnMaskBuilder 错误以支持 @MichelleWu351 在 <a href="https://github.com/sgl-project/sglang/pull/14271">#14271</a> 中的 float16 模型</li>
+<li>@hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/14362">#14362</a> 中对 CI 测试用例进行了微小调整</li>
+<li>[NPU][Doc]更新了<a href="https://github.com/sgl-project/sglang/pull/13585">#13585</a>中@VDV1985的Ascend NPU安装指南</li>
+<li>将 vae 路径添加到 <a href="https://github.com/sgl-project/sglang/pull/14355">#14355</a> 中的 @baonudesifeizhai 的 cli doc#14004</li>
+<li>[CPU] 在 <a href="https://github.com/sgl-project/sglang/pull/12330">#12330</a> 中为 Qwen3-next 添加 fused_qkvzba_split_reshape_cat 内核</li>
+<li>@Sulfur6 在 <a href="https://github.com/sgl-project/sglang/pull/9660">#9660</a> 中对 MoE 模型进行单批次重叠</li>
+<li>将custom_ops移到层下；通过 @merrymercy 在 <a href="https://github.com/sgl-project/sglang/pull/14326">#14326</a> 中移动 _custom_ops.py → custom_all_reduce_ops.py</li>
+<li>[model-gateway] 在<a href="https://github.com/sgl-project/sglang/pull/14371">#14371</a>中添加llava模型图像处理器并由@slin1237进行测试</li>
+<li>ci：将 AMD 工作流程迁移到新的 MI325 运行程序；暂时禁用 <a href="https://github.com/sgl-project/sglang/pull/14226">#14226</a> 中的 @sunxxuns 添加回失败的 CI</li>
+<li>[Tiny]<a href="https://github.com/sgl-project/sglang/pull/14372">#14372</a> 中 @Fridge003 的 deepseek v32 文档中的小修复</li>
+<li>修复验证以在 @alisonshao 在 <a href="https://github.com/sgl-project/sglang/pull/14253">#14253</a> 中加载之前检测丢失的模型文件</li>
+<li>[model-gateway] 添加 qwen2_vl 模型图像处理器并由 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/14374">#14374</a> 中进行测试</li>
+<li>[model-gateway] 在<a href="https://github.com/sgl-project/sglang/pull/14375">#14375</a>中添加@slin1237的qwen2.5_vl模型图像处理器</li>
+<li>恢复 <a href="https://github.com/sgl-project/sglang/pull/14277">#14277</a> 中 @b8zhong 的“恢复“在 cuda 上自动启用 csgmv””</li>
+<li>[模型网关] 在<a href="https://github.com/sgl-project/sglang/pull/14330">#14330</a>中@slin1237在openai路由器中使用worker crate</li>
+<li>[model-gateway] 在<a href="https://github.com/sgl-project/sglang/pull/14377">#14377</a>中添加@slin1237的qwen3_vl模型图像处理器</li>
+<li>修复 sql-router 错误地静默解析选择器，导致 OME 无法通过 <a href="https://github.com/sgl-project/sglang/pull/14359">#14359</a> 中的 @fzyzcjy 发现 pod</li>
+<li>[sql-kernel][Feat][B200][1/N]在 <a href="https://github.com/sgl-project/sglang/pull/13731">#13731</a> 中支持 @HydraQYH 在 Blackwell 中的 MXFP8 分组 GEMM</li>
+<li>[CPU] <a href="https://github.com/sgl-project/sglang/pull/14272">#14272</a> 中 @ZailiWang 的文档更新</li>
+<li>支持 <a href="https://github.com/sgl-project/sglang/pull/14392">#14392</a> 中 @bluecoffee8 的 nixl 后端 PP x PD 解码</li>
+<li>[VLM] 为 <a href="https://github.com/sgl-project/sglang/pull/14292">#14292</a> 中的 @yuan-luo 为 Qwen-VL 系列引入位置嵌入 ID 缓存</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/12316">#12316</a> 中使用 @mingfeima 从 float8_e4m3fn 到 bfloat16 的更快转换</li>
+<li>[model-gateway][doc] 将 STDIO 显式添加到 <a href="https://github.com/sgl-project/sglang/pull/14393">#14393</a> 中@xuwenyihust 的 README 示例中</li>
+<li>[CPU] 在 <a href="https://github.com/sgl-project/sglang/pull/12309">#12309</a> 中添加 @mingfeima 对 qwen3-next 的 mamba causal conv1d 支持</li>
+<li>[模型网关] 在<a href="https://github.com/sgl-project/sglang/pull/14381">#14381</a>中添加@slin1237的phi3视觉图像处理器</li>
+<li>[model-gateway] 在 <a href="https://github.com/sgl-project/sglang/pull/14394">#14394</a> 中通过 @slin1237 在 openai 路由器中引入提供商</li>
+<li>[AMD] 通过 <a href="https://github.com/sgl-project/sglang/pull/14383">#14383</a> 中的 @yctseng0211 修复了 MI300 上 DeepseekV3 的回归问题</li>
+<li>[NPU][1/N] NPU基本功能重构和<a href="https://github.com/sgl-project/sglang/pull/13359">#13359</a>中@iforgetmyname的新模型lim量化类型</li>
+<li>[CPU] 通过 @jianan-gu 在 <a href="https://github.com/sgl-project/sglang/pull/12446">#12446</a> 中针对 CPU 上的 Qwen3-next 优化小型 oc GEMM</li>
+<li>尝试通过 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/14399">#14399</a> 中修复 B200 DeepEP 错误</li>
+<li>[1/2] 在<a href="https://github.com/sgl-project/sglang/pull/14334">#14334</a>中@Qiaolin-Yu在sql-kernel中添加rope内核</li>
+<li>[bug修复]修复ima与get_mla_kv_buffer_kernel溢出由@XucSh在<a href="https://github.com/sgl-project/sglang/pull/14224">#14224</a></li>
+<li>添加 Mistral Large 3 支持。通过 @dcampora 在 <a href="https://github.com/sgl-project/sglang/pull/14213">#14213</a></li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>修复<a href="https://github.com/sgl-project/sglang/pull/14409">#14409</a>中@yeahdongcn的gen视频文档</li>
+<li>通过<a href="https://github.com/sgl-project/sglang/pull/14225">#14225</a>中的@rauletorresc将’NPU’添加到<code>get_device</code>中的运行时异常消息中</li>
+<li>将月饼<code>transfer_engine_bench</code>添加到<a href="https://github.com/sgl-project/sglang/pull/14429">#14429</a>中@hnyls2002的手动测试中</li>
+<li>[模型网关] 在<a href="https://github.com/sgl-project/sglang/pull/14430">#14430</a>中添加@slin1237的phi4视觉图像处理器
+*扩散：通过<a href="https://github.com/sgl-project/sglang/pull/14366">#14366</a>中的@niehen6174通过API添加可配置生成器设备和种子支持</li>
+<li>[model-gateway] 在<a href="https://github.com/sgl-project/sglang/pull/14434">#14434</a>中引入@slin1237对oai路由器的请求ctx</li>
+<li>[NPU]在 <a href="https://github.com/sgl-project/sglang/pull/14143">#14143</a> 中添加 @cherryblo 的 nightly-test-npu</li>
+<li>[模型网关] 在<a href="https://github.com/sgl-project/sglang/pull/14438">#14438</a>中添加@slin1237的llama4视觉图像处理器</li>
+<li>[模型网关] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/14440">#14440</a> 中从 oai 路由器中提取对话</li>
+<li>[DeepseekV3.2][NSA][Indexer] 修复 <a href="https://github.com/sgl-project/sglang/pull/14325">#14325</a> 中 @YAMY1234 在 H200 上 NSA 索引器分块执行的 PAGED top-k 转换</li>
+<li>[model-gateway] 将 oai header util 移动到 <a href="https://github.com/sgl-project/sglang/pull/14441">#14441</a> 中 @slin1237 的 router header util</li>
+<li>[修复] @samuellees 在 <a href="https://github.com/sgl-project/sglang/pull/14350">#14350</a> 中针对 Qwen 系列型号的 trtllm-moe-fp4-renorm</li>
+<li>通过 @b8zhong 在 <a href="https://github.com/sgl-project/sglang/pull/14348">#14348</a> 中添加量化 kv 缓存的文档</li>
+<li>修复：在 docker-compose 配置中正确的环境变量语法（@yankay 在 <a href="https://github.com/sgl-project/sglang/pull/8287">#8287</a> 中）</li>
+<li>[model-gateway] 将所有响应 api 事件从 oai 移动到 <a href="https://github.com/sgl-project/sglang/pull/14446">#14446</a> 中的 @slin1237 的 proto</li>
+<li>[模型网关] 在<a href="https://github.com/sgl-project/sglang/pull/14445">#14445</a>中添加@slin1237的mistral 3图像处理器</li>
+<li>[模型网关] grpc 在 <a href="https://github.com/sgl-project/sglang/pull/14450">#14450</a> 中利用 @slin1237 的事件类型</li>
+<li>ministral3 由 @JustinTong0323 在 <a href="https://github.com/sgl-project/sglang/pull/14251">#14251</a></li>
+<li>[Bug] 修复 <a href="https://github.com/sgl-project/sglang/pull/14432">#14432</a> 中 @ocss884 的 rocm 逻辑导致不需要禁用融合共享专家的问题</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/14421">#14421</a>中由@sglang-bot重命名secrets.WHL_TOKEN -> Secrets.GH_PAT_FOR_WHL_RELEASE</li>
+<li>@zyksir 在 <a href="https://github.com/sgl-project/sglang/pull/13836">#13836</a> 中进一步优化模型加载</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/14468">#14468</a> 中为@alisonshao 添加用户“yushengsu-thu”的 CI 权限</li>
+<li>[ez] 修复@yinghai 在 <a href="https://github.com/sgl-project/sglang/pull/14473">#14473</a> 中的打字问题</li>
+<li>添加 AMD stage 支持到 /rerun-stage 命令并修复 @alisonshao 在 <a href="https://github.com/sgl-project/sglang/pull/14463">#14463</a> 中的相关错误</li>
+<li><a href="https://github.com/sgl-project/sglang/pull/14475">#14475</a>中@Fridge003将YAMY1234添加到CI权限</li>
+<li>清理 <a href="https://github.com/sgl-project/sglang/pull/14444">#14444</a> 中 @zminglei 的 gemlite 使用情况</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>杂务：通过@mickqian在<a href="https://github.com/sgl-project/sglang/pull/14484">#14484</a>中进一步改进模型搜索逻辑</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/14472">#14472</a> 中 @zyksir 的有关 pin 内存的错误</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> cli：在 <a href="https://github.com/sgl-project/sglang/pull/13996">#13996</a> 中添加参数 —adjust-frames, —override-protected-fields by @gmixiaojin</li>
+<li>dockerfile：在<a href="https://github.com/sgl-project/sglang/pull/13861">#13861</a>中添加轻量级运行时阶段和@ishandhanani的重构
+*扩散：修复CLIP文本编码器注意掩码和因果掩码错误修复clip注意由<a href="https://github.com/sgl-project/sglang/pull/14364">#14364</a>中的@niehen6174</li>
+<li>通过 @roikoren755 在 <a href="https://github.com/sgl-project/sglang/pull/13584">#13584</a> 中为 Mamba2 模型启用 RadixCache</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 通过 @BBuf 在 <a href="https://github.com/sgl-project/sglang/pull/14499">#14499</a> 中修复扩散管道中缺失 Python 堆栈的探查器跟踪</li>
+<li>支持<a href="https://github.com/sgl-project/sglang/pull/14097">#14097</a>中@zRzRzRzRzRzRzR的GLM-V视觉模型dp</li>
+<li>[杂项] 将模型架构和类型添加到服务器信息中，并通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/14456">#14456</a> 中使用它来实现和谐</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/14466">#14466</a> 中添加 @elvischenv 的 Mistral Large 3 Eagle 支持</li>
+<li>将 Mistral Large 3 添加到 @alisonshao 在 <a href="https://github.com/sgl-project/sglang/pull/14459">#14459</a> 中的夜间 CI 测试中</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>杂务：设置允许覆盖采样参数的受保护字段作为默认行为，@mickqian 在 <a href="https://github.com/sgl-project/sglang/pull/14471">#14471</a> 中</li>
+<li>[模型网关] 将对话移至 <a href="https://github.com/sgl-project/sglang/pull/14506">#14506</a> 中 @slin1237 的一级路由</li>
+<li>[规格] <a href="https://github.com/sgl-project/sglang/pull/13434">#13434</a> 中 @roikoren755 目标模型中的 Mamba2 支持</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 在<a href="https://github.com/sgl-project/sglang/pull/14234">#14234</a>中支持@Brain97的cache-dit</li>
+<li>由 @harvenstar 在 <a href="https://github.com/sgl-project/sglang/pull/14093">#14093</a> 中为 TRTLLM MHA 后端添加融合的 FP8 KV 缓存写入内核</li>
+<li>[model-gateway] 在<a href="https://github.com/sgl-project/sglang/pull/12471">#12471</a>中添加@tonyluj对中间件的WASM支持</li>
+<li>[模型网关] 由 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/14507">#14507</a> 中重新组织了对话处理程序</li>
+<li>微小地删除 <a href="https://github.com/sgl-project/sglang/pull/13607">#13607</a> 中@b8zhong 已弃用的端点调用</li>
+<li>[model-gateway] 修复 <a href="https://github.com/sgl-project/sglang/pull/14508">#14508</a> 中 @slin1237 的服务器信息评论</li>
+<li>将 Mistral Large 3 基本测试添加到 <a href="https://github.com/sgl-project/sglang/pull/14460">#14460</a> 中 @alisonshao 的 PR CI</li>
+<li>修复删除工作人员将使其在 prometheus 指标中永远健康，作者为 <a href="https://github.com/sgl-project/sglang/pull/14420">#14420</a> 中的 @fzyzcjy</li>
+<li>[model-gateway] 让 Tokenizer Builder 了解 <a href="https://github.com/sgl-project/sglang/pull/14405">#14405</a> 中 @xuwenyihust 的 HF_ENDPOINT 等环境变量</li>
+<li>[model-gateway] 将 <a href="https://github.com/sgl-project/sglang/pull/14312">#14312</a> 中的 sql-router 更改为 sql-model-gateway by @slin1237</li>
+<li>[model-gateway] 将 <a href="https://github.com/sgl-project/sglang/pull/14512">#14512</a> 中 @slin1237 留下的 sql-router 名称修复为 sql-model-gateway</li>
+<li>[模型网关] 修复 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/14513">#14513</a> 中的 SMG 工作流程中的日志</li>
+<li>[模型网关] 修复 <a href="https://github.com/sgl-project/sglang/pull/14514">#14514</a> 中@slin1237 在 wasm 中遗留的 sql-router 名称</li>
+<li>[模型网关] 修复 <a href="https://github.com/sgl-project/sglang/pull/14516">#14516</a> 中 @slin1237 的 wasm 代码所有者</li>
+<li>杂务：通过 <a href="https://github.com/sgl-project/sglang/pull/14427">#14427</a> 中的 @sglang-bot 将 sql-kernel 版本提升到 0.3.18.post3</li>
+<li>如果可能，<a href="https://github.com/sgl-project/sglang/pull/14291">#14291</a> 中的@fzyzcjy 会默认使用 trtllm_mha</li>
+<li>[文档] 在 <a href="https://github.com/sgl-project/sglang/pull/14521">#14521</a> 中 @alisonshao 的贡献指南中添加 /rerun-stage 命令</li>
+<li>修复安全张量验证，以在 @alisonshao 下载 <a href="https://github.com/sgl-project/sglang/pull/14465">#14465</a> 后发现损坏</li>
+<li>[CODEOWNER] 更新 <a href="https://github.com/sgl-project/sglang/pull/14522">#14522</a> 中 @hanming-lu 相关的 qwen3-next 的代码所有者</li>
+<li>通过 <a href="https://github.com/sgl-project/sglang/pull/11791">#11791</a> 中的 @vincentzed 修复 qwen3Omni 中的 rmsnorm -> Layernorm</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>杂务：临时升级扩散器以使 Z-image 与 <a href="https://github.com/sgl-project/sglang/pull/14530">#14530</a> 中 @mickqian 的 Cache-DiT 兼容</li>
+<li>[bug] 修复笔记本以包含 <a href="https://github.com/sgl-project/sglang/pull/14528">#14528</a> 中 @slin1237 来自 model_info 的新密钥</li>
+<li>修改@yhyang201在<a href="https://github.com/sgl-project/sglang/pull/14290">#14290</a>中的DP多模态编码器文档</li>
+<li>[CPU] 通过 @blzheng 在 <a href="https://github.com/sgl-project/sglang/pull/12324">#12324</a> 中为 Qwen3-next 添加 mamba fla 内核</li>
+<li>恢复 <a href="https://github.com/sgl-project/sglang/pull/14533">#14533</a> 中 @Fridge003 的“微小删除已弃用的端点调用”</li>
+<li>支持 mtp 和 @rainj-me 在 <a href="https://github.com/sgl-project/sglang/pull/13115">#13115</a> 中的 deepseek r1 nvfp4 模型</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>重构：通过<a href="https://github.com/sgl-project/sglang/pull/14539">#14539</a>中的@mickqian简化SamplingParams覆盖逻辑</li>
+<li>[Diffusion] 在<a href="https://github.com/sgl-project/sglang/pull/14505">#14505</a>中添加@BBuf对Flux模型的QKV融合优化</li>
+<li>[model-gateway][tracing]：使用 OpenTelemetry 实现请求跟踪，并通过 <a href="https://github.com/sgl-project/sglang/pull/13897">#13897</a> 中的 @sufeng-buaa 进行跟踪上下文传播 (HTTP)</li>
+<li>扩散：修复 <a href="https://github.com/sgl-project/sglang/pull/14543">#14543</a> 中 @niehen6174 的 z 图像模型的 LoRA dtype 处理和权重属性访问</li>
+<li>修复当 @gongwei-130 在 <a href="https://github.com/sgl-project/sglang/pull/14464">#14464</a> 中启用推理和规范时，“GrammarMatcher 在接受停止标记后已终止，但正在尝试查找下一个标记掩码”</li>
+<li>[1/n] 修复 <a href="https://github.com/sgl-project/sglang/pull/14493">#14493</a> 中 @Fridge003 在 DeepGemm 预热期间的挂起问题</li>
+<li>[错误修复] 将 /model_info 端点添加到 <a href="https://github.com/sgl-project/sglang/pull/14535">#14535</a> 中的 @alisonshao 的 mini_lb</li>
+<li>[Qwen3-next] 删除启发式并添加基数缓存 kl 测试，由 @hanming-lu 在 <a href="https://github.com/sgl-project/sglang/pull/14520">#14520</a> 中进行</li>
+<li>[Misc]通过@Fridge003在<a href="https://github.com/sgl-project/sglang/pull/14538">#14538</a>中注册并重构dpsk-fp4和DeepEp的一些环境</li>
+<li>杂务：通过 @sglang-bot 在 <a href="https://github.com/sgl-project/sglang/pull/14518">#14518</a> 中将 sql-kernel 版本提升到 0.3.18.post3</li>
+<li>由 @harrisonlimh 在 <a href="https://github.com/sgl-project/sglang/pull/14552">#14552</a> 中更新 CI_PERMISSIONS.json</li>
+<li>更新 DeepSeek V3 文档以在 <a href="https://github.com/sgl-project/sglang/pull/14447">#14447</a> 中使用 @leejnau 的 B200</li>
+<li>[Doc] 在<a href="https://github.com/sgl-project/sglang/pull/14557">#14557</a>中添加@b8zhong关于页面大小的简短说明</li>
+<li>[文档] 在 <a href="https://github.com/sgl-project/sglang/pull/14205">#14205</a> 中的@almaslof 在参数描述中添加缺失的单词</li>
+<li>支持<a href="https://github.com/sgl-project/sglang/pull/14476">#14476</a>中@zminglei的Olmo模型的分段cuda图</li>
+<li>通过<a href="https://github.com/sgl-project/sglang/pull/14494">#14494</a>中的@qhsc增强预填充PP节点的稳健性</li>
+<li>DOC 在 <a href="https://github.com/sgl-project/sglang/pull/14555">#14555</a> 中由 @gwarmstrong 更新文档中的 nemo-skills</li>
+<li>@b8zhong 在 <a href="https://github.com/sgl-project/sglang/pull/14337">#14337</a> 中从其余模型（qwen moe、kimi Linear 等）中删除不必要的双流令牌阈值</li>
+<li>feat(ci)：将框架目标添加到<a href="https://github.com/sgl-project/sglang/pull/14559">#14559</a>中@ishandhanani的release-docker工作流程</li>
+<li>通过 <a href="https://github.com/sgl-project/sglang/pull/14560">#14560</a> 中的 @Chen-0210 修复 SM100 上 Qwen3-Next 的注意力后端逻辑</li>
+<li>[FLA] 在 <a href="https://github.com/sgl-project/sglang/pull/14561">#14561</a> 中的 @alisonshao 向 kda.py 添加显式内核参数以获得 Kimi Linear 支持</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/14544">#14544</a>中添加@BBuf用于sql-kernel优化的CUDA内核大小分析工具</li>
+<li>[DLLM] 在<a href="https://github.com/sgl-project/sglang/pull/14412">#14412</a>中添加@btw616基于阈值的并行解码支持</li>
+<li>添加unit-test-backend-8-gpu-b200到<a href="https://github.com/sgl-project/sglang/pull/14569">#14569</a>中@alisonshao的rerun-stage命令</li>
+<li>[申请][2/2] <a href="https://github.com/sgl-project/sglang/pull/13998">#13998</a> @yuan-luo 为 Qwen3-MoE 设计的 Fused qk_norm_rope</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/13725">#13725</a> 中添加 @BBuf 对 kimi-k2-thinking 的专家并行 (EP) 支持</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/14577">#14577</a> 中微小地删除 @hnyls2002 从 <code>python.sglang</code> 中错误的导入</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/14576">#14576</a>中添加@hnyls2002对spec v2 + dp + trtllm_mla的小模型测试</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> cli：<a href="https://github.com/sgl-project/sglang/pull/14185">#14185</a> 中 @AichenF 支持的分析实用程序</li>
+<li>[NPU]LoRA：@vlserov 在 <a href="https://github.com/sgl-project/sglang/pull/14132">#14132</a> 中添加 Torch Native 后端</li>
+<li>[BugFix] 修复 @khalil2ji3mp6 在 <a href="https://github.com/sgl-project/sglang/pull/13573">#13573</a> 中提升前缀缓存的性能和准确性</li>
+<li>修复 FP8 KV Triton 类型问题并在 <a href="https://github.com/sgl-project/sglang/pull/14553">#14553</a> 中添加 @harvenstar 的回归测试</li>
+<li>将 <a href="https://github.com/sgl-project/sglang/pull/14455">#14455</a> 中的 @Edwardf0t1 的 TensorRT 模型优化器重命名为模型优化器</li>
+<li>[CI] Tiny 加速 VLM CI by @b8zhong 在 <a href="https://github.com/sgl-project/sglang/pull/14517">#14517</a></li>
+<li>[次要] 暂时跳过@Fridge003在<a href="https://github.com/sgl-project/sglang/pull/14586">#14586</a>中进行的deepep大型mtp测试</li>
+<li>[模型网关] oai 路由器中的额外累加器和工具处理程序，作者：@slin1237，<a href="https://github.com/sgl-project/sglang/pull/14587">#14587</a></li>
+<li>[model-gateway] 修复了 <a href="https://github.com/sgl-project/sglang/pull/14588">#14588</a> 中 @slin1237 的 WASM 安全漏洞 - 执行超时</li>
+<li>[model-gateway] 通过 <a href="https://github.com/sgl-project/sglang/pull/14590">#14590</a> 中的 @slin1237 将指标、日志记录和 otel 重新组织到自己的模块</li>
+<li>重构调整块明智的内核并通过 @BBuf 在 <a href="https://github.com/sgl-project/sglang/pull/14141">#14141</a> 中选择 Qwen/Qwen3-VL-32B-Instruct-FP8</li>
+<li>[CI]@Fridge003 在 <a href="https://github.com/sgl-project/sglang/pull/14551">#14551</a> 中解锁和拆分规范 v2+dp 测试</li>
+<li>[工具调用] 修复 DeepSeekV32Detector 在 <a href="https://github.com/sgl-project/sglang/pull/14573">#14573</a> 中 @momaek 在流模式下无参数跳过函数的问题</li>
+<li>[feat] @liusy58 在 <a href="https://github.com/sgl-project/sglang/pull/14386">#14386</a> 中使用缓存缓冲区存储 mm 功能来加速哈希</li>
+<li>[CI] 修复了 @alisonshao 在 <a href="https://github.com/sgl-project/sglang/pull/14591">#14591</a> 中每个 /rerun-stage 上运行的unit-test-backend-8-gpu-b200</li>
+<li>[model-gateway] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/14600">#14600</a> 中修复每个模块的 WASM 内存限制</li>
+<li>修复了 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/14605">#14605</a> 中丢失政策决策记录的问题</li>
+<li>超级微小地删除 <a href="https://github.com/sgl-project/sglang/pull/14608">#14608</a> 中 @fzyzcjy 不需要的策略标志</li>
+<li>[model-gateway] 在<a href="https://github.com/sgl-project/sglang/pull/14604">#14604</a>中通过@slin1237重构otel以提高效率</li>
+<li>超级微小地删除<a href="https://github.com/sgl-project/sglang/pull/14609">#14609</a>中@fzyzcjy未使用的select_worker_pair</li>
+<li>[model-gateway] 修复 <a href="https://github.com/sgl-project/sglang/pull/14612">#14612</a> 中 @slin1237 的 WASM 无界请求/响应正文读取漏洞</li>
+<li>[2/2] 在<a href="https://github.com/sgl-project/sglang/pull/14452">#14452</a>中@Qiaolin-Yu在sql-kernel中添加rope内核</li>
+<li>[DLLM] 在<a href="https://github.com/sgl-project/sglang/pull/14203">#14203</a>中添加@btw616的初始cuda图支持</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/14618">#14618</a> 中超级微小地修复了路由器中未使用的代码</li>
+<li>[Glm46v] 修复了 <a href="https://github.com/sgl-project/sglang/pull/14585">#14585</a> 中的精度下降和无法启动服务器的错误（@byjian1996）</li>
+<li>修复 @Qiaolin-Yu 在 <a href="https://github.com/sgl-project/sglang/pull/14556">#14556</a> 中的 amd 绳索定义</li>
+<li>修改sql-kernel以兼容transformers 5.x。通过 @yhyang201 在 <a href="https://github.com/sgl-project/sglang/pull/14625">#14625</a></li>
+<li>[推理+结构化输出]使推理与<a href="https://github.com/sgl-project/sglang/pull/12551">#12551</a>中@Muqi1029的结构化输出兼容</li>
+<li>[Feat] 在 <a href="https://github.com/sgl-project/sglang/pull/14606">#14606</a> 中通过 @Prozac614 在 LoRAPipeline 中的 Transformer_2 中添加对 LoRA 层的支持</li>
+<li>杂务：通过 @sglang-bot 在 <a href="https://github.com/sgl-project/sglang/pull/14632">#14632</a> 中将 sql-kernel 版本提升到 0.3.19</li>
+<li>[cpu] 通过@cyb70289在<a href="https://github.com/sgl-project/sglang/pull/12527">#12527</a>中实现arm64 cpu的所有gather/reduce</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>杂务：通过@mickqian在<a href="https://github.com/sgl-project/sglang/pull/14558">#14558</a>中进一步细化输出分辨率调整逻辑</li>
+<li>修复 dp-aware 与 <a href="https://github.com/sgl-project/sglang/pull/14629">#14629</a> 中 @fzyzcjy 的服务发现不兼容的问题</li>
+<li>通过<a href="https://github.com/sgl-project/sglang/pull/14356">#14356</a>中的@yhyang201将变压器包版本更新为5.0.0rc0</li>
+<li>琐事：<a href="https://github.com/sgl-project/sglang/pull/14649">#14649</a> 中的 @sglang-bot 将 sql-kernel 版本提升到 0.3.19</li>
+<li>琐事：通过 <a href="https://github.com/sgl-project/sglang/pull/14651">#14651</a> 中的 @sglang-bot 将 SGLang 版本升级为 0.5.6.post1</li>
+<li>[AMD] 通过 @yctseng0211 在 <a href="https://github.com/sgl-project/sglang/pull/14497">#14497</a> 中更改融合均方根量化接口以进行 aiter 升级</li>
+<li>[模型网关] 通过 <a href="https://github.com/sgl-project/sglang/pull/14658">#14658</a> 中的 @slin1237 减少各个地方的 cpu 开销</li>
+<li>[模型网关] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/14663">#14663</a> 中减少 grpc 路由器中的 cpu 开销</li>
+<li>[model-gateway] 修复 <a href="https://github.com/sgl-project/sglang/pull/14664">#14664</a> 中 @slin1237 的 WASM 任意文件读取安全性</li>
+<li>vlm：使用 fa3 作为 <a href="https://github.com/sgl-project/sglang/pull/14634">#14634</a> 中 @mickqian 的 qwen3 vl 的默认后端</li>
+<li>[model-gateway] 通过<a href="https://github.com/sgl-project/sglang/pull/14667">#14667</a>中的@slin1237优化HTTP路由器中的内存使用</li>
+<li>修复：在 <a href="https://github.com/sgl-project/sglang/pull/14657">#14657</a> 中通过 @yhyang201 访问严格的 mem-check 环境变量时使用 .get()</li>
+<li>通过 @b8zhong 在 <a href="https://github.com/sgl-project/sglang/pull/14457">#14457</a> 中改进默认的 glm mtp 设置</li>
+<li>修复缓存感知路由器应选择最小负载而不是最小租户大小（@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/14650">#14650</a> 中）</li>
+<li>将扩散器升级到 <a href="https://github.com/sgl-project/sglang/pull/14670">#14670</a> 中 @byjian1996 的最新官方发布版本</li>
+<li>[模型网关] 在 <a href="https://github.com/sgl-project/sglang/pull/14671">#14671</a> 中通过 @slin1237 添加 OTEL 集成到 grpc 路由器</li>
+<li>[CI] 将高优先级 PR 的最大并行数增加到 15，作者：<a href="https://github.com/sgl-project/sglang/pull/14675">#14675</a> 中的 @alisonshao</li>
+<li>[HiCache] 修复在 <a href="https://github.com/sgl-project/sglang/pull/14489">#14489</a> 中使用 @ssssnow 解码卸载时的条件检查</li>
+<li>[RadixTree] 通过<a href="https://github.com/sgl-project/sglang/pull/13334">#13334</a>中的@CLFutureX将节点检索操作的时间复杂度从O(n*m)优化为O(n)</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/14652">#14652</a> 中 @fzyzcjy 的 bench_serving 中微小支持打印请求以实现可观察性</li>
+<li>@kkHuang-amd 在 <a href="https://github.com/sgl-project/sglang/pull/13147">#13147</a> 中的 Aiter fp8 kv 缓存</li>
+<li>[SMG]feat：在 <a href="https://github.com/sgl-project/sglang/pull/14653">#14653</a> 中实现 TokenGuardBody 以管理 @jimmy-evo 的代币返回</li>
+<li>[NPU] 杂务：通过 @iforgetmyname 在 <a href="https://github.com/sgl-project/sglang/pull/14614">#14614</a> 中将基本软件版本升级到 8.3.rc2</li>
+<li>[CI] @Fridge003 在 <a href="https://github.com/sgl-project/sglang/pull/14469">#14469</a> 中解锁 GB200 cutedsl 测试</li>
+<li>将 ffmpeg 添加到 sglang docker 中 - 变压器多模态 V 所需…由 <a href="https://github.com/sgl-project/sglang/pull/14679">#14679</a> 中的@byjian1996 提供</li>
+<li>[错误修复] 修复 <a href="https://github.com/sgl-project/sglang/pull/14627">#14627</a> 中 @alisonshao 的 Mistral-Large-3 rod_scaling 配置的 KeyError</li>
+<li>Tiny 支持 sql-router http 响应状态代码指标，由 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/14689">#14689</a> 中提供</li>
+<li>[CI] 将 Eagle 1-GPU 测试迁移至 @alisonshao 在 <a href="https://github.com/sgl-project/sglang/pull/14529">#14529</a> 中测试/注册/</li>
+<li>恢复“[Bug] 修复由 @zhyncs 在 <a href="https://github.com/sgl-project/sglang/pull/14676">#14676</a> 中导致的不需要的禁用融合共享专家…</li>
+<li>通过 @merrymercy 在 <a href="https://github.com/sgl-project/sglang/pull/14678">#14678</a> 中添加每个请求解码 tp 大小</li>
+<li>[ci][smg] 修复 docker 发布 ci 并将其添加到 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/14683">#14683</a> 中的 pr 测试</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/14648">#14648</a> 中的微小提取 select_worker_min_load</li>
+<li>修复 dp-aware 与 <a href="https://github.com/sgl-project/sglang/pull/14647">#14647</a> 中 @fzyzcjy 的完成和聊天完成 APIs 不兼容的问题</li>
+<li>[CI] 修复 <a href="https://github.com/sgl-project/sglang/pull/14699">#14699</a> 中的 Llama 3.1 8B FP4 CI by @b8zhong</li>
+<li>修复：通过 @zhyncs 在 <a href="https://github.com/sgl-project/sglang/pull/14707">#14707</a> 中覆盖 DeepseekV2Model</li>
+<li>杂务：通过@zhyncs在<a href="https://github.com/sgl-project/sglang/pull/14714">#14714</a>中添加deepseek_v2.py的代码所有者</li>
+<li>[CI] 将 Mistral Large 3 Basic 移至每晚，由 @alisonshao 在 <a href="https://github.com/sgl-project/sglang/pull/14622">#14622</a> 中</li>
+<li>修复 @rainj-me 在 <a href="https://github.com/sgl-project/sglang/pull/14601">#14601</a> 中进行的 deepep 8 gpu 单元测试</li>
+<li>在ci中添加fuse_marlin_moe测试，并在<a href="https://github.com/sgl-project/sglang/pull/14686">#14686</a>中通过@BBuf添加新的ep测试</li>
+<li>[Bugfix] 修复 <a href="https://github.com/sgl-project/sglang/pull/14461">#14461</a> 中 @llfl 的 Scheduler_runtime_checker_mixin.py 中的环境错误</li>
+<li>[Feat] 在 <a href="https://github.com/sgl-project/sglang/pull/13432">#13432</a> 中 @zhanghaotong 在serving_base中添加receed_time</li>
+<li>修复：当 @yrk111222 在 <a href="https://github.com/sgl-project/sglang/pull/12039">#12039</a> 中启用 SGLANG_USE_MODELSCOPE 时，阻止 HugginqFace 访问</li>
+<li>[测试] 跳过 @alisonshao 在 <a href="https://github.com/sgl-project/sglang/pull/14733">#14733</a> 中对不同隐藏大小进行的独立推测解码测试</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 支持@Brain97在<a href="https://github.com/sgl-project/sglang/pull/14738">#14738</a>中批量比较</li>
+<li>恢复 @merrymercy 在 <a href="https://github.com/sgl-project/sglang/pull/14743">#14743</a> 中的“[Feat] 在serving_base中添加receed_time”</li>
+<li>[模型] 在<a href="https://github.com/sgl-project/sglang/pull/12953">#12953</a>中添加@yudian0504的PaddleOCR-VL模型支持</li>
+<li>修复<a href="https://github.com/sgl-project/sglang/pull/14745">#14745</a>中@yhyang201更新变压器v5.0导致的绳索参数初始化错误</li>
+<li>[model-gateway] 通过@slin1237优化<a href="https://github.com/sgl-project/sglang/pull/14751">#14751</a>的核心模块</li>
+<li>[SMG] perf：<a href="https://github.com/sgl-project/sglang/pull/14752">#14752</a> 中的 @slin1237 优化分词器以减少 CPU 和内存开销</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/14379">#14379</a> 中添加 @b8zhong 的 FP8 Blockwise GEMM 后端标志 <code>--fp8-gemm-backend</code></li>
+<li>修复：在 <a href="https://github.com/sgl-project/sglang/pull/14698">#14698</a> 中 @dougyster 从 HF 下载之前检查 tokenizer 是否在缓存中</li>
+<li>修复：在 <a href="https://github.com/sgl-project/sglang/pull/14753">#14753</a> 中将速率限制设置为警告而不是 @dougyster 的错误</li>
+<li>通过 @merrymercy 在 <a href="https://github.com/sgl-project/sglang/pull/14740">#14740</a> 中将标记器管理器中的多项目评分函数移至单独的文件中</li>
+<li>通过在 <a href="https://github.com/sgl-project/sglang/pull/14669">#14669</a> 中@merrymercy 进行单元测试之前尝试热身来改进 CI</li>
+<li>[Perf] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/14758">#14758</a> 中优化基数树以实现缓存感知负载平衡</li>
+<li>[功能] 在<a href="https://github.com/sgl-project/sglang/pull/14177">#14177</a>中添加@yushengsu-thu对嵌入层的LoRA支持</li>
+<li>[model-gateway] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/14763">#14763</a> 中发布网关 0.2.4</li>
+<li>[ci]: 在<a href="https://github.com/sgl-project/sglang/pull/14687">#14687</a>中启用@MingxuZh的新hf API</li>
+<li>重新添加 API 服务计时指标。通过 @hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/14744">#14744</a></li>
+<li>修复：在 <a href="https://github.com/sgl-project/sglang/pull/14756">#14756</a> 中 @dougyster 在验证令牌权限阶段添加速率限制警告</li>
+<li>在 @alisonshao 在 <a href="https://github.com/sgl-project/sglang/pull/14768">#14768</a> 的 PR 测试中禁用 8-gpu-b200 运行器</li>
+<li>[修复] 修复<a href="https://github.com/sgl-project/sglang/pull/14064">#14064</a>中@ShawnY112358的飞行重量更新问题</li>
+<li>[自动同步] 更新 data_parallel_controller.py、detokenizer… (20251209) by @merrymercy in <a href="https://github.com/sgl-project/sglang/pull/14759">#14759</a></li>
+<li>修复：@alisonshao 在 <a href="https://github.com/sgl-project/sglang/pull/14761">#14761</a> 中验证和下载锁之间的竞争条件</li>
+<li>通过 @alisonshao 在 <a href="https://github.com/sgl-project/sglang/pull/14777">#14777</a> 中修复夜间测试的 VLM 准确度阈值</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/14725">#14725</a> 中 @TomerBN-Nvidia 的服务器参数错误</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/14784">#14784</a>中@yhyang201升级变压器后处理不完整的rope_scaling confign ci</li>
+<li>由 @b8zhong 在 <a href="https://github.com/sgl-project/sglang/pull/14786">#14786</a> 中修复 b200 ci</li>
+<li>[RL] 支持 @AniZpZ 在 <a href="https://github.com/sgl-project/sglang/pull/9650">#9650</a> 中重载低位重载的权重</li>
+<li>修复：通过 @yrk111222 在 <a href="https://github.com/sgl-project/sglang/pull/14794">#14794</a> 中添加 SGLANG_USE_MODELSCOPE 变量缺失的逻辑</li>
+<li>由 @b8zhong 在 <a href="https://github.com/sgl-project/sglang/pull/14788">#14788</a> 中修复 b200 fa4 ci</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 配置文件：当足够多的步数被捕获为红色时提前退出…作者：<a href="https://github.com/sgl-project/sglang/pull/14803">#14803</a> 中的@mickqian</li>
+<li>[GLM-4.6V] 支持 GLM-4.6V &#x26; GLM-4.1V 的流水线并行 by @yuan-luo in <a href="https://github.com/sgl-project/sglang/pull/14720">#14720</a></li>
+<li>[CI] 在<a href="https://github.com/sgl-project/sglang/pull/14697">#14697</a>中通过@Prozac614为扩散服务器配置和测试用例添加LoRA支持</li>
+<li>恢复 <a href="https://github.com/sgl-project/sglang/pull/14808">#14808</a> 中 @yhyang201 的“修复：从 HF 下载之前检查 tokenizer 是否在缓存中”</li>
+<li>[Difussion] 在<a href="https://github.com/sgl-project/sglang/pull/14793">#14793</a>中通过@BBuf重构diffusion fusion qkv并支持qwen-image</li>
+<li>[Router-GO] 通过 @whybeyoung 在 <a href="https://github.com/sgl-project/sglang/pull/14770">#14770</a> 中实现 Go SGLang 路由器 - OpenAI 兼容 API 服务器</li>
+<li>[model-gateway] 动态填充工具调用解析器选项，作者：<a href="https://github.com/sgl-project/sglang/pull/14807">#14807</a> 中的 @xuwenyihust</li>
+<li>支持<a href="https://github.com/sgl-project/sglang/pull/14710">#14710</a>中@fzyzcjy的HTTP响应状态码prometheus指标</li>
+<li>修复<a href="https://github.com/sgl-project/sglang/pull/14819">#14819</a>中@fzyzcjy删除worker后路由器保留非零指标的问题</li>
+<li>微小修复了 <a href="https://github.com/sgl-project/sglang/pull/14822">#14822</a> 中 @fzyzcjy 发出的不正确的工人删除命令</li>
+<li>[NPU] <a href="https://github.com/sgl-project/sglang/pull/14806">#14806</a> 中 @liupeng374 修复了 mtp 和 w4a8 的错误</li>
+<li>[CI] 修复 <a href="https://github.com/sgl-project/sglang/pull/14831">#14831</a> 中@hnyls2002 在 <code>test_eagle_infer_beta_dp_attention.py</code> 中的 UT 成功检查</li>
+<li>修复 CI 注册表扫描，仅检查 <a href="https://github.com/sgl-project/sglang/pull/14812">#14812</a> 中 @alisonshao 的测试/注册目录</li>
+<li>[模型网关] 在 <a href="https://github.com/sgl-project/sglang/pull/14834">#14834</a> 中添加 @slin1237 的人择消息 api 规范</li>
+<li>修复 @wplf 在 <a href="https://github.com/sgl-project/sglang/pull/14830">#14830</a> 中的 multimodal_gen/README.md 中的微小拼写错误</li>
+<li>Tiny支持在<a href="https://github.com/sgl-project/sglang/pull/14716">#14716</a>中通过@fzyzcjy自定义Prometheus持续时间桶</li>
+<li><a href="https://github.com/sgl-project/sglang/pull/14712">#14712</a>中@fzyzcjy在路由器中的微小支持引擎响应http状态统计</li>
+<li>[CI] 将 <a href="https://github.com/sgl-project/sglang/pull/14769">#14769</a> 中的阶段 b 自动分区从 4 减少到 2 由 @alisonshao</li>
+<li>通过 @ispobock 在 <a href="https://github.com/sgl-project/sglang/pull/14829">#14829</a> 中为 fused_marlin_moe 应用回 moe_sum_reduce</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>并行：在<a href="https://github.com/sgl-project/sglang/pull/14833">#14833</a>中由@mickqian在sp下填充视频模型的令牌</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> CI：在<a href="https://github.com/sgl-project/sglang/pull/14045">#14045</a>中使用@mickqian的CI统一采样参数</li>
+<li>[自动同步] <a href="https://github.com/sgl-project/sglang/pull/14837">#14837</a>中@zhyncs更新tool_chat_template_deepseekv31.jinja (20251210)</li>
+<li>将 <a href="https://github.com/sgl-project/sglang/pull/14801">#14801</a> 中的变压器恢复为 4.57.1 by @yhyang201</li>
+<li>[model-gateway] 修复 <a href="https://github.com/sgl-project/sglang/pull/14823">#14823</a> 中 @ppraneth 的 <code> PowerOfTwo</code> 策略中不兼容的指标比较</li>
+<li>[错误修正] qwen25-VL 支持 @SYChen123 在 <a href="https://github.com/sgl-project/sglang/pull/14638">#14638</a> 中的 lora</li>
+<li>通过 @b8zhong 在 <a href="https://github.com/sgl-project/sglang/pull/14796">#14796</a> 中修复 lora 目标全部 + csgmv 后端</li>
+<li>[model-gateway] 在 <a href="https://github.com/sgl-project/sglang/pull/14841">#14841</a> 中通过 @slin1237 在 mod.rs 中添加 RouterTrait 的默认实现</li>
+<li>[AMD] 将模型添加到 @michael-amd 在 <a href="https://github.com/sgl-project/sglang/pull/14442">#14442</a> 中的 AMD 夜间测试中</li>
+<li>将<a href="https://github.com/sgl-project/sglang/pull/14847">#14847</a>中@byjian1996的unittest SkipTest异常视为通过而不是失败</li>
+<li>[模型网关] <a href="https://github.com/sgl-project/sglang/pull/14850">#14850</a> 中的 @slin1237 在 oai 路由器上清理代码</li>
+<li>[模型网关] 修复 <a href="https://github.com/sgl-project/sglang/pull/14851">#14851</a> 中 @slin1237 的 oai 对话中的导入顺序</li>
+<li>通过 @b8zhong 在 <a href="https://github.com/sgl-project/sglang/pull/14844">#14844</a> 中修复 fp8 gemm nightly CI</li>
+<li>修复：仅通过 @alisonshao 在 <a href="https://github.com/sgl-project/sglang/pull/14849">#14849</a> 中将缓存验证行为限制为 CI</li>
+<li>通过 @merrymercy 在 <a href="https://github.com/sgl-project/sglang/pull/14854">#14854</a> 中修复 ci_install_deepep.sh 中的 CUDA 版本处理</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/14848">#14848</a> 中 @byjian1996 的 TestGLM41VPPAccuracy 测试不稳定问题</li>
+<li>@hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/14836">#14836</a> 中对 dllm 进行了小的代码样式修复</li>
+<li>通过 @roikoren755 在 <a href="https://github.com/sgl-project/sglang/pull/14811">#14811</a> 中为基于 Mamba 的模型启用 TP</li>
+<li>[CI] <a href="https://github.com/sgl-project/sglang/pull/14865">#14865</a> 中 @Fridge003 的临时禁用 GB200 测试</li>
+<li>@trangdough 在 <a href="https://github.com/sgl-project/sglang/pull/14554">#14554</a> 中重构 Marlin MoeRunner</li>
+<li>[6/n] 修复 <a href="https://github.com/sgl-project/sglang/pull/14313">#14313</a> 中 @yuhengz816-bot 预填充中的 <code>num_token_non_padded</code> 计算</li>
+<li>删除我自己来测试 @Kangyan-Zhou 在 <a href="https://github.com/sgl-project/sglang/pull/14871">#14871</a> 中的 CI 门问题</li>
+<li>修复：仅创建一次 blob，以便 @dougyster 在 <a href="https://github.com/sgl-project/sglang/pull/14845">#14845</a> 中重试发布跟踪</li>
+<li>移动并更新MindSpore文档，使其出现在<a href="https://github.com/sgl-project/sglang/pull/14861">#14861</a>中@wangtiance的在线文档中</li>
+<li>修复夜间 vlm ci ：在 <a href="https://github.com/sgl-project/sglang/pull/14875">#14875</a> 中恢复 @yhyang201 没有正则表达式的请求的原始评估</li>
+<li>仅计算 @Kangyan-Zhou 在 <a href="https://github.com/sgl-project/sglang/pull/14856">#14856</a> 中达到测试阶段的先前运行的限制</li>
+<li>[CI][BUG] 修复 @luketong777 在 <a href="https://github.com/sgl-project/sglang/pull/14877">#14877</a> 中进行分解 hicache 测试的 ib 设置</li>
+<li>[修复] 删除<a href="https://github.com/sgl-project/sglang/pull/14880">#14880</a>中@ShangmingCai从test_disaggregation_hicache.py中未使用的导入</li>
+<li>修复：在 <a href="https://github.com/sgl-project/sglang/pull/14876">#14876</a> 中添加 @dougyster 进行夜间测试的临时旁路</li>
+<li>避免删除丢失分片的整个缓存（#14754 后续），作者：<a href="https://github.com/sgl-project/sglang/pull/14853">#14853</a> 中的 @alisonshao</li>
+<li>通过 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/14827">#14827</a> 中为 bench_serving 添加更多错误信息</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/14828">#14828</a> 中的 GSP 中的微小支持范围比</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>壮举：在<a href="https://github.com/sgl-project/sglang/pull/13641">#13641</a>中启用torch编译以消除@AichenF的GPU气泡</li>
+<li>[NPU]dsv3.2 cp for npu by @liupeng374 in <a href="https://github.com/sgl-project/sglang/pull/14541">#14541</a></li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 壮举：在 <a href="https://github.com/sgl-project/sglang/pull/14878">#14878</a> 中支持 @mickqian 的 sageattn 和 sageattn3 后端</li>
+<li>[Ascend]<a href="https://github.com/sgl-project/sglang/pull/12287">#12287</a>中@Vladimir221支持分段图编译以在NPU上进行预填充</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/14899">#14899</a>中通过@hnyls2002在<code>sglang.test</code>中引入<code>server_fixtures</code></li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> UX：在 <a href="https://github.com/sgl-project/sglang/pull/14900">#14900</a> 中抑制 @mickqian 的过多记录器</li>
+<li><a href="https://github.com/sgl-project/sglang/pull/14890">#14890</a> 中 @fzyzcjy 的小型重构清理 WorkflowContext.get_or_err</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/14889">#14889</a> 中的微型干净路由器负载报告逻辑</li>
+<li>[模型网关] 在 <a href="https://github.com/sgl-project/sglang/pull/14852">#14852</a> 中 @slin1237 的响应中清理 oai 路由器上的代码</li>
+<li>[model-gateway] 修复<a href="https://github.com/sgl-project/sglang/pull/14910">#14910</a>中@slin1237的注释错误和代码格式</li>
+<li>[model-gateway] 修复 <a href="https://github.com/sgl-project/sglang/pull/14911">#14911</a> 中 @slin1237 的导入并删除未使用的代码</li>
+<li>[文档] 通过 @almaslof 在 <a href="https://github.com/sgl-project/sglang/pull/14887">#14887</a> 中修复内核名称</li>
+<li>[SMG][DS32][修复]支持dsv32，在<a href="https://github.com/sgl-project/sglang/pull/14307">#14307</a>中添加@jimmy-evo的角色开发者</li>
+<li>由 @Kangyan-Zhou 在 <a href="https://github.com/sgl-project/sglang/pull/14917">#14917</a> 更新 CI_PERMISSIONS.json</li>
+<li>[修复][DS32]openai协议：支持openai消息角色：<a href="https://github.com/sgl-project/sglang/pull/14304">#14304</a>中@jimmy-evo开发者</li>
+<li>[loader] 在<a href="https://github.com/sgl-project/sglang/pull/14620">#14620</a>中启用@yinghai的私有loader</li>
+<li>琐事：将 <a href="https://github.com/sgl-project/sglang/pull/14858">#14858</a> 中的 @sglang-bot 的 SGLang 版本升级为 0.5.6.post2</li>
+<li>延长<a href="https://github.com/sgl-project/sglang/pull/14925">#14925</a>中@b8zhong的b200测试超时</li>
+<li>ci：通过 @dougyster 在 <a href="https://github.com/sgl-project/sglang/pull/14928">#14928</a> 中向机器人碰撞工作流程添加更多夜间测试</li>
+<li>通过<a href="https://github.com/sgl-project/sglang/pull/14921">#14921</a>中的@JustinTong0323更新Mistral探测器</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/13125">#13125</a>中支持@amysaq2023的无干扰远程实例重量加载器</li>
+<li>[重构] <a href="https://github.com/sgl-project/sglang/pull/14922">#14922</a>中@JustinTong0323将推理<code>parameter</code>更新为<code>require_reasoning</code></li>
+<li>[CPU] <a href="https://github.com/sgl-project/sglang/pull/14074">#14074</a> 中的 @ZailiWang 的 Layernorm 和融合的 add-layernorm 内核</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/14771">#14771</a> 中添加 @alisonshao 计划的 CI 测试的重试逻辑</li>
+<li>[CI] 在 <a href="https://github.com/sgl-project/sglang/pull/14525">#14525</a> 中添加 @alisonshao 的 Mistral Large 3 Eagle 夜间性能测试</li>
+<li>修复：将 Jinja2 模板错误处理为 <a href="https://github.com/sgl-project/sglang/pull/14748">#14748</a> 中 @JustinTong0323 中 OpenAIServingChat 中的 client 错误</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/14932">#14932</a> 中 @alisonshao 的 ci_utils.py 中的黑色格式</li>
+<li>[bugfix] 修复 <a href="https://github.com/sgl-project/sglang/pull/13730">#13730</a> 中 @yuhyao 的 attn_tp_size > 1 时 TBO 崩溃的问题</li>
+<li>修复：<a href="https://github.com/sgl-project/sglang/pull/14931">#14931</a> 中的 @dougyster 使发布跟踪错误检查更广泛</li>
+<li>[CI]为<a href="https://github.com/sgl-project/sglang/pull/14927">#14927</a>中的@zminglei添加glm4v_moe拱门模型的夜间CI</li>
+<li>检查 KV4 与注意力后端的兼容性，并将 KV4 支持添加到 <a href="https://github.com/sgl-project/sglang/pull/14467">#14467</a> 中@JackChuang 的注意力后端文档中</li>
+<li>@hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/14909">#14909</a> 中重新组织 eagle 单元测试</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/14891">#14891</a> 中超级微小地删除 sql_router_active_workers</li>
+<li>删除 <a href="https://github.com/sgl-project/sglang/pull/14923">#14923</a> 中 @JustinTong0323 的 dpsk3.2 系统提示符</li>
+<li>[DLLM] 在 <a href="https://github.com/sgl-project/sglang/pull/14358">#14358</a> 中添加 @ClawSeven 的扩散法学硕士文档</li>
+<li>[RL] 在 <a href="https://github.com/sgl-project/sglang/pull/14870">#14870</a> 中通过@AniZpZ 在 sglang 中重构 flash rl 重量重载</li>
+<li>[PP] <a href="https://github.com/sgl-project/sglang/pull/11852">#11852</a>中@XucSh将PP重构为异步模式</li>
+<li>[修复] 通过<a href="https://github.com/sgl-project/sglang/pull/14839">#14839</a>中的@Prozac614启用将不同的LoRA适配器应用于多变压器管道中的不同变压器</li>
+<li>[model-gateway] 通过 @ppraneth 在 <a href="https://github.com/sgl-project/sglang/pull/14894">#14894</a> 中优化工人选择</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/14941">#14941</a> 中 @xiaguan 令牌桶等待时间计算中的负持续时间恐慌</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/14892">#14892</a> 中添加路由器 e2e 持续时间直方图</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/14893">#14893</a> 中微小添加 e2e http 请求到达指标</li>
+<li>超级微小地删除<a href="https://github.com/sgl-project/sglang/pull/14888">#14888</a>中@fzyzcjy未更新的sql_router_worker_load</li>
+<li>超微小移动 error.rs，作者：<a href="https://github.com/sgl-project/sglang/pull/14944">#14944</a> 中的 @fzyzcjy</li>
+<li>@b8zhong 在 <a href="https://github.com/sgl-project/sglang/pull/13699">#13699</a> 中直接注册 mm_fp4 的自定义操作</li>
+<li>修复：<a href="https://github.com/sgl-project/sglang/pull/14842">#14842</a> 中 @b8zhong 在 sm120 上的 trtllm mha 注意力自动选择</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/14949">#14949</a> 中的超微小重构 error.rs 逻辑</li>
+<li>[NPU] @ZhengdQin 在 <a href="https://github.com/sgl-project/sglang/pull/14572">#14572</a> 中针对 dsv3.2 的优化</li>
+<li>[NVIDIA] 在 <a href="https://github.com/sgl-project/sglang/pull/13798">#13798</a> 中的 @samuellees 在 Blackwell GPU 上启用 TRTLLM BF16 MoE</li>
+<li>[修复] 抑制@ZailiWang在<a href="https://github.com/sgl-project/sglang/pull/14937">#14937</a>中安装的无月饼远程重量加载引擎</li>
+<li>在镜像构建和ci安装中启用flashinfer-jit-cache以加速@gongwei-130在<a href="https://github.com/sgl-project/sglang/pull/14959">#14959</a>中的模型启动</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 杂务：小代码清理并改进 @mickqian 在 <a href="https://github.com/sgl-project/sglang/pull/14916">#14916</a> 中的日志记录</li>
+<li>[Diffusion] 在<a href="https://github.com/sgl-project/sglang/pull/14534">#14534</a>中通过@DefTruth升级cache-dit以获得更好的兼容性</li>
+<li>[1/N] 更新 <a href="https://github.com/sgl-project/sglang/pull/14985">#14985</a> 中 @ShangmingCai 的 Pipeline Parallelism 文档</li>
+<li>[PD] 通过 <a href="https://github.com/sgl-project/sglang/pull/14945">#14945</a> 中的 @bluecoffee8 添加解码 PP 事件循环以进行 PD 分解</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> <a href="https://github.com/sgl-project/sglang/pull/14987">#14987</a> 中 @BBuf 的安装文档中的微小修复 Docker Hub 链接</li>
+<li>由 @mickqian 在 <a href="https://github.com/sgl-project/sglang/pull/14995">#14995</a> 中更新 multimodal_gen 的 CODEOWNERS</li>
+<li>[模型网关]重构：通过<a href="https://github.com/sgl-project/sglang/pull/14996">#14996</a>中的@slin1237将工作流引擎提取到src/workflow模块</li>
+<li>[模型网关]功能：在<a href="https://github.com/sgl-project/sglang/pull/14999">#14999</a>中添加@slin1237的DAG并行执行支持和工作流优化</li>
+<li>[模型网关]修复：处理工作流死锁并优化<a href="https://github.com/sgl-project/sglang/pull/15000">#15000</a>中@slin1237的循环检测</li>
+<li>[模型网关] 重构：<a href="https://github.com/sgl-project/sglang/pull/15001">#15001</a> 中 @slin1237 的工作流引擎清理和小优化</li>
+<li>通过恢复 <a href="https://github.com/sgl-project/sglang/pull/15004">#15004</a> 中 @Kangyan-Zhou 不正确的指标检查逻辑来修复 CI</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/14951">#14951</a> 中的超微小提取 Route_typed_request_once</li>
+<li>恢复 @zhyncs 在 <a href="https://github.com/sgl-project/sglang/pull/14958">#14958</a> 中的多个 PR</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/14989">#14989</a> 中添加支持 KV4 的后端 flashmla 并更新服务器参数（@JackChuang）</li>
+<li>重构 http 和引擎入口点以允许 <a href="https://github.com/sgl-project/sglang/pull/14869">#14869</a> 中的 @merrymercy 进行自定义覆盖</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15014">#15014</a> 中更新 @merrymercy 的 ci 权限</li>
+<li>[模型网关]重构：<a href="https://github.com/sgl-project/sglang/pull/15010">#15010</a>中@slin1237将工人管理统一为模块化工作流程结构</li>
+<li>为 <a href="https://github.com/sgl-project/sglang/pull/15020">#15020</a> 中 @Qiaolin-Yu 的 glm-4.6-fp8 b200 tp4 的情况调整 triton 融合 moe</li>
+<li>[功能] 多 lora 优化 - 解决调度程序阻塞问题并保存 <a href="https://github.com/sgl-project/sglang/pull/14795">#14795</a> 中@ConnorLi96 的非 Lora 推理性能</li>
+<li>[注册]在<a href="https://github.com/sgl-project/sglang/pull/14933">#14933</a>中@yinghai为模型注册添加严格模式</li>
+<li>超级微小地删除<a href="https://github.com/sgl-project/sglang/pull/14966">#14966</a>中@fzyzcjy未使用的参数</li>
+<li>超级微小的修复了<a href="https://github.com/sgl-project/sglang/pull/14976">#14976</a>中@fzyzcjy令人困惑的slash_command_handler提示</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/14992">#14992</a> 中超级微小地添加 gsp-fast-prepare</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15021">#15021</a> 中的微小提取 SchedulerWatchdog</li>
+<li>添加软看门狗以调试 <a href="https://github.com/sgl-project/sglang/pull/15023">#15023</a> 中的 @fzyzcjy 软挂起</li>
+<li>通过 @merrymercy 在 <a href="https://github.com/sgl-project/sglang/pull/15015">#15015</a> 中清理服务器参数和引擎启动进程</li>
+<li>小更新：在 <a href="https://github.com/sgl-project/sglang/pull/14955">#14955</a> 中的 @Qiaolin-Yu 在 sql-kernel 中为 amd 使用 Rope 内核</li>
+<li>通过 @hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/14957">#14957</a> 中微小地删除规范 v2 中的重复函数</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/15009">#15009</a> 中 @wenscarl 的 fa3 block_table 导致的回归</li>
+<li>为b200 CI运行器添加一个特殊标签，可以在<a href="https://github.com/sgl-project/sglang/pull/15033">#15033</a>中运行@Kangyan-Zhou的内核测试</li>
+<li>[CI]在<a href="https://github.com/sgl-project/sglang/pull/15024">#15024</a>中添加@Fridge003返回的gb200转轮</li>
+<li>修复<a href="https://github.com/sgl-project/sglang/pull/14939">#14939</a>中@hnyls2002撤回导致的解码OOM</li>
+<li>超级微小地删除<a href="https://github.com/sgl-project/sglang/pull/15035">#15035</a>中@fzyzcjy未使用的log_request</li>
+<li>添加<code>code</code>字段并统一<a href="https://github.com/sgl-project/sglang/pull/15028">#15028</a>中@fzyzcjy对路由器的错误响应</li>
+<li>通过 <a href="https://github.com/sgl-project/sglang/pull/15030">#15030</a> 中的 @fzyzcjy 将 grpc 现有错误响应微小地统一为新格式</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/15031">#15031</a>中通过@fzyzcjy微小改变http路由器响应格式以统一</li>
+<li>通过 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15032">#15032</a> 中提供更细粒度的 reqwest 错误原因</li>
+<li>在 prometheus 指标中添加错误代码，并通过 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15036">#15036</a> 中添加 X-SMG-Error-Code 标头</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15037">#15037</a> 中添加 @fzyzcjy 的单次尝试信息 sgl_router_attempt_http_responses_total</li>
+<li><a href="https://github.com/sgl-project/sglang/pull/13876">#13876</a>中@chunyuan-w初始化后调用check_quantized_moe_compatibility</li>
+<li>Mistral Large 3 NVFP4 由 @dcampora 在 <a href="https://github.com/sgl-project/sglang/pull/14485">#14485</a> 中提供支持</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>修复：在<a href="https://github.com/sgl-project/sglang/pull/15034">#15034</a>中@mickqian的flux_2中使用NDRotaryEmbedding</li>
+<li>[修复] 禁用草稿模型的 trtllm moe 后端，以通过 @samuellees 在 <a href="https://github.com/sgl-project/sglang/pull/15002">#15002</a> 中进行 qucik 修复</li>
+<li>壮举：通过在 <a href="https://github.com/sgl-project/sglang/pull/14659">#14659</a> 中添加@MikukuOvO 的统一格式检测和基于扩散器的标准化来提高 LoRA 兼容性</li>
+<li>功能：在 <a href="https://github.com/sgl-project/sglang/pull/14924">#14924</a> 中添加 @dougyster 的夜间工作流程和索引器</li>
+<li>修复 GLM-4.6 工具调用不支持参数 i… 的流式输出，作者：<a href="https://github.com/sgl-project/sglang/pull/13989">#13989</a> 中的 @cynial</li>
+<li>[PP Prefill][NIXL]修复PP模式传输完成跟踪以等待<a href="https://github.com/sgl-project/sglang/pull/15027">#15027</a>中@YAMY1234的所有排名</li>
+<li>[NPU] 通过 @liupeng374 在 <a href="https://github.com/sgl-project/sglang/pull/14423">#14423</a> 中使用 kvcache nz 和 w4a8 Quant 进行性能更新</li>
+<li>清理 <a href="https://github.com/sgl-project/sglang/pull/14855">#14855</a> 中 @hebiao064 的 GDN Init</li>
+<li>[VLM] 支持 VLM ViT Piecewise CUDA Graph by @yuan-luo in <a href="https://github.com/sgl-project/sglang/pull/14422">#14422</a></li>
+<li>修复在 <a href="https://github.com/sgl-project/sglang/pull/15059">#15059</a> 中使用@fzyzcjy 的防护时负载指标未更新的问题</li>
+<li>通过 @fzyzcjy 修复 <a href="https://github.com/sgl-project/sglang/pull/15060">#15060</a> 中的双倍减少负载</li>
+<li>[Diffusion] 在 <a href="https://github.com/sgl-project/sglang/pull/15069">#15069</a> 中添加 @BBuf 的多模态生成分析文档</li>
+<li>使用 flashinfer + spec + topk 修复 IMA 并为 <a href="https://github.com/sgl-project/sglang/pull/13740">#13740</a> 中的 @hnyls2002 添加 eagle 的基数注意力测试用例</li>
+<li>[diffusion] doc：通过 @mickqian 在 <a href="https://github.com/sgl-project/sglang/pull/15072">#15072</a> 中更新 profiling.md，其中包含输出位置详细信息</li>
+<li>@hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15074">#15074</a> 中微小调整 CI 运行套件</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/14742">#14742</a> 中 @hnyls2002 预填充后立即完成请求时修复规格信息的过滤器</li>
+<li>[模型网关] 简化 <a href="https://github.com/sgl-project/sglang/pull/15079">#15079</a> 中 @slin1237 的错误响应创建</li>
+<li>[bug] 修复 <a href="https://github.com/sgl-project/sglang/pull/15080">#15080</a> 中 @slin1237 的 grpc 调度程序启动器重大更改</li>
+<li>功能：@dougyster 在 <a href="https://github.com/sgl-project/sglang/pull/15055">#15055</a> 中改进了 ci 故障监视器</li>
+<li>修复：在 <a href="https://github.com/sgl-project/sglang/pull/15054">#15054</a> 中添加 @dougyster 的夜间轮时间表</li>
+<li>通过在 <a href="https://github.com/sgl-project/sglang/pull/14940">#14940</a> 中切换到 @yhyang201 的原始内容 url，修复 ci 中不稳定的图像访问</li>
+<li>[调度程序] 增强了 dp_attention 混合情况下的调度程序与 <a href="https://github.com/sgl-project/sglang/pull/14201">#14201</a> 中 @liupeng374 的规范</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/14998">#14998</a>中添加@yhyang201对glm-4.6v moe模型的变形金刚版本验证</li>
+<li>[model-gateway] 避免 <a href="https://github.com/sgl-project/sglang/pull/15065">#15065</a> 中 @xuwenyihust 的 MCP 服务器初始化问题</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/14935">#14935</a>中添加@Fridge003对DeepSeek V3.2的夜间精度测试</li>
+<li>修复：dpskv32 聊天记录处理，<a href="https://github.com/sgl-project/sglang/pull/15064">#15064</a> 中@JustinTong0323 默认 drop_thinking 为 true</li>
+<li>[model-gateway] 重构工作步骤并通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15085">#15085</a> 中添加更新工作流程</li>
+<li>通过 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15066">#15066</a> 中添加 sglang:decode_sum_seq_lens 指标</li>
+<li>[文档][TPU]在 <a href="https://github.com/sgl-project/sglang/pull/15056">#15056</a> 中添加 @JamesBrianD 的 sglang-jax tpu 文档</li>
+<li>[修复] 避免 @narutolhy 在 <a href="https://github.com/sgl-project/sglang/pull/14956">#14956</a> 中的 _compute_mrope_positions 中进行流同步</li>
+<li>支持<a href="https://github.com/sgl-project/sglang/pull/14993">#14993</a>中@fzyzcjy的预填充最大请求限制</li>
+<li>[model-gateway] 删除未使用的 TokenizerMetrics 以减少 <a href="https://github.com/sgl-project/sglang/pull/15087">#15087</a> 中 @slin1237 的 CPU 开销</li>
+<li>[修复] <a href="https://github.com/sgl-project/sglang/pull/14943">#14943</a> 中的 @miter6 不推荐使用环境变量 SGL_*</li>
+<li>[模型网关] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15093">#15093</a> 中修复度量发射间隙和名称不匹配问题</li>
+<li>[模型网关] 在 <a href="https://github.com/sgl-project/sglang/pull/15094">#15094</a> 中添加 @slin1237 的断路器和发现观察者指标</li>
+<li>[model-gateway] 优化指标标签以避免<a href="https://github.com/sgl-project/sglang/pull/15095">#15095</a>中@slin1237不必要的分配</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/15061">#15061</a> 中 @fzyzcjy 负载减量不正确时未报告的问题</li>
+<li>当<a href="https://github.com/sgl-project/sglang/pull/15096">#15096</a>中的@fzyzcjy删除worker时，避免混淆零值指标</li>
+<li>[NPU][CI] 通过 @monkeyLoveding 在 <a href="https://github.com/sgl-project/sglang/pull/14969">#14969</a> 中更改发布图像工作流程的触发器</li>
+<li>[ci] 将 dpsk-r1-fp4 b200 测试移至 <a href="https://github.com/sgl-project/sglang/pull/15084">#15084</a> 中的 @Qiaolin-Yu 的阶段 b</li>
+<li>[调度程序] 删除调度程序 allgather，以获得最佳效果，@liupeng374 在 <a href="https://github.com/sgl-project/sglang/pull/14294">#14294</a> 中</li>
+<li>[NPU] 修复 <a href="https://github.com/sgl-project/sglang/pull/15048">#15048</a> 中 @liupeng374 的多流错误</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/15108">#15108</a>中引入@hnyls2002的原生kv缓存移动</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 支持 @Brain97 在 <a href="https://github.com/sgl-project/sglang/pull/14881">#14881</a> 中对视频模型进行分辨率检查</li>
+<li>[Diffusion] <a href="https://github.com/sgl-project/sglang/pull/15053">#15053</a> 中 @BBuf 修复 _templated_ring_attention 的小错误</li>
+<li>[Diffusion] 壮举：在 <a href="https://github.com/sgl-project/sglang/pull/15062">#15062</a> 中通过 @BBuf 添加对视频生成 API 中附加采样参数的支持
+*扩散：在<a href="https://github.com/sgl-project/sglang/pull/14961">#14961</a>中支持@wplf的webui</li>
+<li>[kernel][moe] 通过<a href="https://github.com/sgl-project/sglang/pull/13969">#13969</a>中的@thenumberouscode快速添加moe topk</li>
+<li>壮举：支持 @gty111 在 <a href="https://github.com/sgl-project/sglang/pull/12263">#12263</a> 中进行 EPD 分解</li>
+<li>[CI] 在<a href="https://github.com/sgl-project/sglang/pull/15114">#15114</a>中添加@ShangmingCai的分解解码PP测试</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 在<a href="https://github.com/sgl-project/sglang/pull/15090">#15090</a>中通过@BBuf用QKVParallelLinear线性重构熔断器qkv</li>
+<li>[模型网关] 在 <a href="https://github.com/sgl-project/sglang/pull/15106">#15106</a> 中添加 @slin1237 的新 6 层 SMG 指标架构</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/14874">#14874</a> 中 @ZeldaHuang 的 sepc + topk > 1 + page_size > 1 中的张量不匹配错误</li>
+<li>[模型网关] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15121">#15121</a> 中实现第 1 层 HTTP 指标检测</li>
+<li>feat(metrics)：通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15124">#15124</a> 中实现第 2 层路由器指标 (smg_router_*)</li>
+<li>由 @roikoren755 在 <a href="https://github.com/sgl-project/sglang/pull/15117">#15117</a> 中修复基于 Mamba2 的模型的默认注意力后端</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15113">#15113</a> 中添加 @danielafrimi 的 NanoV3 推理解析器支持</li>
+<li>[修补程序]：为 <a href="https://github.com/sgl-project/sglang/pull/14791">#14791</a> 中的 @hzh0425 添加 3FS bench_client.py 缺少的参数</li>
+<li>功能：<a href="https://github.com/sgl-project/sglang/pull/15110">#15110</a> 中 @dougyster 的 CI 故障监控 slack 机器人</li>
+<li>[模型网关] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15125">#15125</a> 中为 gRPC 路由器添加流指标（TTFT、TPOT、令牌、持续时间）</li>
+<li>[重构]通过<a href="https://github.com/sgl-project/sglang/pull/15044">#15044</a>中的@harvenstar将trtllm_fp8_kv_kernel移动到triton_ops目录</li>
+<li>feat(gateway): 通过 @Ratish1 在 <a href="https://github.com/sgl-project/sglang/pull/15052">#15052</a> 中添加服务器端 TLS 支持</li>
+<li>[模型网关] 在 <a href="https://github.com/sgl-project/sglang/pull/14953">#14953</a> 中并行化 @ppraneth 的指标请求</li>
+<li><a href="https://github.com/sgl-project/sglang/pull/15098">#15098</a> 中 @fzyzcjy 的超小型清理断路器代码</li>
+<li>通过 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15099">#15099</a> 中修复断路器错误的指标</li>
+<li>[NSA] 修复 @YAMY1234 在 <a href="https://github.com/sgl-project/sglang/pull/15086">#15086</a> 中使用 radix-cache 运行 DeepSeek-V3.2 PP 时 NSA 后端断言错误</li>
+<li>[Diffusion] 通过 @BBuf 在 <a href="https://github.com/sgl-project/sglang/pull/15058">#15058</a> 中修复默认分辨率 720p 宽度从 1080 到 1280</li>
+<li>修复：通过 @dougyster 在 <a href="https://github.com/sgl-project/sglang/pull/15134">#15134</a> 中调整 ci 故障监视器的频率</li>
+<li><a href="https://github.com/sgl-project/sglang/pull/14938">#14938</a>中@cyb70289将cyb70289添加到CI权限</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/15101">#15101</a> 中 @fzyzcjy 错误负载跟踪导致的缓存感知错误路由</li>
+<li>通过在 <a href="https://github.com/sgl-project/sglang/pull/15139">#15139</a> 中注释掉 @Kangyan-Zhou 的 Warmup Weights 和 JIT Compilation 来修复 H200 CI</li>
+<li>文档：更新 @zhyncs 在 <a href="https://github.com/sgl-project/sglang/pull/15142">#15142</a> 中的用法</li>
+<li>[Qwen3-next] 支持 @hanming-lu 在 <a href="https://github.com/sgl-project/sglang/pull/14792">#14792</a> 中用于重叠调度程序的曼巴基数缓存</li>
+<li><a href="https://github.com/sgl-project/sglang/pull/14764">#14764</a>中@b8zhong的兼容机型默认启用TRT Allreduce Fusion</li>
+<li>[VLM] 支持 <a href="https://github.com/sgl-project/sglang/pull/14907">#14907</a> 中 @yuan-luo 的分块 vit 注意力</li>
+<li>[模型网关] 在 <a href="https://github.com/sgl-project/sglang/pull/15130">#15130</a> 中添加 @slin1237 的第 3 层工作指标 (smg_worker_*)</li>
+<li>[model-gateway] 在<a href="https://github.com/sgl-project/sglang/pull/15146">#15146</a>中通过@slin1237升级axum和axum服务器</li>
+<li>[模型网关] 在 <a href="https://github.com/sgl-project/sglang/pull/15147">#15147</a> 中添加 @slin1237 的和谐 gRPC 路由器的流指标</li>
+<li>ci：在 <a href="https://github.com/sgl-project/sglang/pull/14778">#14778</a> 中添加 @dougyster 的 Github 摘要错误</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/15144">#15144</a> 中 @merrymercy 的导入警告</li>
+<li>修复：通过 @dougyster 在 <a href="https://github.com/sgl-project/sglang/pull/15154">#15154</a> 中移动 ci-bot</li>
+<li>[模型网关] 在 <a href="https://github.com/sgl-project/sglang/pull/15156">#15156</a> 中添加 @slin1237 的 mcp 和发现指标</li>
+<li><code>bench_one_batch_server.py</code> 中 @hnyls2002 的 <a href="https://github.com/sgl-project/sglang/pull/15158">#15158</a> 中的微小改进摘要文本</li>
+<li>通过 @mmdbhs 在 <a href="https://github.com/sgl-project/sglang/pull/13914">#13914</a> 中修复 CompressedTensorsW8A8Int8 min_capability</li>
+<li></li>
+<li>功能：@dougyster 在 <a href="https://github.com/sgl-project/sglang/pull/15170">#15170</a> 中的 PR 轮</li>
+<li>[CPU] 在 sql-kernel 中添加 Gemma3RMSNorm 内核，并在 <a href="https://github.com/sgl-project/sglang/pull/9324">#9324</a> 中添加@blzheng ut</li>
+<li>修复：在 <a href="https://github.com/sgl-project/sglang/pull/15174">#15174</a> 中添加日期并修复 @dougyster 的版本名称问题</li>
+<li>@kkHuang-amd 在 <a href="https://github.com/sgl-project/sglang/pull/14862">#14862</a> 中融合了 k_nope 和 k_pe concat 的两个元素内核</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/15116">#15116</a> 中@fzyzcjy 对正在进行的请求清除的运行请求（加载）错误</li>
+<li>[功能] <a href="https://github.com/sgl-project/sglang/pull/14906">#14906</a> 中 @DarkSharpness 将 mtrope 全部融合在 1 个内核中</li>
+<li>杂务：通过 @Goalina 在 <a href="https://github.com/sgl-project/sglang/pull/15152">#15152</a> 中更改 npu pr-test a2 runner</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> <a href="https://github.com/sgl-project/sglang/pull/15163">#15163</a>中的缓存dit支持@BBuf并行</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>修复：修复了 <a href="https://github.com/sgl-project/sglang/pull/15017">#15017</a> 中@RuixiangMa 发出的 pytorch 不可写数组警告</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>修复：修复<a href="https://github.com/sgl-project/sglang/pull/15047">#15047</a>中@mickqian未指定分辨率时的视频模型sp</li>
+<li>[model-gateway] 删除旧版 RouterMetrics，并将 SmgMetrics 重命名为 Metrics，将 smg_labels 重命名为 <a href="https://github.com/sgl-project/sglang/pull/15160">#15160</a> 中的 @slin1237 的metrics_labels</li>
+<li>通过 <a href="https://github.com/sgl-project/sglang/pull/15193">#15193</a> 中的 @roikoren755 添加 NemotronH 路径中缺失的断言</li>
+<li>[Diffusion] 修复 _build_parallelism_config 中的 AttributeError，当在 <a href="https://github.com/sgl-project/sglang/pull/15196">#15196</a> 中通过 @BBuf 访问…时</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 杂务：@mickqian 在 <a href="https://github.com/sgl-project/sglang/pull/15190">#15190</a> 中进行的小代码清理</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> Zimage 支持包 qkv by @BBuf in <a href="https://github.com/sgl-project/sglang/pull/15191">#15191</a></li>
+<li>修复（注意）：通过 @Ratish1 在 <a href="https://github.com/sgl-project/sglang/pull/15127">#15127</a> 中使用 eagle3 推测解码来防止 trtllm_mha 自动选择</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> Z-Image FFN 包门和 <a href="https://github.com/sgl-project/sglang/pull/15201">#15201</a> 中 @BBuf 的项目</li>
+<li>[NPU][eagle3] 在 <a href="https://github.com/sgl-project/sglang/pull/14820">#14820</a> 的 NPU 上支持 qwen eagle3 by @Liwansi</li>
+<li>添加 @Kangyan-Zhou 在 <a href="https://github.com/sgl-project/sglang/pull/15153">#15153</a> 中安装 flashinfer 的缓存</li>
+<li>功能：通过 @dougyster 在 <a href="https://github.com/sgl-project/sglang/pull/15185">#15185</a> 中从 pr 分支创建 docker 图像</li>
+<li>杂务：通过 @zhyncs 在 <a href="https://github.com/sgl-project/sglang/pull/15212">#15212</a> 中更新 CI_PERMISSIONS</li>
+<li>[Feature] npu支持enable_torch_compile为torchair后端由@XDaohong在<a href="https://github.com/sgl-project/sglang/pull/13410">#13410</a></li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/15224">#15224</a>中添加@gty111的EPD分解文档</li>
+<li>[Bugfix][工具调用]在<a href="https://github.com/sgl-project/sglang/pull/15092">#15092</a>中添加空系统提示以支持@Muqi1029的工具系统提示</li>
+<li>[AMD CI] 暂时禁用 2 GPU 精度测试。作者：@saienduri，<a href="https://github.com/sgl-project/sglang/pull/15204">#15204</a></li>
+<li>[BugFix] 修复<a href="https://github.com/sgl-project/sglang/pull/15231">#15231</a>中@cyb70289的CPU推理失败问题</li>
+<li>[AMD CI] 修复拼写错误。通过 @saienduri 在 <a href="https://github.com/sgl-project/sglang/pull/15229">#15229</a></li>
+<li>[功能] 在<a href="https://github.com/sgl-project/sglang/pull/14990">#14990</a>中添加@yurekami对SGLang simple_eval的AIME25数据集支持</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15162">#15162</a> 中通过 @Fridge003 删除夜间基准测试中重复的 bs=1</li>
+<li>[Diffusion] 修复包 qkv opt 打破 <a href="https://github.com/sgl-project/sglang/pull/15225">#15225</a> 中 @BBuf 并行的张量</li>
+<li>[Qwen3-next] 在 <a href="https://github.com/sgl-project/sglang/pull/15180">#15180</a> 中通过 @ShangmingCai 使用 extra_buffer 添加对 mamba 的 PD 分解支持</li>
+<li>[bugfix][quark] 修复了 <a href="https://github.com/sgl-project/sglang/pull/14415">#14415</a> 中 token 计数为 1 时无法正确识别 <code>per_token</code> 的问题。 by @haoyangli0109 in <a href="https://github.com/sgl-project/sglang/pull/14415">#14415</a></li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/14866">#14866</a>中添加@KennyYao2001对Intern-S1的工具调用和推理解析器支持
+*修复：在<a href="https://github.com/sgl-project/sglang/pull/15220">#15220</a>中删除@dougyster的latest-sglang=1</li>
+<li>为 <a href="https://github.com/sgl-project/sglang/pull/15239">#15239</a> 中的 @Kangyan-Zhou 增加潜在 DeepGEMM 冷启动的 TestDeepseekV3MTP 超时</li>
+<li>[CPU] 在 <a href="https://github.com/sgl-project/sglang/pull/9337">#9337</a> 中 @blzheng 在 sql-kernel 中添加对 ROPE 的 4D 输入支持</li>
+<li>支持 <a href="https://github.com/sgl-project/sglang/pull/15100">#15100</a> 中 @ispobock 的融合马林鱼萌的分段 cuda 图</li>
+<li>通过 @hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15192">#15192</a> 中增强 CI 中的运行时内存检查</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> <a href="https://github.com/sgl-project/sglang/pull/15232">#15232</a>中使用current_platform.device_type替换@yeahdongcn硬编码的cuda设备</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 文档：由 @mickqian 在 <a href="https://github.com/sgl-project/sglang/pull/15270">#15270</a> 中更新 profiling.md</li>
+<li>[CI] 通过@ShangmingCai在<a href="https://github.com/sgl-project/sglang/pull/15234">#15234</a>中提高flaky 4 GPU测试成功率</li>
+<li>修复 @kkHuang-amd 在 <a href="https://github.com/sgl-project/sglang/pull/14936">#14936</a> 中使用 a16w16 mla_decode_fwd 时的准确性问题</li>
+<li>[AMD] 在 <a href="https://github.com/sgl-project/sglang/pull/14975">#14975</a> 中 @yichiche 在 DeepSeek-R1-MXFP4 的预填充阶段支持 fused_rms_mxfp4_quant</li>
+<li>[杂项] <a href="https://github.com/sgl-project/sglang/pull/14857">#14857</a>中的@Fridge003将cutedsl升级到4.3.1</li>
+<li>通过 @Fridge003 修复 <a href="https://github.com/sgl-project/sglang/pull/15281">#15281</a> 中的 lint</li>
+<li>删除 <a href="https://github.com/sgl-project/sglang/pull/14934">#14934</a> 中 @nealvaidya 节点分裂期间不正确的 BlockRemoved 事件发射</li>
+<li>支持 <a href="https://github.com/sgl-project/sglang/pull/14997">#14997</a> 中 @amysaq2023 的无干扰远程实例权重加载器 v2</li>
+<li>[sql-kernel] 更新 flashmla 以包含 @hlu1 在 <a href="https://github.com/sgl-project/sglang/pull/15242">#15242</a> 中的 fp8稀疏_mla 优化</li>
+<li>通过 @Fridge003 修复 <a href="https://github.com/sgl-project/sglang/pull/15282">#15282</a> 中的 lora 文档</li>
+<li>将 <a href="https://github.com/sgl-project/sglang/pull/15291">#15291</a> 中 @alisonshao 的 test_pp_single_node.py 估计时间从 800 秒修复为 500 秒</li>
+<li>修复：在 <a href="https://github.com/sgl-project/sglang/pull/15292">#15292</a> 中跳过 @dougyster 的 TestEPDDisaggregationOneEncoder 测试</li>
+<li>恢复 @zhyncs 在 <a href="https://github.com/sgl-project/sglang/pull/15293">#15293</a> 中的“[misc] 将 cutedsl 升级到 4.3.1 (#14857)”</li>
+<li>[NVIDIA] 修复了 <a href="https://github.com/sgl-project/sglang/pull/15280">#15280</a> 中@trevor-m 的 NVFP4 全收集规范解码问题</li>
+<li>[NPU] 修复 <a href="https://github.com/sgl-project/sglang/pull/15258">#15258</a> 中 @iforgetmyname 的 NPU 内存设置逻辑</li>
+<li>修复：在 <a href="https://github.com/sgl-project/sglang/pull/15297">#15297</a> 中将装饰器移动到 @dougyster 的标题</li>
+<li>@merrymercy 在 <a href="https://github.com/sgl-project/sglang/pull/15218">#15218</a> 中对 Scheduler.py 进行了小的样式修复</li>
+<li>[测试] 更新 LoRA 驱逐策略测试以匹配 @alisonshao 在 <a href="https://github.com/sgl-project/sglang/pull/15283">#15283</a> 中的当前行为</li>
+<li>[BugFix] 修复 gptq_marlin_gemm 在 <a href="https://github.com/sgl-project/sglang/pull/13571">#13571</a> 中没有 @ehuaa 称为 b_bias 的参数</li>
+<li>修复（function_call）：当<a href="https://github.com/sgl-project/sglang/pull/15155">#15155</a>中的@luqitao批量解码选项不同时，回退到解码</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/14376">#14376</a>中添加Ollama兼容的API端点+智能路由器（@alisonshao）</li>
+<li>[DeepSeekV3.2] 在<a href="https://github.com/sgl-project/sglang/pull/15088">#15088</a>中添加@ashtonchew的纯TP+MTP测试</li>
+<li>[Perf] @elvischenv 在 <a href="https://github.com/sgl-project/sglang/pull/14357">#14357</a> 中默认启用 Flashinfer 自动调谐</li>
+<li>@b8zhong 在 <a href="https://github.com/sgl-project/sglang/pull/14449">#14449</a> 中更新 FP4 GEMM 基准测试</li>
+<li>恢复<a href="https://github.com/sgl-project/sglang/pull/15284">#15284</a>中@b8zhong的“mm_fp4的直接注册自定义操作（#13699）”
+*扩散：通过<a href="https://github.com/sgl-project/sglang/pull/15071">#15071</a>中的@niehen6174将采样参数和模型信息端点添加到OpenAI API</li>
+<li>[PP] 在 <a href="https://github.com/sgl-project/sglang/pull/12333">#12333</a> 中添加 @XucSh 对 Qwen3-VL 的 pp 支持</li>
+<li>[Hotfix] 修复<a href="https://github.com/sgl-project/sglang/pull/15314">#15314</a>中@elvischenv为Flashinfer自动调谐路径所需的enable_mamba_track参数</li>
+<li>通过 @kkHuang-amd 在 <a href="https://github.com/sgl-project/sglang/pull/15233">#15233</a> 中修复在 eager 模式下运行 mtp 时的 GPU 故障</li>
+<li>[bug修复][pp]修复@XucSh在<a href="https://github.com/sgl-project/sglang/pull/15223">#15223</a>中加载的qwen3模型</li>
+<li>修复运行 mxfp4 dsv3 模型时的精度问题，并通过 @kkHuang-amd 在 <a href="https://github.com/sgl-project/sglang/pull/15304">#15304</a> 中启用 ep</li>
+<li>通过 @LHXuuu 在 <a href="https://github.com/sgl-project/sglang/pull/11914">#11914</a> 中修复 qwenvl 压缩张量量化权重加载器</li>
+<li>[分段CUDA图] <a href="https://github.com/sgl-project/sglang/pull/14918">#14918</a>中@b8zhong支持INT8</li>
+<li>[bug修复][pp]通过@XucSh在<a href="https://github.com/sgl-project/sglang/pull/15138">#15138</a>中修复qwen2.5-vl的重量负载</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 在ci中添加flux2 tp2测试，以避免<a href="https://github.com/sgl-project/sglang/pull/15237">#15237</a>中@BBuf并行的破坏扩散张量</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 通过 gzip 增强跟踪导出以及 <a href="https://github.com/sgl-project/sglang/pull/15326">#15326</a> 中 @BBuf 的完整性检查</li>
+<li>通过 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15189">#15189</a> 中添加 cuda_graph_forward_passes_total 和 num_retracted_reqs_total</li>
+<li>通过 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15198">#15198</a> 中添加实时令牌计数器指标</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15222">#15222</a> 中在看门狗中转储本机堆栈跟踪</li>
+<li><a href="https://github.com/sgl-project/sglang/pull/15186">#15186</a> 中 @fzyzcjy 的超小重命名 failure_count 以保持一致性</li>
+<li>[PP] @ShangmingCai 在 <a href="https://github.com/sgl-project/sglang/pull/15329">#15329</a> 中对管道并行性进行了小代码清理</li>
+<li>@hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15335">#15335</a> 中微小统一环境使用</li>
+<li>[模型网关] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15316">#15316</a> 中减少 cpu 开销</li>
+<li>[模型网关] 优化工作注册表并减少 grpc client 中 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15336">#15336</a> 中获取的锁争用</li>
+<li>[DeepSeek-V32]更新 @Fridge003 在 <a href="https://github.com/sgl-project/sglang/pull/15308">#15308</a> 中的夜间性能基准</li>
+<li>修复 @kkHuang-amd 在 <a href="https://github.com/sgl-project/sglang/pull/15241">#15241</a> 高并发测试中启用 fp8-kv 时 dp 运行错误
+*修复：防止点正则表达式匹配<a href="https://github.com/sgl-project/sglang/pull/15120">#15120</a>中@xvlincaigou的检查点/端点</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/15328">#15328</a> 中 @ch-wan 对 require_gathered_buffer 的条件检查</li>
+<li>为 DeepSeekOCR 模型预留更多内存并调整 DeepGEMM 的服务器启动超时以减少 <a href="https://github.com/sgl-project/sglang/pull/15277">#15277</a> 中的 @Kangyan-Zhou</li>
+<li>[CI] 将 LoRA 测试迁移到 <a href="https://github.com/sgl-project/sglang/pull/15176">#15176</a> 中的 @alisonshao 的 test/registered/lora/</li>
+<li>添加 @scottjlee 在 <a href="https://github.com/sgl-project/sglang/pull/14860">#14860</a> 中预填充完成时的请求级时间戳</li>
+<li>[Deepseek V3.2] <a href="https://github.com/sgl-project/sglang/pull/15307">#15307</a> 支持 Overlap Spec + NSA by @b8zhong</li>
+<li>[VLM] 支持 Qwen3-VL &#x26; GLM-4.1V 的 cos sin 缓存 by @yuan-luo in <a href="https://github.com/sgl-project/sglang/pull/15205">#15205</a></li>
+<li>功能/trtllm mha 工作空间大小可配置 #15089 by @baonudesifeizhai in <a href="https://github.com/sgl-project/sglang/pull/15131">#15131</a></li>
+<li>feat: DeepSeek-V3.2 Streaming 工具调用 <a href="https://github.com/sgl-project/sglang/pull/15278">#15278</a> 中 @JustinTong0323 的输出</li>
+<li>接下来由 @yizhang2077 在 <a href="https://github.com/sgl-project/sglang/pull/15337">#15337</a> 中添加 qwen3 的文档</li>
+<li>修复：通过 @dougyster 在 <a href="https://github.com/sgl-project/sglang/pull/15354">#15354</a> 中调整 test_epd_disaggregation.py 的时间</li>
+<li>Mistral Large 3 NVFP4 TRTLLM MoE 由 @elvischenv 在 <a href="https://github.com/sgl-project/sglang/pull/15049">#15049</a> 提供支持</li>
+<li><a href="https://github.com/sgl-project/sglang/pull/14501">#14501</a>中@yhyang201统一管理vlm cuda ipc传输的环境变量</li>
+<li>拆分 test_piecewise_cuda_graph.py 以优化 <a href="https://github.com/sgl-project/sglang/pull/15290">#15290</a> 中 @alisonshao 的 CI 资源使用</li>
+<li>修复问题：@MarcoDWei 在 <a href="https://github.com/sgl-project/sglang/pull/12967">#12967</a> 中无法在 aarch64 CPU 上启用 ENABLE_BELOW_SM90</li>
+<li>[PP] 修复 <a href="https://github.com/sgl-project/sglang/pull/15372">#15372</a> 中 @ShangmingCai 的 PP 动态分块策略</li>
+<li>[model-gateway] 将 PolicyRegistry RwLock 替换为 DashMap，以实现 <a href="https://github.com/sgl-project/sglang/pull/15361">#15361</a> 中 @slin1237 的无锁策略查找</li>
+<li>@hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15384">#15384</a> 中对 Deepseek-ocr 的 <code>v_head_dim</code> 进行猴子补丁</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/14270">#14270</a> 中使用 @hnyls2002 的 <code>truncate</code> 参数修复 gpt-oss 纱线</li>
+<li>修复<a href="https://github.com/sgl-project/sglang/pull/15306">#15306</a>中@BBuf在kimi k2 Think PCG中的扭曲非法指令</li>
+<li>[bug修复][pp]修复<a href="https://github.com/sgl-project/sglang/pull/15379">#15379</a>中@XucSh的tp之间不一致的延迟</li>
+<li>[sql-kernel][1/2] <a href="https://github.com/sgl-project/sglang/pull/15141">#15141</a> 中 @Kevin-XiongC 为 GLM4.6 融合的 qk_norm_rope</li>
+<li>通过 @merrymercy 在 <a href="https://github.com/sgl-project/sglang/pull/15298">#15298</a> 中清理 PD 的调度程序和事件循环的 <strong>init</strong> 函数</li>
+<li>[perf]在<a href="https://github.com/sgl-project/sglang/pull/12921">#12921</a>中@Bruce-x-1997在deepseek-v3-0324上优化w4afp8内核</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 修复 <code>sglang generate --perf-dump-path</code> 以包含 <a href="https://github.com/sgl-project/sglang/pull/15397">#15397</a> 中 @BBuf 的每个去噪步骤计时</li>
+<li>通过 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15404">#15404</a> 中微小修复 prometheus 指标中的未知路线</li>
+<li>支持<a href="https://github.com/sgl-project/sglang/pull/15396">#15396</a>中@fzyzcjy按前向模式指标划分的GPU执行时间</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15400">#15400</a> 中的微小提取 ModelRunnerOutput</li>
+<li>超级微小地将 moe_ep_rank 添加到 prometheus 标签中，由 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15407">#15407</a> 中</li>
+<li>支持 EPLB 平衡性 prometheus 指标，无需 GPU->CPU 在 <a href="https://github.com/sgl-project/sglang/pull/15401">#15401</a> 中通过 @fzyzcjy 同步</li>
+<li>[PP] 在<a href="https://github.com/sgl-project/sglang/pull/15395">#15395</a>中添加@ShangmingCai的动态分块PP测试</li>
+<li>[Tiny]在 <a href="https://github.com/sgl-project/sglang/pull/15352">#15352</a> 中添加 @Fridge003 对 Blackwell 上的 deepgemm 的警告</li>
+<li>更新基准以使用环境中的 HF 代币。作者：@FrankD412，<a href="https://github.com/sgl-project/sglang/pull/15421">#15421</a></li>
+<li>[性能] 通过 @Johnsonms 在 <a href="https://github.com/sgl-project/sglang/pull/14781">#14781</a> 中优化 NSA 后端元数据计算以实现多步推测解码</li>
+<li>[AMD] 通过 @sunxxuns 在 <a href="https://github.com/sgl-project/sglang/pull/15318">#15318</a> 中清除预构建的 AITER 内核和预热以防止段错误和测试超时</li>
+<li>multimodal: 通过 @sufeng-buaa 在 <a href="https://github.com/sgl-project/sglang/pull/14354">#14354</a> 中预先计算 MultimodalDataItem 的哈希值</li>
+<li>@b8zhong 在 <a href="https://github.com/sgl-project/sglang/pull/15424">#15424</a> 中修复了 main 上的 lint</li>
+<li>feat(dsv32)：@jimmy-evo 在 <a href="https://github.com/sgl-project/sglang/pull/14353">#14353</a> 中对 DeepSeek-v3.2 编码器进行更好的错误处理</li>
+<li>支持使用不同的注意力后端进行草稿解码。通过 @pyc96 在 <a href="https://github.com/sgl-project/sglang/pull/14843">#14843</a></li>
+<li>[DLLM] 通过 @ClawSeven 在 <a href="https://github.com/sgl-project/sglang/pull/14723">#14723</a> 中为扩散法学硕士添加 CI</li>
+<li>杂务：通过 <a href="https://github.com/sgl-project/sglang/pull/15431">#15431</a> 中的 @zhyncs 更新 CI_PERMISSIONS</li>
+<li>[Deepseek V3.2] 修复<a href="https://github.com/sgl-project/sglang/pull/15429">#15429</a>中@b8zhong在V1模式下的Deepseek MTP</li>
+<li>[DLLM] 通过 @ClawSeven 在 <a href="https://github.com/sgl-project/sglang/pull/15371">#15371</a> 中修复 dLLM 回归</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 分析：在 <a href="https://github.com/sgl-project/sglang/pull/15410">#15410</a> 中添加 @mickqian 的 bench_serving.py 和 VBench</li>
+<li>[功能] 小米 <code>MiMo-V2-Flash</code> day0 支持 @acelyc111 在 <a href="https://github.com/sgl-project/sglang/pull/15207">#15207</a> 中</li>
+<li>修复 @b8zhong 在 <a href="https://github.com/sgl-project/sglang/pull/15287">#15287</a> 中的 Mindspore 导入警告</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15425">#15425</a> 中更新 @merrymercy 的自述文件</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/15423">#15423</a>中添加@Qiaolin-Yu的定制采样器注册</li>
+<li>[修复]：重构 _build_req_from_sampling 以在 <a href="https://github.com/sgl-project/sglang/pull/13782">#13782</a> 中使用@cocoshe 的shallow_asdict</li>
+<li>[amd] 通过 @sunxxuns 在 <a href="https://github.com/sgl-project/sglang/pull/15340">#15340</a> 中为 AMD (ROCm) 添加确定性全归约内核</li>
+<li>[AMD] 启用所有扩散模型并修复 <a href="https://github.com/sgl-project/sglang/pull/13760">#13760</a> 中 @zyzshishui 在 MI325 上的编码器加载</li>
+<li>[sql-kernel] 杂务：通过 @FlamingoPg 在 <a href="https://github.com/sgl-project/sglang/pull/13402">#13402</a> 中更新 deepgemm 版本</li>
+<li>修复：<a href="https://github.com/sgl-project/sglang/pull/15433">#15433</a> 中 @alphabetc1 撤回时无法进行错误检查</li>
+<li>[AMD] 修复并添加 @yctseng0211 在 <a href="https://github.com/sgl-project/sglang/pull/15415">#15415</a> 中的 precision-test-2-gpu-amd</li>
+<li>[AMD] 在 <a href="https://github.com/sgl-project/sglang/pull/15253">#15253</a> 中添加 @yctseng0211 的unit-test-backend-8-gpu-amd</li>
+<li>支持 FP8 MLA 预填充和 128k 上下文。通过 @weireweire 在 <a href="https://github.com/sgl-project/sglang/pull/14395">#14395</a></li>
+<li>[自动同步] 由@merrymercy 在<a href="https://github.com/sgl-project/sglang/pull/15437">#15437</a> 中更新scheduler_runtime_checker_mixin.py (20251219)</li>
+<li>[扩散]<a href="https://github.com/sgl-project/sglang/pull/15262">#15262</a>中支持@IPostYellow输入url图片
+*扩散：在<a href="https://github.com/sgl-project/sglang/pull/15458">#15458</a>中支持@yhyang201的qwen-image-edit-2511</li>
+<li>修复：在 <a href="https://github.com/sgl-project/sglang/pull/15394">#15394</a> 中使用 @suyedu 的生成模式时，支持 SGLang Diffusion 的多个输入图像</li>
+<li>[Diffusion] 内核：<a href="https://github.com/sgl-project/sglang/pull/12995">#12995</a> 中 @66RING 的时间步嵌入内核实现</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 在 <a href="https://github.com/sgl-project/sglang/pull/15382">#15382</a> 中添加 @ryang-max 对 sm 120 (RTX5090) 的 Sage Attention 3 支持</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>修复：修复@mickqian在<a href="https://github.com/sgl-project/sglang/pull/15478">#15478</a>中对2k分辨率的错误验证</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/15219">#15219</a>中添加@Jacki1223的米大胜模型支持</li>
+<li>修复：<a href="https://github.com/sgl-project/sglang/pull/15416">#15416</a> 中 @alphabetc1 更新权重后更新模型名称</li>
+<li>[Diffusion] 在 <a href="https://github.com/sgl-project/sglang/pull/15408">#15408</a> 中添加 @BBuf 的扩散注意力后端文档</li>
+<li>[NPU]通过 @hustmf 在 <a href="https://github.com/sgl-project/sglang/pull/14138">#14138</a> 中修复带 npu 的 ipc 手柄</li>
+<li>[NPU] <a href="https://github.com/sgl-project/sglang/pull/15166">#15166</a> 中 @Hexq0210 修复了 chunkedprefill 的错误</li>
+<li>微小修复了 <a href="https://github.com/sgl-project/sglang/pull/15483">#15483</a> 中 @hnyls2002 的 mimo 模型与主模型冲突的问题</li>
+<li><a href="https://github.com/sgl-project/sglang/pull/15406">#15406</a>中@hnyls2002增强代码所有者的保护规则</li>
+<li>顶点在服务器中生成路径，由 @yashikagandhi-google 在 <a href="https://github.com/sgl-project/sglang/pull/15348">#15348</a> 中</li>
+<li>@Oasis-Git 在 <a href="https://github.com/sgl-project/sglang/pull/14164">#14164</a> 中对分段 Cuda 图形的 EP 支持</li>
+<li>通过 @khushgx 在 <a href="https://github.com/sgl-project/sglang/pull/15022">#15022</a> 中修复了 moe 的 trtllm nvfp4 后端</li>
+<li>[model-gateway] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15491">#15491</a> 中修复 TLS/非 TLS 服务器的正常关闭</li>
+<li>[模型网关]重构：在<a href="https://github.com/sgl-project/sglang/pull/15494">#15494</a>中通过@slin1237提取TLS分支之前的常见优雅关闭代码</li>
+<li>[模型网关] 通过 <a href="https://github.com/sgl-project/sglang/pull/15495">#15495</a> 中的 @slin1237 改进 data_connector 模块中的日志记录</li>
+<li>[模型网关] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15496">#15496</a> 中改进策略模块的日志记录</li>
+<li>[AMD] 在 <a href="https://github.com/sgl-project/sglang/pull/15296">#15296</a> 中通过 @michael-amd 将 TP=8 模型添加到夜间测试并使 TP=2 测试稳定</li>
+<li>[DSv32] 将 deep_gemm.get_paged_mqa_logits_metadata 移动到 init 时间作为 <a href="https://github.com/sgl-project/sglang/pull/15040">#15040</a> 中 @qianlihuang 的元数据</li>
+<li>[模型网关] 通过 <a href="https://github.com/sgl-project/sglang/pull/15497">#15497</a> 中的 @slin1237 改进跨核心模块的日志记录</li>
+<li>[模型网关] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15503">#15503</a> 中预先计算的依赖关系图来优化工作流引擎</li>
+<li>[model-gateway] 在 <a href="https://github.com/sgl-project/sglang/pull/15504">#15504</a> 中通过 @slin1237 同时运行工作流事件订阅者</li>
+<li>[模型网关] 简化工作流引擎退避并减少 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15505">#15505</a> 中的重复读取</li>
+<li>[路由器] bug修复：grpc中的cache_aware不平衡由<a href="https://github.com/sgl-project/sglang/pull/15473">#15473</a>中的@llfl转发</li>
+<li>由 @hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15485">#15485</a> 中清洁 <code>hidden_states_before_norm</code></li>
+<li>[ci] 在 <a href="https://github.com/sgl-project/sglang/pull/15510">#15510</a> 中删除 @slin1237 单元测试 ci 中的 rust 基准</li>
+<li>[模型网关] 在 <a href="https://github.com/sgl-project/sglang/pull/15507">#15507</a> 中通过 @slin1237 实现带有响应主体附件的 RAII 负载防护</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 重构：在 <a href="https://github.com/sgl-project/sglang/pull/15267">#15267</a> 中弃用 @mickqian 的 WorkloadType</li>
+<li>[GLM-4.7] GLM-4.7 工具解析器和文档更新由 @zRzRzRzRzRzRzRzR 在 <a href="https://github.com/sgl-project/sglang/pull/15333">#15333</a> 中</li>
+<li>微小修复采样种子以完成 api 由 @Qiaolin-Yu 在 <a href="https://github.com/sgl-project/sglang/pull/15498">#15498</a></li>
+<li>[AMD] 删除<a href="https://github.com/sgl-project/sglang/pull/15178">#15178</a>中@yctseng0211的冗余投影</li>
+<li>[AMD] 在 <a href="https://github.com/sgl-project/sglang/pull/15172">#15172</a> 中 @hubertlu-tw 支持 sql-kernel 中的 fast_topk 内核</li>
+<li>[NPU] [BUGFIX] 修复 <a href="https://github.com/sgl-project/sglang/pull/15484">#15484</a> 中@OrangeRedeng 的 NPU 推理（torch_npu._npu_reshape_and_cache() 崩溃）</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15464">#15464</a> 中通过 @yuan-luo 的 flashinfer fused allreduce 优化 MiMo-V2-Flash</li>
+<li>vlm：重构引擎 vlm 参数并支持处理器输出作为 @minleminzui 在 <a href="https://github.com/sgl-project/sglang/pull/14091">#14091</a> 中的输入</li>
+<li>[VLM] 支持 Qwen3-VL 的 ViT Piecewise CUDA Graph by @yuan-luo in <a href="https://github.com/sgl-project/sglang/pull/15320">#15320</a></li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/15536">#15536</a> 中 @acelyc111 的 MiMo-V2-Flash 拼写错误</li>
+<li>[Diffusion] Wan视频模型支持零成本权重卸载并与<a href="https://github.com/sgl-project/sglang/pull/15511">#15511</a>中@BBuf的计算重叠</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>杂务：如果<a href="https://github.com/sgl-project/sglang/pull/15530">#15530</a>中的@mickqian未指定，则允许所有注意力后端</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>日志：修复@mickqian在<a href="https://github.com/sgl-project/sglang/pull/15534">#15534</a>中错误使用suppress_other_loggers</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> Profiler 文档在 <a href="https://github.com/sgl-project/sglang/pull/15533">#15533</a> 中添加 @BBuf 的 <code>--perf-dump-path</code> 描述</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 重构：支持 <a href="https://github.com/sgl-project/sglang/pull/15479">#15479</a> 中 @mickqian 调度程序内部 reqs 的调度逻辑</li>
+<li>壮举：通过 <a href="https://github.com/sgl-project/sglang/pull/15418">#15418</a> 中的 @JustinTong0323 将 limit-mm-data-per-request 参数添加到服务器参数</li>
+<li>修复docker网关镜像名称并在<a href="https://github.com/sgl-project/sglang/pull/15542">#15542</a>中添加@slin1237最新标签</li>
+<li>[模型网关] 在 <a href="https://github.com/sgl-project/sglang/pull/15544">#15544</a> 中添加模型网关多架构 docker 构建、测试和记录 @slin1237 的 docker 映像</li>
+<li>[model-gateway] 通过 @ppraneth 在 <a href="https://github.com/sgl-project/sglang/pull/15515">#15515</a> 中使用实例池和组件缓存来优化 WASM 运行时</li>
+<li>[模型网关] 错误修复：<a href="https://github.com/sgl-project/sglang/pull/15413">#15413</a> 中 @alphabetc1 向后兼容 GET 端点</li>
+<li>修复：更新 R1 聊天项目中的工具名称处理和参数提取…作者：<a href="https://github.com/sgl-project/sglang/pull/15547">#15547</a> 中的 @JustinTong0323</li>
+<li>通过 @yuan-luo 在 <a href="https://github.com/sgl-project/sglang/pull/15526">#15526</a> 中使用 FlashInfer Fused All-Reduce 优化 Bailing-MoE</li>
+<li>[sql-kernel] 简化内核大小报告（仅限前 20 个）并通过 <a href="https://github.com/sgl-project/sglang/pull/15552">#15552</a> 中的 @BBuf 进行清理</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/14134">#14134</a>中通过@BBuf应用新的moe对齐块大小内核</li>
+<li>[CI] 将 CUDA Graph 测试迁移到 <a href="https://github.com/sgl-project/sglang/pull/15436">#15436</a> 中的 @alisonshao 的 test/registered/cuda_graph/</li>
+<li>功能：@dougyster 在 <a href="https://github.com/sgl-project/sglang/pull/15324">#15324</a> 中统一夜间度量层</li>
+<li>[CI] 通过使用 @alisonshao 在 <a href="https://github.com/sgl-project/sglang/pull/15447">#15447</a> 中的工作流调度请求来修复 /rerun-stage 命令</li>
+<li>[model-gateway]: <a href="https://github.com/sgl-project/sglang/pull/15520">#15520</a> 中 @UbeCc 的 glm47 工具解析器</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 通过 <a href="https://github.com/sgl-project/sglang/pull/15537">#15537</a> 中的 @BBuf 简化 <code>--perf-dump-path</code> JSON 输出（删除重复的降噪步骤）</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 琐事：<a href="https://github.com/sgl-project/sglang/pull/15556">#15556</a> 中@mickqian 的小改进和拼写错误修复</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> bench：通过在 <a href="https://github.com/sgl-project/sglang/pull/15554">#15554</a> 中添加更多控制参数来改进 bench_serving @mickqian</li>
+<li>[FusedMoE] 修复 <a href="https://github.com/sgl-project/sglang/pull/15432">#15432</a> 中 @yinghai 的 fused w13 tp 分片权重加载</li>
+<li>[EAGLE] 通过 <a href="https://github.com/sgl-project/sglang/pull/15111">#15111</a> 中的@YAMY1234 对大的 num_locs_upper 进行分块，修复 EAGLE KV 缓存副本中缓慢的 Triton 编译</li>
+<li>支持 <a href="https://github.com/sgl-project/sglang/pull/15531">#15531</a> 中 @ispobock 的 dsv3 fp4 分段 cuda 图</li>
+<li>[功能] 在<a href="https://github.com/sgl-project/sglang/pull/12162">#12162</a>中启用@ocss884返回路由专家</li>
+<li>[CI] 修复 AMD CI 以从 <a href="https://github.com/sgl-project/sglang/pull/15558">#15558</a> 中的 @sunxxuns 的 main_package 过滤器中排除 multimodal_gen</li>
+<li>[model-gateway] /parse/easoning 和 parse/function_call for sql-model-gateway by @UbeCc in <a href="https://github.com/sgl-project/sglang/pull/15568">#15568</a></li>
+<li>[model-gateway] 将 UUID 用于 <a href="https://github.com/sgl-project/sglang/pull/15540">#15540</a> 中 @alphabetc1 的路由器管理的工作资源</li>
+<li>[1 / N] 清理 <a href="https://github.com/sgl-project/sglang/pull/15509">#15509</a> 中 @hnyls2002 的 logprob utils</li>
+<li>恢复 <a href="https://github.com/sgl-project/sglang/pull/15579">#15579</a> 中@hnyls2002 的“[FusedMoE] 修复 fused w13 tp 分片重量加载”</li>
+<li>[模型网关] <a href="https://github.com/sgl-project/sglang/pull/15578">#15578</a> 中的@slin1237 进行了次要代码清理</li>
+<li>琐事：<a href="https://github.com/sgl-project/sglang/pull/15564">#15564</a> 中的 @sglang-bot 将 sql-kernel 版本提升到 0.3.20</li>
+<li>由 @Chen-0210 在 <a href="https://github.com/sgl-project/sglang/pull/14901">#14901</a> 中修复 ds3.2 nsa 后端预填充 TBO</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/15569">#15569</a>中添加@Qiaolin-Yu为GLM-4.6-FP8 tp8 blackwell添加triton_fused_moe配置</li>
+<li>[model-gateway] 在<a href="https://github.com/sgl-project/sglang/pull/15580">#15580</a>中通过@slin1237为worker业务逻辑添加WorkerService抽象</li>
+<li>[模型网关] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15583">#15583</a> 中使用 fan_out 助手和精简处理程序重构 WorkerManager</li>
+<li>拆分 dpsk fp4 4 gpu 测试并将 mtp 部分移动到 <a href="https://github.com/sgl-project/sglang/pull/15553">#15553</a> 中的 @Qiaolin-Yu 的真实阶段 b</li>
+<li>修复 LoRA 批量验证中的类型不匹配导致 <a href="https://github.com/sgl-project/sglang/pull/15427">#15427</a> 中 @ConnorLi96 断言失败的问题</li>
+<li>[功能] 支持 @lei Huang-sketch 在 <a href="https://github.com/sgl-project/sglang/pull/15230">#15230</a> 中为 ubuntu24.04 构建 hicache-3fs usrbio lib</li>
+<li>[model-gateway] 在<a href="https://github.com/sgl-project/sglang/pull/15585">#15585</a>中添加@slin1237对gRPC路由器的重试和断路器支持</li>
+<li>通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15581">#15581</a> 中使用正确的 sccache 配置优化 Rust CI 构建</li>
+<li>[Tiny]将 deepseek fp4 cutlass moe 测试移至 @Fridge003 在 <a href="https://github.com/sgl-project/sglang/pull/15565">#15565</a> 中的每次提交测试</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15587">#15587</a> 中 @fzyzcjy 提供 GSP 模式缓存文件策略的小型修复台</li>
+<li>支持 gsp 在 <a href="https://github.com/sgl-project/sglang/pull/15588">#15588</a> 中由 @fzyzcjy 提供的工作台服务中发送路由 id</li>
+<li>[model-gateway] 在 <a href="https://github.com/sgl-project/sglang/pull/15589">#15589</a> 中通过 @slin1237 添加对 OpenAI 路由器聊天端点的重试支持</li>
+<li>通过 @hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15599">#15599</a> 中调整固定套件以适应 gsm8k mixin</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15566">#15566</a> 中的 @Qiaolin-Yu 在 nightly ci 中添加带/不带 mtp 的 glm-4.6-fp8</li>
+<li>通过@Hexq0210在<a href="https://github.com/sgl-project/sglang/pull/15164">#15164</a>中添加解码循环策略</li>
+<li>微小地避免 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15612">#15612</a> 中误用 EnvField</li>
+<li>支持 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15607">#15607</a> 中对 tokenizer/detokenizer/dp-controller 进程的软看门狗</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15613">#15613</a> 中微小添加卡住模拟</li>
+<li>Tiny 在 CI 中启用软看门狗，以便在 <a href="https://github.com/sgl-project/sglang/pull/15616">#15616</a> 中@fzyzcjy 没有日志的情况下卡住</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 在 <a href="https://github.com/sgl-project/sglang/pull/15573">#15573</a> 中通过 @ryang-max 删除本地模式下的默认 post dit 卸载</li>
+<li>[VLM] Tiny：<a href="https://github.com/sgl-project/sglang/pull/15572">#15572</a>中@yuan-luo统一VLM环境变量</li>
+<li>[Diffusion] 支持<a href="https://github.com/sgl-project/sglang/pull/15610">#15610</a>中@BBuf离线生成和服务时的峰值内存记录</li>
+<li>[model-gateway] 当<a href="https://github.com/sgl-project/sglang/pull/15611">#15611</a>中所有worker被@slin1237断路时返回503</li>
+<li>修复<a href="https://github.com/sgl-project/sglang/pull/15368">#15368</a>中@fzyzcjy异步加载导致的路由器gRPC模式启动错误</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15621">#15621</a> 中@fzyzcjy 微小地添加回丢失的路由器每次尝试响应指标</li>
+<li>调整<a href="https://github.com/sgl-project/sglang/pull/15632">#15632</a>中@hnyls2002 mimo介绍的错误的<code>mtp</code>含义</li>
+<li>bugfix[schedule]: 重构排序方法并在<a href="https://github.com/sgl-project/sglang/pull/13576">#13576</a>中通过@SeanWeiSean添加相关UT</li>
+<li>杂务：通过 <a href="https://github.com/sgl-project/sglang/pull/15590">#15590</a> 中的 @sglang-bot 将 sql-kernel 版本提升到 0.3.20</li>
+<li>通过@merrymercy改进<a href="https://github.com/sgl-project/sglang/pull/15635">#15635</a>中的引擎定制界面</li>
+<li>[GLM-ASR] <a href="https://github.com/sgl-project/sglang/pull/15570">#15570</a> 中 @zRzRzRzRzRzRzR 支持 GLM-ASR</li>
+<li>MoE：在 <a href="https://github.com/sgl-project/sglang/pull/15539">#15539</a> 中通过 @yuhengz816-bot 跳过 SiLU/GELU 激活蒙面专家</li>
+<li>[PD] <a href="https://github.com/sgl-project/sglang/pull/14628">#14628</a>中@Baidu-AIAK支持PD分解的假解码，无需预填充节点</li>
+<li>[CI] 将夜间测试迁移到 @alisonshao 在 <a href="https://github.com/sgl-project/sglang/pull/15582">#15582</a> 中测试/注册/</li>
+<li>[CI] 将注意力后端测试迁移到 @alisonshao 在 <a href="https://github.com/sgl-project/sglang/pull/15563">#15563</a> 中的 test/registered/attention/</li>
+<li>[CI] 在 <a href="https://github.com/sgl-project/sglang/pull/14983">#14983</a> 中为 @alisonshao 的片状 CI 测试启用重试逻辑</li>
+<li>[AMD] CI - 检测 aiter 版本并根据 <a href="https://github.com/sgl-project/sglang/pull/15460">#15460</a> 中的 @yctseng0211 需要进行重建</li>
+<li>[AMD] CI - 通过 <a href="https://github.com/sgl-project/sglang/pull/15463">#15463</a> 中的 @bingxche 通过远程注册表回退改进图像发现</li>
+<li>修复：<a href="https://github.com/sgl-project/sglang/pull/15600">#15600</a> 中@dougyster 增加 H200 测试超时</li>
+<li>支持 <a href="https://github.com/sgl-project/sglang/pull/15312">#15312</a> 中 @gty111 的 zmq_to_scheduler 并程</li>
+<li>[2/N] 更新<a href="https://github.com/sgl-project/sglang/pull/15684">#15684</a>中@ShangmingCai的管道并行性文档及案例研究</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/15688">#15688</a> 中@ShangmingCai 的管道并行性文档拼写错误</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 将<a href="https://github.com/sgl-project/sglang/pull/15633">#15633</a>中@ryang-max的分层卸载器推广到flux1</li>
+<li>[CI] 通过 @alphabetc1 在 <a href="https://github.com/sgl-project/sglang/pull/15646">#15646</a> 中修复 test_tokenizer_manager.py 中的 UT 断言错误</li>
+<li>[功能] 在<a href="https://github.com/sgl-project/sglang/pull/15091">#15091</a>中支持@stmatengss的fastsafetensors</li>
+<li>[次要] 增强 JIT 内核并通过 @DarkSharpness 在 <a href="https://github.com/sgl-project/sglang/pull/14570">#14570</a> 中添加开发文档</li>
+<li>超级微小地将 test_soft_watchdog 添加到 <a href="https://github.com/sgl-project/sglang/pull/15692">#15692</a> 中的 @fzyzcjy 每晚</li>
+<li>修复：<a href="https://github.com/sgl-project/sglang/pull/15644">#15644</a> 中 @alphabetc1 缺少流属性可能导致崩溃</li>
+<li>[model-gateway] 将 tokenizer 替换为 tokenizer 注册表，以便 <a href="https://github.com/sgl-project/sglang/pull/12968">#12968</a> 中的 @YouNeedCryDear 在 gRPC 路由器中动态加载 tokenizer</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/15469">#15469</a> 中 @yubofredwang 的 fa3 + spec + topk + page_size > 1 时非法内存访问的问题</li>
+<li>在撤消日志记录中添加更多信息。作者：@hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15694">#15694</a></li>
+<li>[model-gateway] 通过 @ppraneth 在 <a href="https://github.com/sgl-project/sglang/pull/15672">#15672</a> 中的无锁快照优化路由器选择</li>
+<li>[模型网关]：在 <a href="https://github.com/sgl-project/sglang/pull/15273">#15273</a> 中添加 @Ratish1 的 gRPC 路由器嵌入端点实现</li>
+<li>将 gsm8k mixin 应用于 <a href="https://github.com/sgl-project/sglang/pull/15606">#15606</a> 中 @hnyls2002 的 ngram 测试</li>
+<li>@hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15696">#15696</a> 中微小修复 CI</li>
+<li>[model-gateway] 修复 tokenizer 缓存并改进 <a href="https://github.com/sgl-project/sglang/pull/15695">#15695</a> 中的 @slin1237 的错误处理</li>
+<li>将 kv_transfer_total_mb 添加到 @merrymercy 在 <a href="https://github.com/sgl-project/sglang/pull/15667">#15667</a> 中的指标中</li>
+<li>更新 MiniMax-M2 ToolCall 并在 <a href="https://github.com/sgl-project/sglang/pull/15538">#15538</a> 中 @rogeryungh 的文档中添加 MiniMax-M2.1</li>
+<li>[model-gateway] 在 <a href="https://github.com/sgl-project/sglang/pull/15702">#15702</a> 中添加 tokenize/detokenize HTTP 端点和 @slin1237 的 tokenizer 管理</li>
+<li>[bug修复]修复<a href="https://github.com/sgl-project/sglang/pull/15177">#15177</a>中@XucSh的hicache jit内核</li>
+<li>提高 @Qiaolin-Yu 在 <a href="https://github.com/sgl-project/sglang/pull/15705">#15705</a> 中的 dpsk-r1-fp4 规范解码测试中的接受长度栏</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15624">#15624</a> 中删除工作人员后，对不正确指标的微小添加修复</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15622">#15622</a> 中通过@fzyzcjy 微小地添加回路由器工作线程运行状况指标并修复初始化状态</li>
+<li>[AMD] 在 <a href="https://github.com/sgl-project/sglang/pull/15500">#15500</a> 中添加@michael-amd 的 AMD Nightly 性能和 VLM 精度测试</li>
+<li>[功能][MM]在<a href="https://github.com/sgl-project/sglang/pull/11828">#11828</a>中通过@XucSh将一个请求的图像分割成多个部分</li>
+<li>在套件分区状态打印中添加微小的刷新。作者：@hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15719">#15719</a></li>
+<li>微小修复测试 eagle 推断 b。作者：@hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15716">#15716</a></li>
+<li>将 <a href="https://github.com/sgl-project/sglang/pull/15722">#15722</a> 中 @vincentzed 的一些量化参数移至环境变量文档中自己的部分</li>
+<li>[文档] @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15715">#15715</a> 中更新了主要的 SGL Model Gateway 文档</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> http-server：修复 @mickqian 在 <a href="https://github.com/sgl-project/sglang/pull/15717">#15717</a> 中的 openai 端点图像下载严格的 content_type 限制</li>
+<li>[CI] 通过 @Oasis-Git 在 <a href="https://github.com/sgl-project/sglang/pull/15656">#15656</a> 中删除 pcg-omni-ci</li>
+<li>[Feat] lora 强度参数，由 <a href="https://github.com/sgl-project/sglang/pull/15691">#15691</a> 中的 @Prozac614 提供</li>
+<li>通过 @merrymercy 在 <a href="https://github.com/sgl-project/sglang/pull/15704">#15704</a> 中简化服务器参数</li>
+<li>[2/N] 清理规范中 logprob 处理的重复代码。作者：@hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15593">#15593</a></li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15689">#15689</a> 中更新基准自述文件以使用 —fp8-gemm-backend 而不是 @leejnau 的 env var</li>
+<li>[model-gateway]使用 gRPC 路由器启用 IGW 模式，并在 <a href="https://github.com/sgl-project/sglang/pull/15459">#15459</a> 中 @YouNeedCryDear 打开服务发现时自动启用 IGW</li>
+<li>@vincentzed 在 <a href="https://github.com/sgl-project/sglang/pull/15706">#15706</a> 中对 deepgemm 中的微小环境进行清理</li>
+<li>通过<a href="https://github.com/sgl-project/sglang/pull/15655">#15655</a>中的@fzyzcjy修复smg_http_requests_total语义</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15740">#15740</a> 中的小型重构请求记录器</li>
+<li>支持JSON格式请求记录，以便<a href="https://github.com/sgl-project/sglang/pull/15743">#15743</a>中的@fzyzcjy更容易解析</li>
+<li>重试删除<a href="https://github.com/sgl-project/sglang/pull/15748">#15748</a>中@hnyls2002规范解码中关于最大总令牌的错误逻辑</li>
+<li><a href="https://github.com/sgl-project/sglang/pull/15747">#15747</a> 中 @fzyzcjy 的微小统一 realtime_tokens_total 指标</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15752">#15752</a> 中添加 @fzyzcjy 在不同等级中进行预填充和解码的指标</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15652">#15652</a> 中进行的超小型代码清理</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15653">#15653</a> 中通过 @fzyzcjy 微小地添加 num 收回的代币指标</li>
+<li>除了 <a href="https://github.com/sgl-project/sglang/pull/15768">#15768</a> 中的 @fzyzcjy 的现有响应计数器之外，还添加请求计数器</li>
+<li>为 <a href="https://github.com/sgl-project/sglang/pull/15769">#15769</a> 中@hnyls2002 定位的 CI 崩溃添加了微小的刷新</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>重构：统一@mickqian在<a href="https://github.com/sgl-project/sglang/pull/15718">#15718</a>中对所有执行器的分析api</li>
+<li>[NPU]qwen3 pp bugfix 由 @Liwansi 在 <a href="https://github.com/sgl-project/sglang/pull/15390">#15390</a> 中</li>
+<li>[NPU] <a href="https://github.com/sgl-project/sglang/pull/14137">#14137</a> 中 @hustmf 修复设备检测中的错误</li>
+<li>[model-gateway] 在<a href="https://github.com/sgl-project/sglang/pull/15741">#15741</a>中通过@slin1237修复IGW路由并优化RouterManager</li>
+<li>[bug] 修复 <a href="https://github.com/sgl-project/sglang/pull/15780">#15780</a> 中 @slin1237 阻止 ci 的代码格式</li>
+<li>[模型网关] 在 <a href="https://github.com/sgl-project/sglang/pull/15750">#15750</a> 中实现 @ppraneth 的零拷贝视觉张量访问</li>
+<li>修复：每晚修复 b200 gpqa by @dougyster in <a href="https://github.com/sgl-project/sglang/pull/15745">#15745</a></li>
+<li>修复（监控）：将 <a href="https://github.com/sgl-project/sglang/pull/15758">#15758</a> 中的 Grafana 仪表板指标前缀从 sglang: 更新为 @yurekami 的 sglang_</li>
+<li>[model-gateway] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15782">#15782</a> 中修复日志记录模块名称、解析端点上下文和分词器工厂</li>
+<li>通过 @JustinTong0323 在 <a href="https://github.com/sgl-project/sglang/pull/15775">#15775</a> 中移动 limit-mm-data-per-request 以使代码干净</li>
+<li>通过 @ConnorLi96 在 <a href="https://github.com/sgl-project/sglang/pull/15149">#15149</a> 中添加 LoRA 指标以实现潜在的自动缩放</li>
+<li>[模型网关] 通过@slin1237在<a href="https://github.com/sgl-project/sglang/pull/15781">#15781</a>中发布smg 0.3.0</li>
+<li>[自动同步] 通过 @merrymercy 在 <a href="https://github.com/sgl-project/sglang/pull/15700">#15700</a> 中更新 server_args.py (20251223)</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/15787">#15787</a> 中 @merrymercy 的代码同步脚本</li>
+<li>通过<a href="https://github.com/sgl-project/sglang/pull/14032">#14032</a>中的@satyamk7054为嵌入代码路径添加重叠调度</li>
+<li>微小的重构 select_workers API 以便将来通过 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15596">#15596</a> 中传递更多信息</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/15586">#15586</a>中添加@fzyzcjy为路由器添加手动路由策略</li>
+<li>DP：支持@changhuaixin在<a href="https://github.com/sgl-project/sglang/pull/11469">#11469</a>中搭载服务器负载报告</li>
+<li>通过 @hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15770">#15770</a> 中澄清 sglang 环境中的 <code>None</code> 处理</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 在<a href="https://github.com/sgl-project/sglang/pull/15555">#15555</a>中重构注意力后端检查以使用@yeahdongcn的后端枚举</li>
+<li>[修复] 通过<a href="https://github.com/sgl-project/sglang/pull/15801">#15801</a>中的@Prozac614从线性.py中的RowParallelLinearWithLoRA类中删除未使用的LoRA应用程序逻辑</li>
+<li>[CI] 添加测试来验证输出图像/视频的大小、扩展名和格式。通过 @Prozac614 在 <a href="https://github.com/sgl-project/sglang/pull/15736">#15736</a></li>
+<li>[VLM] 支持在 <a href="https://github.com/sgl-project/sglang/pull/15720">#15720</a> 中 @yuan-luo 在多个 cuda 流中应用 qk 规范</li>
+<li>通过 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15811">#15811</a> 中修复丢失的 record_router_upstream_response</li>
+<li>ci：将 MLA 测试迁移到 <a href="https://github.com/sgl-project/sglang/pull/15798">#15798</a> 中的 @alisonshao 的 test/registered/mla/</li>
+<li>通过@yizhang2077在<a href="https://github.com/sgl-project/sglang/pull/15409">#15409</a>中将ssm状态存储融合到chunk_lated_delta_rule_fwd_h中</li>
+<li>通过 @ispobock 在 <a href="https://github.com/sgl-project/sglang/pull/15803">#15803</a> 中调整 Mimo-v2-flash 模型的服务器参数</li>
+<li>[1/N][Sparse With Hicache]: 在<a href="https://github.com/sgl-project/sglang/pull/14741">#14741</a>中添加@hzh0425的稀疏接口</li>
+<li>[JIT sql-kernel] <a href="https://github.com/sgl-project/sglang/pull/15709">#15709</a> 中 @BBuf 对每个张量数量的 Jit 支持</li>
+<li>[Diffusion] Flux.1.dev 在 <a href="https://github.com/sgl-project/sglang/pull/15666">#15666</a> 中支持 @BBuf 的 Tensor Parallel</li>
+<li>由 @hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15802">#15802</a> 中清理 <code>ModelRunner</code></li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 日志：<a href="https://github.com/sgl-project/sglang/pull/15818">#15818</a> 中的 @mickqian 如有必要，请避免登录热路径</li>
+<li>[Nemotron 3 Nano] 在 <a href="https://github.com/sgl-project/sglang/pull/15815">#15815</a> 中添加 @roikoren755 的 triton MoE 配置</li>
+<li>[MiMoV2Flash] 修复：在 <a href="https://github.com/sgl-project/sglang/pull/15488">#15488</a> 中尊重 @acelyc111 的 —swa-full-tokens-ratio arg</li>
+<li>通过 <a href="https://github.com/sgl-project/sglang/pull/15827">#15827</a> 中的@fzyzcjy 对基准服务进行微小更改以使用路由密钥标头</li>
+<li>feat: 当e2e延迟超过<a href="https://github.com/sgl-project/sglang/pull/15759">#15759</a>中@zhooooong指定值时记录请求</li>
+<li>通过 @Oasis-Git 在 <a href="https://github.com/sgl-project/sglang/pull/15356">#15356</a> 中自定义分段 Cuda 图形的全部归约</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/15772">#15772</a>中通过@zRzRzRzRzRzRzR更改GLM-ASR类名</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 改进：通过将 <a href="https://github.com/sgl-project/sglang/pull/15822">#15822</a> 中的 @mickqian 的计算密集型任务移至 GPU 来改进后处理</li>
+<li>使用 X-SMG-Routing-Key 标头代替 json 主体，并在 <a href="https://github.com/sgl-project/sglang/pull/15826">#15826</a> 中添加 @fzyzcjy 的测试</li>
+<li>通过 @merrymercy 在 <a href="https://github.com/sgl-project/sglang/pull/15796">#15796</a> 中清理 TokenizerManager 和 DetokenizerManager 的 <code>__init__</code></li>
+<li>通过 @harvenstar 在 <a href="https://github.com/sgl-project/sglang/pull/15522">#15522</a> 中优化 FP8 MLA KV 缓存与 Triton 内核的写入</li>
+<li>[model-gateway] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15847">#15847</a> 中使用基于标头的路由更新 ManualPolicy</li>
+<li>修复：通过 @dougyster 在 <a href="https://github.com/sgl-project/sglang/pull/15791">#15791</a> 中改进格式和设计</li>
+<li>ci：为 @alisonshao 在 <a href="https://github.com/sgl-project/sglang/pull/15701">#15701</a> 中安排的 PR 测试添加继续错误</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/15851">#15851</a> 中 @ispobock 缺少的 chunk_kda_fwd 参数</li>
+<li><a href="https://github.com/sgl-project/sglang/pull/15820">#15820</a> 中 @ispobock 单独进行 swa 和本地注意力块缓存驱逐</li>
+<li>超级微小地将last_prefill_tokens移动到<a href="https://github.com/sgl-project/sglang/pull/15857">#15857</a>中@fzyzcjy的metrics mixin</li>
+<li>通过 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15858">#15858</a> 中修复预填充数字令牌指标</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15369">#15369</a> 中通过 @Kangyan-Zhou 在 OpenAI API 端点中使用允许自动截断</li>
+<li>引入<code>ModelRunnerKVCacheMixin</code>以简化代码。通过 @hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15821">#15821</a></li>
+<li>[NPU] 通过 <a href="https://github.com/sgl-project/sglang/pull/15518">#15518</a> 中的 @Hexq0210 将混合块操作更新为 FIA</li>
+<li>[VLM] @yuan-luo 在<a href="https://github.com/sgl-project/sglang/pull/14644">#14644</a>中重构load_mm_data以提高性能</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/15867">#15867</a> 中 @ispobock 进行的 swa 可用内存检查</li>
+<li>[Bug] 修复 @hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15870">#15870</a> 中搭载负载报告返回 <code>None</code> 的 bug
+*扩散：在<a href="https://github.com/sgl-project/sglang/pull/15817">#15817</a>中支持@chhnb的Qwen-Image-Layered</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> ZImage 支持张量并行，由 @zhaziqwe 在 <a href="https://github.com/sgl-project/sglang/pull/15849">#15849</a> 中实现</li>
+<li>[BUGFIX] 修复 <a href="https://github.com/sgl-project/sglang/pull/14209">#14209</a> 中 @yizhang2077 的 qwen3-next 边缘情况</li>
+<li>修复：<a href="https://github.com/sgl-project/sglang/pull/15846">#15846</a> 中 @alphabetc1 对每个环境变量键发出一次警告</li>
+<li>当 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15889">#15889</a> 中自动禁用跟踪时，小日志会警告用户</li>
+<li>[CI] 修复 <a href="https://github.com/sgl-project/sglang/pull/15874">#15874</a> 中 @Prozac614 的 CI 测试用例跳过问题</li>
+<li>[修复] <a href="https://github.com/sgl-project/sglang/pull/15881">#15881</a> 中 @changhuaixin 的 log_prefill_stats 断言错误</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>重构：集中硬件平台检测并简化<a href="https://github.com/sgl-project/sglang/pull/15842">#15842</a>中@mickqian的环境变量管理</li>
+<li>[Diffusion] 提高 qwen 图像编辑性能，以与 <a href="https://github.com/sgl-project/sglang/pull/15812">#15812</a> 中 @BBuf 的 LightX2V 保持一致</li>
+<li>[diffusion] ci: 支持<a href="https://github.com/sgl-project/sglang/pull/15844">#15844</a>中@mickqian从端点返回请求id</li>
+<li>[feat] 在 <a href="https://github.com/sgl-project/sglang/pull/15778">#15778</a> 中通过 @wplf 初始化对 webui-I2I 的支持</li>
+<li>恢复 <a href="https://github.com/sgl-project/sglang/pull/15906">#15906</a> 中 @merrymercy 的“[feat] Init support for webui-I2I”</li>
+<li>[工具调用][DSV32]通过@Muqi1029在<a href="https://github.com/sgl-project/sglang/pull/14750">#14750</a>中简化函数调用参数</li>
+<li>[model-gateway]：修复@Ratish1在<a href="https://github.com/sgl-project/sglang/pull/15910">#15910</a>中嵌入工作人员健康检查时的崩溃问题</li>
+<li>恢复 <a href="https://github.com/sgl-project/sglang/pull/15911">#15911</a> 中@merrymercy 的“[VLM] 重构 load_mm_data 以提高性能”</li>
+<li>重构：通过 @ch-wan 在 <a href="https://github.com/sgl-project/sglang/pull/15913">#15913</a> 中向调度程序混合添加类型提示</li>
+<li>修补程序：通过 @ch-wan 在 <a href="https://github.com/sgl-project/sglang/pull/15916">#15916</a> 中向调度程序混合添加类型提示</li>
+<li>通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/15914">#15914</a> 中恢复 5f3a47d8a 的嵌入集成测试</li>
+<li>[BugFix][VLM] 使用 tie_word_embeddings == False 通过 @ZhengWG 在 <a href="https://github.com/sgl-project/sglang/pull/15398">#15398</a> 中正确加载重量</li>
+<li>修复：通过 @dougyster 在 <a href="https://github.com/sgl-project/sglang/pull/15915">#15915</a> 中向 b200 添加 deepseek 基础测试</li>
+<li>[model-gateway] 在<a href="https://github.com/sgl-project/sglang/pull/15850">#15850</a>中添加@slin1237对控制平面APIs的JWT/OIDC身份验证</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15905">#15905</a> 中添加 @merrymercy 的故障转储测试用例</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>杂务：删除<a href="https://github.com/sgl-project/sglang/pull/15918">#15918</a>中@yhyang201的stepvideo代码</li>
+<li>@hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15920">#15920</a> 中对 <code>test_utils</code> 中的模型名称进行微小清理</li>
+<li>添加 Mimo-v2-flash 模型到 <a href="https://github.com/sgl-project/sglang/pull/15887">#15887</a> 中 @ispobock 的 ci 测试</li>
+<li>[model-gateway] 在 <a href="https://github.com/sgl-project/sglang/pull/15907">#15907</a> 中为 @slin1237 的 ManualPolicy 路由添加一致性哈希</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 重构：统一 <a href="https://github.com/sgl-project/sglang/pull/15923">#15923</a> 中 @mickqian 的模型加载和卸载行为</li>
+<li>[NPU] 支持w4a8，通过@jiaming1130在<a href="https://github.com/sgl-project/sglang/pull/14736">#14736</a>中激活clip</li>
+<li>[model-gateway] 优化基数树内存并减少<a href="https://github.com/sgl-project/sglang/pull/15933">#15933</a>中@slin1237的分配</li>
+<li>[模型网关]：修复@Ratish1在<a href="https://github.com/sgl-project/sglang/pull/15934">#15934</a>中的grpc嵌入测试</li>
+<li>[model-gateway] 在<a href="https://github.com/sgl-project/sglang/pull/15935">#15935</a>中通过@slin1237为KV缓存感知路由添加PrefixHash负载均衡策略</li>
+<li>修复 @harvenstar 在 <a href="https://github.com/sgl-project/sglang/pull/15943">#15943</a> 中 PP 分解模式下的 temp_prefill_info 断言错误</li>
+<li>杂务：将<a href="https://github.com/sgl-project/sglang/pull/15886">#15886</a>中的@ShangmingCai的月饼版本撞到0.3.8</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 日志记录：在 <a href="https://github.com/sgl-project/sglang/pull/15936">#15936</a> 中由 @mickqian 加载和生成时记录可用 GPU 内存</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>杂务：通过@yhyang201在<a href="https://github.com/sgl-project/sglang/pull/15925">#15925</a>中删除无用的参数</li>
+<li>[模型网关]：删除 <a href="https://github.com/sgl-project/sglang/pull/15947">#15947</a> 中 @Ratish1 不必要的注释</li>
+<li>清理 @merrymercy 在 <a href="https://github.com/sgl-project/sglang/pull/15919">#15919</a> 中的日志记录</li>
+<li>支持 kv8 (FP8) 与 torch_native 关注后端 @JackChuang 在 <a href="https://github.com/sgl-project/sglang/pull/12596">#12596</a></li>
+<li>小修复无法通过 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15986">#15986</a> 中启动带有 bf16 kv 缓存的 nvfp4 检查点</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>杂务：清理由@mickqian在<a href="https://github.com/sgl-project/sglang/pull/15937">#15937</a>组成的PipelineBase</li>
+<li>在<a href="https://github.com/sgl-project/sglang/pull/15806">#15806</a>中添加@harvenstar对decode_attention测试的正确性验证</li>
+<li>[功能] <a href="https://github.com/sgl-project/sglang/pull/15835">#15835</a> 中的 @DarkSharpness 进行 JIT 融合 QK 范数 + qk 范数清理</li>
+<li>@Fridge003 在 <a href="https://github.com/sgl-project/sglang/pull/15353">#15353</a> 中重构 DeepSeek nvfp4 检查点的 fp8 nextn 层</li>
+<li>SGLang Tracing：修复 <a href="https://github.com/sgl-project/sglang/pull/15693">#15693</a> 中 @vladnosiv 的属性错误（标头提取和引导范围关闭）</li>
+<li>重构：<a href="https://github.com/sgl-project/sglang/pull/15216">#15216</a> 中@alisonshao 将特定于 CI 的权重验证分离到专用模块中</li>
+<li>[修复]<a href="https://github.com/sgl-project/sglang/pull/15891">#15891</a> 中@TZHelloWorld 预热时deepgemm 预编译</li>
+<li>通过 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15987">#15987</a> 中添加 smg_manual_policy_cache_entries 指标</li>
+<li>@fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15988">#15988</a> 中在路由器中提取周期性任务</li>
+<li>统一spec v2的命名方式。作者：@hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15990">#15990</a></li>
+<li>添加使用 MMLU 数据集的 EAGLE3 测试。通过 @hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/15945">#15945</a></li>
+<li>更新<a href="https://github.com/sgl-project/sglang/pull/16001">#16001</a>中@ch-wan的deepep_large测试的测试参数</li>
+<li>通过 @fzyzcjy 在 <a href="https://github.com/sgl-project/sglang/pull/15991">#15991</a> 中添加手动策略的微观基准</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15992">#15992</a> 中通过 @fzyzcjy 修复多核机器上的 WASM 测试错误</li>
+<li>通过 @majiayu000 在 <a href="https://github.com/sgl-project/sglang/pull/15615">#15615</a> 中将夹具套件模式应用于 MMMUVLMMixin</li>
+<li>多层 eagle Worker 的微小清理重复代码。作者：@hnyls2002，<a href="https://github.com/sgl-project/sglang/pull/16004">#16004</a></li>
+<li>[文档]<a href="https://github.com/sgl-project/sglang/pull/16013">#16013</a> 中@Fridge003 更新 EP 文档的 MTP moe 后端</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> CI：通过在 <a href="https://github.com/sgl-project/sglang/pull/16002">#16002</a> 中@mickqian 支持不同的配置文件来放宽阈值</li>
+<li>暂时禁用 temp_prefill_info 断言以通过 <a href="https://github.com/sgl-project/sglang/pull/16008">#16008</a> 中的 @fzyzcjy 解锁 CI</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>杂务：修复<a href="https://github.com/sgl-project/sglang/pull/15928">#15928</a>中@mickqian的图像生成模型的默认卸载设置</li>
+<li>通过 @merrymercy 在 <a href="https://github.com/sgl-project/sglang/pull/15998">#15998</a> 中修复指标</li>
+<li>[JIT内核] Jit内核测试在<a href="https://github.com/sgl-project/sglang/pull/15939">#15939</a>中通过@BBuf支持ci</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>修复：修复<a href="https://github.com/sgl-project/sglang/pull/16016">#16016</a>中@mickqian提供perf_dump_path时未记录的阶段</li>
+<li>[调度程序]修复：更正<a href="https://github.com/sgl-project/sglang/pull/15922">#15922</a>中@ch-wan的<code>extend_logprob_start_len</code>计算</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/14873">#14873</a> 中为 memory_pool_host 添加主机张量分配器并支持 @YiXR 的 Mooncake 独立存储</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 修改 sgld webui 以参考 <a href="https://github.com/sgl-project/sglang/pull/16017">#16017</a> 中的@wplf 的内容任务和更好的可视化功能</li>
+<li>[文档] 通过 @merrymercy 在 <a href="https://github.com/sgl-project/sglang/pull/16028">#16028</a> 中改进文档索引页</li>
+<li>feat PD：在 <a href="https://github.com/sgl-project/sglang/pull/14280">#14280</a> 中由 @QiuMike 在 EP 模式下添加 eagle3 对 DeepSeek V3 的支持</li>
+<li>@hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/16010">#16010</a> 中使用 <code>shlex</code> 执行微型打印启动命令</li>
+<li>[model-gateway] 将 Rust CLI 参数组织到逻辑组中以获得更好的 —help @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/16036">#16036</a> 中的输出</li>
+<li>[model-gateway] 将 CLI 参数组织到逻辑组中，以便 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/16035">#16035</a> 中更好地输出 —help</li>
+<li>[model-gateway][CI] 在 GitHub 中显示基准测试结果 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/16037">#16037</a> 中的操作摘要</li>
+<li>[模型网关] perf：通过<a href="https://github.com/sgl-project/sglang/pull/16039">#16039</a>中的@slin1237优化可观察性日志记录以最小化CPU/内存开销</li>
+<li>[模型网关]：通过 <a href="https://github.com/sgl-project/sglang/pull/16041">#16041</a> 中的 @slin1237 优化指标以实现最小的 CPU 和内存开销</li>
+<li>[Diffusion] 在 <a href="https://github.com/sgl-project/sglang/pull/16038">#16038</a> 中通过 @BBuf 禁用 FLUX 和 Z-Image 的打包 QKV</li>
+<li>[ci] 将 genai 工作台更新为 0.0.3，以便 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/16051">#16051</a> 中进行 PD 测试</li>
+<li>[model-gateway] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/16046">#16046</a> 中更新 WorkerRegistryStats 的连接模式和断路器信息</li>
+<li><a href="https://github.com/sgl-project/sglang/pull/16003">#16003</a>中@Hexq0210更新对Ascend NPU的模型和功能支持</li>
+<li>[文档] 修复 <a href="https://github.com/sgl-project/sglang/pull/16054">#16054</a> 中 @slin1237 模型网关文档中的非 clickable ToC 链接</li>
+<li>[HiCache] 修复<a href="https://github.com/sgl-project/sglang/pull/15805">#15805</a>中@XucSh创建新组时的死锁问题</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 在 <a href="https://github.com/sgl-project/sglang/pull/16047">#16047</a> 中通过 @BBuf 在单个辅助函数中重构 qwen_image 的绳索</li>
+<li>通过 @cklxx 在 <a href="https://github.com/sgl-project/sglang/pull/14414">#14414</a> 中使用模型词汇大小来钳位 logprob 标记</li>
+<li>[Diffusion] Qwen图像编辑支持<a href="https://github.com/sgl-project/sglang/pull/16062">#16062</a>中@BBuf的qknorm优化</li>
+<li>[JIT 内核] Jit 内核通过 @BBuf 在 <a href="https://github.com/sgl-project/sglang/pull/16085">#16085</a> 中添加代码所有者</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 杂务：通过 <a href="https://github.com/sgl-project/sglang/pull/16069">#16069</a> 中的 @mickqian 简化 VAE 类层次结构进行小重构</li>
+<li>[模型网关] 修复标记器以匹配 <a href="https://github.com/sgl-project/sglang/pull/16087">#16087</a> 中 @slin1237 的变压器特殊标记处理</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 修复：修复 <a href="https://github.com/sgl-project/sglang/pull/16066">#16066</a> 中 @mickqian 启用的 dit-layerwise-offload 服务</li>
+<li>[model-gateway] 在<a href="https://github.com/sgl-project/sglang/pull/16061">#16061</a>中添加@slin1237的分类模型支持基础设施</li>
+<li>[模型网关] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/14838">#14838</a> 中使用真实的多租户场景改进树基准</li>
+<li>[功能] 支持 @jiapingW 在 <a href="https://github.com/sgl-project/sglang/pull/15057">#15057</a> 中使用 sharegpt 格式的 bench jsonl 文件</li>
+<li>[model-gateway] 通过 <a href="https://github.com/sgl-project/sglang/pull/16093">#16093</a> 中的 @slin1237 优化多租户扩展的基数树时间戳更新</li>
+<li>[CI] 通过 @alphabetc1 在 <a href="https://github.com/sgl-project/sglang/pull/16096">#16096</a> 中修复 test_mla_deepseek_v3.py</li>
+<li>[model-gateway] 在<a href="https://github.com/sgl-project/sglang/pull/16094">#16094</a>中添加@slin1237分类管道阶段和协议类型</li>
+<li>[模型网关] 通过 @slin1237 在 <a href="https://github.com/sgl-project/sglang/pull/16097">#16097</a> 中通过仅叶时间戳更新优化 INSERT</li>
+<li>[模型网关] 将分类管道通过<a href="https://github.com/sgl-project/sglang/pull/16098">#16098</a>中的@slin1237连接到gRPC路由器</li>
+<li>[model-gateway] 生成基于 UUID 的请求 ID，用于 <a href="https://github.com/sgl-project/sglang/pull/16100">#16100</a> 中 @slin1237 的嵌入/分类</li>
+<li>[model-gateway] 修复 <a href="https://github.com/sgl-project/sglang/pull/16101">#16101</a> 中 @slin1237 响应 ID 中重复的分类前缀</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/15921">#15921</a> 中启用@alisonshao 在非分叉 PR 上测试斜线命令处理程序更改</li>
+<li>[model-gateway]：通过<a href="https://github.com/sgl-project/sglang/pull/16099">#16099</a>中的@slin1237使用零拷贝租户和延迟字符计数优化prefix_match</li>
+<li>修复<a href="https://github.com/sgl-project/sglang/pull/16103">#16103</a>中@ch-wan在decode.py中的extend_input_len计算</li>
+<li>添加新的分支剪切GH工作流程，并在<a href="https://github.com/sgl-project/sglang/pull/15985">#15985</a>中采用@Kangyan-Zhou的setuptools-scm进行版本控制</li>
+<li>ci：将剩余的spec/eagle测试迁移到<a href="https://github.com/sgl-project/sglang/pull/15800">#15800</a>中@alisonshao的test/registered/spec/</li>
+<li>通过 @ispobock 在 <a href="https://github.com/sgl-project/sglang/pull/15877">#15877</a> 中清理 fa3 后端中的 swa 处理</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 改进：通过避免 @mickqian 在 <a href="https://github.com/sgl-project/sglang/pull/15896">#15896</a> 中进行不必要的计算，对 qwen-image-edit-2511 进行微小的加速</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a> 改进：通过 @mickqian 在 <a href="https://github.com/sgl-project/sglang/pull/16081">#16081</a> 中合并每层的权重来微小改进分层卸载管理器</li>
+<li>[CI] 修复 LoRA 下载问题并尊重 <a href="https://github.com/sgl-project/sglang/pull/15813">#15813</a> 中 @Prozac614 的离线标志</li>
+<li><a href="https://github.com/sgl-project/sglang/pull/16123">#16123</a> 中@Kangyan-Zhou 减少 CI 故障监视器每 12 小时运行一次</li>
+<li>[LoRA] Torch 本机后端：@vlserov 在 <a href="https://github.com/sgl-project/sglang/pull/15187">#15187</a> 中重新设计实现和更新测试</li>
+<li>重构：<a href="https://github.com/sgl-project/sglang/pull/16105">#16105</a> 中的 @ch-wan 将 <code>extend_logprob_start_len</code> 计算移出 <code>prepare_for_extend</code></li>
+<li>增强 <a href="https://github.com/sgl-project/sglang/pull/16130">#16130</a> 中 @ch-wan 的 set_extend_input_len 方法中的注释</li>
+<li>通过 @hebiao064 在 <a href="https://github.com/sgl-project/sglang/pull/16053">#16053</a> 中修复带有 Radix Cache 的 Qwen Next GDN</li>
+<li>在模板中添加PR审核流程。通过 @hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/16133">#16133</a></li>
+<li>通过@hnyls2002在<a href="https://github.com/sgl-project/sglang/pull/16131">#16131</a>中将<code>attack204</code>添加到CI_PERMISSION中</li>
+<li>[AMD CI] 由 @bingxche 在 <a href="https://github.com/sgl-project/sglang/pull/16114">#16114</a> 中整理 AMD nightly 性能测试文件</li>
+<li><a href="%E6%94%AF%E6%8C%81%5B#15005%5D(https://github.com/sgl-project/sglang/pull/15005)%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%9B%BE%E5%83%8F%E8%BE%93%E5%85%A5%E5%92%8C@yhyang201%E7%9A%84qwen-image-edit-2509">扩散</a>型号：在<a href="https://github.com/sgl-project/sglang/pull/15888">#15888</a>中支持TurboWan2.1-T2V-1.3B/14B SLA by @IPostYellow</li>
+<li>在 <a href="https://github.com/sgl-project/sglang/pull/10959">#10959</a> 中使用 @terfendail 的 torch 重新设计了 fast_pos_embed_interpolate()</li>
+<li>修复了将 <code>extend_input_len_per_req</code> 与 eagle 错误分配的问题。通过 @hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/16129">#16129</a></li>
+<li>由 @Qiaolin-Yu 在 <a href="https://github.com/sgl-project/sglang/pull/16141">#16141</a> 中微小重命名 test_deepseek_v3_fp4_mtp_stage_b.py</li>
+<li>修复 <a href="https://github.com/sgl-project/sglang/pull/16142">#16142</a> 中 @alisonshao 的 /tag-and-rerun-ci 命令中的竞争条件</li>
+<li>[PP] <a href="https://github.com/sgl-project/sglang/pull/16140">#16140</a>中@ShangmingCai为PP动态分块添加最小块值</li>
+<li>[VLM] <a href="https://github.com/sgl-project/sglang/pull/15942">#15942</a> @yuan-luo 的 InternVL3_5 支持视频</li>
+<li>[CI] 通过 @Fridge003 在 <a href="https://github.com/sgl-project/sglang/pull/16153">#16153</a> 中修复带有剪切分支工作流程的发布</li>
+<li>[CI] 默认设置 max-parallel 为 4。通过 @hnyls2002 在 <a href="https://github.com/sgl-project/sglang/pull/16154">#16154</a></li>
+<li>feat(SpecEagleV2)：通过@attack204在<a href="https://github.com/sgl-project/sglang/pull/12625">#12625</a>中添加standalone_worker_v2</li>
+<li>通过 <a href="https://github.com/sgl-project/sglang/pull/13978">#13978</a> 中的 @yh0903 修复 ZMQ 绑定和模型加载以实现 FastWan 兼容性</li>
+<li>通过 @Jumiar 在 <a href="https://github.com/sgl-project/sglang/pull/15730">#15730</a> 中向编码器服务器添加分析捕获支持</li>
+<li>[文档][NPU]更新<a href="https://github.com/sgl-project/sglang/pull/16124">#16124</a>中@husf1130对Ascend NPU的模型和功能文档支持</li>
+<li>[修复] 扩散模型的工作台服务中区分视频生成和图像生成。作者：@jiapingW 在 <a href="https://github.com/sgl-project/sglang/pull">github.com/sgl-project/sglang/pull</a></li>
+</ul>
+<hr></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/sglang/sglang_v0.5.9" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>v0.5.9</span> </a> <a href="/zh/release_note/sglang/sglang_gateway-v0.3.1" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>gateway-v0.3.1</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/sgl-project/sglang/releases/tag/v0.5.8" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>sgl-project/sglang</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold rail-toc" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>本页目录</summary> <nav data-astro-cid-leljebqj> <a href="#变更架构图" class data-astro-cid-leljebqj>变更架构图</a><a href="#新模型支持" class data-astro-cid-leljebqj>新模型支持</a><a href="#deepseek-v32-优化" class data-astro-cid-leljebqj>DeepSeek V3.2 优化</a><a href="#闪光注意-4" class data-astro-cid-leljebqj>闪光注意 4</a><a href="#sglang-扩散" class data-astro-cid-leljebqj>SGLang-扩散</a><a href="#依赖关系" class data-astro-cid-leljebqj>依赖关系</a><a href="#安全" class data-astro-cid-leljebqj>安全</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/release_note/sglang/sglang_v0.5.23" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.5.23</span> <span class="d" data-astro-cid-leljebqj>26-11-02</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/sglang/sglang_v0.5.22" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.5.22</span> <span class="d" data-astro-cid-leljebqj>26-10-19</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/sglang/sglang_v0.5.21" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.5.21</span> <span class="d" data-astro-cid-leljebqj>26-10-02</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/sglang/sglang_v0.5.20" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.5.20</span> <span class="d" data-astro-cid-leljebqj>26-09-18</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/sglang/sglang_v0.5.19" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.5.19</span> <span class="d" data-astro-cid-leljebqj>26-09-05</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/sglang/sglang_v0.5.18" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.5.18</span> <span class="d" data-astro-cid-leljebqj>26-08-22</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/sglang/sglang_v0.5.17" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.5.17</span> <span class="d" data-astro-cid-leljebqj>26-08-08</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/sglang/sglang_v0.5.16" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.5.16</span> <span class="d" data-astro-cid-leljebqj>26-07-25</span> </a> </li> </ul> <a href="/zh/releases/sglang" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 20 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

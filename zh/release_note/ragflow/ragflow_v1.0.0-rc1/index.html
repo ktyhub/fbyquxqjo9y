@@ -1,0 +1,832 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ragflow v1.0.0-rc1 — STAGS NextStack</title><meta name="description" content="RAGFlow v1.0.0-rc1 is a preview release of v1.0.0. This release marks a comprehensive rewrite of RAGFlow in Go, delivering a substantial reduction in system resource consumption and replacing the previous heavyweight…"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/ragflow/ragflow_v1.0.0-rc1/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/ragflow/1.0.0-rc1"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/ragflow/ragflow_v1.0.0-rc1/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/ragflow/1.0.0-rc1"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="ragflow v1.0.0-rc1 — STAGS NextStack"><meta property="og:description" content="RAGFlow v1.0.0-rc1 is a preview release of v1.0.0. This release marks a comprehensive rewrite of RAGFlow in Go, delivering a substantial reduction in system resource consumption and replacing the previous heavyweight…"><meta property="og:url" content="https://www.stags.cn/zh/release_note/ragflow/ragflow_v1.0.0-rc1/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/ragflow/ragflow_v1.0.0-rc1/#article","headline":"ragflow v1.0.0-rc1 release notes","datePublished":"2026-09-29","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/infiniflow/ragflow"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/ragflow/1.0.0-rc1/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/ragflow/ragflow_v1.0.0-rc1/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/ragflow/1.0.0-rc1/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/ragflow/1.0.0-rc1/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/ragflow/1.0.0-rc1/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/ragflow/1.0.0-rc1/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/ragflow/1.0.0-rc1/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/ragflow/1.0.0-rc1/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/ragflow/1.0.0-rc1/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/ragflow/1.0.0-rc1/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/ragflow/1.0.0-rc1/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/ragflow/1.0.0-rc1/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/ragflow/1.0.0-rc1/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/ragflow/1.0.0-rc1/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/ragflow/1.0.0-rc1/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/ragflow/1.0.0-rc1/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/ragflow/1.0.0-rc1/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/ragflow/1.0.0-rc1/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/ragflow/1.0.0-rc1/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/ragflow/1.0.0-rc1/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/ragflow/1.0.0-rc1/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/ragflow/1.0.0-rc1/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/ragflow/1.0.0-rc1/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/ragflow/1.0.0-rc1/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/ragflow/1.0.0-rc1/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/ragflow/1.0.0-rc1/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/ragflow/1.0.0-rc1/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/ragflow/1.0.0-rc1/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/ragflow/1.0.0-rc1/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/ragflow/1.0.0-rc1/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/ragflow/1.0.0-rc1/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/ragflow/1.0.0-rc1/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/ragflow/1.0.0-rc1/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/ragflow/1.0.0-rc1/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/ragflow/1.0.0-rc1/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/ragflow" data-astro-cid-leljebqj>ragflow</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>ragflow</span> v1.0.0-rc1 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj> <span class="by-origin" data-astro-cid-leljebqj> 内容来自上游发布说明，未经人工改写 </span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span class="k" data-astro-cid-leljebqj>上游仓库</span> <a href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener" data-astro-cid-leljebqj>infiniflow/ragflow ↗</a>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>26378 字 · 66 分钟阅读</span>  <span class="by-mode mode-mirror" data-astro-cid-leljebqj>发布记录</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--major" data-astro-cid-leljebqj>大版本</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2026年9月29日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/ragflow/ragflow_v1.0.0-rc1/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>     <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：ragflow v1.0.0-rc1" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">ragflow v1.0.0-rc1 · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">CLI、Web UI、文</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="338.8" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">RAGFlow C</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Python 版本 CLI</text>
+<text x="340.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Go 重新实现的 CLI</text>
+<rect x="368.8" y="54" width="174.8" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"></rect>
+<circle cx="525.6" cy="70" r="5" fill="var(--amber)"></circle>
+<text x="382.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">API 兼容性</text>
+<text x="382.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">支持已弃用的 API 别名</text>
+<text x="527.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="382.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">Go 实现不再支持已弃用的 </text>
+<rect x="555.6" y="54" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="712.4" cy="70" r="5" fill="var(--live)"></circle>
+<text x="569.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Web UI 组件</text>
+<text x="569.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">TreeSelect 文字颜</text>
+<text x="714.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复 TreeSelect </text>
+<text x="714.4" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#19507 / #18904</text>
+<rect x="742.4" y="54" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="899.2" cy="70" r="5" fill="var(--live)"></circle>
+<text x="756.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">国际化（i18n）</text>
+<text x="756.4" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">缺少繁体中文子分隔符翻译，中</text>
+<text x="901.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">补充繁体中文子分隔符翻译并本</text>
+<text x="901.2" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#18951 / #18948</text>
+<rect x="929.2" y="54" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="943.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Python SD</text>
+<text x="943.2" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">部署、数据升级、代理编排</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="338.8" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">部署模型</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">重量级部署模型，支持本地沙箱</text>
+<text x="340.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">轻量级 Go 架构，不再支持</text>
+<rect x="368.8" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="525.6" cy="202" r="5" fill="var(--live)"></circle>
+<text x="382.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">数据升级流程</text>
+<text x="382.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">存量数据停留在 v0.27.</text>
+<text x="527.6" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">容器启动后自动从 v0.27</text>
+<rect x="555.6" y="186" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="712.4" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="569.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">代理 RAG</text>
+<text x="569.6" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Python 实现的代理 R</text>
+<text x="714.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">代理 RAG 移植到 Go</text>
+<text x="714.4" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#19500</text>
+<rect x="742.4" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="899.2" cy="202" r="5" fill="var(--live)"></circle>
+<text x="756.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">摄取与解析流程</text>
+<text x="756.4" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">进度 0 时取消解析的文档无</text>
+<text x="901.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">允许重新解析进度 0 时取消</text>
+<text x="901.2" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#19503 / #19486</text>
+<rect x="929.2" y="186" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="943.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Team/Me 权</text>
+<text x="943.2" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">核心引擎、检索、MCP </text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="338.8" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">DeepDoc</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">非 CPU 环境亦可运行</text>
+<text x="340.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">目前仅支持 CPU 环境</text>
+<rect x="368.8" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="525.6" cy="334" r="5" fill="var(--live)"></circle>
+<text x="382.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">检索与知识库比较</text>
+<text x="382.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">使用原始 embd_id 比</text>
+<text x="527.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">通过解析后的嵌入模型比较检索</text>
+<text x="527.6" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#19206 / #19208</text>
+<rect x="555.6" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="712.4" cy="334" r="5" fill="var(--live)"></circle>
+<text x="569.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MCP 工具</text>
+<text x="569.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Info() 中 input</text>
+<text x="714.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">翻译 inputSchema</text>
+<text x="714.4" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#19244 / #19018</text>
+<rect x="742.4" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="899.2" cy="334" r="5" fill="var(--live)"></circle>
+<text x="756.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">安全防护（SSRF</text>
+<text x="756.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">IPv6 转换地址未被解包，</text>
+<text x="901.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">解包 IPv6 转换地址，完</text>
+<text x="901.2" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#19517</text>
+<rect x="929.2" y="318" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="943.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SQL 字面量转义</text>
+<text x="943.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">消息队列、缓存与检查点、</text>
+<rect x="182.0" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="338.8" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">消息队列</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Redis</text>
+<text x="340.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">NATS</text>
+<rect x="368.8" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="525.6" cy="466" r="5" fill="var(--live)"></circle>
+<text x="382.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">缓存与检查点存储</text>
+<text x="382.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无 Kvrocks 后备存储</text>
+<text x="527.6" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Kvrocks 作为缓存和检</text>
+<rect x="555.6" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="712.4" cy="466" r="5" fill="var(--live)"></circle>
+<text x="569.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">对象存储（S3）</text>
+<text x="569.6" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">遇到短暂 S3 故障直接失败</text>
+<text x="714.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">对短暂 S3 故障进行重试</text>
+<text x="714.4" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#19526</text>
+<rect x="742.4" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="899.2" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="756.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">运行时依赖（ONN</text>
+<text x="756.4" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">ONNX Runtime 版</text>
+<text x="901.2" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="756.4" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">统一为 ONNX Runti</text>
+<text x="901.2" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#19446</text>
+<rect x="929.2" y="450" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="943.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Infinity </text>
+<text x="943.2" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">v1.0.0-rc1 是 Go 重写的预览版且数据升级不可逆，仍存在 DeepDoc 仅支持 CPU、无本地沙箱、未支持 Team/Me 等缺口，不建议生产环境直接升级，适合先行评估轻量架构与兼容性。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="ragflow-v100-rc1">ragflow v1.0.0-rc1</h1>
+<p>RAGFlow v1.0.0-rc1 是 v1.0.0 的预览版。该版本标志着Go语言对RAGFlow进行了全面重写，大幅降低了系统资源消耗，并以轻量级架构取代了之前的重量级部署模型。</p>
+
+<h2 id="架构变化">架构变化</h2>
+<ul>
+<li><strong>消息队列：</strong> 从 Redis 迁移到 NATS。</li>
+<li><strong>缓存和检查点：</strong> Kvrocks 现在充当缓存和检查点的后备存储。</li>
+</ul>
+<h2 id="数据升级">数据升级</h2>
+<p>容器启动后，RAGFlow 会自动启动数据升级过程，将现有数据从 v0.27.2 迁移到 v1.0.0-rc1。请注意，此升级是不可逆的 - 一旦完成，数据将无法回滚到 v0.27.2。</p>
+<h2 id="升级前提条件及注意事项">升级前提条件及注意事项</h2>
+<ol>
+<li>升级前备份所有数据。</li>
+<li>在继续之前，请确保您的现有部署已在 v0.27.2 上。</li>
+<li>如果升级失败，请从备份恢复系统并提交详细说明失败的问题。</li>
+</ol>
+<h2 id="兼容性">兼容性</h2>
+<ol>
+<li><strong>RAGFlow CLI：</strong> 在 Go 中重新实现，替换之前的 Python 版本。</li>
+<li><strong>API 兼容性：</strong> Go 实现不再支持<a href="https://ragflow.io/docs/http_api_reference#removed-api-aliases">已弃用的 API</a>。</li>
+<li><strong>SDK 兼容性：</strong> Python SDK 不受影响。</li>
+</ol>
+<h2 id="已知问题">已知问题</h2>
+<ol>
+<li>DeepDoc目前仅支持CPU环境。</li>
+<li>不再支持本地沙箱。</li>
+<li>尚不支持 <strong>Team/Me</strong> 权限模型。</li>
+</ol>
+<h2 id="发生了什么变化">发生了什么变化</h2>
+<ul>
+<li>通过 @qinling0210 在 <a href="https://github.com/infiniflow/ragflow/pull/19500">#19500</a> 将代理 RAG 移植到 GO</li>
+<li>恢复 <a href="https://github.com/infiniflow/ragflow/pull/19503">#19503</a> 中 @wangq8 的“修复（摄取）：允许重新解析在进度 0 时取消解析的文档”</li>
+<li>修复（代理/工具）：通过 @mkaaad 在 <a href="https://github.com/infiniflow/ragflow/pull/19244">#19244</a> 中翻译 Info() 中的 MCP 工具 inputSchema.properties</li>
+<li>修复：删除 <a href="https://github.com/infiniflow/ragflow/pull/19449">#19449</a> 中 @Lynn-Inf 弃用的函数
+*修复（sdk）：在<a href="https://github.com/infiniflow/ragflow/pull/19365">#19365</a>中保留@AnnaSuSu的代理答案参考
+*修复（mcp）：发送rerank_candidates_count，以便检索分页可以在<a href="https://github.com/infiniflow/ragflow/pull/19018">#19018</a>中@xu-jia-ming的过去64个结果中工作
+*修复（代理）：通过解析的嵌入模型比较检索KB，而不是<a href="https://github.com/infiniflow/ragflow/pull/19206">#19206</a>中@kabishou11的原始embd_id</li>
+<li>Go：在<a href="https://github.com/infiniflow/ragflow/pull/19485">#19485</a>中添加@JinHai-CN的集成测试</li>
+<li>修复：修改TreeSelect组件的文字颜色。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19507">#19507</a></li>
+<li>进入 wiki 后，即使实际上没有进行任何更改，右上角也会指示已进行修改。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19482">#19482</a>
+*修复（api）：通过@Harsh23Kashyap在<a href="https://github.com/infiniflow/ragflow/pull/19359">#19359</a>中的数据集访问授权任务取消</li>
+<li>refa：删除<a href="https://github.com/infiniflow/ragflow/pull/19437">#19437</a>中@buua436未使用的知识编译代码</li>
+<li>修复：通过 @buua436 在 <a href="https://github.com/infiniflow/ragflow/pull/19486">#19486</a> 中避免嵌套编译器池嵌入死锁</li>
+<li>修复（调用）：在 <a href="https://github.com/infiniflow/ragflow/pull/19481">#19481</a> 中通过 @6ba3i 容忍跨运行时的无效标头</li>
+<li>修复（wiki）：将 MAP 提取的块视为缓存命中，而不是 @kabishou11 在 <a href="https://github.com/infiniflow/ragflow/pull/19208">#19208</a> 中丢失</li>
+<li>修复（web）：防止 @Souravrajvi0 在 <a href="https://github.com/infiniflow/ragflow/pull/19475">#19475</a> 中的 DOCX 预览无限更新循环</li>
+<li>修复(web): 在 <a href="https://github.com/infiniflow/ragflow/pull/18951">#18951</a> 中添加 @huyua9 的繁体中文子分隔符翻译</li>
+<li>修复(figure_parser): 接受 lang 作为 VisionFigureParser 上的命名参数 (#17280) by @Taranum01 in <a href="https://github.com/infiniflow/ragflow/pull/19511">#19511</a></li>
+<li>修复（数据流）：在 <a href="https://github.com/infiniflow/ragflow/pull/18921">#18921</a> 中保留 @huyua9 的标量文本输出形状</li>
+<li>修复(i18n): 在 <a href="https://github.com/infiniflow/ragflow/pull/18948">#18948</a> 中本地化 @huyua9 的中文分隔符预览</li>
+<li>将 <a href="https://github.com/infiniflow/ragflow/pull/19446">#19446</a> 中 @xugangqiang 的 infiniflow/ragflow-build 的 ONNX 运行时统一为 1.29.0</li>
+<li>修复（文档）：在 <a href="https://github.com/infiniflow/ragflow/pull/19444">#19444</a> 中 @taek105 更新时验证不可变字段</li>
+<li>修复（结构图）：通过 @6ba3i 在 <a href="https://github.com/infiniflow/ragflow/pull/19523">#19523</a> 中从原始行中发现存储桶</li>
+<li>修复：将 NumberInput 引用转发到 @huyua9 在 <a href="https://github.com/infiniflow/ragflow/pull/18904">#18904</a> 中的输入</li>
+<li>修复(ssrf): 在 <a href="https://github.com/infiniflow/ragflow/pull/19517">#19517</a> 中通过 @aroh3006 解包 URL 保护中的 IPv6 转换地址</li>
+<li>Feat：使管道中解析器操作符的文件可删除。通过 @cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19384">#19384</a></li>
+<li>修复（模板）：在<a href="https://github.com/infiniflow/ragflow/pull/18958">#18958</a>中通过@huyua9对齐数据分析CodeExec提示</li>
+<li>修复（存储）：在 <a href="https://github.com/infiniflow/ragflow/pull/19526">#19526</a> 中通过 @6ba3i 重试短暂的 S3 故障</li>
+<li>将代理 RAG PR 移植到 <a href="https://github.com/infiniflow/ragflow/pull/19527">#19527</a> 中的 @qinling0210 的 GO</li>
+<li>refa：删除<a href="https://github.com/infiniflow/ragflow/pull/19519">#19519</a>中@buua436的Go工件删除APIs</li>
+<li>测试（无穷大）：覆盖<a href="https://github.com/infiniflow/ragflow/pull/18956">#18956</a>中@huyua9的SQL文字escaping</li>
+<li>修复：SelectWithSearch 下拉菜单中的文本被复选标记图标遮挡。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19534">#19534</a></li>
+<li>修复（构建）：在 <a href="https://github.com/infiniflow/ragflow/pull/19152">#19152</a> 中针对 @xugangqiang 的后缀版本锚定 pdf_oxy 版本门</li>
+<li>feat(nlp)：对自然块文本进行重新排名，而不是 @vincentlambert 在 <a href="https://github.com/infiniflow/ragflow/pull/16961">#16961</a> 中标记化的 content_ltks</li>
+<li>修复（chunker）：每个 HardSplitPiece 迭代一次 BPE 传递，而不是 @changshenhan 在 <a href="https://github.com/infiniflow/ragflow/pull/18648">#18648</a> 中的两次
+*修复：更新<a href="https://github.com/infiniflow/ragflow/pull/19532">#19532</a>中@buua436文档状态更改的知识工件</li>
+<li>将缓存后端从 Valkey 8 迁移到 apache/kvrocks:2.16.0 by @xugangqiang in <a href="https://github.com/infiniflow/ragflow/pull/19374">#19374</a></li>
+<li>文档： <a href="https://github.com/infiniflow/ragflow/pull/19538">#19538</a> 中 @Yannnnnnnny 更新常见问题解答</li>
+<li>重构（解析器）：通过 <a href="https://github.com/infiniflow/ragflow/pull/19467">#19467</a> 中的 @jay77721 将解析器输出统一为结构化 JSON 项</li>
+<li>feat(agent): 支持 <a href="https://github.com/infiniflow/ragflow/pull/16938">#16938</a> 中 @huang-aoqin 的检索节点和工具中的 document_ids</li>
+<li>修复（摄取）：<a href="https://github.com/infiniflow/ragflow/pull/19536">#19536</a> 中的 @jay77721 停止从多行表格单元格中删除 QA 对</li>
+<li>通过 @yingfeng 在 <a href="https://github.com/infiniflow/ragflow/pull/19267">#19267</a> 中向树/页面索引编译管道添加声明/证据</li>
+<li>修复（解析器）：通过 @Souravrajvi0 在 <a href="https://github.com/infiniflow/ragflow/pull/19237">#19237</a> 中处理大型稀疏电子表格、JSON BOM 和 XLSX QA 分块</li>
+<li>修复（wiki）：由于 <a href="https://github.com/infiniflow/ragflow/pull/19305">#19305</a> 中 @euvre 的 page-slug 键不匹配，Go API 上的版本历史记录始终为空</li>
+<li>通过 @yingfeng 在 <a href="https://github.com/infiniflow/ragflow/pull/19563">#19563</a> 将 Agentic RAG 移植到 Golang</li>
+<li>feat(数据源): 在<a href="https://github.com/infiniflow/ragflow/pull/19425">#19425</a>中添加@Gonghan-Princess的飞书Wiki文件连接器</li>
+<li>文档：修复 <a href="https://github.com/infiniflow/ragflow/pull/19576">#19576</a> 中 @jrlprost 删除的 docker-compose-gpu.yml 的死链接
+*修复（ollama）：在<a href="https://github.com/infiniflow/ragflow/pull/19529">#19529</a>中禁用@6ba3i对视觉描述的推理</li>
+<li>修复（beartype）：通过 @6ba3i 在 <a href="https://github.com/infiniflow/ragflow/pull/19531">#19531</a> 中删除包范围的导入钩子</li>
+<li>保存数据库字段时自定义文件扩展名，并解析 HTML 片段，而不仅仅是 @wadefelix 在 <a href="https://github.com/infiniflow/ragflow/pull/15998">#15998</a> 中的完整 HTML 文档</li>
+<li>修复(api): 在<a href="https://github.com/infiniflow/ragflow/pull/19543">#19543</a>中通过@coderdailyone在Go API中按租户授权数据集文档下载路径</li>
+<li>修复：<a href="https://github.com/infiniflow/ragflow/pull/18894">#18894</a> 中 @huyua9 处理间接 PDF 注释数组
+*修复（sdk）：在<a href="https://github.com/infiniflow/ragflow/pull/19505">#19505</a>中保留@AnnaSuSu在块上的图像ID</li>
+<li>修复：将“top n”的最小值设置为 1 并将其限制为整数。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19547">#19547</a></li>
+<li>修复：通过 @cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19546">#19546</a> 中验证 webhook 表单</li>
+<li>feat(syncer)：<a href="https://github.com/infiniflow/ragflow/pull/19453">#19453</a>中@mkaaad为Go后端添加飞书Wiki连接器</li>
+<li>壮举：在 <a href="https://github.com/infiniflow/ragflow/pull/19561">#19561</a> 中添加 @anonrouterai 的 AnonRouter 模型提供者</li>
+<li>修复：表面 MinerU API 错误体并通过 @huang-aoqin 在 <a href="https://github.com/infiniflow/ragflow/pull/17308">#17308</a> 中重新引发解析器失败</li>
+<li>修复（模型）：通过<a href="https://github.com/infiniflow/ragflow/pull/19562">#19562</a>中的@ming1523删除一笔交易中的提供者模型和实例</li>
+<li>修复：修复 @anupamme 在 <a href="https://github.com/infiniflow/ragflow/pull/19524">#19524</a> 中的 ob_conn_base.py 中的安全问题</li>
+<li>feat(连接器): 支持 MySQL/PostgreSQL 同步的 file_extension by @mkaaad in <a href="https://github.com/infiniflow/ragflow/pull/19466">#19466</a></li>
+<li>feat(channels): WeCom可以在<a href="https://github.com/infiniflow/ragflow/pull/18598">#18598</a>中通过@brucehu绑定代理
+*修复（wiki）：标记检索字段，以便编译后的页面可以通过<a href="https://github.com/infiniflow/ragflow/pull/18787">#18787</a>中的@Souravrajvi0进行搜索</li>
+<li>feat(api)：在<a href="https://github.com/infiniflow/ragflow/pull/18889">#18889</a>中添加@Souravrajvi0用于块图像更新的image_update_mode</li>
+<li>修复：保留对 qqbot 调度任务的引用，以便 @muhzuhaib 在 <a href="https://github.com/infiniflow/ragflow/pull/19029">#19029</a> 中不会删除回复</li>
+<li>修复（代理）：使 Python Webhook 跟踪通过 @T1mn 在 <a href="https://github.com/infiniflow/ragflow/pull/19091">#19091</a> 中追加原子</li>
+<li>修复（rag）：将 PDF 解析器表分配给 <a href="https://github.com/infiniflow/ragflow/pull/19559">#19559</a> 中 @Ritiky23 的书籍分块方法中的 tbl（#19557）</li>
+<li>修复（存储）：<a href="https://github.com/infiniflow/ragflow/pull/19580">#19580</a> 中 @6ba3i 重试后保留原始错误</li>
+<li>修复(web): <a href="https://github.com/infiniflow/ragflow/pull/18909">#18909</a> 中 @huyua9 的作用域管道日志详细查询键</li>
+<li>修复（api）：通过 @Harsh23Kashyap 在 <a href="https://github.com/infiniflow/ragflow/pull/19574">#19574</a> 中验证嵌入检查样本计数
+*修复（api）：在<a href="https://github.com/infiniflow/ragflow/pull/19368">#19368</a>中将空的metadata_condition.conditions列表视为@Harsh23Kashyap没有过滤器</li>
+<li>修复（api）：通过<a href="https://github.com/infiniflow/ragflow/pull/19353">#19353</a>中的@Harsh23Kashyap将元数据过滤器结果与调用者的文档范围相交</li>
+<li>修复 @myf-bee 在 <a href="https://github.com/infiniflow/ragflow/pull/19590">#19590</a> 中 CI 本机后端测试失败的问题</li>
+<li>删除<a href="https://github.com/infiniflow/ragflow/pull/19591">#19591</a>中@qinling0210的内部cli“从文件插入块”和“从文件插入元数据”</li>
+<li>修复（存储）：在 <a href="https://github.com/infiniflow/ragflow/pull/19578">#19578</a> 中 @6ba3i 保留后端重试期间的错误</li>
+<li>修复：<a href="https://github.com/infiniflow/ragflow/pull/19525">#19525</a>中@buua436合并同名知识图实体</li>
+<li>修复：<a href="https://github.com/infiniflow/ragflow/pull/19548">#19548</a>中@buua436按任务类型拆分知识编译日志</li>
+<li>修复（解析器）：将 xlsx 电子表格作为 @xugangqiang 在 <a href="https://github.com/infiniflow/ragflow/pull/19509">#19509</a> 中的类型表块发出</li>
+<li>修复：UI 聊天应在 1.0 中传递 pass_all_history_messages=false，在 <a href="https://github.com/infiniflow/ragflow/pull/19602">#19602</a> 中传递 @cike8899</li>
+<li>修复：所选无效数据集无法删除。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19603">#19603</a>
+*修复：通过<a href="https://github.com/infiniflow/ragflow/pull/19605">#19605</a>中的@buua436更新图像实用程序测试存根</li>
+<li>文档：修复<a href="https://github.com/infiniflow/ragflow/pull/19606">#19606</a>中@liang0417的Python前端代理启动问题</li>
+<li>修复：在<a href="https://github.com/infiniflow/ragflow/pull/19579">#19579</a>中通过@buua436将思维导图与Python对齐</li>
+<li>恢复 <a href="https://github.com/infiniflow/ragflow/pull/19618">#19618</a> 中 @wangq8 的“修复：UI 聊天应在 1.0 go 中传递 pass_all_history_messages=false”</li>
+<li>重构（摄取）：将文档解析状态与 document.run 分离，以支持 @jay77721 在 <a href="https://github.com/infiniflow/ragflow/pull/19533">#19533</a> 中的 ingestion_task</li>
+<li>修复（web）：通过<a href="https://github.com/infiniflow/ragflow/pull/19587">#19587</a>中的@dcc123456调整Go ingestion_status的文档解析状态（取决于#19533）</li>
+<li>功能：隐藏与 Go 版本 wiki 相关的删除和更新按钮。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19620">#19620</a></li>
+<li>修复<a href="https://github.com/infiniflow/ragflow/pull/19615">#19615</a>中@yingfeng的代理搜索错误</li>
+<li>修复（代理）：当检索工具运行时，代理回复为空 — need2cite 在 <a href="https://github.com/infiniflow/ragflow/pull/19483">#19483</a> 中 @spicyfishPro 中流翻转
+*修复（代理）：在<a href="https://github.com/infiniflow/ragflow/pull/19499">#19499</a>中通过@LostSnowfluff保留变量分配器中的布尔值
+*修复（sdk）：停止解析等待<a href="https://github.com/infiniflow/ragflow/pull/19506">#19506</a>中@AnnaSuSu的状态查找失败</li>
+<li>壮举：通过 @DennyHo0917 在 <a href="https://github.com/infiniflow/ragflow/pull/19566">#19566</a> 中添加 API-Route 作为模型提供者</li>
+<li>PY: @JinHai-CN 在 <a href="https://github.com/infiniflow/ragflow/pull/19599">#19599</a> 中重构</li>
+<li>修复（代理/工具）：通过 @marmar9615-cloud 在 <a href="https://github.com/infiniflow/ragflow/pull/19584">#19584</a> 中编码 GitHub 和 QWeather 查询参数</li>
+<li>文档：@gluedtea 在 <a href="https://github.com/infiniflow/ragflow/pull/19541">#19541</a> 中澄清解析器和电子邮件文本</li>
+<li>修复：在 <a href="https://github.com/infiniflow/ragflow/pull/19617">#19617</a> 中显示 @buua436 的文档图实体计数</li>
+<li>功能：缩短时间线连接线的默认距离。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19612">#19612</a></li>
+<li>修复：在 <a href="https://github.com/infiniflow/ragflow/pull/19607">#19607</a> 中 @Lynn-Inf 的 api 响应中显示 modelExtra</li>
+<li>feat(memory)：<a href="https://github.com/infiniflow/ragflow/pull/19512">#19512</a>中的@taek105使Go内存提取任务持久且可恢复</li>
+<li>修复（ci）：从预置的目录中读取 DeepDoc 测试数据，而不是通过 <a href="https://github.com/infiniflow/ragflow/pull/19594">#19594</a> 中的 @xugangqiang 链接它</li>
+<li>测试：在 <a href="https://github.com/infiniflow/ragflow/pull/18898">#18898</a> 中覆盖 @huyua9 的 TokenizerFromUpstream 空负载合约
+*修复（检索）：在<a href="https://github.com/infiniflow/ragflow/pull/19502">#19502</a>中@6ba3i进行空混合搜索后恢复密集候选</li>
+<li>通过@qinling0210在<a href="https://github.com/infiniflow/ragflow/pull/19626">#19626</a>中实现GO中的端点GET /datasets/tags/aggregation</li>
+<li>文档：修复陈旧的内部链接和 <a href="https://github.com/infiniflow/ragflow/pull/19633">#19633</a> 中 @Mnilax 的许可证参考
+*修复（db）：在<a href="https://github.com/infiniflow/ragflow/pull/19530">#19530</a>中@6ba3i连接丢失时中止中毒事务</li>
+<li>修复：在wiki树页面调用<code>children</code>和<code>graph</code>接口时，需要包含<code>keywords</code>参数。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19627">#19627</a></li>
+<li>通过 <a href="https://github.com/infiniflow/ragflow/pull/19641">#19641</a> 中的 @qinling0210 修复 GO 中的聊天机器人推理
+*修复（代理）：在<a href="https://github.com/infiniflow/ragflow/pull/19539">#19539</a>中通过@6ba3i干净地拒绝不支持的图像输入</li>
+<li>feat(mineru)：<a href="https://github.com/infiniflow/ragflow/pull/18761">#18761</a> 中@Taranum01 块流中嵌入式图像丢失的可观测性 (#16978)</li>
+<li>修复（分块）：在 <a href="https://github.com/infiniflow/ragflow/pull/19005">#19005</a> 中通过 @yzl0ng 对齐自定义分隔符文本元数据</li>
+<li>修复（ocr）：防止 OpenCV 重新映射因钳夹而导致超大图像崩溃…作者：<a href="https://github.com/infiniflow/ragflow/pull/19419">#19419</a> 中的 @lucasoffchain
+*修复（api）：拒绝@huyua9在<a href="https://github.com/infiniflow/ragflow/pull/18919">#18919</a>中删除空提供程序实例
+*修复（摄取）：在<a href="https://github.com/infiniflow/ragflow/pull/19478">#19478</a>中强制执行@Souravrajvi0的纯文本预索引电汇合同
+*修复（api）：在<a href="https://github.com/infiniflow/ragflow/pull/18949">#18949</a>中由@huyua9保留部分更新的父子配置</li>
+<li>feat(ingestion)：通过<a href="https://github.com/infiniflow/ragflow/pull/19494">#19494</a>中的@jay77721跟踪从队列到终端的运行管道日志</li>
+<li>修复(naive): 不要将<a href="https://github.com/infiniflow/ragflow/pull/19513">#19513</a>中的@huang-aoqin的视觉布局模型路由到MinerU</li>
+<li>ci：删除 kvrocks-parity 工作流程及其由 @xugangqiang 在 <a href="https://github.com/infiniflow/ragflow/pull/19583">#19583</a> 中运行的集成测试
+*修复：在<a href="https://github.com/infiniflow/ragflow/pull/19636">#19636</a>中记录@buua436生成的wiki页面版本</li>
+<li>修复：支持<a href="https://github.com/infiniflow/ragflow/pull/19645">#19645</a>中@buua436导航APIs中的关键字</li>
+<li>修复：<a href="https://github.com/infiniflow/ragflow/pull/19653">#19653</a> 中 @buua436 同步导航树与文档状态</li>
+<li>构建（deps）：<a href="https://github.com/infiniflow/ragflow/pull/19659">#19659</a> 中的 @dependabot[bot] 从 3.1.2 到 3.1.3 的缓冲瓶
+*构建（deps）：通过<a href="https://github.com/infiniflow/ragflow/pull/19655">#19655</a>中的@dependabot[bot]将/api/channels/whatsapp/gateway-node中的protobufjs从7.6.4提升到7.6.6</li>
+<li>构建（deps）：通过<a href="https://github.com/infiniflow/ragflow/pull/19657">#19657</a>中的@dependabot[bot]将/web中的美人鱼从11.16.0撞到11.16.1
+*构建（deps）：由@dependabot [bot]在<a href="https://github.com/infiniflow/ragflow/pull/19660">#19660</a>中将langgraph-sdk从0.3.6碰撞到0.3.15</li>
+<li>修复：图片解析方式已配置，但上传图片仍出错。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19667">#19667</a>
+*修复（引擎）：在<a href="https://github.com/infiniflow/ragflow/pull/19665">#19665</a>中@qinling0210按查询更新中请求的ID过滤块</li>
+<li>重构（摄取）：通过 @jay77721 在 <a href="https://github.com/infiniflow/ragflow/pull/19611">#19611</a> 中迁移通用解析器和分块器合约</li>
+<li>重构：将聊天消息/引用移动到<a href="https://github.com/infiniflow/ragflow/pull/19577">#19577</a>中@wangq8的专用表</li>
+<li>修复(web): 在 <a href="https://github.com/infiniflow/ragflow/pull/18892">#18892</a> 中通过@huyua9 反应性地渲染子分隔符字段</li>
+<li>修复：在 <a href="https://github.com/infiniflow/ragflow/pull/18901">#18901</a> 中 @huyua9 的代理模板描述中正确使用连字符实用程序
+*修复（解析器）：在<a href="https://github.com/infiniflow/ragflow/pull/19555">#19555</a>中附加@li872在TCADP电子表格JSON项目上的位置
+*修复：在<a href="https://github.com/infiniflow/ragflow/pull/19640">#19640</a>中通过@buua436解析关键字图搜索中的模板名称</li>
+<li>修复：<a href="https://github.com/infiniflow/ragflow/pull/19666">#19666</a> 中@buua436 按种类过滤编译状态</li>
+<li>修复 <a href="https://github.com/infiniflow/ragflow/pull/19406">#19406</a> 中@JessYanCoding 的管道电子邮件解析器对每条多部分消息失败的问题</li>
+<li>修复（nlp）：检测<a href="https://github.com/infiniflow/ragflow/pull/17012">#17012</a>中@chuenchen309的capitalized目录标题</li>
+<li>PY：在<a href="https://github.com/infiniflow/ragflow/pull/19669">#19669</a>中@JinHai-CN在检索内存模式下应用跨语言翻译</li>
+<li>修复没有编译器 ID 的保存代理应在 <a href="https://github.com/infiniflow/ragflow/pull/19672">#19672</a> 中由 @wangq8 报告错误的问题</li>
+<li>feat(web)：通过<a href="https://github.com/infiniflow/ragflow/pull/19676">#19676</a>中的@jay77721解释管道形式中的分块分隔符语义</li>
+<li>前往：通过<a href="https://github.com/infiniflow/ragflow/pull/19675">#19675</a>@JinHai-CN发送邮件邀请会员</li>
+<li>修复(go)：迁移清理并通过 <a href="https://github.com/infiniflow/ragflow/pull/19598">#19598</a> 中的@Lynn-Inf 添加数据库版本跟踪</li>
+<li>修复：在 <a href="https://github.com/infiniflow/ragflow/pull/19677">#19677</a> 中通过 @Lynn-Inf 从模板创建时忽略空数据集配置
+*修复（记忆）：从页面列表查询中派生过滤器选项，以防止<a href="https://github.com/infiniflow/ragflow/pull/19537">#19537</a>中@dcc123456使用过时的过滤器</li>
+<li>修复（web）：在<a href="https://github.com/infiniflow/ragflow/pull/19614">#19614</a>中通过@dcc123456在块卡内容中添加表格样式</li>
+<li>feat(web)：通过 @dcc123456 在 <a href="https://github.com/infiniflow/ragflow/pull/19621">#19621</a> 中向 CSV 查看器和块列表添加虚拟滚动</li>
+<li>feat(web)：在<a href="https://github.com/infiniflow/ragflow/pull/19624">#19624</a>中通过@dcc123456禁用用户消息的LaTeX数学渲染</li>
+<li>壮举：@seven7763 在 <a href="https://github.com/infiniflow/ragflow/pull/19560">#19560</a> 中添加 DaoXE 作为 OpenAI 兼容模型提供者
+*修复（代理）：在<a href="https://github.com/infiniflow/ragflow/pull/19637">#19637</a>中通过@6ba3i公开令牌和回合控制</li>
+<li>修复（ragcon）：<a href="https://github.com/infiniflow/ragflow/pull/19476">#19476</a> 中 @6ba3i 将 drop_params 嵌入到官方端点的范围
+*修复（代理）：连接MCP工具并通过<a href="https://github.com/infiniflow/ragflow/pull/19628">#19628</a>中的@6ba3i保留执行错误</li>
+<li>修复：代理：Cli多次查看版本历史，然后cli查看初始版本导致错误。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19674">#19674</a></li>
+<li>修复：去除Go版本知识库配置页面多余参数。通过 @cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19668">#19668</a></li>
+<li>feat(ui): 通过<a href="https://github.com/infiniflow/ragflow/pull/19658">#19658</a>中的@dcc123456为MultiSelect组件添加锁定选项支持</li>
+<li>修复：知识编译-图表-搜索后实体数量保持不变。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19652">#19652</a></li>
+<li>修复（web）：通过<a href="https://github.com/infiniflow/ragflow/pull/19648">#19648</a>中的@dcc123456回退到Go后端标签KB ID的数据集ID</li>
+<li>修复：当代理编译器通过“下一步”操作添加新的块节点时，可以生成多个后续节点。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19644">#19644</a></li>
+<li>修复（代理）：在 <a href="https://github.com/infiniflow/ragflow/pull/19625">#19625</a> 中 @euvre 遵循 Go /agents 列表中的多选画布类别过滤器</li>
+<li>修复(llm): <a href="https://github.com/infiniflow/ragflow/pull/19288">#19288</a> 中@Taranum01 跳过统一前文 OpenAI 兼容端点的 dashscope/ 前缀</li>
+<li>修复（auth）：<a href="https://github.com/infiniflow/ragflow/pull/19651">#19651</a> 中@6ba3i 单独的 OAuth JIT 配置策略</li>
+<li>修复（网络）：在<a href="https://github.com/infiniflow/ragflow/pull/18940">#18940</a>中@huyua9在嵌入应用程序模式中保护租户信息</li>
+<li>feat(web/switch)：允许在 Switch 条件下使用点符号字段路径 (#14235) by @Khaostica in <a href="https://github.com/infiniflow/ragflow/pull/15071">#15071</a></li>
+<li>修复：<a href="https://github.com/infiniflow/ragflow/pull/19680">#19680</a> 中 @Lynn-Inf 将实例名称限制为数字、下划线和字母</li>
+<li>修复（data_source）：支持 Azure DevOps 的自定义基本 URL 和 HTTP…作者：@ori-frenkel，<a href="https://github.com/infiniflow/ragflow/pull/19407">#19407</a></li>
+<li>修复（基岩）：报告预期的密钥模式，而不是 <a href="https://github.com/infiniflow/ragflow/pull/17374">#17374</a> 中 @Anai-Guo 的 JSONDecodeError (#17373)</li>
+<li>修复：将附件内容附加到<a href="https://github.com/infiniflow/ragflow/pull/19691">#19691</a>中@wangq8的最后一个用户提示中</li>
+<li>修复(llm): 遵循@L4XB在<a href="https://github.com/infiniflow/ragflow/pull/19690">#19690</a>中已经声明的BaiduYiyanEmbed批量大小</li>
+<li>修复：在 <a href="https://github.com/infiniflow/ragflow/pull/19700">#19700</a> 中使用组件名称而不是 @wangq8 的 ID</li>
+<li>Dev：添加LLM_DEBUG来调试LLM请求和响应。通过 @wangq8 在 <a href="https://github.com/infiniflow/ragflow/pull/19703">#19703</a></li>
+<li>修复(mineru): 当 @devYRPauli 在 <a href="https://github.com/infiniflow/ragflow/pull/19183">#19183</a> 中配置多个页面范围时上传 PDF 一次
+*修复（解析器）：在<a href="https://github.com/infiniflow/ragflow/pull/19521">#19521</a>中由@wang393刷新_build_cks中表/图像块之前的待处理文本</li>
+<li>feat(ingestion)：停止将业务数据持久保存在<a href="https://github.com/infiniflow/ragflow/pull/19631">#19631</a>中@xugangqiang的管道操作日志DSL中
+*修复（摄取）：在<a href="https://github.com/infiniflow/ragflow/pull/19678">#19678</a>中@jay77721将图像/表格上下文窗口包含在块文本中</li>
+<li>修复：允许在<a href="https://github.com/infiniflow/ragflow/pull/19709">#19709</a>中@Lynn-Inf在instance_name中使用-</li>
+<li>修复（dao）：<a href="https://github.com/infiniflow/ragflow/pull/19601">#19601</a> 中 @marmar9615-cloud 的搜索、聊天、文件和数据集列表中允许列出 orderby 列</li>
+<li>修复（api）：停止 trusting X-Forwarded-For 来自 <a href="https://github.com/infiniflow/ragflow/pull/19550">#19550</a> 中 @coderdailyone 的代理 webhook IP 白名单中的每个对等点
+*修复：通过<a href="https://github.com/infiniflow/ragflow/pull/19701">#19701</a>中的@buua436改进知识编译器LLM处理</li>
+<li>修复（deepdoc）：在 <a href="https://github.com/infiniflow/ragflow/pull/19688">#19688</a> 中保留 @Ritiky23 的 VLM 提取的无文本 PDF 图形（#19679）</li>
+<li>修复：根据所选类型请求工件日志。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19716">#19716</a></li>
+<li>修复<a href="https://github.com/infiniflow/ragflow/pull/19713">#19713</a>中@wangq8在系统提示下{date}不生效的问题
+*修复（块）：通过@dcc123456在<a href="https://github.com/infiniflow/ragflow/pull/19704">#19704</a>中的编译模板类型来控制声明/证据面板</li>
+<li>修复：数据集文件上传：对于不支持的文件类型，提示用户配置相应的文件解析器。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19710">#19710</a></li>
+<li>修复(pipeline-log): 记录 pipeline Parser 的 parse_method，而不是 <a href="https://github.com/infiniflow/ragflow/pull/18763">#18763</a> 中 @Taranum01 的 document.parser_id (#18306)</li>
+<li>修复：API 返回的自引用数据导致思维导图页面冻结。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19720">#19720</a></li>
+<li>修复（csv-preview）：将边框移动到内部包装器，以便它仅通过 <a href="https://github.com/infiniflow/ragflow/pull/19715">#19715</a> 中的 @dcc123456 包装内容</li>
+<li>修复：<a href="https://github.com/infiniflow/ragflow/pull/19718">#19718</a> 中@wangq8 默认启用管理员用户</li>
+<li>修复（deepdoc）：<a href="https://github.com/infiniflow/ragflow/pull/19695">#19695</a> 中的 @jay77721 将每个推理调用保持在一个进程 CPU 预算内</li>
+<li>当 Tika 从 <a href="https://github.com/infiniflow/ragflow/pull/19692">#19692</a> 中的 @JessYanCoding 的 .doc 中提取任何内容时，修复 One 和 Book 分块器</li>
+<li>perf(chunker)：通过 @changshenhan 在 <a href="https://github.com/infiniflow/ragflow/pull/19712">#19712</a> 中使用单编码令牌遍历制作 HardSplitPiece O(L)</li>
+<li>修复（解析器）：将单词边界保留为 @L4XB 在 <a href="https://github.com/infiniflow/ragflow/pull/19693">#19693</a> 中带入 markdown 的样式化空格</li>
+<li>修复（web）：通过 @huyua9 在 <a href="https://github.com/infiniflow/ragflow/pull/18911">#18911</a> 中更正元数据过滤器按钮语义</li>
+<li>修复（摄取）：对 <a href="https://github.com/infiniflow/ragflow/pull/19696">#19696</a> 中 @jay77721 的句子进行子标记计数并剪切媒体上下文</li>
+<li>修复：在 <a href="https://github.com/infiniflow/ragflow/pull/19632">#19632</a> 中@ondery 摄取大型连接器期间保持文件 API 响应</li>
+<li>修复（解析器）：保留单行幻灯片表，而不是通过 @L4XB 在 <a href="https://github.com/infiniflow/ragflow/pull/19705">#19705</a> 中删除它</li>
+<li>修复（解析器）：在 <a href="https://github.com/infiniflow/ragflow/pull/19706">#19706</a> 中的 @L4XB 接受 Excel pandas 回退中的一页字典</li>
+<li>修复（api）：从 <a href="https://github.com/infiniflow/ragflow/pull/19686">#19686</a> 中的 @ebarkhordar 从 /dify/retrieval 返回文档元数据</li>
+<li>修复@wangq8在<a href="https://github.com/infiniflow/ragflow/pull/19719">#19719</a>中用户详细信息显示不起作用的问题
+*修复（代理）：在<a href="https://github.com/infiniflow/ragflow/pull/19413">#19413</a>中接受@Harsh23Kashyap在VariableAggregator中的字符串变量选择器</li>
+<li>修复：<a href="https://github.com/infiniflow/ragflow/pull/19721">#19721</a>中@buua436过滤自循环知识编译器关系</li>
+<li>文档：更新<a href="https://github.com/infiniflow/ragflow/pull/19734">#19734</a>中@Yannnnnnnny的知识编译文档</li>
+<li>文档：通过 @Yannnnnnnny 在 <a href="https://github.com/infiniflow/ragflow/pull/19730">#19730</a> 中更新 MCP 文档</li>
+<li>修复（i18n）：将“最大标记”重命名为“最大上下文长度”，并删除 <a href="https://github.com/infiniflow/ragflow/pull/19729">#19729</a> 中 @dcc123456 的误导性默认值</li>
+<li>修复：切换文档级图形选择器也会更新相应的总节点数。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19732">#19732</a></li>
+<li>修复：cli通过思维导图虚拟根节点调用API时出错。通过 @cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19731">#19731</a></li>
+<li>修复（文件提交）：停止删除操作导致 @marmar9615-cloud 在 <a href="https://github.com/infiniflow/ragflow/pull/19654">#19654</a> 中的整个提交崩溃</li>
+<li>由 @yingfeng 在 <a href="https://github.com/infiniflow/ragflow/pull/19687">#19687</a> 中优化代理 RAG 的召回</li>
+<li>功能：迁移 <a href="https://github.com/infiniflow/ragflow/pull/19724">#19724</a> 中 @Lynn-Inf 的聊天消息和参考</li>
+<li>修复（api）：在 <a href="https://github.com/infiniflow/ragflow/pull/19723">#19723</a> 中通过 @6ba3i 对齐 Go 代理合约奇偶校验</li>
+<li>修复(go)：通过 @mkaaad 在 <a href="https://github.com/infiniflow/ragflow/pull/19694">#19694</a> 中强化连接器 SSRF
+*修复（api）：将内存列表tenant_id过滤器钳位到<a href="https://github.com/infiniflow/ragflow/pull/19739">#19739</a>中@coderdailyone加入的租户</li>
+<li>修复（同步器）：将单词边界保留为 @mkaaad 在 <a href="https://github.com/infiniflow/ragflow/pull/19722">#19722</a> 中带入 markdown 的样式化空格</li>
+<li>feat(mcp)：通过 @6ba3i 在 <a href="https://github.com/infiniflow/ragflow/pull/19673">#19673</a> 中添加 SDK 支持的原生 Go MCP 运行时</li>
+<li>修复搜索机器人返回 500，应该是 200，并带有 @wangq8 在 <a href="https://github.com/infiniflow/ragflow/pull/19763">#19763</a> 中的错误消息</li>
+<li>修复（代理）：解析 <a href="https://github.com/infiniflow/ragflow/pull/19752">#19752</a> 中 @coderdailyone 右锚定在提供商上的复合 llm_id</li>
+<li>feat(deepdoc): 通过 <a href="https://github.com/infiniflow/ragflow/pull/17669">#17669</a> 中的 @HUAN2022A 在 check_installation 中验证 PaddleOCR 服务连接
+*修复（代理）：在<a href="https://github.com/infiniflow/ragflow/pull/19761">#19761</a>中由@6ba3i保存和运行之前拒绝丢失的模型</li>
+<li>修复（解析器）：跳过不可读的 EPUB 章节，而不是丢失 <a href="https://github.com/infiniflow/ragflow/pull/19708">#19708</a> 中 @L4XB 的书</li>
+<li>文档：在 <a href="https://github.com/infiniflow/ragflow/pull/19776">#19776</a> 中 @QAQadws 启动 Go 服务器之前运行迁移</li>
+<li>功能：如果未选择编译类型，则不会显示重新分割解析器输出的切换。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19771">#19771</a>
+*修复（摄取）：使运行转换原子化，由<a href="https://github.com/infiniflow/ragflow/pull/19764">#19764</a>中的@jay77721创建和调度</li>
+<li>参考：<a href="https://github.com/infiniflow/ragflow/pull/19760">#19760</a> 中的 @buua436 将内置编译模板保留在数据库之外</li>
+<li>修复（无穷大）：修复 @qinling0210 在 <a href="https://github.com/infiniflow/ragflow/pull/19773">#19773</a> 中的块摄取和数据集保存</li>
+<li>修复 @wangq8 在 <a href="https://github.com/infiniflow/ragflow/pull/19772">#19772</a> 中无法使用关键字进行块搜索的问题</li>
+<li>修复：将 <a href="https://github.com/infiniflow/ragflow/pull/19781">#19781</a> 中 @Yannnnnnnny 的引文标签从“图 1”更改为“[1]”</li>
+<li>修复了 @wangq8 在 <a href="https://github.com/infiniflow/ragflow/pull/19774">#19774</a> 中无法使用关键字进行树导航搜索的问题</li>
+<li><a href="https://github.com/infiniflow/ragflow/pull/19707">#19707</a>中@qinling0210重构代理日志的思考日志</li>
+<li>修复（解析器）：在 <a href="https://github.com/infiniflow/ragflow/pull/19491">#19491</a> 中通过 @wang393 解析 docx 时跳过目录条目</li>
+<li>修复（解析器）：在 <a href="https://github.com/infiniflow/ragflow/pull/19552">#19552</a> 中保留 @AnnaSuSu 解开的 Markdown 代码围栏
+*修复：将<a href="https://github.com/infiniflow/ragflow/pull/19778">#19778</a>中@buua436的图形关键字搜索与Python对齐</li>
+<li>修复（基准测试）：由 @ning-jl 在 <a href="https://github.com/infiniflow/ragflow/pull/19498">#19498</a> 中解决失败的请求和不完整的流</li>
+<li>feat(go-syncer)：重试 <a href="https://github.com/infiniflow/ragflow/pull/19790">#19790</a> 中@mkaaad 与每类预算的同步任务错误</li>
+<li>文档：通过 @Yannnnnnnny 在 <a href="https://github.com/infiniflow/ragflow/pull/19798">#19798</a> 中更新数据源文档</li>
+<li>修复：通过 @Lynn-Inf 在 <a href="https://github.com/infiniflow/ragflow/pull/19793">#19793</a> 中将 API-Route 路由到其驱动程序</li>
+<li>feat(agentic_rag): 槽表工具、表渲染 + 预搜索/元数据通道，由 @Caobaining1 在 <a href="https://github.com/infiniflow/ragflow/pull/19780">#19780</a> 中提供</li>
+<li>feat(sandbox): 通过@6ba3i在<a href="https://github.com/infiniflow/ragflow/pull/19783">#19783</a>中完成Go沙箱设置和实时刷新</li>
+<li>修复（管理员）：通过 @6ba3i 在 <a href="https://github.com/infiniflow/ragflow/pull/19770">#19770</a> 中正确查找服务详细信息</li>
+<li>修复（csv-preview）：@dcc123456 在 <a href="https://github.com/infiniflow/ragflow/pull/19785">#19785</a> 中实现锯齿状 CSV 行的稳定水平滚动</li>
+<li>修复：更新clicking解析未配置音频模型时显示的提示文本。通过 @cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19788">#19788</a></li>
+<li>feat(chunk)：在<a href="https://github.com/infiniflow/ragflow/pull/19794">#19794</a>中通过@dcc123456添加标签频率字段的最小/最大验证</li>
+<li>重构：将 RAGFlowSelect 替换为 SelectWithSearch。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19795">#19795</a></li>
+<li>feat(datasource): 通过 <a href="https://github.com/infiniflow/ragflow/pull/19796">#19796</a> 中的 @dcc123456 将 BackButton 添加到数据源详细信息页面标题</li>
+<li>修复：从 Wiki Graph 下拉菜单中选择一个选项也会触发 API 请求以获取最新数据。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19801">#19801</a></li>
+<li>修复（web）：从 <a href="https://github.com/infiniflow/ragflow/pull/19728">#19728</a> 中的 @euvre 没有事先获得焦点的情况下从提示工具栏图标打开变量下拉菜单</li>
+<li>功能：高亮关注python，关注<a href="https://github.com/infiniflow/ragflow/pull/19792">#19792</a>的@wangq8#19488</li>
+<li>修复 <a href="https://github.com/infiniflow/ragflow/pull/19791">#19791</a> 中 @qinling0210 对 Agentic rag 的引用</li>
+<li>修复 <a href="https://github.com/infiniflow/ragflow/pull/19803">#19803</a> 中 @wangq8 的元数据过滤问题</li>
+<li>修复（deepdoc）：在 <a href="https://github.com/infiniflow/ragflow/pull/19800">#19800</a> 中为 @xugangqiang 的池化推理会话禁用 ORT BFC 内存竞技场</li>
+<li>feat(go-syncer)：通过 @mkaaad 在 <a href="https://github.com/infiniflow/ragflow/pull/19762">#19762</a> 中为 MySQL/PostgreSQL 连接器添加检查点恢复</li>
+<li>修复(api): 当<a href="https://github.com/infiniflow/ragflow/pull/19809">#19809</a>中@JinHai-CN的doc_ids过滤器为空时返回空文档</li>
+<li>@yingfeng 在 <a href="https://github.com/infiniflow/ragflow/pull/19811">#19811</a> 中重构代理搜索</li>
+<li>壮举：<a href="https://github.com/infiniflow/ragflow/pull/19777">#19777</a> 中的@mkaaad 按状态优先级对同步日志列表进行排序</li>
+<li>通过获取和第一个令牌时间增强 LLM_DEBUG，在 <a href="https://github.com/infiniflow/ragflow/pull/19816">#19816</a> 中通过 @wangq8 短嵌入到 3 个浮点数</li>
+<li>壮举：@aiapienthusiast 在 <a href="https://github.com/infiniflow/ragflow/pull/19748">#19748</a> 中添加 Cheaper Inference 作为 OpenAI 兼容模型提供者</li>
+<li>修复（解析器）：通过 @jay77721 在 <a href="https://github.com/infiniflow/ragflow/pull/19779">#19779</a> 中将 PDF 目录和页眉/页脚删除移动到框级别</li>
+<li>修复（文档）：在 <a href="https://github.com/infiniflow/ragflow/pull/19786">#19786</a> 中由 @jay77721 跳过批量摄取时的活动任务和已完成任务</li>
+<li>修复（编译器）：在 <a href="https://github.com/infiniflow/ragflow/pull/19554">#19554</a> 中通过 @euvre 保存文档管道配置时保留 LLM 运行时参数</li>
+<li>修复 <a href="https://github.com/infiniflow/ragflow/pull/19817">#19817</a> 中 @MQ-xz 对 OpenAI 兼容代理完成的授权</li>
+<li>修复：最大反射轮数可以输入负值。通过 @cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19819">#19819</a></li>
+<li>如果没有授权提供者，<a href="https://github.com/infiniflow/ragflow/pull/19827">#19827</a> 中@JinHai-CN 的列表模型将返回空</li>
+<li>细化 <a href="https://github.com/infiniflow/ragflow/pull/19822">#19822</a> 中 @yingfeng 对 Agentic RAG 的引用</li>
+<li>修复：限制解析器运算符，使其后面只能跟一个分块器，并且一个分块器后面不能跟另一个分块器。通过 @cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19833">#19833</a></li>
+<li>重构（代理表单）：通过 <a href="https://github.com/infiniflow/ragflow/pull/19830">#19830</a> 中的 @dcc123456 从子代理表单中删除 maxTokens 开关字段</li>
+<li>修复：通过 @buua436 在 <a href="https://github.com/infiniflow/ragflow/pull/19824">#19824</a> 中解析提取器模型的提供程序别名</li>
+<li>feat(ingestion)：通过 @jay77721 在 <a href="https://github.com/infiniflow/ragflow/pull/19775">#19775</a> 中添加运行范围的进度事件</li>
+<li>修复（解析器）：通过 <a href="https://github.com/infiniflow/ragflow/pull/19735">#19735</a> 中的 @L4XB 恢复 Python 分块器中的 DOCX 文本框</li>
+<li>Go：在<a href="https://github.com/infiniflow/ragflow/pull/19702">#19702</a>中添加@xugangqiang的通用Go集成测试CI作业（无限）</li>
+<li>refa：通过<a href="https://github.com/infiniflow/ragflow/pull/19820">#19820</a>中的@buua436将模型分辨率迁移到ModelSolver</li>
+<li>修复（模型）：将 PaddleOCR api_key 从通用提供程序流解包移动到 <a href="https://github.com/infiniflow/ragflow/pull/19823">#19823</a> 中的 @euvre 驱动程序中</li>
+<li>修复：改进 <a href="https://github.com/infiniflow/ragflow/pull/19839">#19839</a> 中 @Yannnnnnnny 的解析和分块设置的 UI 措辞和本地化</li>
+<li>修复：将<think>内容</think>存储到<a href="https://github.com/infiniflow/ragflow/pull/19836">#19836</a>中@wangq8的conversation_message</li>
+<li>恢复 <a href="https://github.com/infiniflow/ragflow/pull/19837">#19837</a> 中 @wangq8 的“feat(agent): 支持检索节点和工具中的 document_ids”</li>
+<li>修复（嵌入）：通过 @techpreneur-a 在 <a href="https://github.com/infiniflow/ragflow/pull/19758">#19758</a> 中省略 OVH AI 端点不受支持的用户字段
+*修复（sdk）：在<a href="https://github.com/infiniflow/ragflow/pull/19551">#19551</a>中保留@AnnaSuSu的完成消息ID</li>
+<li>修复(tts)：通过 @euvre 在 <a href="https://github.com/infiniflow/ragflow/pull/19812">#19812</a> 中发送 SiliconFlow TTS 和表面合成失败所需的语音负载
+*修复（文档）：隐藏<a href="https://github.com/infiniflow/ragflow/pull/19845">#19845</a>中@qinling0210检索的禁用文档的知识编译块</li>
+<li>修复（go）：通过 @QAQadws 在 <a href="https://github.com/infiniflow/ragflow/pull/19832">#19832</a> 中显示潜在错误，而不是用于相关搜索和思维导图的通用 500</li>
+<li>修复（摄取）：统一<a href="https://github.com/infiniflow/ragflow/pull/19849">#19849</a>中@jay77721的运行持续时间和时间戳解析日志行</li>
+<li>feat(go,web)：<a href="https://github.com/infiniflow/ragflow/pull/19802">#19802</a> 中的 @yuzhichang 的端口标记器计数器、嵌入限制和多提供商网络搜索</li>
+<li>修复：Go 版本的工件树还需要显示构建日志。通过 @cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19841">#19841</a></li>
+<li>修复(admin): 在<a href="https://github.com/infiniflow/ragflow/pull/19848">#19848</a>中通过@6ba3i显示服务状态中的主机和端口</li>
+<li>重构（go）：默认 Go 缓存/队列后端为 Kvrocks，并在 <a href="https://github.com/infiniflow/ragflow/pull/19804">#19804</a> 中被 @xugangqiang 宕机时快速失败</li>
+<li>修复：通过 <a href="https://github.com/infiniflow/ragflow/pull/19861">#19861</a> 中的 @Yannnnnnnny 更新 UI 中的单词</li>
+<li>修复（内存）：通过 @6ba3i 在 <a href="https://github.com/infiniflow/ragflow/pull/19840">#19840</a> 中公开服务器端过滤器发现</li>
+<li>修复（代理）：<a href="https://github.com/infiniflow/ragflow/pull/19831">#19831</a> 中的 @6ba3i 清楚地报告丢失的消息变量</li>
+<li>修复(admin): 在<a href="https://github.com/infiniflow/ragflow/pull/19867">#19867</a>中使用GetKvrocksConfig代替@xugangqiang未定义的GetRedisConfig</li>
+<li>壮举（模型）：在 <a href="https://github.com/infiniflow/ragflow/pull/19856">#19856</a> 中添加 @Souravrajvi0 的 OpenAI GPT-5.6 模型系列</li>
+<li>Go：@JinHai-CN修复<a href="https://github.com/infiniflow/ragflow/pull/19881">#19881</a>高并发下MySQL连接端口耗尽问题</li>
+<li>Go：添加pprof，在<a href="https://github.com/infiniflow/ragflow/pull/19858">#19858</a>中使用—profile通过@JinHai-CN开启</li>
+<li>Go：重用全局HTTP client并调整连接池以防止<a href="https://github.com/infiniflow/ragflow/pull/19888">#19888</a>中的@JinHai-CN端口耗尽</li>
+<li>修复（markdown）：在 <a href="https://github.com/infiniflow/ragflow/pull/19846">#19846</a> 中通过 @dcc123456 支持参考标记中的非数字引用 ID</li>
+<li>修复（数据集）：在 <a href="https://github.com/infiniflow/ragflow/pull/19851">#19851</a> 中通过 @dcc123456 在 Go 上重新解析时跳过清除块确认</li>
+<li>Feat/xiaomi 列表模型由 @QAQadws 在 <a href="https://github.com/infiniflow/ragflow/pull/19855">#19855</a> 中刷新</li>
+<li>修复（代理）：在聊天流中保留延迟的代理模型故障，而不是 <a href="https://github.com/infiniflow/ragflow/pull/19829">#19829</a> 中@euvre 的 toast 弹出窗口</li>
+<li>修复（数据集）：通过 @dcc123456 在 <a href="https://github.com/infiniflow/ragflow/pull/19893">#19893</a> 中将启用/禁用移动到批量操作菜单中的运行/取消下方</li>
+<li>修复（web）：在<a href="https://github.com/infiniflow/ragflow/pull/19835">#19835</a>中的@euvre在代理小部件设置中保留完整的嵌入对话框状态</li>
+<li>修复创建内置数据集 parser_config 应该是 @wangq8 在 <a href="https://github.com/infiniflow/ragflow/pull/19860">#19860</a> 中的管道配置</li>
+<li>修复：通过 @buua436 在 <a href="https://github.com/infiniflow/ragflow/pull/19847">#19847</a> 中增强 PDF 图形标题</li>
+<li>修复 <a href="https://github.com/infiniflow/ragflow/pull/19898">#19898</a> 中 @wangq8 的相似度阈值措辞</li>
+<li>修复：<a href="https://github.com/infiniflow/ragflow/pull/19863">#19863</a> 中 @Lynn-Inf 调用 llm 提取内存失败时镜像 python</li>
+<li>公开 KVROCKS，以便通过 @wangq8 在 <a href="https://github.com/infiniflow/ragflow/pull/19904">#19904</a> 中轻松访问</li>
+<li>i18n：由 @bakiburakogun 在 <a href="https://github.com/infiniflow/ragflow/pull/19891">#19891</a> 中填补剩余的 tr-TR 空白</li>
+<li>修复（web）：在 <a href="https://github.com/infiniflow/ragflow/pull/19903">#19903</a> 中通过 @dcc123456 约束代理版本历史记录对话框中的 Flex 子项</li>
+<li>feat(model): 通过<a href="https://github.com/infiniflow/ragflow/pull/19862">#19862</a>中的@euvre从远程API获取小米型号列表</li>
+<li>修复（go-agent）：<a href="https://github.com/infiniflow/ragflow/pull/19852">#19852</a> 中 @mkaaad 将 CodeExec 沙箱工件表面为消息附件</li>
+<li>修复(agentic-rag): 当聊天模型无法通过<a href="https://github.com/infiniflow/ragflow/pull/19850">#19850</a>中的@qinling0210回复时快速失败</li>
+<li>Go：<a href="https://github.com/infiniflow/ragflow/pull/19901">#19901</a>中@JinHai-CN修复高并发下ES连接端口耗尽问题</li>
+<li>修复：知识库中的图片和音频分块器显示不必要的配置选项。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19911">#19911</a></li>
+<li>修复（代理）：在 <a href="https://github.com/infiniflow/ragflow/pull/19853">#19853</a> 中托管代码执行工件，而不是通过 @euvre 将 Base64 泄漏到聊天中</li>
+<li>修复：在 <a href="https://github.com/infiniflow/ragflow/pull/19908">#19908</a> 中暴露 @wangq8 的重新排序模型错误</li>
+<li>重构（go）：在 <a href="https://github.com/infiniflow/ragflow/pull/19864">#19864</a> 中删除 @xugangqiang 的 KvrocksCheckpointExists 探针
+*修复（摄取）：将裸露的MinerU OCR模型UUID路由到<a href="https://github.com/infiniflow/ragflow/pull/19639">#19639</a>中@euvre调度的MinerU PDF</li>
+<li>修复（web）：在 <a href="https://github.com/infiniflow/ragflow/pull/19844">#19844</a> 中@QAQadws 在代理聊天中将内存保存失败作为祝酒词</li>
+<li>修复<a href="https://github.com/infiniflow/ragflow/pull/19921">#19921</a>中@wangq8的内置管道名称
+*修复（api）：在<a href="https://github.com/infiniflow/ragflow/pull/19818">#19818</a>中通过@6ba3i强制执行文档图像所有权授权</li>
+<li>恢复 <a href="https://github.com/infiniflow/ragflow/pull/19922">#19922</a> 中 @wangq8 的“修复（go-agent）：将 CodeExec 沙箱工件表面作为消息附件”</li>
+<li>Go：修复<a href="https://github.com/infiniflow/ragflow/pull/19912">#19912</a>中@JinHai-CN ES连接器中的资源泄漏问题</li>
+<li>修复：在 <a href="https://github.com/infiniflow/ragflow/pull/19518">#19518</a> 中通过 @georgeatparallel 导入和编辑时保留 MCP 连接设置</li>
+<li>去：修复其他型号http clients by @JinHai-CN in <a href="https://github.com/infiniflow/ragflow/pull/19920">#19920</a></li>
+<li>修复（web）：将缺失的音频和电子邮件图像添加到 <a href="https://github.com/infiniflow/ragflow/pull/19926">#19926</a> 中 @dcc123456 的数据集设置 ImageMap</li>
+<li>修复（代理）：<a href="https://github.com/infiniflow/ragflow/pull/19919">#19919</a> 中 @6ba3i 表面无效变量和重复数据删除错误</li>
+<li>Perf(deepdoc)：每次运行免费 ONNX 输入/输出张量，而不是通过 <a href="https://github.com/infiniflow/ragflow/pull/19843">#19843</a> 中的@xugangqiang 在每个会话中固定它们</li>
+<li>修复：防止批量溢出并保留 @buua436 在 <a href="https://github.com/infiniflow/ragflow/pull/19892">#19892</a> 中的思维导图结果</li>
+<li>修复（网络）：使音频附件和参考可以由 @euvre 在 <a href="https://github.com/infiniflow/ragflow/pull/19842">#19842</a> 中播放
+*修复（内存）：稳定<a href="https://github.com/infiniflow/ragflow/pull/19925">#19925</a>中@6ba3i的过滤器选项排序</li>
+<li>删除了 CLAUDE.md，因为 Claude Code 在 <a href="https://github.com/infiniflow/ragflow/pull/19932">#19932</a> 中支持 @yuzhichang 的 AGENTS.md</li>
+<li>在<a href="https://github.com/infiniflow/ragflow/pull/19916">#19916</a>中通过@wangq8使kvrocks主机可配置</li>
+<li>修复（服务）：在 mcp_test.go 中使用 common.AssertURLSafe by @xugangqiang in <a href="https://github.com/infiniflow/ragflow/pull/19931">#19931</a></li>
+<li>修复：更新了管道选项卡以显示一致的标签。作者：@Yannnnnny 在 <a href="https://github.com/infiniflow/ragflow/pull/19933">#19933</a></li>
+<li>修复：通过 @buua436 在 <a href="https://github.com/infiniflow/ragflow/pull/19935">#19935</a> 中释放重复使用的词干分析器环境</li>
+<li>修复：在 <a href="https://github.com/infiniflow/ragflow/pull/19929">#19929</a> 中通过 @Lynn-Inf 发送电子邮件之前检查 SMTP 配置</li>
+<li>修复：切换数据集的嵌入模型导致下拉菜单消失。通过 @cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/19927">#19927</a></li>
+<li>修复重新解析完整文档需要通过delete:true for go by @wangq8 in <a href="https://github.com/infiniflow/ragflow/pull/19936">#19936</a></li>
+<li>修复(web): 当 <a href="https://github.com/infiniflow/ragflow/pull/19940">#19940</a> 中的 @dcc123456 结果集更改时重新挂载块虚拟列表</li>
+<li>重构（go-ingestion）：删除<a href="https://github.com/infiniflow/ragflow/pull/19924">#19924</a>中@xugangqiang的检查点/恢复支持</li>
+<li>修复（api）：通过@Harsh23Kashyap在<a href="https://github.com/infiniflow/ragflow/pull/19883">#19883</a>中验证内存搜索数字过滤器</li>
+<li>修复 <a href="https://github.com/infiniflow/ragflow/pull/19942">#19942</a> 中 @wangq8 的数据集日志泄漏问题</li>
+<li>修复（go）：将 <a href="https://github.com/infiniflow/ragflow/pull/19934">#19934</a> 中的 @qinling0210 的检索和聊天管道与 Python 对齐</li>
+<li>修复：通过 @Lynn-Inf 在 <a href="https://github.com/infiniflow/ragflow/pull/19943">#19943</a> 中隐藏 MinerU.net
+*修复（配置）：读取布尔环境标志，以便关闭意味着<a href="https://github.com/infiniflow/ragflow/pull/19689">#19689</a>中的@L4XB关闭</li>
+<li>feat(agentic_rag)：将线束表/元数据路径移植到 Go，通过 <a href="https://github.com/infiniflow/ragflow/pull/19941">#19941</a> 中的@Caobaining1 进行字段驱动的metadata_search</li>
+<li>修复：<a href="https://github.com/infiniflow/ragflow/pull/19945">#19945</a>中@xugangqiang解析@@位置标签中的负坐标</li>
+<li>杂务（服务器）：@6ba3i 在 <a href="https://github.com/infiniflow/ragflow/pull/19900">#19900</a> 中缺少 CLI 和 MCP 选项的文档</li>
+<li>修复：<a href="https://github.com/infiniflow/ragflow/pull/19870">#19870</a> 中 @midilandlu 出现终端错误后停止 SSE 流</li>
+<li>修复：在 <a href="https://github.com/infiniflow/ragflow/pull/19872">#19872</a> 中处理 @midilandlu 的空最终工具答案</li>
+<li>修复：仅返回<a href="https://github.com/infiniflow/ragflow/pull/19899">#19899</a>中@buua436引用的Go聊天文档</li>
+<li>修复（deepdoc）：通过 zap 路由 PDF 解析日志并通过 <a href="https://github.com/infiniflow/ragflow/pull/19947">#19947</a> 中的 @xugangqiang 驱动 colspan e2e 进程内
+*修复（代理）：在<a href="https://github.com/infiniflow/ragflow/pull/19953">#19953</a>中保留@6ba3i的空开关输入评估</li>
+<li>修复（解析器）：在 <a href="https://github.com/infiniflow/ragflow/pull/19938">#19938</a> 中 @xugangqiang 破坏页面顺序后，保持媒体页面缓存逐出活动</li>
+<li>修复：添加暂时性错误，由 @wangq8 在 <a href="https://github.com/infiniflow/ragflow/pull/19956">#19956</a> 中重试</li>
+<li>修复 <a href="https://github.com/infiniflow/ragflow/pull/19918">#19918</a> 中 @QAQadws 的/minio 丢失文件错误消息</li>
+<li>修复：尊重 Go 聊天引用设置并保留 <a href="https://github.com/infiniflow/ragflow/pull/19797">#19797</a> 中 @QAQadws 的最终流式引用</li>
+<li>壮举（模型）：在 <a href="https://github.com/infiniflow/ragflow/pull/19885">#19885</a> 中添加 @Anurag-M1 的最新 Gemini 模型</li>
+<li>修复（codeexec）：<a href="https://github.com/infiniflow/ragflow/pull/19954">#19954</a> 中 @mkaaad 的 codeexec 工件附件</li>
+<li>修复（解析器）：仅通过 <a href="https://github.com/infiniflow/ragflow/pull/17672">#17672</a> 中的 @Taranum01 将 TCADP 不记名令牌范围扩展到 API 服务器主机</li>
+<li>修复（检索）：通过 @jay77721 在 <a href="https://github.com/infiniflow/ragflow/pull/19828">#19828</a> 中对齐 Go 父子块行为</li>
+<li>修复（解析器）：停止内联 PDF base64 媒体；在 <a href="https://github.com/infiniflow/ragflow/pull/19964">#19964</a> 中的 @xugangqiang 在 VLM 和 chunker 上按需裁剪</li>
+<li>修复（摄取）：遵循 <a href="https://github.com/infiniflow/ragflow/pull/19966">#19966</a> 中 @jay77721 的 Go 解析器中的数据集语言</li>
+<li>Go：<a href="https://github.com/infiniflow/ragflow/pull/19963">#19963</a>中@JinHai-CN更新go.mod</li>
+<li>Go CLI：修复@JinHai-CN在<a href="https://github.com/infiniflow/ragflow/pull/19946">#19946</a>中的基准测试</li>
+<li>壮举（解析器）：通过 <a href="https://github.com/infiniflow/ragflow/pull/19957">#19957</a> 中的 @jay77721 通过 3D 级联融合升级 PDF 页眉/页脚删除</li>
+<li>重构（解析器）：通过 <a href="https://github.com/infiniflow/ragflow/pull/19971">#19971</a> 中的 @jay77721 从图片/音频解析器中删除只写设置字段</li>
+<li>修复（string_utils）：在<a href="https://github.com/infiniflow/ragflow/pull/17015">#17015</a>中@chuenchen309在非拉丁单词之间保留空格</li>
+<li>通过 @qinling0210 在 <a href="https://github.com/infiniflow/ragflow/pull/19969">#19969</a> 中将 PR17015 移植到 GO</li>
+<li>文档：将 macOS 注释添加到 <a href="https://github.com/infiniflow/ragflow/pull/19970">#19970</a> 中 @JHWu1117 的从源代码启动指南</li>
+<li>修复：在<a href="https://github.com/infiniflow/ragflow/pull/19973">#19973</a>中添加@wangq8的数据集日志
+*修复：在<a href="https://github.com/infiniflow/ragflow/pull/19968">#19968</a>中通过@buua436对齐agentbot发布标志处理</li>
+<li>修复（web）：在<a href="https://github.com/infiniflow/ragflow/pull/19977">#19977</a>中@jay77721隐藏Go后端上的摄取画布测试运行按钮</li>
+<li>修复（管道）：在<a href="https://github.com/infiniflow/ragflow/pull/19976">#19976</a>中通过@6ba3i进行终端检测时忽略断开的节点
+*修复（数据集）：通过@QAQadws在<a href="https://github.com/infiniflow/ragflow/pull/19978">#19978</a>中保留管道开关上的解析器配置</li>
+<li>feat(ingestion)：报告子组件解析进度，而不是 <a href="https://github.com/infiniflow/ragflow/pull/19965">#19965</a> 中 @jay77721 冻结的 20%</li>
+<li>feat(agentic_rag)：将成员资格和文档元数据放入<a href="https://github.com/infiniflow/ragflow/pull/19981">#19981</a>中@Caobaining1的答案证据中
+*修复（解析器）：将UI“纯文本”PDF方法路由到<a href="https://github.com/infiniflow/ragflow/pull/19979">#19979</a>中@jay77721的纯文本解析器</li>
+<li>修复 @wangq8 在 <a href="https://github.com/infiniflow/ragflow/pull/19986">#19986</a> 聊天期间引用的代理不显示的问题</li>
+<li>修复（代理）：在 <a href="https://github.com/infiniflow/ragflow/pull/19987">#19987</a> 中通过 @6ba3i 规范化 Switch 运算符和数字字符串</li>
+<li>修复(tag): 在 <a href="https://github.com/infiniflow/ragflow/pull/19985">#19985</a> 中通过 @qinling0210 在 Go 标签源索引上重建标记</li>
+<li>修复（内存）：将内存过滤器方面选项固定为 <a href="https://github.com/infiniflow/ragflow/pull/19906">#19906</a> 中 @euvre 的规范顺序</li>
+<li>杂务：在 <a href="https://github.com/infiniflow/ragflow/pull/19990">#19990</a> 中 @Jinzhengxu 重命名 AGENTS.md 后更新陈旧的 CLAUDE.md 引用</li>
+<li>Go CLI：在<a href="https://github.com/infiniflow/ragflow/pull/19991">#19991</a>中展示@JinHai-CN的硬件
+*修复（嵌入）：在<a href="https://github.com/infiniflow/ragflow/pull/19997">#19997</a>中通过@yuzhichang在每个路径上剪切模型窗口的输入</li>
+<li>修复：将检查表添加到代理画布以显示在画布上发现的错误。通过 @cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/20000">#20000</a></li>
+<li>通过 @wangq8 在 <a href="https://github.com/infiniflow/ragflow/pull/19998">#19998</a> 中修复保存儿童分隔符</li>
+<li>修复：在 <a href="https://github.com/infiniflow/ragflow/pull/19999">#19999</a> 中通过 @Lynn-Inf 限制元数据字段键</li>
+<li>Go CLI：在<a href="https://github.com/infiniflow/ragflow/pull/20002">#20002</a>中通过@JinHai-CN设置/显示CPU/内存/并发</li>
+<li>重构：<a href="https://github.com/infiniflow/ragflow/pull/20001">#20001</a> 中 @wangq8 发出警告的默认日志级别</li>
+<li>修复（数据集）：返回 <a href="https://github.com/infiniflow/ragflow/pull/19984">#19984</a> 中 @QAQadws 的 ids 过滤器的可访问数据集</li>
+<li>Go: 在<a href="https://github.com/infiniflow/ragflow/pull/19988">#19988</a>中添加@JinHai-CN的deepdoc服务器框架</li>
+<li>重构(mcp)：通过@6ba3i在<a href="https://github.com/infiniflow/ragflow/pull/20011">#20011</a>中集中配置和传输布线</li>
+<li>feat(connector): 通过<a href="https://github.com/infiniflow/ragflow/pull/19742">#19742</a>中的@Souravrajvi0添加Zotero作为数据源</li>
+<li>修复（markdown）：防止表格单元格中的管道通过<a href="https://github.com/infiniflow/ragflow/pull/19749">#19749</a>中的@L4XB添加列</li>
+<li>Go CLI: 修复<a href="https://github.com/infiniflow/ragflow/pull/20021">#20021</a>中@JinHai-CN的显示用户问题</li>
+<li>修复<a href="https://github.com/infiniflow/ragflow/pull/20023">#20023</a>中@yingfeng的wordnet并发恐慌错误</li>
+<li>重构（harness）：通过<a href="https://github.com/infiniflow/ragflow/pull/20012">#20012</a>中的@6ba3i从服务器启动中提取检索连线</li>
+<li>修复：删除文档，在<a href="https://github.com/infiniflow/ragflow/pull/20022">#20022</a>中@wangq8并没有删除minio中的真实文件
+*修复（解析器配置）：在<a href="https://github.com/infiniflow/ragflow/pull/20018">#20018</a>中@6ba3i保存时保留子块设置
+*修复（摄取，网络）：收敛快速取消并停止将它们记录为<a href="https://github.com/infiniflow/ragflow/pull/19992">#19992</a>中的@jay77721的错误</li>
+<li>修复：<a href="https://github.com/infiniflow/ragflow/pull/20024">#20024</a> 中 @wangq8 删除数据集不会删除 minio 中的存储桶和文件</li>
+<li>修复（代理）：在<a href="https://github.com/infiniflow/ragflow/pull/19915">#19915</a>中@euvre在DocsGenerator导出的每一页上标记PDF水印</li>
+<li>修复：<a href="https://github.com/infiniflow/ragflow/pull/20030">#20030</a> 中 @buua436 同步文档编译和导航投影</li>
+<li>Go：通过@JinHai-CN修复<a href="https://github.com/infiniflow/ragflow/pull/20036">#20036</a>中的日志级别</li>
+<li>修复（canvas）：通过 @6ba3i 在 <a href="https://github.com/infiniflow/ragflow/pull/20038">#20038</a> 中澄清不匹配的 Switch 路由错误
+*修复：在<a href="https://github.com/infiniflow/ragflow/pull/20020">#20020</a>中将parserMethod标签重命名为@dcc123456
+*修复（编译）：在<a href="https://github.com/infiniflow/ragflow/pull/20037">#20037</a>中@dcc123456在Go后端上显示运行和失败编译的更新/日志条目</li>
+<li>修复：在 <a href="https://github.com/infiniflow/ragflow/pull/20043">#20043</a> 中的 @dcc123456 在数据集解析器选项卡中渲染手动分块器配置</li>
+<li>修复（代理）：通过 <a href="https://github.com/infiniflow/ragflow/pull/20046">#20046</a> 中的 @dcc123456 标记从开始画布清单中分离的节点组</li>
+<li>修复（代理）：按来源过滤拖动的下一步菜单并通过 <a href="https://github.com/infiniflow/ragflow/pull/20049">#20049</a> 中的 @dcc123456 跳过空菜单</li>
+<li>修复（代理）：在 <a href="https://github.com/infiniflow/ragflow/pull/20052">#20052</a> 中通过 @dcc123456 从输入手柄拖动时不创建节点</li>
+<li>修复：阻止<a href="https://github.com/infiniflow/ragflow/pull/20042">#20042</a>中@buua436反馈代理消息模板</li>
+<li>参考：<a href="https://github.com/infiniflow/ragflow/pull/20047">#20047</a> 中的 @buua436 删除独立工具支持解析器</li>
+<li>重构（go）：通过<a href="https://github.com/infiniflow/ragflow/pull/20026">#20026</a>中的@jay77721统一Zap记录器上的Go日志记录</li>
+<li>feat(deepdoc): 通过<a href="https://github.com/infiniflow/ragflow/pull/20044">#20044</a>中的@xugangqiang配置推理并发度（默认4）</li>
+<li>修复：在<a href="https://github.com/infiniflow/ragflow/pull/20039">#20039</a>中添加@Lynn-Inf对本地AI的提示url</li>
+<li>feat(deepdoc)：在<a href="https://github.com/infiniflow/ragflow/pull/20035">#20035</a>中@xugangqiang在池化本地会话中共享ONNX模型权重</li>
+<li>功能：在<a href="https://github.com/infiniflow/ragflow/pull/20010">#20010</a>中通过@wangq8删除用户时删除用户所有内容
+*修复（api）：在<a href="https://github.com/infiniflow/ragflow/pull/20032">#20032</a>中通过@6ba3i对齐Go代理路由合约</li>
+<li>修复（文档）：将图像和演示文稿上传到 <a href="https://github.com/infiniflow/ragflow/pull/20061">#20061</a> 中的 @jay77721 的专用解析器</li>
+<li>修复（摄取）：通过 <a href="https://github.com/infiniflow/ragflow/pull/20060">#20060</a> 中的 @jay77721 从组件架构中派生组件参数白名单</li>
+<li>修复（解析器）：在 <a href="https://github.com/infiniflow/ragflow/pull/20019">#20019</a> 中捕获@jay77721 的严格页码和网站促销页眉/页脚</li>
+<li>重构（解析器）：通过 <a href="https://github.com/infiniflow/ragflow/pull/20053">#20053</a> 中的 @jay77721 从 XLSX 表项中删除无法访问的 headerColEnd 回退</li>
+<li>refa：删除<a href="https://github.com/infiniflow/ragflow/pull/20055">#20055</a>中@buua436的聊天模型目标解析器
+*修复（qa）：读取Excel计算的值，而不是<a href="https://github.com/infiniflow/ragflow/pull/19737">#19737</a>中@L4XB背后的公式</li>
+<li>修复（解析器）：将 <a href="https://github.com/infiniflow/ragflow/pull/20071">#20071</a> 中 @jay77721 的 toc_header_footer 中的 slog.Debug 替换为 common.Debug+zap</li>
+<li>perf(deepdoc): 在<a href="https://github.com/infiniflow/ragflow/pull/20034">#20034</a>中添加@xugangqiang的单核PDF吞吐量+peak-RSS基准</li>
+<li>修复（块）：将块列表和详细信息 API 的范围限定为路线数据…由 @qinling0210 在 <a href="https://github.com/infiniflow/ragflow/pull/20059">#20059</a> 中</li>
+<li>恢复 <a href="https://github.com/infiniflow/ragflow/pull/20075">#20075</a> 中 @wangq8 的“修复（api）：对齐 Go 代理路由合约”</li>
+<li>修复（deepdoc）：将 OCR-rec 批处理与 <a href="https://github.com/infiniflow/ragflow/pull/20041">#20041</a> 中的 @xugangqiang 的 Python 对齐（按比例排序，&#x3C;=16, 96*1 池）</li>
+<li>修复：通过 <a href="https://github.com/infiniflow/ragflow/pull/20048">#20048</a> 中的 @Lynn-Inf 将 migrate 移动到 init 标志案例列表中</li>
+<li>修复 <code>message</code> 算子后禁止连接其他算子的问题。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/20076">#20076</a></li>
+<li>修复@wangq8在<a href="https://github.com/infiniflow/ragflow/pull/20081">#20081</a>中的单元测试</li>
+<li>修复添加字体以支持@wangq8在<a href="https://github.com/infiniflow/ragflow/pull/20078">#20078</a>中生成英文PDF
+*修复（api）：在<a href="https://github.com/infiniflow/ragflow/pull/19661">#19661</a>中的@ming1523提取的关键字和问题之间添加缺少的逗号分隔符</li>
+<li>将 PR19661 移植到 <a href="https://github.com/infiniflow/ragflow/pull/20069">#20069</a> 中的@qinling0210（关键字分隔符）</li>
+<li>build(sh)：固定 ONNX 运行时存档 sha256，而不是通过 @xugangqiang 在 <a href="https://github.com/infiniflow/ragflow/pull/20082">#20082</a> 中在线获取它</li>
+<li>修复（解析器）：从<a href="https://github.com/infiniflow/ragflow/pull/20051">#20051</a>中@xugangqiang的pdf.TableItem中删除急切的base64表格图像
+*修复（api）：验证连接器在<a href="https://github.com/infiniflow/ragflow/pull/19472">#19472</a>中通过@Harsh23Kashyap创建有效负载</li>
+<li>杂务（deps-dev）：在<a href="https://github.com/infiniflow/ragflow/pull/20086">#20086</a>中由@dependabot[bot]在/web中从4.3.7到4.3.9不可变</li>
+<li>通过<a href="https://github.com/infiniflow/ragflow/pull/20083">#20083</a>中的@qinling0210更新rag_analyzer.cpp（与Infinity中的PR3503对齐）</li>
+<li>测试（rag）：在 <a href="https://github.com/infiniflow/ragflow/pull/20072">#20072</a> 中 @Bruce-Yii 覆盖 file_utils 中的文件 magic-byte 帮助程序</li>
+<li>test(model_utils): 在<a href="https://github.com/infiniflow/ragflow/pull/20068">#20068</a>中添加@Bruce-Yii对get_model_type_ human及相关函数的全面测试</li>
+<li>杂务（deps）：由<a href="https://github.com/infiniflow/ragflow/pull/20085">#20085</a>中的@dependabot[bot]将/agent/sandbox中的anyio从4.9.0提升到4.14.2</li>
+<li>杂务（部门）：<a href="https://github.com/infiniflow/ragflow/pull/20087">#20087</a> 中的 @dependabot[bot] 将汤筛从 2.8.4 撞到 2.9</li>
+<li>修复了没有删除技能的问题，因为 go 在 <a href="https://github.com/infiniflow/ragflow/pull/20094">#20094</a> 中没有 @wangq8 的技能</li>
+<li>修复（聊天）：当 <a href="https://github.com/infiniflow/ragflow/pull/20097">#20097</a> 中的 @dcc123456 未准备好图像 url 时，防止空白参考图像预览</li>
+<li>修复：为创建记忆的按钮添加加载状态。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/20098">#20098</a></li>
+<li>杂务（deps）：由 @dependabot[bot] 在 <a href="https://github.com/infiniflow/ragflow/pull/20088">#20088</a> 从 1.44.0 撞到 go.opentelemetry.io/otel/sdk 到 1.45.0</li>
+<li>test(term_weight): 通过 @Bruce-Yii 在 <a href="https://github.com/infiniflow/ragflow/pull/20066">#20066</a> 中添加 _alphabetic_oov_Frequency 的边缘情况测试</li>
+<li>杂务（deps）：在/tools/es-to-oceanbase-migration中由<a href="https://github.com/infiniflow/ragflow/pull/20104">#20104</a>中的@dependabot[bot]将anyio从4.12.1提升到4.14.2</li>
+<li>修复：为<a href="https://github.com/infiniflow/ragflow/pull/20095">#20095</a>中@buua436的Go PDF生成添加独立的CJK字体</li>
+<li>CI: 修复 kvrocks 端口已由 @JinHai-CN 在 <a href="https://github.com/infiniflow/ragflow/pull/20093">#20093</a> 中分配</li>
+<li>修复@wangq8在<a href="https://github.com/infiniflow/ragflow/pull/20099">#20099</a>中显示的管理服务</li>
+<li>Go CLI：修复<a href="https://github.com/infiniflow/ragflow/pull/20112">#20112</a>中@JinHai-CN的版本</li>
+<li>修复（markdown）：通过<a href="https://github.com/infiniflow/ragflow/pull/19750">#19750</a>中的@L4XB读取无标题表的第一行作为其标题</li>
+<li>修复：将画布限制为单个编译运算符。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/20120">#20120</a></li>
+<li>修复（代理）：通过 @Bruce-Yii 在 <a href="https://github.com/infiniflow/ragflow/pull/19565">#19565</a> 中保留混合消息分支的内容语义</li>
+<li>修复（deepdoc）：<a href="https://github.com/infiniflow/ragflow/pull/20089">#20089</a> 中@xugangqiang 的范围表/框重叠到同一页面以避免跨页面扩展</li>
+<li>杂务（deps）：通过<a href="https://github.com/infiniflow/ragflow/pull/20105">#20105</a>中的@dependabot[bot]将anyio从4.12.1提升到4.14.2
+*修复：<a href="https://github.com/infiniflow/ragflow/pull/20108">#20108</a>中@buua436的范围文档删除编译事件</li>
+<li>修复：如果提取器未配置型号，检查表中会显示提示。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/20113">#20113</a></li>
+<li>修复：无法显示管道手动分块器的配置。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/20106">#20106</a>
+*修复：等待<a href="https://github.com/infiniflow/ragflow/pull/20116">#20116</a>中@buua436的Elasticsearch块更新</li>
+<li>修复 <a href="https://github.com/infiniflow/ragflow/pull/20110">#20110</a> 中 @wangq8 删除数据集不删除存储桶的问题
+*修复：在<a href="https://github.com/infiniflow/ragflow/pull/20114">#20114</a>中使用@buua436为SSH沙箱配置的known_hosts路径</li>
+<li>修复：将管道的分离操作符添加到清单中。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/20127">#20127</a></li>
+<li>修复：隐藏Go版本思维导图更新按钮。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/20130">#20130</a></li>
+<li>修复（块）：支持<a href="https://github.com/infiniflow/ragflow/pull/20107">#20107</a>中@jay77721在块PATCH端点上的图像更新</li>
+<li>修复：<a href="https://github.com/infiniflow/ragflow/pull/20129">#20129</a> 中 @Lynn-Inf 添加模型失败时回滚添加的实例</li>
+<li>修复（代理）：使开始表单模式选项对 <a href="https://github.com/infiniflow/ragflow/pull/20128">#20128</a> 中 @dcc123456 的语言切换做出反应</li>
+<li>perf(deepdoc): @xugangqiang 在 <a href="https://github.com/infiniflow/ragflow/pull/20122">#20122</a> 中按页和列进行子字符串去重扫描</li>
+<li>修复（deepdoc）：在<a href="https://github.com/infiniflow/ragflow/pull/20125">#20125</a>中@xugangqiang在MarkNoMergeTables页面范围中保留最高索引的表</li>
+<li>修复（存储）：通过 @AnnaSuSu 在 <a href="https://github.com/infiniflow/ragflow/pull/20003">#20003</a> 中更正 Azure SPN 对象存在检查</li>
+<li>修复（markdown）：在 <a href="https://github.com/infiniflow/ragflow/pull/19747">#19747</a> 中用 @L4XB 分隔包含空格或括号的链接目标</li>
+<li>修复(chunker): 消除 <a href="https://github.com/infiniflow/ragflow/pull/20132">#20132</a> 中 @xugangqiang 的 O(n^2) 坐标扩展和冗余合并副本</li>
+<li>修复（deepdoc）：在 <a href="https://github.com/infiniflow/ragflow/pull/20133">#20133</a> 中 @xugangqiang 的 buildTableHTMLs 中按页面存储表格框</li>
+<li>i18n(az)：在 <a href="https://github.com/infiniflow/ragflow/pull/20131">#20131</a> 中添加 @jamalkamaladdin 的阿塞拜疆语 (Azərbaycanca) 翻译</li>
+<li>修复（服务）：当答案报告“否”时，删除引用和参考文献，作者：@Caobaining1，<a href="https://github.com/infiniflow/ragflow/pull/20111">#20111</a>
+*修复：不删除<a href="https://github.com/infiniflow/ragflow/pull/20118">#20118</a>中@Lynn-Inf未创建的唯一索引
+*修复（解析器）：在<a href="https://github.com/infiniflow/ragflow/pull/20028">#20028</a>中@imexlovery在表提取期间接受更长的关闭栅栏</li>
+<li>修复（解析器）：仅在 <a href="https://github.com/infiniflow/ragflow/pull/20029">#20029</a> 中的@imexlovery 的换行符上分割 JSONL 记录</li>
+<li>修复（deps）：在 Python 3.13 上使用 numpy 2.x 轮子（#19928），@Souravrajvi0 在 <a href="https://github.com/infiniflow/ragflow/pull/20014">#20014</a> 上</li>
+<li>i18n：将 tr-TR 与 @bakiburakogun 在 <a href="https://github.com/infiniflow/ragflow/pull/20004">#20004</a> 中最近的 en 更改同步</li>
+<li>修复：@wangq8 在 <a href="https://github.com/infiniflow/ragflow/pull/20153">#20153</a> 中清理摄取任务日志
+*修复：解决<a href="https://github.com/infiniflow/ragflow/pull/20159">#20159</a>中@Yannnnnny没有GitHub API的CLI最新版本</li>
+<li>Go CI：修复<a href="https://github.com/infiniflow/ragflow/pull/20157">#20157</a>中@JinHai-CN的端口冲突</li>
+<li>文档：删除 KIBANA_USER / KIBANA_PASSWORD，@lihongyuan99 在 <a href="https://github.com/infiniflow/ragflow/pull/20150">#20150</a> 中没有读取任何内容</li>
+<li>修复：<a href="https://github.com/infiniflow/ragflow/pull/20164">#20164</a> 中@JinHai-CN 更新文档</li>
+<li>修复（数据集）：在<a href="https://github.com/infiniflow/ragflow/pull/20119">#20119</a>中通过@jay77721读取标签聚合中文档声明的标签源</li>
+<li>修复：从 <a href="https://github.com/infiniflow/ragflow/pull/20154">#20154</a> 中的 @buua436 的 Wiki 产品中排除禁用的文档</li>
+<li>修复<a href="https://github.com/infiniflow/ragflow/pull/20158">#20158</a>中@wangq8在searchbot中搜索时rerank模型不生效的问题</li>
+<li>修复@wangq8在<a href="https://github.com/infiniflow/ragflow/pull/20180">#20180</a>中的评估错误</li>
+<li>修复：当重新排序错误时，<a href="https://github.com/infiniflow/ragflow/pull/20178">#20178</a> 中的 @wangq8 停止聊天</li>
+<li>修复 <a href="https://github.com/infiniflow/ragflow/pull/20182">#20182</a> 中 @wangq8 的多个模型聊天中没有重新生成/删除消息的问题</li>
+<li>修复：<a href="https://github.com/infiniflow/ragflow/pull/20167">#20167</a> 中 @Lynn-Inf 删除模型名称</li>
+<li>修复（解析器）：仅当 PDF 表格项在 <a href="https://github.com/infiniflow/ragflow/pull/20092">#20092</a> 中带有 @devYRPauli 的  标记时，才将 PDF 表格项标记为“table”<li>重构（代理）：通过<a href="https://github.com/infiniflow/ragflow/pull/20168">#20168</a>中的@6ba3i直接传递检查点协作者</li><li>通过 @QAQadws 在 <a href="https://github.com/infiniflow/ragflow/pull/20184">#20184</a> 中修复极小极大模型 ID</li><li>重构（代理）：通过 @6ba3i 在 <a href="https://github.com/infiniflow/ragflow/pull/20169">#20169</a> 中删除未使用的画布流抽象</li><li>重构（代理）：通过@6ba3i在<a href="https://github.com/infiniflow/ragflow/pull/20170">#20170</a>中删除过时的组件装置</li><li>重构（代理）：通过 @6ba3i 在 <a href="https://github.com/infiniflow/ragflow/pull/20171">#20171</a> 中删除无法访问的画布助手</li><li>重构（代理）：通过 @6ba3i 在 <a href="https://github.com/infiniflow/ragflow/pull/20172">#20172</a> 中删除死文档 io 脚手架</li><li>重构（代理）：在<a href="https://github.com/infiniflow/ragflow/pull/20173">#20173</a>中使用@6ba3i的具体画布状态访问
+*修复（代理）：拒绝@6ba3i在<a href="https://github.com/infiniflow/ragflow/pull/20174">#20174</a>中格式错误的并行检查点</li><li>重构（代理）：通过@6ba3i在<a href="https://github.com/infiniflow/ragflow/pull/20175">#20175</a>中删除死开关映射别名
+*修复（代理）：在<a href="https://github.com/infiniflow/ragflow/pull/20176">#20176</a>中保留@6ba3i的标准JSON编码</li><li>修复（设置）：通过 <a href="https://github.com/infiniflow/ragflow/pull/20189">#20189</a> 中的 @dcc123456 抑制 PaddleOCR 表单自动填充和默认 URL 到第一个选项
+*功能（设置）：通过<a href="https://github.com/infiniflow/ragflow/pull/20177">#20177</a>中的@dcc123456自动将新列出的模型合并到草稿实例中</li><li>feat(setting)：<a href="https://github.com/infiniflow/ragflow/pull/20195">#20195</a> 中 @dcc123456 调用新提供程序实例的默认工具</li><li>修复：创建数据集时切换解析模式会导致嵌入模型发生变化。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/20198">#20198</a></li><li>修复(nav)：导航树搜索、LLM集群命名、集群深度由@qinling0210在<a href="https://github.com/infiniflow/ragflow/pull/20188">#20188</a>中</li><li>perf(chunker): 在<a href="https://github.com/infiniflow/ragflow/pull/20183">#20183</a>中通过@xugangqiang跨块并行化cropImageChunks</li><li>修复重排序在 <a href="https://github.com/infiniflow/ragflow/pull/20197">#20197</a> 中 @wangq8 的代理检索中不起作用的问题</li><li>修复：检查表允许循环运算符引用内部运算符的输出。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/20205">#20205</a></li><li>修复：文档生成器-页眉文本/页脚文本/水印文本配置无法保存。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/20187">#20187</a>
+*修复（数据集）：在解析时轮询摄取日志并在<a href="https://github.com/infiniflow/ragflow/pull/20206">#20206</a>中通过@dcc123456在终端后停止</li><li>修复删除用户以删除存储桶用户下载，表：file_commit、file_commit_item by @wangq8 in <a href="https://github.com/infiniflow/ragflow/pull/20199">#20199</a></li><li>feat(chunker)：在 <a href="https://github.com/infiniflow/ragflow/pull/20165">#20165</a> 中将裁剪后的预览流式传输到存储，而不是由 @xugangqiang 进行批处理</li><li>修复（路由器）：在 <a href="https://github.com/infiniflow/ragflow/pull/20185">#20185</a> 中 @jay77721 的共享聊天的文档图像路由上接受 beta 令牌</li><li>功能：在数据集的日志页面上显示 wiki 相关的图标。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/20212">#20212</a></li><li>文档：通过 @Lynn-Inf 在 <a href="https://github.com/infiniflow/ragflow/pull/20211">#20211</a> 中添加数据库更改日志</li><li>修复（数据集）：在重新解析 <a href="https://github.com/infiniflow/ragflow/pull/20210">#20210</a> 中 @dcc123456 的 Go 文档之前进行确认</li><li>修复：从数据集的“文件”页面切换到“配置”页面导致滚动条不出现在顶部。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/20179">#20179</a></li><li>修复：在<a href="https://github.com/infiniflow/ragflow/pull/20155">#20155</a>中通过@buua436调整沙箱SSH主机配置</li><li>修复（数据流）：make_encode_batch 同步，以便 thread_pool_exec 可以通过 @wuisabel-gif 在 <a href="https://github.com/infiniflow/ragflow/pull/16760">#16760</a> 中运行它</li><li>修复（解析器）：读取 @L4XB 在 <a href="https://github.com/infiniflow/ragflow/pull/19740">#19740</a> 中写入 CSV 的分隔符</li><li>修复（解析器）：<a href="https://github.com/infiniflow/ragflow/pull/19814">#19814</a> 中的 @L4XB 使 EPUB 失败且没有可读章节，而不是返回任何内容</li><li>修复（代理）：在 <a href="https://github.com/infiniflow/ragflow/pull/20186">#20186</a> 中通过 @6ba3i 强化运行时边界合约</li><li>修复：支持<a href="https://github.com/infiniflow/ragflow/pull/20203">#20203</a>中@buua436在Infinity上写入wiki地图</li><li>修复：隐藏沙箱配置中的“本地”选项。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/20269">#20269</a></li><li>修复（工具）：在 mysql_migration 试运行期间保护临时表创建（#19570），由 <a href="https://github.com/infiniflow/ragflow/pull/19623">#19623</a> 中的@Ritiky23 执行</li><li>壮举：在 <a href="https://github.com/infiniflow/ragflow/pull/20264">#20264</a> 中添加 @senovr 的乌兹别克语支持</li><li>修复（解析器）：在 <a href="https://github.com/infiniflow/ragflow/pull/19746">#19746</a> 中 @L4XB 在朴素、手动和 qa 分块器中转义 DOCX 表单元</li><li>修复（分块）：在 <a href="https://github.com/infiniflow/ragflow/pull/20213">#20213</a> 中跳过@xugangqiang 不可检索的空文本媒体的裁剪+上传</li><li>修复 <a href="https://github.com/infiniflow/ragflow/pull/20272">#20272</a> 中 @wangq8 的 go 工作区 APIs</li><li>Go：删除<a href="https://github.com/infiniflow/ragflow/pull/20271">#20271</a>中@JinHai-CN未使用的文件</li><li>[codex] 在 <a href="https://github.com/infiniflow/ragflow/pull/19370">#19370</a> 中修复 @HUAN2022A 兼容 OpenAI 的 ASR 提供程序</li><li>修复（摄取）：通过 @jay77721 在 <a href="https://github.com/infiniflow/ragflow/pull/20214">#20214</a> 中读取 Go 后端中的 Python 日志
+*修复（knowledge_compile）：使<a href="https://github.com/infiniflow/ragflow/pull/20208">#20208</a>中的@qinling0210可将编译后的行写入Infinity</li><li>修复（ui）：在<a href="https://github.com/infiniflow/ragflow/pull/20270">#20270</a>中@dcc123456打开对话框后立即忽略外部clicks</li><li>修复（pdf）：在 Go 布局中重新加入换行连字符/剥离 U+FFFD（临时解决方法），作者：<a href="https://github.com/infiniflow/ragflow/pull/20274">#20274</a> 中的 @xugangqiang</li><li>修复：无法在检索运算符中为条件选择数据集元数据值。通过 @cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/20280">#20280</a></li><li>修复（代理）：在 <a href="https://github.com/infiniflow/ragflow/pull/20283">#20283</a> 中通过 @6ba3i 保留中断恢复中的循环变量</li><li>删除<a href="https://github.com/infiniflow/ragflow/pull/20284">#20284</a>中@JinHai-CN的python源代码</li><li>文档：API 由 @wangq8 在 <a href="https://github.com/infiniflow/ragflow/pull/20290">#20290</a> 中进行更改</li><li>修复（ui）：当<a href="https://github.com/infiniflow/ragflow/pull/20288">#20288</a>中的@dcc123456引用块索引丢失时，回退到chunk_id查找</li><li>重构：删除python源代码，<a href="https://github.com/infiniflow/ragflow/pull/20289">#20289</a>中@JinHai-CN的第2部分</li><li>修复(web): 通过 @QAQadws 在 <a href="https://github.com/infiniflow/ragflow/pull/20281">#20281</a> 中恢复 Go 后端的文档状态过滤器</li><li>修复（分块）：无损保留裸分隔符，删除 <a href="https://github.com/infiniflow/ragflow/pull/20276">#20276</a> 中 @xugangqiang 的自定义（反引号）分隔符</li><li>toc_enhance -> @wangq8在<a href="https://github.com/infiniflow/ragflow/pull/20299">#20299</a>中的知识编译
+*修复：在<a href="https://github.com/infiniflow/ragflow/pull/20293">#20293</a>中删除@buua436的孤儿知识图关系</li><li>修复（摄取）：在 <a href="https://github.com/infiniflow/ragflow/pull/20285">#20285</a> 中展平来自 @xugangqiang 的 Python 时代画布的遗留嵌套解析器设置</li><li>删除<a href="https://github.com/infiniflow/ragflow/pull/20297">#20297</a>中@myf-bee的python Docker文件和docker-compose.yml</li><li>修复（go）：通过 @QAQadws 在 <a href="https://github.com/infiniflow/ragflow/pull/20279">#20279</a> 中保留数据集列表中的旧文档状态
+*修复（代理）：允许@6ba3i在<a href="https://github.com/infiniflow/ragflow/pull/20295">#20295</a>中跨模板块共享数据集</li><li>修复：修改文档级别的空工件描述。作者：@cike8899 在 <a href="https://github.com/infiniflow/ragflow/pull/20296">#20296</a></li><li>修复：在 <a href="https://github.com/infiniflow/ragflow/pull/20302">#20302</a> 中应用@Lynn-Inf 禁用引用</li><li>修复：通过 <a href="https://github.com/infiniflow/ragflow/pull/20300">#20300</a> 中的 @flyingwhit 在检索节点上添加 json 输出别名</li><li>重构：<a href="https://github.com/infiniflow/ragflow/pull/20298">#20298</a>中@JinHai-CN将go版本服务器端口更新为9380和9381
+*修复（go）：停止在<a href="https://github.com/infiniflow/ragflow/pull/20277">#20277</a>中@wuisabel-gif的用户API响应中泄漏密码哈希和访问令牌
+*修复（代理）：当@ekalinin在<a href="https://github.com/infiniflow/ragflow/pull/20261">#20261</a>中GoogleScholar专利为假时，排除专利，而不是引用</li><li>重构：删除<a href="https://github.com/infiniflow/ragflow/pull/20306">#20306</a>中@JinHai-CN的更多python代码</li><li>重构：删除更多python代码，<a href="https://github.com/infiniflow/ragflow/pull/20309">#20309</a>中@JinHai-CN的第2部分</li><li>重构：通过 @JinHai-CN 在 <a href="https://github.com/infiniflow/ragflow/pull/20311">#20311</a> 中修复 pyproject.toml 和 uv.lock</li><li>添加Docker文件docker-compose.yml并通过@myf-bee在<a href="https://github.com/infiniflow/ragflow/pull/20305">#20305</a>中修改工作流程</li><li>修复（代理）：需要在 <a href="https://github.com/infiniflow/ragflow/pull/20278">#20278</a> 中为 @6ba3i 的模板选择模型</li><li>重构：删除<a href="https://github.com/infiniflow/ragflow/pull/20312">#20312</a>中@JinHai-CN的py测试用例</li><li>重构：<a href="https://github.com/infiniflow/ragflow/pull/20313">#20313</a>中@JinHai-CN删除yaml中的redis</li><li>杂务（docker）：从<a href="https://github.com/infiniflow/ragflow/pull/20316">#20316</a>中@xugangqiang的Go compose中删除死的deepdoc_oss服务
+*修复（代理）：在<a href="https://github.com/infiniflow/ragflow/pull/20318">#20318</a>中通过@6ba3i进行路由期间保留分支生产者依赖关系</li><li>重构：入口点.sh by @JinHai-CN in <a href="https://github.com/infiniflow/ragflow/pull/20314">#20314</a></li><li>主要的 go 版本由 @myf-bee 在 <a href="https://github.com/infiniflow/ragflow/pull/20317">#20317</a> 中发布</li><li>修复：删除<a href="https://github.com/infiniflow/ragflow/pull/20320">#20320</a>中@Lynn-Inf版本中的.dev后缀</li><li>重构（web）：通过 <a href="https://github.com/infiniflow/ragflow/pull/20319">#20319</a> 中的 @dcc123456 删除 API_PROXY_SCHEME python/混合代理配置</li><li>修复：删除<a href="https://github.com/infiniflow/ragflow/pull/20323">#20323</a>中@wangq8未使用的代码</li><li>文档：通过 <a href="https://github.com/infiniflow/ragflow/pull/20062">#20062</a> 中的 @Yannnnnnnny 更新文档</li><li>修复（代理）：通过 @6ba3i 对 <a href="https://github.com/infiniflow/ragflow/pull/20337">#20337</a> 中的 ExeSQL 配置错误进行分类</li><li>修复：删除数据集同时删除<a href="https://github.com/infiniflow/ragflow/pull/20340">#20340</a>中@wangq8的链接文件实体</li><li>修复(infinity,nav): 恢复<a href="https://github.com/infiniflow/ragflow/pull/20339">#20339</a>中@qinling0210的导航树和文档结构图</li><li>文档：通过 <a href="https://github.com/infiniflow/ragflow/pull/20345">#20345</a> 中的 @Yannnnnnnny 更新 docker 文档中的构建</li><li>文档：v0.27.2 -> v1.0.0-rc1 by @wangq8 in <a href="https://github.com/infiniflow/ragflow/pull/20338">#20338</a></li><li>文档：@wangq8 在 <a href="https://github.com/infiniflow/ragflow/pull/20341">#20341</a> 中的 release notes 1.0.0-rc1</li><li>文档：更新自述文件，作者：@JinHai-CN，<a href="https://github.com/infiniflow/ragflow/pull/20347">#20347</a></li><li>文档：修复<a href="https://github.com/infiniflow/ragflow/pull/20350">#20350</a>中@JinHai-CN的自述文件</li><h2 id="新贡献者">新贡献者</h2><ul>
+<li>@kabishou11 在 <a href="https://github.com/infiniflow/ragflow/pull/19206">#19206</a> 中做出了第一个贡献</li>
+<li>@huyua9 在 <a href="https://github.com/infiniflow/ragflow/pull/18951">#18951</a> 中做出了第一个贡献</li>
+<li>@aroh3006 在 <a href="https://github.com/infiniflow/ragflow/pull/19517">#19517</a> 中做出了第一个贡献</li>
+<li>@jrlprost 在 <a href="https://github.com/infiniflow/ragflow/pull/19576">#19576</a> 中做出了第一个贡献</li>
+<li>@wadefelix 在 <a href="https://github.com/infiniflow/ragflow/pull/15998">#15998</a> 中做出了第一个贡献</li>
+<li>@coderdailyone 在 <a href="https://github.com/infiniflow/ragflow/pull/19543">#19543</a> 中做出了第一个贡献</li>
+<li>@anonrouterai 在 <a href="https://github.com/infiniflow/ragflow/pull/19561">#19561</a> 中做出了第一个贡献</li>
+<li>@brucehu 在 <a href="https://github.com/infiniflow/ragflow/pull/18598">#18598</a> 中做出了第一个贡献</li>
+<li>@Ritiky23 在 <a href="https://github.com/infiniflow/ragflow/pull/19559">#19559</a> 中做出了第一个贡献</li>
+<li>@liang0417 在 <a href="https://github.com/infiniflow/ragflow/pull/19606">#19606</a> 中做出了第一个贡献</li>
+<li>@spicyfishPro 在 <a href="https://github.com/infiniflow/ragflow/pull/19483">#19483</a> 中做出了第一个贡献</li>
+<li>@DennyHo0917 在 <a href="https://github.com/infiniflow/ragflow/pull/19566">#19566</a> 中做出了第一个贡献</li>
+<li>@gluedtea 在 <a href="https://github.com/infiniflow/ragflow/pull/19541">#19541</a> 中做出了第一个贡献</li>
+<li>@Mnilax 在 <a href="https://github.com/infiniflow/ragflow/pull/19633">#19633</a> 中做出了第一个贡献</li>
+<li>@lucasoffchain 在 <a href="https://github.com/infiniflow/ragflow/pull/19419">#19419</a> 中做出了第一个贡献</li>
+<li>@li872 在 <a href="https://github.com/infiniflow/ragflow/pull/19555">#19555</a> 中做出了第一个贡献</li>
+<li>@seven7763 在 <a href="https://github.com/infiniflow/ragflow/pull/19560">#19560</a> 中做出了第一个贡献</li>
+<li>@ori-frenkel 在 <a href="https://github.com/infiniflow/ragflow/pull/19407">#19407</a> 中做出了第一个贡献</li>
+<li>@L4XB 在 <a href="https://github.com/infiniflow/ragflow/pull/19690">#19690</a> 中做出了第一个贡献</li>
+<li>@wang393 在 <a href="https://github.com/infiniflow/ragflow/pull/19521">#19521</a> 中做出了第一个贡献</li>
+<li>@HUAN2022A 在 <a href="https://github.com/infiniflow/ragflow/pull/17669">#17669</a> 中做出了第一个贡献</li>
+<li>@QAQadws 在 <a href="https://github.com/infiniflow/ragflow/pull/19776">#19776</a> 中做出了第一个贡献</li>
+<li>@ning-jl 在 <a href="https://github.com/infiniflow/ragflow/pull/19498">#19498</a> 中做出了第一个贡献</li>
+<li>@aiapienthusiast 在 <a href="https://github.com/infiniflow/ragflow/pull/19748">#19748</a> 中做出了第一个贡献</li>
+<li>@MQ-xz 在 <a href="https://github.com/infiniflow/ragflow/pull/19817">#19817</a> 中做出了第一个贡献</li>
+<li>@techpreneur-a 在 <a href="https://github.com/infiniflow/ragflow/pull/19758">#19758</a> 中做出了第一个贡献</li>
+<li>@georgeatparallel 在 <a href="https://github.com/infiniflow/ragflow/pull/19518">#19518</a> 中做出了第一个贡献</li>
+<li>@Anurag-M1 在 <a href="https://github.com/infiniflow/ragflow/pull/19885">#19885</a> 中做出了第一个贡献</li>
+<li>@JHWu1117 在 <a href="https://github.com/infiniflow/ragflow/pull/19970">#19970</a> 中做出了第一个贡献</li>
+<li>@Jinzhengxu 在 <a href="https://github.com/infiniflow/ragflow/pull/19990">#19990</a> 中做出了第一个贡献</li>
+<li>@Bruce-Yii 在 <a href="https://github.com/infiniflow/ragflow/pull/20072">#20072</a> 中做出了第一个贡献</li>
+<li>@jamalkamaladdin 在 <a href="https://github.com/infiniflow/ragflow/pull/20131">#20131</a> 中做出了第一个贡献</li>
+<li>@imexlovery 在 <a href="https://github.com/infiniflow/ragflow/pull/20028">#20028</a> 中做出了第一个贡献</li>
+<li>@lihongyuan99 在 <a href="https://github.com/infiniflow/ragflow/pull/20150">#20150</a> 中做出了第一个贡献</li>
+<li>@wuisabel-gif 在 <a href="https://github.com/infiniflow/ragflow/pull/16760">#16760</a> 中做出了第一个贡献</li>
+<li>@senovr 在 <a href="https://github.com/infiniflow/ragflow/pull/20264">#20264</a> 中做出了第一个贡献</li>
+<li>@flyingwhit 在 <a href="https://github.com/infiniflow/ragflow/pull/20300">#20300</a> 中做出了第一个贡献</li>
+<li>@ekalinin 在 <a href="https://github.com/infiniflow/ragflow/pull/20261">#20261</a> 中做出了第一个贡献</li>
+</ul><p><strong>完整 Changelog</strong>：<a href="https://github.com/infiniflow/ragflow/compare/v0.27.2...v1.0.0-rc1">变更对比链接</a></p><hr><table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</table></li></ul></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/ragflow/ragflow_v1.0.0-rc2" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>v1.0.0-rc2</span> </a> <a href="/zh/release_note/ragflow/ragflow_v0.27.2" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>v0.27.2</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/infiniflow/ragflow/releases/tag/v1.0.0-rc1" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>infiniflow/ragflow</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold rail-toc" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>本页目录</summary> <nav data-astro-cid-leljebqj> <a href="#变更架构图" class data-astro-cid-leljebqj>变更架构图</a><a href="#架构变化" class data-astro-cid-leljebqj>架构变化</a><a href="#数据升级" class data-astro-cid-leljebqj>数据升级</a><a href="#升级前提条件及注意事项" class data-astro-cid-leljebqj>升级前提条件及注意事项</a><a href="#兼容性" class data-astro-cid-leljebqj>兼容性</a><a href="#已知问题" class data-astro-cid-leljebqj>已知问题</a><a href="#发生了什么变化" class data-astro-cid-leljebqj>发生了什么变化</a><a href="#新贡献者" class data-astro-cid-leljebqj>新贡献者</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/release_note/ragflow/ragflow_1.0.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.0.0</span> <span class="d" data-astro-cid-leljebqj>26-11-06</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/ragflow/ragflow_1.0.0-rc3" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.0.0-rc3</span> <span class="d" data-astro-cid-leljebqj>26-10-30</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/ragflow/ragflow_0.27.3" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.27.3</span> <span class="d" data-astro-cid-leljebqj>26-10-23</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/ragflow/ragflow_v1.0.0-rc2" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.0.0-rc2</span> <span class="d" data-astro-cid-leljebqj>26-10-16</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/ragflow/ragflow_v1.0.0-rc1" aria-current="true" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.0.0-rc1</span> <span class="d" data-astro-cid-leljebqj>26-09-29</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/ragflow/ragflow_v0.27.2" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.27.2</span> <span class="d" data-astro-cid-leljebqj>26-09-10</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/ragflow/ragflow_v0.27.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.27.1</span> <span class="d" data-astro-cid-leljebqj>26-08-28</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/ragflow/ragflow_v0.27.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.27.0</span> <span class="d" data-astro-cid-leljebqj>26-08-19</span> </a> </li> </ul> <a href="/zh/releases/ragflow" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 32 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

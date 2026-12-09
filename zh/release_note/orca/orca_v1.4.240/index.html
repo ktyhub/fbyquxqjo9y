@@ -1,0 +1,503 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>orca v1.4.240 — STAGS NextStack</title><meta name="description" content="This release gives the built-in browser searchable history, makes agent activity easier to follow, and improves recovery across chats and remote terminals."><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/orca/orca_v1.4.240/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/orca/1.4.240"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/orca/orca_v1.4.240/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/orca/1.4.240"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="orca v1.4.240 — STAGS NextStack"><meta property="og:description" content="This release gives the built-in browser searchable history, makes agent activity easier to follow, and improves recovery across chats and remote terminals."><meta property="og:url" content="https://www.stags.cn/zh/release_note/orca/orca_v1.4.240/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/orca/orca_v1.4.240/#article","headline":"orca v1.4.240 release notes","datePublished":"2026-10-25","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/stablyai/orca"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/orca/1.4.240/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/orca/orca_v1.4.240/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/orca/1.4.240/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/orca/1.4.240/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/orca/1.4.240/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/orca/1.4.240/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/orca/1.4.240/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/orca/1.4.240/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/orca/1.4.240/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/orca/1.4.240/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/orca/1.4.240/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/orca/1.4.240/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/orca/1.4.240/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/orca/1.4.240/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/orca/1.4.240/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/orca/1.4.240/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/orca/1.4.240/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/orca/1.4.240/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/orca/1.4.240/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/orca/1.4.240/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/orca/1.4.240/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/orca/1.4.240/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/orca/1.4.240/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/orca/1.4.240/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/orca/1.4.240/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/orca/1.4.240/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/orca/1.4.240/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/orca/1.4.240/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/orca/1.4.240/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/orca/1.4.240/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/orca/1.4.240/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/orca/1.4.240/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/orca/1.4.240/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/orca/1.4.240/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/orca/1.4.240/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/orca" data-astro-cid-leljebqj>orca</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>orca</span> v1.4.240 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj> <span class="by-origin" data-astro-cid-leljebqj> 内容来自上游发布说明，未经人工改写 </span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span class="k" data-astro-cid-leljebqj>上游仓库</span> <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener" data-astro-cid-leljebqj>stablyai/orca ↗</a>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>14360 字 · 36 分钟阅读</span>  <span class="by-mode mode-mirror" data-astro-cid-leljebqj>发布记录</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--patch" data-astro-cid-leljebqj>修订</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2026年10月25日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/orca/orca_v1.4.240/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>     <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：orca v1.4.240" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">orca v1.4.240 · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">用户可见的 CLI 命令</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="285.4" cy="70" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">orca port</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无此命令</text>
+<text x="287.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增 orca ports </text>
+<rect x="315.4" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="418.9" cy="70" r="5" fill="var(--live)"></circle>
+<text x="329.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">浏览器历史记录</text>
+<text x="329.4" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无可搜索的浏览历史记录</text>
+<text x="420.9" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="329.4" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">地址栏可搜索浏览历史记录、可</text>
+<text x="420.9" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#31846</text>
+<rect x="448.9" y="54" width="121.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="552.3" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="462.9" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">快速命令</text>
+<text x="462.9" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">快速命令数量有限</text>
+<text x="554.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="462.9" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">支持保存 40 多个快速命令</text>
+<rect x="582.3" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="685.7" cy="70" r="5" fill="var(--live)"></circle>
+<text x="596.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">语法高亮</text>
+<text x="596.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不支持 Lean 和 Zig</text>
+<text x="687.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="596.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增 Lean 和 Zig </text>
+<rect x="715.7" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="819.1" cy="70" r="5" fill="var(--live)"></circle>
+<text x="729.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">浏览器文件访问</text>
+<text x="729.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">页面无法使用本地文件</text>
+<text x="821.1" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="729.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">页面可通过文件系统访问选取、</text>
+<text x="821.1" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#32970</text>
+<rect x="849.1" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="952.6" cy="70" r="5" fill="var(--live)"></circle>
+<text x="863.1" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">终端文件链接</text>
+<text x="863.1" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">clicked 工作区中打开</text>
+<text x="954.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="863.1" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">恢复了在 clicked 工</text>
+<rect x="982.6" y="54" width="121.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="996.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">浏览器建议管理</text>
+<text x="996.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">建议无法删除</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="996.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">可删除不需要的建议</text>
+<text x="1088.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#31846</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">聊天会话、代理编排、远程</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="268.8" cy="202" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">聊天恢复</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">重新连接后需重新打开聊天，崩</text>
+<text x="270.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">重新连接后显示保留的聊天消息</text>
+<text x="270.8" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#32255</text>
+<rect x="298.8" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="202" r="5" fill="var(--live)"></circle>
+<text x="312.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">远程连接恢复</text>
+<text x="312.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">慢速连接会丢失唤醒探测，重新</text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">错过唤醒探测时保持慢速远程连</text>
+<text x="387.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#33071</text>
+<rect x="415.5" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="502.2" cy="202" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SSH 终端</text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">身份验证期间即打开终端</text>
+<text x="504.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">等待 SSH 登录完成后再打</text>
+<text x="504.2" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#33072</text>
+<rect x="532.2" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"></circle>
+<text x="546.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">开发清理</text>
+<text x="546.2" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无空间回收机制</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增 pnpm reclai</text>
+<rect x="649.0" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="735.8" cy="202" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">会话搜索</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">会话搜索摘录不清晰</text>
+<text x="737.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">更清晰的会话搜索摘录</text>
+<rect x="765.8" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="202" r="5" fill="var(--live)"></circle>
+<text x="779.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">浏览器配置文件</text>
+<text x="779.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">窗口外更改的配置文件需重新加</text>
+<text x="854.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="779.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">无需重新加载即可刷新在窗口外</text>
+<text x="854.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#32723</text>
+<rect x="882.5" y="186" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">代理编排</text>
+<text x="896.5" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="999.2" y="186" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="1013.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">工作树管理</text>
+<text x="1013.2" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">代理引擎、鉴权、协议适配</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="268.8" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Codex 子代理</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">已完成的 Codex 子代理</text>
+<text x="270.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">清除已完成 Codex 子代</text>
+<text x="270.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#32937</text>
+<rect x="298.8" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="334" r="5" fill="var(--live)"></circle>
+<text x="312.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Codex MCP</text>
+<text x="312.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">需要批准的 Codex MC</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">显示需要许可的 Codex </text>
+<text x="387.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#33310</text>
+<rect x="415.5" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="502.2" cy="334" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">代理鉴权配置</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">OpenCode 凭证状态保</text>
+<text x="504.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">保存后刷新 OpenCode</text>
+<text x="504.2" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#33081</text>
+<rect x="532.2" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="546.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">代理会话恢复</text>
+<text x="546.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">冷恢复终端显示旧的完成状态，</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">保留冷恢复终端的代理会话而不</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#33302</text>
+<rect x="649.0" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="735.8" cy="334" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">代理钩子</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Claude 代理钩子运行会</text>
+<text x="737.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">防止 Claude 代理钩子</text>
+<text x="737.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#33298</text>
+<rect x="765.8" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="334" r="5" fill="var(--live)"></circle>
+<text x="779.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Hermes 网关</text>
+<text x="779.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">共享 Hermes 网关事件</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="779.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">将共享 Hermes 网关事</text>
+<text x="854.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#33288</text>
+<rect x="882.5" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="969.2" cy="334" r="5" fill="var(--live)"></circle>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">浏览器引擎</text>
+<text x="896.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">深色画布上文档渲染不正确，关</text>
+<text x="971.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">预览中在深色画布上渲染深色方</text>
+<text x="971.2" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#32975</text>
+<rect x="999.2" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="1013.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">终端解析</text>
+<text x="1013.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">调整大小时丢失终端输出和解析</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1013.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">调整大小时保留终端输出和解析</text>
+<text x="1088.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#32750</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">浏览历史存储、聊天附件、</text>
+<rect x="182.0" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="307.7" cy="466" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">浏览历史存储</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无历史记录存储与清除能力</text>
+<text x="309.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">存储可搜索的浏览历史，支持删</text>
+<text x="309.7" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#31846</text>
+<rect x="337.7" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="466" r="5" fill="var(--live)"></circle>
+<text x="351.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">聊天附件</text>
+<text x="351.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">浏览器选择或删除的聊天附件未</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">网络 client 中拾取或</text>
+<text x="465.3" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#33060</text>
+<rect x="493.3" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">依赖安装数据</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">被忽略、未跟踪的依赖安装和旧</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">可通过 reclaim-sp</text>
+<rect x="649.0" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="466" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Windows/W</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Windows 和 WSL </text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">更好地保护 Windows </text>
+<rect x="804.7" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">会话索引</text>
+<text x="818.7" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="960.3" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="974.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">配置数据</text>
+<text x="974.3" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">值得升级：本版本集中修复了大量会话恢复、代理状态与远程连接可靠性问题，并新增浏览器历史、orca ports 等实用功能，稳定性提升明显。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="orca-v14240">orca v1.4.240</h1>
+
+<h2 id="更可靠的工作空间">更可靠的工作空间 🐳</h2>
+<p>此版本提供了内置浏览器可搜索历史记录，使代理活动更易于跟踪，并改进了聊天和远程终端之间的恢复。您还将发现 Lean 和 Zig 语法突出显示、对更大的快速命令集合的支持，以及用于查找开发服务器的新 <code>orca ports</code> 命令。</p>
+<h2 id="简短版本">简短版本</h2>
+<ul>
+<li><strong>与您保持联系的对话：</strong> Claude 聊天现在显示在 Orca 之外进行的回合。保留的消息在重新连接后返回，无需重新打开聊天，并且崩溃恢复不再猜测已发送的消息未送达。</li>
+<li><strong>具有更好内存的浏览器：</strong> 搜索您的浏览历史记录、重新打开页面、删除不需要的建议以及使用撤消清除历史记录。页面还可以使用您通过文件系统访问选取、保存或删除的文件。</li>
+<li><strong>远程工作中断较少：</strong> 缓慢的连接不会丢失唤醒探测，重新连接通知会解释发生的情况，SSH 终端等待登录，新的分片会保留在配对的服务器上。</li>
+<li><strong>您可以 trust 的代理状态：</strong> 已完成的 Codex 子代理停止显示为“正在工作”，正在运行的主要任务通过 <code>/side</code> 对话保持可见，并且需要批准的 Codex MCP 工具会获得批准卡。</li>
+<li><strong>为您的工作流程提供更多空间：</strong> 保存 40 多个快速命令，使用 <code>orca ports</code> 查找工作树检测到的开发服务器端口，并回收旧的依赖项安装并从开发工作树构建输出。</li>
+<li><strong>完善重要的地方：</strong> Lean 和 Zig 突出显示、更清晰的会话搜索摘录、终端应用程序中 Mac 触控板滚动更流畅，以及更好地保护 Windows 和 WSL 之间共享的未合并分支和工作树。
+<strong>电话和网络更新：</strong> 在为您的手机或浏览器提供服务的计算机上更新 Orca 会更新所提供的界面。此版本还使正在运行的 Codex 任务在 <code>/side</code> 对话期间在配对和移动视图上保持可见，并修复了浏览器选择或删除的聊天附件上传到配对服务器的问题。</li>
+</ul>
+<h2 id="兼容性和升级说明">兼容性和升级说明</h2>
+<ul>
+<li><strong>本机聊天（实验性）：</strong> 与 Orca 一起更新配对主机和 SSH 主机，以获取最新的聊天、代理状态和启动修复。 Codex 的新批准卡涵盖不需要表单字段的 MCP 工具批准；此更改不支持一般 MCP 表单和基于 URL 的验证。</li>
+<li><strong>浏览器历史记录：</strong> 从页面菜单中打开 <strong>历史记录</strong>，或在 macOS 上使用 <strong>Cmd+Y</strong>，在 Linux 和 Windows 上使用 <strong>Ctrl+H</strong>。搜索、删除单个条目，或清除过去一小时、今天或所有时间，并使用“撤消”清除功能。</li>
+<li><strong>检测到的端口：</strong> <code>orca ports</code> 通过主机范围的端口扫描支持运行时的工作区选择和 JSON 输出。 Direct SSH 主机尚不支持检测；本机文件夹工作区需要 <code>--all</code> 来列出主机的侦听器。</li>
+<li><strong>开发清理：</strong> 开发启动时的手动 <code>pnpm reclaim-space</code> 和自动清理可以使用默认的 30 天截止时间回收被忽略、未跟踪的依赖项安装和旧同级工作树中生成的输出。选定的、调用的和排除的工作树仍然受到保护。在应用手动清理之前停止同级应用程序、代理、安装、构建和测试；回收的安装和输出在再次使用时需要重新安装或重建。</li>
+<li><strong>终端文件链接：</strong> 在此版本中恢复了在 clicked 工作区中打开文件链接的早期更改。</li>
+</ul>
+<hr>
+<h2 id="产品体验">产品体验</h2>
+<h3 id="本机聊天实验性">本机聊天（实验性）</h3>
+<p><em>赶上对话，无需额外步骤即可重新连接，并通过更清晰的控制来回答代理提示。</em></p>
+<ul>
+<li>在 <a href="https://github.com/stablyai/orca/pull/31615">#31615</a> 中@brennanb2025 现有的 Claude 聊天中显示在 Orca 之外进行的回合</li>
+<li>重新连接后显示保留的聊天消息，无需重新打开 @brennanb2025 在 <a href="https://github.com/stablyai/orca/pull/32255">#32255</a> 中的聊天</li>
+<li>防止发送的消息在崩溃后被错误地标记为未送达，并在 <a href="https://github.com/stablyai/orca/pull/30580">#30580</a> 中的 @brennanb2025 每次重新打开时停止扫描文字记录</li>
+<li>显示需要 @nwparker <a href="https://github.com/stablyai/orca/pull/33310">#33310</a> 许可的 Codex MCP 工具批准卡</li>
+<li>通过 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/33332">#33332</a> 中输入 Claude 问题 - 预览答案</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/28969">#28969</a> 中@brennanb2025 的聊天中匹配终端窗格拆分和关闭菜单</li>
+<li>将未知的 HTML 标签显示为文本，而不是通过 <a href="https://github.com/stablyai/orca/pull/30819">#30819</a> 中的 @anmol0b 删除它们</li>
+<li>当聊天工作人员在 <a href="https://github.com/stablyai/orca/pull/31941">#31941</a> 中出现错误时通过 @brennanb2025 向编排协调员发出警报</li>
+<li>使用 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/33300">#33300</a> 中继承的目标选项来交付正在运行的 Codex 目标的后续内容</li>
+<li>将网络 client 中拾取或放置的聊天附件上传到 <a href="https://github.com/stablyai/orca/pull/33060">#33060</a> 中 @nwparker 的配对服务器</li>
+</ul>
+<h3 id="代理活动和集成">代理活动和集成</h3>
+<p><em>查看实际运行的任务，保持已完成的工作稳定，并使用正确的会话和设置启动代理。</em></p>
+<ul>
+<li>当 @brennanb2025 在 <a href="https://github.com/stablyai/orca/pull/28051">#28051</a> 中确认退出时，立即记录停止并结算子代理</li>
+<li>通过 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/32937">#32937</a> 中清除已完成的 Codex 子代理的陈旧工作状态</li>
+<li>在侧边栏中显示参考来源图标和本机聊天来源，作者：<a href="https://github.com/stablyai/orca/pull/33049">#33049</a> 中的 @nwparker</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/9930">#9930</a> 中保留 @innocarpe 的配对工作区的完成字幕</li>
+<li>从 <a href="https://github.com/stablyai/orca/pull/32048">#32048</a> 中 @davidgarciab 从侧边栏删除通过 TaskStop 停止的 Claude 队友</li>
+<li>当陈旧的计划报告显示“Working by @maxmilian in <a href="https://github.com/stablyai/orca/pull/32156">#32156</a>”时，保持代理问题可见</li>
+<li>通过 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/32195">#32195</a> 中重新绘制空闲标题来保留正在运行的代理挂钩状态</li>
+<li>当 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/32558">#32558</a> 中使初始代理检测探针的结果无效时，重新启动初始代理检测探针</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/33275">#33275</a> 中 @nwparker 重新启动后，通过 <code>/side</code> 聊天保持 Codex 状态与主要任务相关联</li>
+<li>保持正在运行的 Codex 转弯在配对和移动视图上可见，而 <code>/side</code> 由 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/33308">#33308</a> 中显示</li>
+<li>恢复 Claude 窗格，其环境清理已通过 <a href="https://github.com/stablyai/orca/pull/33286">#33286</a> 中的 @nwparker 删除了其窗格标识</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/33289">#33289</a> 中 @nwparker 用于启动代理的相同环境中查找 Antigravity 的使用命令</li>
+<li><a href="https://github.com/stablyai/orca/pull/33081">#33081</a>中@Pr1p保存后刷新OpenCode凭证状态</li>
+<li>从 <a href="https://github.com/stablyai/orca/pull/33290">#33290</a> 中 @nwparker 的范围 OAuth 配置中读取 Kimi Code 2.x 的用法</li>
+<li>在<a href="https://github.com/stablyai/orca/pull/33299">#33299</a>中通过@nwparker生成代理的第一个工作名称时绑定重试</li>
+<li>防止 Claude 代理钩子运行通过 <a href="https://github.com/stablyai/orca/pull/33298">#33298</a> 中的 @nwparker 创建幻像子代理行</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/33307">#33307</a> 中选择 @nwparker 的启动时模型时接受 OpenCode 版本范围</li>
+<li>在 @Shy7777 在 <a href="https://github.com/stablyai/orca/pull/20631">#20631</a> 中远程重新安装 Hermes 期间保留并发编辑</li>
+<li>保留冷恢复终端的代理会话，而不显示旧的完成状态（@nwparker in <a href="https://github.com/stablyai/orca/pull/33302">#33302</a>）</li>
+<li>通过 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/33288">#33288</a> 中将共享 Hermes 网关事件归因于正确的会话窗格</li>
+<li>通过 @thefrikidude 在 <a href="https://github.com/stablyai/orca/pull/28317">#28317</a> 中设置初始会话标题，让品牌 Pi 叉子做好发布准备</li>
+<li>当 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/33306">#33306</a> 中收到较旧的 shell 标题时，保留新代理的聊天身份</li>
+<li>在 @mmarabel 在 <a href="https://github.com/stablyai/orca/pull/33272">#33272</a> 中的压缩之前将 Pi 答案标记为未读</li>
+<li>取消由 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/33297">#33297</a> 中触发浏览器登录的反重力使用读取</li>
+<li>让配对的主机计划由作曲家 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/32192">#32192</a> 启动终端代理</li>
+</ul>
+<h3 id="浏览器">浏览器</h3>
+<p><em>再次查找页面，管理建议中显示的内容，并更自然地使用带有本地文件的网络应用程序。</em></p>
+<ul>
+<li>在 <a href="https://github.com/stablyai/orca/pull/31846">#31846</a> 中的 @AmoabaKelvin 在地址栏中添加可搜索的浏览历史记录、可移动的建议和 Chrome 风格的转义行为</li>
+<li>让页面使用 <a href="https://github.com/stablyai/orca/pull/32970">#32970</a> 中 @AmoabaKelvin 通过文件系统访问拾取、保存或删除的文件</li>
+<li>在 @AmoabaKelvin 在 <a href="https://github.com/stablyai/orca/pull/32975">#32975</a> 中的预览中在深色画布上渲染深色方案文档</li>
+<li>刷新在窗口外更改的浏览器配置文件，无需重新加载 <a href="https://github.com/stablyai/orca/pull/32723">#32723</a> 中的 @AmoabaKelvin</li>
+<li>防止关闭的主机页面作为窗口保存的浏览器选项卡徘徊，作者：@nwparker，<a href="https://github.com/stablyai/orca/pull/33266">#33266</a></li>
+</ul>
+<h3 id="终端和远程连接">终端和远程连接</h3>
+<p><em>键入、滚动、拆分和重新连接，减少中断，同时将会话保留在其所属的主机上。</em></p>
+<ul>
+<li>在 <a href="https://github.com/stablyai/orca/pull/33072">#33072</a> 中 @nwparker 进行身份验证期间打开终端之前，等待 SSH 登录</li>
+<li>在配对服务器上启动拆分，即使在 <a href="https://github.com/stablyai/orca/pull/33078">#33078</a> 中 @nwparker 打开选项卡后立即进行拆分</li>
+<li>当 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/33071">#33071</a> 中错过唤醒探测时，保持慢速远程连接打开</li>
+<li>每台服务器显示一个重新连接通知，解释原因，并说明 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/33095">#33095</a> 中测量的连接延迟</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/33062">#33062</a> 中 @nwparker 进行主机退出解决后，在主机的下一个快照上重新附加远程窗格</li>
+<li>删除配对 clients 上已退出的原始窗格，与 <a href="https://github.com/stablyai/orca/pull/33083">#33083</a> 中 @nwparker 的拆分窗格一致</li>
+<li>在<a href="https://github.com/stablyai/orca/pull/33094">#33094</a>中@nwparker记录应用程序诊断中远程连接关闭的原因</li>
+<li>通过 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/32750">#32750</a> 中调整大小来保留终端输出和解析顺序</li>
+<li>避免在 <a href="https://github.com/stablyai/orca/pull/33291">#33291</a> 中 @nwparker 的每个 Codex 线程名称微调器上重新发布会话选项卡</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/33281">#33281</a> 中的 @nwparker 中，在窗格的终端准备就绪之前保留键入的键</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/33313">#33313</a> 中@nwparker 在全屏终端应用程序中保持 Mac 触控板轻击连续</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/31411">#31411</a> 中 @ivermin1123 进行选项卡切换后，防止“104;255”泄漏到代理提示中</li>
+<li>重新检查之前丢失的路径，以便终端文件链接在 <a href="https://github.com/stablyai/orca/pull/6282">#6282</a> 中由 @mmarabel 变为 clickable</li>
+<li>防止终端创建恢复 <a href="https://github.com/stablyai/orca/pull/32190">#32190</a> 中 @nwparker 已关闭的选项卡</li>
+<li>将拆分代理选项卡中的 shell 窗格重新启动为 <a href="https://github.com/stablyai/orca/pull/32418">#32418</a> 中 @nwparker 的 shell</li>
+<li>当终端停止接受输入而不是通过 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/33269">#33269</a> 中声明交付时进行报告</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/33273">#33273</a> 中 @nwparker 暂停配对视图时回答后台终端启动查询</li>
+<li>通过 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/33253">#33253</a> 中将 <strong>重新连接和删除</strong> 限制为选定的 SSH 工作区</li>
+<li>将托管 SSH 隧道移离 <a href="https://github.com/stablyai/orca/pull/33271">#33271</a> 中 @nwparker 无法绑定的已保存本地端口</li>
+<li>将 SSH 转换清单签名与 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/32369">#32369</a> 中的主机解析相匹配</li>
+<li>阻止配对桌面重新发布 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/33259">#33259</a> 中的镜像编辑器选项卡</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/33263">#33263</a> 中 @nwparker 更新主机状态后，保持探测到的主机功能可用</li>
+<li>通过 <a href="https://github.com/stablyai/orca/pull/33158">#33158</a> 中的 @nwparker 防止服务器活动检查将其自己的 shell 误认为服务器</li>
+<li>允许不同的工作空间同时休眠而不会失败 by @nwparker in <a href="https://github.com/stablyai/orca/pull/33283">#33283</a></li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/33030">#33030</a> 中为 Windows 上的系统 SSH 添加选择加入代理连接重用，作者为 @nwparker</li>
+<li>通过 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/31494">#31494</a> 中使用较小的 V8 young Generation 启动托管服务器</li>
+<li>遵守 <a href="https://github.com/stablyai/orca/pull/33039">#33039</a> 中 @Jinwoo-H 的配置和小区报告的继电器连接限制</li>
+<li>将中继主机移出隔离单元，同时由 <a href="https://github.com/stablyai/orca/pull/33312">#33312</a> 中的@Jinwoo-H 开始替换</li>
+<li>对 POSIX 代理钩子卷曲超时使用一致的数字区域设置 @siddiqueirshad 在 <a href="https://github.com/stablyai/orca/pull/19600">#19600</a> 中</li>
+<li>从 <a href="https://github.com/stablyai/orca/pull/32906">#32906</a> 中的 @nwparker 中删除配对 Web 路由中急切的正则表达式后视以实现浏览器兼容性</li>
+</ul>
+<h3 id="源代码控制工作区和-windows--wsl">源代码控制、工作区和 Windows / WSL</h3>
+<p><em>将项目操作保留在正确的主机上，保护分支和工作树，并让冷 WSL 发行版完成启动。</em></p>
+<ul>
+<li>通过 @lorenzozanee 在 <a href="https://github.com/stablyai/orca/pull/30998">#30998</a> 中识别 GitLab SSH-over-443 遥控器</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/31002">#31002</a> 中通过 @Pr1p 使用 ssh.bitbucket.org 识别 Bitbucket 遥控器</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/9405">#9405</a> 中通过 @just-zzp 保留源代码控制部分折叠状态</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/26742">#26742</a> 中取消 @1aifanatic 失败的 GitLab 身份验证探测</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/7815">#7815</a> 中 @xianjianlf2 更改工作区 HEAD 后隐藏过时的合并 PR</li>
+<li>保护由 Windows 或 WSL 上的其他 Git 安装创建的工作树免遭 <a href="https://github.com/stablyai/orca/pull/33103">#33103</a> 中 @nwparker 的修剪</li>
+<li>@nwparker 在 <a href="https://github.com/stablyai/orca/pull/32194">#32194</a> 中重新定位 Windows 守护进程主机时包含注册表插件</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/33145">#33145</a> 中的@nwparker 发行版启动期间，在短暂的 wsl.exe 服务错误后重试 Git 读取</li>
+<li>防止工作树观察程序中断冷 WSL 发行版的启动，作者：<a href="https://github.com/stablyai/orca/pull/33175">#33175</a> 中的 @nwparker</li>
+<li>避免在 <a href="https://github.com/stablyai/orca/pull/33179">#33179</a> 中 @nwparker 启动时同步 WSL 主目录探测和过早终止启动发行版</li>
+<li>保留未合并的分支，即使它们没有 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/32181">#32181</a> 中进行的网络文件更改</li>
+<li>当 SSH 行在 <a href="https://github.com/stablyai/orca/pull/33257">#33257</a> 中通过 @nwparker 共享其路径时，使用配对服务器自己的存储库 ID</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/33270">#33270</a> 中 @nwparker 创建工作树中搜索并提供来自同一主机的线性问题</li>
+<li>删除 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/33285">#33285</a> 中 Kimi Code 从源代码管理 AI 命令中拒绝的标志</li>
+</ul>
+<h3 id="开发者工具和日常润色">开发者工具和日常润色</h3>
+<p><em>查找正在运行的开发服务器，保留更大的命令集合，并使小型交互感觉更经过考虑。</em></p>
+<ul>
+<li>使用 <code>orca ports</code> 列出工作树检测到的开发服务器端口，包括 <a href="https://github.com/stablyai/orca/pull/33016">#33016</a> 中 @nwparker 的工作区选择和 JSON 输出</li>
+<li>@nwparker 在 <a href="https://github.com/stablyai/orca/pull/33055">#33055</a> 中解释直接 SSH 主机尚不支持端口检测</li>
+<li>通过 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/32331">#32331</a> 中手动清理，回收旧的依赖项安装并跨同级工作树生成输出</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/33277">#33277</a> 中 @nwparker 的自动开发清理中包括旧的工作树安装和生成的输出</li>
+<li>将 @AmethystLiang 的超过 40 个条目的快速命令列表保存在 <a href="https://github.com/stablyai/orca/pull/32972">#32972</a> 中</li>
+<li>通过 @AmethystLiang 在 <a href="https://github.com/stablyai/orca/pull/33218">#33218</a> 中的虚拟化保持长快速命令下拉菜单的响应</li>
+<li>通过 @AmethystLiang 在 <a href="https://github.com/stablyai/orca/pull/33226">#33226</a> 中改进资源管理器选项卡大小并按工作区活动对 PTY 进行排序</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/33220">#33220</a> 中 @AmethystLiang 的长会话摘录中保持搜索突出显示可见</li>
+<li>通过 @febyeji 在 <a href="https://github.com/stablyai/orca/pull/31930">#31930</a> 中启用精益语法突出显示</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/32705">#32705</a> 中突出显示 @nwparker 的 Zig 源文件和差异</li>
+<li>将 Copilot 会话分组到 AI Vault 的工作区下，使用 <a href="https://github.com/stablyai/orca/pull/31160">#31160</a> 中 @anmol0b 的原始提示作为标题</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/9419">#9419</a> 中通过 @just-zzp 保留瞬时 AI Vault 面板状态</li>
+<li>在<a href="https://github.com/stablyai/orca/pull/31510">#31510</a>中通过@MimeLyc重命名浮动选项卡后恢复焦点</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/32065">#32065</a> 中@degisftw 关闭通知而不关闭模态编辑器</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/16806">#16806</a> 中悬停时显示 @hwantage 的完整快捷方式标题</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/30076">#30076</a> 中接受 @Pr1p 来自 Linear 的规范化 Markdown 保存确认</li>
+<li>通过 <a href="https://github.com/stablyai/orca/pull/18474">#18474</a> 中的 @hwantage 保持本地化侧边栏发送控件不重叠</li>
+<li>报告与 <a href="https://github.com/stablyai/orca/pull/10780">#10780</a> 中 @m-a-king 主进程首先使用的快捷方式冲突</li>
+<li>当 @brennanb2025 在 <a href="https://github.com/stablyai/orca/pull/33038">#33038</a> 中加载工作空间时，在简历对话框中显示工作空间名称</li>
+<li>在 <a href="https://github.com/stablyai/orca/pull/24470">#24470</a> 中@innocarpe 隐藏窗口时处理仪表板弹出就绪状态</li>
+<li>在 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/33019">#33019</a> 中自动列出 Web client 的配对服务器一次</li>
+<li>解释当无头终端创建无法找到工作区时由 @nwparker 在 <a href="https://github.com/stablyai/orca/pull/33264">#33264</a> 中</li>
+</ul>
+<h3 id="测试构建和维护">测试、构建和维护</h3>
+<p><em>跨平台、远程连接、持久性和移动的更广泛的行为覆盖范围；更少的冗余测试；并继续进行模块组织。本地受影响的测试运行还缓存加载的依赖项。</em>
+&#x3C;详情></p>
+<summary>所有测试、构建和维护更改</summary>
+* 测试：通过 @OrcaWin 在 [#33010](https://github.com/stablyai/orca/pull/33010) 中练习真实的平台、提供商和线轴边界
+* 重构：通过 @nwparker 在 [#33009](https://github.com/stablyai/orca/pull/33009) 中并置远程运行时直通套接字
+* 测试：通过 @OrcaWin 在 [#33015](https://github.com/stablyai/orca/pull/33015) 中加强钩子生命周期和转录边界
+* 测试：删除工作流字符串检查并通过 @OrcaWin 在 [#33017](https://github.com/stablyai/orca/pull/33017) 中加强提供者断言
+* 测试：[#33020](https://github.com/stablyai/orca/pull/33020) 中 @OrcaWin 加强有状态断言并删除冗余检查
+* 重构：在 [#33024](https://github.com/stablyai/orca/pull/33024) 中并置 @nwparker 的远程运行时错误分类
+* 测试：通过@OrcaWin在[#33028](https://github.com/stablyai/orca/pull/33028)中加强hook、navigation和release覆盖
+*测试：通过@OrcaWin在[#33031](https://github.com/stablyai/orca/pull/33031)中加强挂钩、释放和移动传输覆盖
+* 重构：@nwparker 在 [#33048](https://github.com/stablyai/orca/pull/33048) 中并置结构化会话取消合约
+* 重构：由 @nwparker 在 [#33051](https://github.com/stablyai/orca/pull/33051) 中并置远程运行时套接字清理
+* 重构：@nwparker 在 [#33054](https://github.com/stablyai/orca/pull/33054) 中并置 orcad 迁移测试和装置
+* 测试：期望遗留故障读取能够重用 @nwparker 在 [#33061](https://github.com/stablyai/orca/pull/33061) 中发布的显示
+* 重构：@nwparker 在 [#33058](https://github.com/stablyai/orca/pull/33058) 中并置持久性设置和自动化测试
+* 测试：删除重复覆盖并加强[#33047](https://github.com/stablyai/orca/pull/33047)中@OrcaWin的边界断言
+* 修复主要 lint：通过 [#33046](https://github.com/stablyai/orca/pull/33046) 中的 @brennanb2025 将本机聊天适配器错误类移动到自己的文件中
+* 测试：通过@OrcaWin在[#33073](https://github.com/stablyai/orca/pull/33073)中巩固UUID覆盖并验证输入边界
+* ci：在[#33074](https://github.com/stablyai/orca/pull/33074)中@nwparker的依赖审计准备中使用grep而不是rg
+* 重构：[#33079](https://github.com/stablyai/orca/pull/33079) 中 @nwparker 组 Parcel watcher 子进程所有权
+* 测试（e2e）：使用 SIGTERM 停止重新启动的服务主机，以便 PTY 守护进程通过 @nwparker 在 [#33067](https://github.com/stablyai/orca/pull/33067) 中生存
+* ci：当签入的测试文件没有 @nwparker 在 [#33080](https://github.com/stablyai/orca/pull/33080) 中时失败
+*测试：在[#33082](https://github.com/stablyai/orca/pull/33082)中通过@OrcaWin巩固冗余检查并加强边界覆盖
+* 测试：通过 @OrcaWin 在 [#33088](https://github.com/stablyai/orca/pull/33088) 中合并重复项并加强行为边界
+* 测试（聊天）：[#33091](https://github.com/stablyai/orca/pull/33091) 中的 @nwparker 创建保护到期后尊重框架所有权
+* 测试：在 [#33093](https://github.com/stablyai/orca/pull/33093) 中整合@OrcaWin 的图像发送覆盖范围和修复合同断言
+*测试：通过@OrcaWin在[#33098](https://github.com/stablyai/orca/pull/33098)中合并拒绝案例并修复边界覆盖
+* 重构（渲染器）：@nwparker 在 [#33100](https://github.com/stablyai/orca/pull/33100) 中激活和取消组会话选项卡
+* 测试：删除重复的移动覆盖范围并加强 @OrcaWin 在 [#33106](https://github.com/stablyai/orca/pull/33106) 中的回归断言
+* 重构（渲染器）：[#33113](https://github.com/stablyai/orca/pull/33113) 中 @nwparker 分组 GitHub 任务突变所有者
+* 壮举（遥测）：通过 @nwparker 在 [#33104](https://github.com/stablyai/orca/pull/33104) 中对 Windows 驱动器 WSL 存储库和 WSL 制作的工作树进行计数
+* 测试：修剪多余的情况并修复会话和钩子断言 @OrcaWin 在 [#33121](https://github.com/stablyai/orca/pull/33121)
+* 重构（渲染器）：[#33127](https://github.com/stablyai/orca/pull/33127) 中的 @nwparker 组 GitHub 任务读取并刷新所有者
+* 测试：[#33129](https://github.com/stablyai/orca/pull/33129) 中 @OrcaWin 删除冗余案例并加强会话边界覆盖
+* 测试：在 [#33133](https://github.com/stablyai/orca/pull/33133) 中修剪重复断言并修复 @OrcaWin 的恢复和文档覆盖率
+* 测试：修剪重复的搜索覆盖范围并加强 @OrcaWin 在 [#33140](https://github.com/stablyai/orca/pull/33140) 中的文件和图像断言
+* 重构（运行时）：[#33142](https://github.com/stablyai/orca/pull/33142) 中 @nwparker 的组会话拆卸和选项卡所有权
+* 测试：通过@OrcaWin在[#33144](https://github.com/stablyai/orca/pull/33144)中删除冗余案例并加强浏览器和附件覆盖
+* 测试：[#33146](https://github.com/stablyai/orca/pull/33146)中@OrcaWin加强RPC取消、释放拒绝、手机提示
+* 测试：通过 @OrcaWin 在 [#33151](https://github.com/stablyai/orca/pull/33151) 中加强运行时、工具和移动审核覆盖范围
+* 重构（共享）：由 @nwparker 在 [#33150](https://github.com/stablyai/orca/pull/33150) 中对本机聊天流和提供程序规则进行分组
+* 测试：修复GitHub、本机准备以及@OrcaWin在[#33153](https://github.com/stablyai/orca/pull/33153)中的共享断言
+* 测试：通过@OrcaWin在[#33161](https://github.com/stablyai/orca/pull/33161)中整合能力清单并加强运行时断言
+* 重构（共享）：在 [#33164](https://github.com/stablyai/orca/pull/33164) 中并置 Jira 规则并由 @nwparker 直接导入
+* 测试：通过 @OrcaWin 在 [#33163](https://github.com/stablyai/orca/pull/33163) 中加强解析器完成和移动传输断言
+* 测试：通过@OrcaWin在[#33171](https://github.com/stablyai/orca/pull/33171)中巩固重复的覆盖范围并修复弱断言
+* 测试：在[#33173](https://github.com/stablyai/orca/pull/33173)中通过@OrcaWin合并重复断言并加强运行时检查
+* 测试：通过 @OrcaWin 在 [#33177](https://github.com/stablyai/orca/pull/33177) 中加强传输、状态和权限断言
+* 重构（codex）：由 @nwparker 在 [#33176](https://github.com/stablyai/orca/pull/33176) 中并置应用程序服务器协议所有者
+* 测试：通过 @OrcaWin 在 [#33183](https://github.com/stablyai/orca/pull/33183) 中修复基准运行程序并加强策略边界
+* 测试：在[#33189](https://github.com/stablyai/orca/pull/33189)中通过@OrcaWin加强路由、调度和会话断言
+* 重构（持久性）：@nwparker 在 [#33191](https://github.com/stablyai/orca/pull/33191) 中并置终端拓扑测试
+*测试：删除重复的能力覆盖并加强[#33197](https://github.com/stablyai/orca/pull/33197)中@OrcaWin的边界断言
+* 重构（持久性）：由 @nwparker 在 [#33203](https://github.com/stablyai/orca/pull/33203) 中并置工作区和存储库测试
+* 测试：删除综合兼容性检查并通过 @OrcaWin 在 [#33207](https://github.com/stablyai/orca/pull/33207) 中加强工作区覆盖范围
+* 测试：[#33208](https://github.com/stablyai/orca/pull/33208) 中@OrcaWin 删除冗余检查并加强工作区持久性
+* 测试：[#33214](https://github.com/stablyai/orca/pull/33214) 中@OrcaWin 删除冗余检查并加强保留覆盖范围
+* 重构（持久性）：@nwparker 在 [#33213](https://github.com/stablyai/orca/pull/33213) 中并置加载和安全测试
+*测试：删除浅层能力检查并修复[#33224](https://github.com/stablyai/orca/pull/33224)中@OrcaWin的边界断言
+* 重构（持久性）：@nwparker 在 [#33233](https://github.com/stablyai/orca/pull/33233) 中并置测试装置和线束
+* 测试：[#33235](https://github.com/stablyai/orca/pull/33235)中@OrcaWin删除无效检查并加强设置和通知
+*测试：通过@OrcaWin在[#33239](https://github.com/stablyai/orca/pull/33239)中删除无效的检查并加强持久性和移动覆盖
+* 重构（任务）：在 [#33242](https://github.com/stablyai/orca/pull/33242) 中并置 @nwparker 的源摘要挂钩
+*测试：通过@OrcaWin在[#33243](https://github.com/stablyai/orca/pull/33243)中删除无效案例并加强行为覆盖
+* 重构：在 [#33245](https://github.com/stablyai/orca/pull/33245) 中并置 @nwparker 的任务页面源可用性挂钩
+* 测试：通过 @OrcaWin 在 [#33246](https://github.com/stablyai/orca/pull/33246) 修复行为覆盖并删除导出库存
+* 重构：[#33250](https://github.com/stablyai/orca/pull/33250) 中@nwparker 对浏览器 cookie 源模块进行分组
+*测试：在[#33248](https://github.com/stablyai/orca/pull/33248)中使用真实的移动控制器并修复@OrcaWin的弱断言
+*测试：修复屏蔽覆盖并删除@OrcaWin在[#33256](https://github.com/stablyai/orca/pull/33256)中的五个低值检查
+* 测试：修复屏蔽断言并删除 @OrcaWin 在 [#33268](https://github.com/stablyai/orca/pull/33268) 中的八个低值检查
+* 测试：暴露屏蔽断言并通过 @OrcaWin 在 [#33276](https://github.com/stablyai/orca/pull/33276) 中合并重复检查
+* 测试：通过 @OrcaWin 在 [#33282](https://github.com/stablyai/orca/pull/33282) 中加强持久状态、终端和移动断言
+* 重构：[#33261](https://github.com/stablyai/orca/pull/33261) 中 @nwparker 的组存储库执行设置
+* 测试：[#33292](https://github.com/stablyai/orca/pull/33292) 中 @OrcaWin 用行为覆盖替换弱检查
+* 重构：[#33301](https://github.com/stablyai/orca/pull/33301) 中的 @nwparker 组运行时会话所有权
+* 测试：通过 @OrcaWin 在 [#33303](https://github.com/stablyai/orca/pull/33303) 中加强持久性、会话和失败结果断言
+*测试：删除冗余案例并加强[#33309](https://github.com/stablyai/orca/pull/33309)中@OrcaWin的状态转换断言
+* 重构：[#33314](https://github.com/stablyai/orca/pull/33314) 中 @nwparker 的组 cookie 导入编排和清理
+* perf(test)：缓存 @nwparker 在 [#33305](https://github.com/stablyai/orca/pull/33305) 中运行的受影响 Vitest 的本地依赖项
+* 测试：通过@OrcaWin在[#33318](https://github.com/stablyai/orca/pull/33318)中删除冗余案例并加强持久性、终端和移动端检查
+* 测试（agent-hooks）：在 [#33274](https://github.com/stablyai/orca/pull/33274) 中的 @nwparker 计时钩子启动器之前预热 Windows PowerShell
+* 恢复“修复（终端）：文件链接在clicked的工作区中打开（#32320）”，作者：[#33304](https://github.com/stablyai/orca/pull/33304)中的@nwparker
+* @AmethystLiang 在 [#33234](https://github.com/stablyai/orca/pull/33234) 中测试 AI Vault 仅标题搜索回退
+* 测试(e2e): click 仅在 [#33328](https://github.com/stablyai/orca/pull/33328) 中的 @nwparker 在浏览器旁边重新安装终端后才可管理 SSH 终端链接
+*测试：删除冗余案例并修复@OrcaWin在[#33334](https://github.com/stablyai/orca/pull/33334)中的审计断言
+* 测试（运行时）：无截止日期的 PTY 读取在其上限处停止，而较新的列表不断被 @nwparker 在 [#33331](https://github.com/stablyai/orca/pull/33331) 中超越它
+* 测试（文件监视）：在 [#33329](https://github.com/stablyai/orca/pull/33329) 中等待 @nwparker 的合并刷新而不是 250 毫秒时钟
+* 测试：运行 [#33333](https://github.com/stablyai/orca/pull/33333) 中 @nwparker 在 Node 下打开配置文件状态 SQLite 的每个套件
+* 测试：删除[#33338](https://github.com/stablyai/orca/pull/33338)中@nwparker的PTY窗格复制人口普查
+<!--详情-->
+## 新贡献者
+* @anmol0b 在 [#31160](https://github.com/stablyai/orca/pull/31160) 中做出了第一个贡献
+* @lorenzozanee 在 [#30998](https://github.com/stablyai/orca/pull/30998) 中做出了第一个贡献
+* @MimeLyc 在 [#31510](https://github.com/stablyai/orca/pull/31510) 中做出了第一个贡献
+* @degisftw 在 [#32065](https://github.com/stablyai/orca/pull/32065) 中做出了第一个贡献
+* @davidgarciab 在 [#32048](https://github.com/stablyai/orca/pull/32048) 中做出了第一个贡献
+* @m-a-king 在 [#10780](https://github.com/stablyai/orca/pull/10780) 中做出了第一个贡献
+* @1aifanatic 在 [#26742](https://github.com/stablyai/orca/pull/26742) 中做出了第一个贡献
+* @febyeji 在 [#31930](https://github.com/stablyai/orca/pull/31930) 中做出了第一个贡献
+* @siddiqueirshad 在 [#19600](https://github.com/stablyai/orca/pull/19600) 中做出了第一个贡献
+* @ivermin1123 在 [#31411](https://github.com/stablyai/orca/pull/31411) 中做出了第一个贡献
+* @Shy7777 在 [#20631](https://github.com/stablyai/orca/pull/20631) 中做出了他们的第一个贡献
+* @thefrikidude 在 [#28317](https://github.com/stablyai/orca/pull/28317) 中做出了第一个贡献
+**完整 Changelog**：[变更对比链接](https://github.com/stablyai/orca/compare/v1.4.239...v1.4.240)
+<hr></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/orca/orca_v1.4.241" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>v1.4.241</span> </a> <a href="/zh/release_note/orca/orca_v1.4.239" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>v1.4.239</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/stablyai/orca/releases/tag/v1.4.240" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>stablyai/orca</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold rail-toc" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>本页目录</summary> <nav data-astro-cid-leljebqj> <a href="#变更架构图" class data-astro-cid-leljebqj>变更架构图</a><a href="#更可靠的工作空间" class data-astro-cid-leljebqj>更可靠的工作空间 🐳</a><a href="#简短版本" class data-astro-cid-leljebqj>简短版本</a><a href="#兼容性和升级说明" class data-astro-cid-leljebqj>兼容性和升级说明</a><a href="#产品体验" class data-astro-cid-leljebqj>产品体验</a><a href="#本机聊天实验性" class="lv3" data-astro-cid-leljebqj>本机聊天（实验性）</a><a href="#代理活动和集成" class="lv3" data-astro-cid-leljebqj>代理活动和集成</a><a href="#浏览器" class="lv3" data-astro-cid-leljebqj>浏览器</a><a href="#终端和远程连接" class="lv3" data-astro-cid-leljebqj>终端和远程连接</a><a href="#源代码控制工作区和-windows--wsl" class="lv3" data-astro-cid-leljebqj>源代码控制、工作区和 Windows / WSL</a><a href="#开发者工具和日常润色" class="lv3" data-astro-cid-leljebqj>开发者工具和日常润色</a><a href="#测试构建和维护" class="lv3" data-astro-cid-leljebqj>测试、构建和维护</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/release_note/orca/orca_v1.4.271" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.4.271</span> <span class="d" data-astro-cid-leljebqj>26-11-22</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/orca/orca_v1.4.269" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.4.269</span> <span class="d" data-astro-cid-leljebqj>26-11-21</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/orca/orca_v1.4.268" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.4.268</span> <span class="d" data-astro-cid-leljebqj>26-11-21</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/orca/orca_v1.4.267" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.4.267</span> <span class="d" data-astro-cid-leljebqj>26-11-20</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/orca/orca_v1.4.266" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.4.266</span> <span class="d" data-astro-cid-leljebqj>26-11-20</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/orca/orca_v1.4.265" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.4.265</span> <span class="d" data-astro-cid-leljebqj>26-11-19</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/orca/orca_v1.4.264" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.4.264</span> <span class="d" data-astro-cid-leljebqj>26-11-19</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/orca/orca_v1.4.263" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.4.263</span> <span class="d" data-astro-cid-leljebqj>26-11-18</span> </a> </li> </ul> <a href="/zh/releases/orca" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 39 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

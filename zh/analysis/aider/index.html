@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aider — STAGS NextStack</title><meta name="description" content="在终端里让大模型直接改你 git 仓库代码的结对编程工具。"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/analysis/aider/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/analysis/aider"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/analysis/aider/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/analysis/aider"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="Aider — STAGS NextStack"><meta property="og:description" content="在终端里让大模型直接改你 git 仓库代码的结对编程工具。"><meta property="og:url" content="https://www.stags.cn/zh/analysis/aider/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/analysis/aider/#article","headline":"Aider · 项目深度分析","description":"在终端里让大模型直接改你 git 仓库代码的结对编程工具。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"author":{"@type":"Organization","name":"STAGS"},"mainEntityOfPage":"https://www.stags.cn/zh/analysis/aider/","about":{"@type":"SoftwareApplication","name":"aider","applicationCategory":"DeveloperApplication","url":"https://github.com/Aider-AI/aider"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.analysis-hd[data-astro-cid-kodwvzan]{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:var(--s4);margin-top:var(--s4);padding-bottom:var(--s5);border-bottom:1px solid var(--ink)}.analysis-hd[data-astro-cid-kodwvzan] h1[data-astro-cid-kodwvzan]{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.04em}.analysis-notice[data-astro-cid-kodwvzan]{margin-top:var(--s6);padding:var(--s4) var(--s5);border-left:3px solid var(--accent);background:var(--surface-recessed);font-size:13px;line-height:1.7;color:var(--ink-2)}.analysis-body[data-astro-cid-kodwvzan]{margin-top:var(--s8)}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects" aria-current="page">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item" aria-current="page">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/analysis/aider/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" style="padding-top:var(--s10)" data-astro-cid-kodwvzan> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-kodwvzan> <a href="/zh/" data-astro-cid-kodwvzan>首页</a> <span class="sep" data-astro-cid-kodwvzan>/</span> <a href="/zh/projects" data-astro-cid-kodwvzan>项目</a> <span class="sep" data-astro-cid-kodwvzan>/</span> <span data-astro-cid-kodwvzan>Aider</span> </nav> <header class="analysis-hd" data-astro-cid-kodwvzan> <p class="eyebrow" data-astro-cid-kodwvzan>项目深度分析</p> <h1 data-astro-cid-kodwvzan>Aider</h1> <a href="/zh/releases/aider/" class="btn btn--ghost btn--sm" data-astro-cid-kodwvzan> aider · 版本历史 →
+</a> </header> <p class="analysis-notice" role="note" data-astro-cid-kodwvzan>这是 STAGS 基于上游公开发布记录做的原创分析，不是官方 changelog 的翻译。判断分三类：[事实] 有公开记录可核对，[推断] 根据记录做的判断，[待验证] 还需要上游或实测确认。</p> <article class="prose analysis-body" data-astro-cid-kodwvzan> <h1 id="aider">Aider</h1>
+<blockquote>
+<p><strong>一句话</strong>：在终端里让大模型直接改你 git 仓库代码的结对编程工具。</p>
+</blockquote>
+<p><strong>本文结论基于</strong>：英文镜像 <code>docs/release_note/aider/</code> 全部 92 篇，中文 92 篇；重点引用 <a href="https://github.com/Aider-AI/aider/releases/tag/v0.16.0">v0.16.0</a>、<a href="https://github.com/Aider-AI/aider/releases/tag/v0.19.0">v0.19.0</a>、<a href="https://github.com/Aider-AI/aider/releases/tag/v0.35.0">v0.35.0</a>、<a href="https://github.com/Aider-AI/aider/releases/tag/v0.42.0">v0.42.0</a>、<a href="https://github.com/Aider-AI/aider/releases/tag/v0.44.0">v0.44.0</a>、<a href="https://github.com/Aider-AI/aider/releases/tag/v0.51.0">v0.51.0</a>、<a href="https://github.com/Aider-AI/aider/releases/tag/v0.58.0">v0.58.0</a>、<a href="https://github.com/Aider-AI/aider/releases/tag/v0.77.0">v0.77.0</a>、<a href="https://github.com/Aider-AI/aider/releases/tag/v0.86.0">v0.86.0</a>。
+<strong>含多少版本</strong>：v0.5.0–v0.86.0，共 92 个版本，2023-06-07 至 2025-08-09。</p>
+<p><strong>最该记住的三件事</strong></p>
+<ul>
+<li>[事实] 绝大多数 minor 的内容是“新增某模型/某供应商”：GPT-4 Turbo、GPT-4o、o1/o3、Claude 3.5/4、DeepSeek R1/V3、Gemini 2.5、Grok 4、GPT-5 陆续进入支持列表；默认模型也多次更换（0.26 用 GPT-4 Turbo，0.35 用 GPT-4o，0.39 与 0.60 用 Sonnet）。[推断] 升级 Aider 往往是在升级“模型支持矩阵”；不显式 <code>--model</code>，成本与输出风格会随版本静默改变。</li>
+<li>[事实] 真正的能力变化来自编辑格式：0.16 从编辑块换成搜索/替换块，0.19 默认改用 unified diff，并把“偷懒编码”基准从 20% 提到 61%。[推断] 基准分数跨格式不可比；维护自定义提示词或编辑格式脚本的团队，应按这两版做迁移检查。</li>
+<li>[事实] 信任边界在向“更少确认”移动：0.14.1 限制 <code>/add</code> 只能加仓库内文件，0.27 让 <code>/undo</code> 只回退上次提交涉及的文件，0.49 增加仓库外只读文件，0.58 的确认提示支持“不再询问”，0.77 的 <code>--auto-accept-architect</code> 默认开启。[推断] 自动化脚本升级后必须重新审视“哪些改动会被自动接受”。</li>
+</ul>
+<h2 id="给产品决策者看">给产品/决策者看</h2>
+<p>[事实] 项目把模型排行榜和基准放在发布说明里，用来解释为何切换默认模型；0.35 明确写 GPT-4o 在代码编辑榜 72.9%，但重构榜低于 Opus（62.9% 对 72.3%）。[推断] 这类分数是工具自己的评测，适合做方向参考，不适合当作采购 SLA。</p>
+<table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>该不该升</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>依赖某个固定模型与固定成本</td>
+<td>升，但锁 <code>--model</code> 与供应商前缀</td>
+<td>默认模型多次更换，且新模型常要求精确前缀 [事实]</td>
+</tr>
+<tr>
+<td>团队在 CI 里无人值守运行</td>
+<td>先审确认策略</td>
+<td>0.58“不再询问”、0.77 architect 自动接受默认开启 [事实]</td>
+</tr>
+<tr>
+<td>用自定义编辑格式/提示词</td>
+<td>按 0.16、0.19 做迁移测试</td>
+<td>两次编辑格式切换会改变模型输出契约 [事实]</td>
+</tr>
+<tr>
+<td>大仓库启动慢、依赖安装重</td>
+<td>升到 0.42/0.44 之后</td>
+<td>发布说明给出启动 5 倍、安装体积缩小 3–12 倍 [事实][待验证]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="给研发看">给研发看</h2>
+<p>[事实] 可核对的工程变化：</p>
+<ul>
+<li><strong>上下文管理</strong>：0.11 自动摘要聊天历史以防上下文耗尽；0.51 引入 Anthropic 提示缓存与仓库地图刷新策略，缓存会改变成本估算方式。</li>
+<li><strong>仓库理解</strong>：0.16 用 tree-sitter 生成仓库地图；0.77 换成 tree-sitter-language-pack，新增 130 种语言的 lint 支持与 20 种语言的地图支持。</li>
+<li><strong>CLI 迁移</strong>：0.44 把 <code>--check-update</code> 改名为 <code>--just-check-updated</code>、<code>--skip-check-update</code> 改为 <code>--[no-]check-update</code>；0.58 把 <code>/clipboard</code> 改为 <code>/paste</code>；0.86 的自定义模型覆盖会清掉同名旧设置，需重新验证配置。[事实][推断] 这些是脚本级破坏，发布页却常标“无破坏性变更”。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>时间</th>
+<th>发生了什么</th>
+<th>谁受影响</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v0.16.0</td>
+<td>2023-10-29</td>
+<td>编辑格式切换、tree-sitter 地图</td>
+<td>自定义提示词用户</td>
+<td>[事实] v0.16.0</td>
+</tr>
+<tr>
+<td>v0.19.0</td>
+<td>2023-12-20</td>
+<td>unified diff 默认化，“偷懒”基准 20%→61%</td>
+<td>全部</td>
+<td>[事实] v0.19.0</td>
+</tr>
+<tr>
+<td>v0.35.0</td>
+<td>2024-05-13</td>
+<td>GPT-4o 成默认、可恢复聊天历史</td>
+<td>成本敏感用户</td>
+<td>[事实] v0.35.0</td>
+</tr>
+<tr>
+<td>v0.42.0</td>
+<td>2024-07-04</td>
+<td>启动 5 倍加速声明</td>
+<td>大仓库用户</td>
+<td>[事实] v0.42.0</td>
+</tr>
+<tr>
+<td>v0.44.0</td>
+<td>2024-07-16</td>
+<td>安装体积缩小、两个开关改名</td>
+<td>CI/脚本</td>
+<td>[事实] v0.44.0</td>
+</tr>
+<tr>
+<td>v0.58.0</td>
+<td>2024-09-29</td>
+<td>Architect/Editor 双模型、确认可永久关闭</td>
+<td>全部</td>
+<td>[事实] v0.58.0</td>
+</tr>
+<tr>
+<td>v0.77.0</td>
+<td>2025-03-13</td>
+<td>语言包升级、Architect 改动默认自动接受</td>
+<td>多语言/自动化</td>
+<td>[事实] v0.77.0</td>
+</tr>
+<tr>
+<td>v0.86.0</td>
+<td>2025-08-09</td>
+<td>GPT-5/Grok 4 支持与模型覆盖修复</td>
+<td>模型配置用户</td>
+<td>[事实] v0.86.0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="给新人看">给新人看</h2>
+<p>[事实] Aider 的工作方式是：把 git 仓库中与任务相关的文件摘出来给模型，模型返回改动，工具再写回并按需提交。[推断] 先学会 <code>/add</code> 加文件、<code>/diff</code> 看改动、<code>/undo</code> 回退，再研究模型参数；否则很难判断一次失败是模型不行还是上下文没给对。</p>
+<p>[事实] “仓库地图”是它挑文件的机制，“编辑格式”是它要求模型如何返回改动的约定。[推断] 这两个词比任何模型名都更值得先理解，因为换模型不会改变它们。</p>
+<h2 id="待验证">待验证</h2>
+<ul>
+<li>[待验证] “启动快 5 倍”“自动补全快约 100 倍”“安装体积小 3–12 倍”均来自发布说明，本地没有基准脚本或环境信息。</li>
+<li>[待验证] aider 自家的代码编辑/重构/偷懒基准没有本地数据集，分数跨版本与跨编辑格式的口径是否一致未核实。</li>
+<li>[待验证] 0.77 的 <code>--auto-accept-architect</code> 默认值在各调用模式下的实际生效范围，本地只有发布说明，未做运行验证。</li>
+<li>[待验证] 0.86 之后是否有新版本或模型支持，本地目录止于 2025-08-09，不作外推。</li>
+<li>[待验证] 0.58 的“不再询问”持久范围是会话还是全局，发布说明表述为“本次会话”，需以运行时行为确认。</li>
+</ul> </article> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> 

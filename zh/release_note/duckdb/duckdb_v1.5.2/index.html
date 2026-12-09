@@ -1,0 +1,339 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>duckdb v1.5.2 — STAGS NextStack</title><meta name="description" content="This is a bug fix release for various issues discovered after we released v1.5.1"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/duckdb/duckdb_v1.5.2/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/duckdb/1.5.2"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/duckdb/duckdb_v1.5.2/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/duckdb/1.5.2"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="duckdb v1.5.2 — STAGS NextStack"><meta property="og:description" content="This is a bug fix release for various issues discovered after we released v1.5.1"><meta property="og:url" content="https://www.stags.cn/zh/release_note/duckdb/duckdb_v1.5.2/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/duckdb/duckdb_v1.5.2/#article","headline":"duckdb v1.5.2 release notes","datePublished":"2026-04-13","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/duckdb/duckdb"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/duckdb/1.5.2/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/duckdb/duckdb_v1.5.2/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/duckdb/1.5.2/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/duckdb/1.5.2/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/duckdb/1.5.2/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/duckdb/1.5.2/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/duckdb/1.5.2/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/duckdb/1.5.2/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/duckdb/1.5.2/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/duckdb/1.5.2/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/duckdb/1.5.2/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/duckdb/1.5.2/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/duckdb/1.5.2/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/duckdb/1.5.2/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/duckdb/1.5.2/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/duckdb/1.5.2/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/duckdb/1.5.2/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/duckdb/1.5.2/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/duckdb/1.5.2/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/duckdb/1.5.2/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/duckdb/1.5.2/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/duckdb/1.5.2/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/duckdb/1.5.2/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/duckdb/1.5.2/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/duckdb/1.5.2/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/duckdb/1.5.2/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/duckdb/1.5.2/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/duckdb/1.5.2/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/duckdb/1.5.2/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/duckdb/1.5.2/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/duckdb/1.5.2/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/duckdb/1.5.2/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/duckdb/1.5.2/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/duckdb/1.5.2/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/duckdb/1.5.2/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/duckdb" data-astro-cid-leljebqj>duckdb</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>duckdb</span> v1.5.2 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj> <span class="by-origin" data-astro-cid-leljebqj> 内容来自上游发布说明，未经人工改写 </span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span class="k" data-astro-cid-leljebqj>上游仓库</span> <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener" data-astro-cid-leljebqj>duckdb/duckdb ↗</a>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>5756 字 · 15 分钟阅读</span>  <span class="by-mode mode-mirror" data-astro-cid-leljebqj>发布记录</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--patch" data-astro-cid-leljebqj>修订</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2026年4月13日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/duckdb/duckdb_v1.5.2/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>     <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：duckdb v1.5.2" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">duckdb v1.5.2 · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">CLI、输出格式、配置项</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="70" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CLI 大结果格式</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">非宽 shell 格式化大结</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">避免被零除</text>
+<text x="387.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#21591</text>
+<rect x="415.5" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CLI .help</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无 .help 快捷方式</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增 .help 快捷方式</text>
+<text x="621.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#21662</text>
+<rect x="649.0" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="70" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">.mode jso</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">.mode json 下空结</text>
+<text x="854.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">正确渲染空结果</text>
+<text x="854.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#21517</text>
+<rect x="882.5" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="70" r="5" fill="var(--live)"></circle>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">markdown </text>
+<text x="896.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">markdown 输出模式下</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">描述语句正常工作</text>
+<text x="1088.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#21611</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">测试运行器、CI 构建、</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="307.7" cy="202" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">测试运行器线程控制</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无并发线程数限制设置</text>
+<text x="309.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增 max_test_th</text>
+<text x="309.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#21520</text>
+<rect x="337.7" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="202" r="5" fill="var(--live)"></circle>
+<text x="351.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">多语句与 PRAG</text>
+<text x="351.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">部分多语句和 PRAGMA </text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">使一些多语句和 PRAGMA</text>
+<text x="465.3" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#21171</text>
+<rect x="493.3" y="186" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">GitHub 缓存</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">ccache 写入 gith</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">不写入 ccache、禁用扩</text>
+<text x="621.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#21109</text>
+<rect x="649.0" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">测试路径</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">parquet_no_sta</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复跳过的解析测试路径与数据</text>
+<text x="776.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#21561</text>
+<rect x="804.7" y="186" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">测试运行器</text>
+<text x="818.7" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="960.3" y="186" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="974.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CI 构建</text>
+<text x="974.3" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">核心执行引擎、连接器、扩</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="307.7" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ASOF 连接</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">简单连接及空右侧行为异常</text>
+<text x="309.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复 AsOf 简单连接与 </text>
+<text x="309.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#21553</text>
+<rect x="337.7" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"></circle>
+<text x="351.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">窗口 TopN</text>
+<text x="351.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">TopNWindowElim</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复列绑定并压平 Check</text>
+<text x="465.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#21629</text>
+<rect x="493.3" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">PreparedS</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">重用时存在内存泄漏</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复重用时的内存泄漏</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#21104</text>
+<rect x="649.0" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="334" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CSV 读取器</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">读取时缓冲区边界值错误</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复缓冲区边界值</text>
+<text x="776.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#21577</text>
+<rect x="804.7" y="318" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">执行引擎</text>
+<text x="818.7" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="960.3" y="318" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="974.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Parquet 扩</text>
+<text x="974.3" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">存储格式、索引、WAL、</text>
+<rect x="182.0" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="307.7" cy="466" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">索引表存储</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">重复加载+插入循环时行组无界</text>
+<text x="309.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复无界行组增长</text>
+<text x="309.7" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#21316</text>
+<rect x="337.7" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="466" r="5" fill="var(--live)"></circle>
+<text x="351.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">WAL 重播/恢复</text>
+<text x="351.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">未正确处理空检查点 WAL </text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">重新组织 WAL 重播并正确</text>
+<text x="465.3" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#21645</text>
+<rect x="493.3" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">存储版本</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">v1.5.1</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">凹凸存储版本升至 v1.5.</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#21638</text>
+<rect x="649.0" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">扩展缓存</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">启用扩展缓存占用 githu</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">禁用扩展缓存以释放空间</text>
+<text x="776.7" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#21150</text>
+<rect x="804.7" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">检查点</text>
+<text x="818.7" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="960.3" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="974.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">依赖版本</text>
+<text x="974.3" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">这是 v1.5.1 后的集中错误修复版本，涉及内存泄漏、存储、CLI 等多处稳定性修复，建议升级。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="duckdb-v152">duckdb v1.5.2</h1>
+<p>这是针对我们发布 v1.5.1 后发现的各种问题的错误修复版本</p>
+
+<h2 id="发生了什么变化">发生了什么变化</h2>
+<ul>
+<li>@Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/20804">#20804</a> 中向后移植 v1.4 的各种竞争条件修复</li>
+<li>将 v1.4.4 的 v1.4.4（重建）引用为 azure，作者为 <a href="https://github.com/duckdb/duckdb/pull/20888">#20888</a> 中的 @benfleis</li>
+<li>内部 #7584：<a href="https://github.com/duckdb/duckdb/pull/21090">#21090</a> 中 @hawkfish 的 AsOf 简单连接</li>
+<li>不要在<a href="https://github.com/duckdb/duckdb/pull/21109">#21109</a>中通过@smvv将ccache写入v1.4-andium的github缓存</li>
+<li>通过 @smvv 在 <a href="https://github.com/duckdb/duckdb/pull/21150">#21150</a> 中禁用 v1.4 的扩展缓存以释放 github 缓存空间</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/21167">#21167</a>中通过@smvv禁用v1.4-andium的save_cache</li>
+<li>向后移植 #19232：允许 * 与 <a href="https://github.com/duckdb/duckdb/pull/21177">#21177</a> 中 @Dtenwolde 的“模式”不相似</li>
+<li>@artjomPlaunov 在 <a href="https://github.com/duckdb/duckdb/pull/21178">#21178</a> 中将 zstd PR 反向移植到 1.4</li>
+<li>通过 @abramk 在 <a href="https://github.com/duckdb/duckdb/pull/21316">#21316</a> 中修复重复加载+插入循环时索引表的无界行组增长</li>
+<li>@artjomPlaunov 在 <a href="https://github.com/duckdb/duckdb/pull/21326">#21326</a> 中向后移植 #21271</li>
+<li>[lance] 在 <a href="https://github.com/duckdb/duckdb/pull/21410">#21410</a> 中添加 @carlopi 的 v1.4-andium</li>
+<li>通过 @samansmink 在 <a href="https://github.com/duckdb/duckdb/pull/21113">#21113</a> 中为 v1.4 添加喷枪</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/21482">#21482</a>中通过@Mytherin从存储中解码整数时正确检测溢出</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/21489">#21489</a> 中恢复 @Mytherin 附加的字符串时，正确恢复字典大小</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/21500">#21500</a>中添加@carlopi对漩涡和喷枪的描述</li>
+<li>Fixup Write 字节被 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/21501">#21501</a> 中计为 BYTES_WRITTEN</li>
+<li>修复<a href="https://github.com/duckdb/duckdb/pull/21104">#21104</a>中@wzharies重用PreparedStatement时的内存泄漏（#21089）</li>
+<li>通过 @yan-alex 在 <a href="https://github.com/duckdb/duckdb/pull/21171">#21171</a> 中制作一些多语句和 PRAGMA 事务性</li>
+<li>减少<a href="https://github.com/duckdb/duckdb/pull/21511">#21511</a>中@Mytherin测试中的并发线程数</li>
+<li>通过 @hannes 在 <a href="https://github.com/duckdb/duckdb/pull/21515">#21515</a> 中修复 list_resize 中的整数溢出
+*修复#21512：在<a href="https://github.com/duckdb/duckdb/pull/21517">#21517</a>中由@Mytherin在.mode json中正确渲染空结果</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21495">#21495</a> 中 @jeewonhh 跳过的解析测试路径</li>
+<li>添加用于限制 <a href="https://github.com/duckdb/duckdb/pull/21520">#21520</a> 中 @Mytherin 在测试运行器 (<code>max_test_threads</code>) 中同时启动的线程数量的设置</li>
+<li>统一在 <code>Path:: AddSuffixToPath</code> 中向路径添加后缀 - 修复 <a href="https://github.com/duckdb/duckdb/pull/21527">#21527</a> 中 @Mytherin 的临时目录分割错误</li>
+<li>正确处理 <code>GetPosixVersionTag</code> 中的负值，并在 @Mytherin 最近修复 <a href="https://github.com/duckdb/duckdb/pull/21549">#21549</a> 后修复常量 <code>NULL</code> 结构扫描</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21559">#21559</a> 中 @mlafeldt 的 Windows MinGW 捆绑包中缺少的扩展静态库</li>
+<li>PEG 语法修复：更新扩展并允许 @Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/21331">#21331</a> 中使用数字结构键</li>
+<li>[v1.5-variegata] 修复 #21514：ASOF 在 <a href="https://github.com/duckdb/duckdb/pull/21553">#21553</a> 中由 @Pieczasz 加入空右</li>
+<li>通过 @jeewonhh 在 <a href="https://github.com/duckdb/duckdb/pull/21561">#21561</a> 中修复 <code>test/sql/copy/parquet/parquet_no_stats.test</code> 中的数据路径</li>
+<li>由 @d-justen 在 <a href="https://github.com/duckdb/duckdb/pull/21564">#21564</a> 中修复 TopNWindowElimination 列绑定</li>
+<li>lance: 将 lance-duckdb 升级为 <a href="https://github.com/duckdb/duckdb/pull/21572">#21572</a> 中 @Xuanwo 的 4d9ecab</li>
+<li>通过 @taniabogatsch 在 <a href="https://github.com/duckdb/duckdb/pull/21588">#21588</a> 中将 Julia 调至 <code>v1.5.0</code></li>
+<li>在 <code>v1.4-andium</code> 上通过 @taniabogatsch 在 <a href="https://github.com/duckdb/duckdb/pull/21589">#21589</a> 上将 Julia 推到 <code>v1.4.4</code></li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/21574">#21574</a> 中的 @Mytherin 简化我们在检查点期间确定要检查哪些行组的方式</li>
+<li>修复了 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/21577">#21577</a> 中读取的 CSV 读取器缓冲区边界值</li>
+<li>CLI：在<a href="https://github.com/duckdb/duckdb/pull/21591">#21591</a>中@Mytherin使用非宽shell格式化大结果时避免被零除</li>
+<li>@Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/21581">#21581</a> 中向后移植 <code>__EMSCRIPTEN__</code> 修复</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21465">#21465</a> 中@pdet 在 BIGNUM Add 中缺失 SetSizeAndFinalize 的零结果情况</li>
+<li>由于未检查的 malloc/realloc 导致的段错误，@wasade 在 <a href="https://github.com/duckdb/duckdb/pull/21594">#21594</a> 中建议修复 #21593</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/21467">#21467</a>中通过@feiichai0017减少arg_min_max_n堆预分配</li>
+<li>修复了 @ArNine 在 <a href="https://github.com/duckdb/duckdb/pull/21611">#21611</a> 中的 markdown 输出模式下描述语句无法正常工作的问题（ISSUE：#21579）</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21595">#21595</a> 中 @Maxxen 的 unpivot 序列化</li>
+<li>Windows shell：通过<a href="https://github.com/duckdb/duckdb/pull/21615">#21615</a>中的@staticlibs在启动时启用VT100处理</li>
+<li>通过 @Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/21590">#21590</a> 中使 PEG 解析器在 CI 中使用严格模式</li>
+<li>修复 #21623：<a href="https://github.com/duckdb/duckdb/pull/21629">#21629</a> 中 @Mytherin 压平 TopNHeap::CheckBoundaryValues 中的输入块</li>
+<li>问题#21592：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/21628">#21628</a> 中的窗口自连接框架</li>
+<li>通过 @taniabogatsch 在 <a href="https://github.com/duckdb/duckdb/pull/21637">#21637</a> 中将 Julia 转至 v1.5.1</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/21639">#21639</a> 中的 @Mytherin 将 v1.4-andium 合并到 v1.5-variegata</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/21638">#21638</a> 中 @taniabogatsch 的 <code>v1.5.2</code> 凹凸存储版本</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/21640">#21640</a> 中 @benfleis 的 v1.5-variegata 中的凹凸 delta 和 unity_catalog ext 参考</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21642">#21642</a> 中 @carlopi 的 CancelTasks 中管道和任务之间的取消顺序</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21552">#21552</a> 中 @atulagrwl 的 shell 完成输入处理</li>
+<li>修复(adbc): @gishor 在 <a href="https://github.com/duckdb/duckdb/pull/21605">#21605</a> 中释放后使用错误</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21635">#21635</a> 中 @lnkuiper 的一些 Parquet 模糊器问题</li>
+<li>稍微重新组织WAL重播，并正确处理<a href="https://github.com/duckdb/duckdb/pull/21645">#21645</a>中@Mytherin的WAL恢复中的空检查点WAL文件</li>
+<li>当 <a href="https://github.com/duckdb/duckdb/pull/21649">#21649</a> 中的 @Maxxen 尝试使用旧存储格式的 CRS 持久保存几何列时，发出警告而不是错误</li>
+<li>避免在<a href="https://github.com/duckdb/duckdb/pull/21658">#21658</a>中通过@Mytherin绑定<code>duckdb_columns</code>中的视图失败时抛出错误</li>
+<li>通过 @leo-altertable 在 <a href="https://github.com/duckdb/duckdb/pull/21660">#21660</a> 中的 read_json_auto 中推断时间戳和时区</li>
+<li>Windows：通过 <a href="https://github.com/duckdb/duckdb/pull/21652">#21652</a> 中的 @staticlibs 从规范路径中删除前缀</li>
+<li>CLI：在<a href="https://github.com/duckdb/duckdb/pull/21662">#21662</a>中添加@carlopi的.help快捷方式</li>
+<li>内部 #8553：Window TopN 除了 <a href="https://github.com/duckdb/duckdb/pull/21671">#21671</a> 中的 @hawkfish</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21676">#21676</a> 中 @Mytherin 缺失结构的结构过滤器问题</li>
+<li>内部 #7568：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/21683">#21683</a> 中进行的 ASOF SEMI 测试</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21688">#21688</a> 中@Maxxen 在 <code>st_crs</code> 中的类型检查</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/21641">#21641</a>中禁用@Maxxen对几何体的定期更新</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21692">#21692</a> 中 @yharby 的 w: 和 +w: 类型的 Arrow 格式字符串解析中的 stoi 崩溃问题
+*测试运行器：支持<a href="https://github.com/duckdb/duckdb/pull/21708">#21708</a>中@Mytherin循环迭代器中无美元的替换（<code>{i}</code>而不是<code>${i}</code>）</li>
+<li>内部 #8657：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/21721">#21721</a> 中的 IEJoin 过滤器侧面</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/21714">#21714</a>中添加@ccfelius对增量字节数组的缺失测试</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21715">#21715</a> 中@Tishj 的变体粉碎一致性问题</li>
+<li>@d-justen 在 <a href="https://github.com/duckdb/duckdb/pull/21663">#21663</a> 中修复了 TopNWindowElimination</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/21731">#21731</a>中通过@lnkuiper检测类型时忽略<code>NULL</code>/<code>__HIVE_DEFAULT_PARTITION__</code></li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21711">#21711</a> 中@benfleis 的路径测试警告</li>
+<li>允许 <code>SET DEFAULT / DROP DEFAULT</code> 对于 <a href="https://github.com/duckdb/duckdb/pull/21729">#21729</a> 中 @Mytherin 具有依赖关系的表</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/21730">#21730</a> 中添加 @c-herrewijn 的 clickbench</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21712">#21712</a> 中 @wordhardqi DROP 后准备好的临时表 INSERT 失效问题</li>
+<li>允许通过 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/21743">#21743</a> 中的整体上/下转换来加入过滤器下推</li>
+<li>允许 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/21742">#21742</a> 中对 NOP 排序规则加入过滤器下推</li>
+<li>@artjomPlaunov 在 <a href="https://github.com/duckdb/duckdb/pull/21733">#21733</a> 中的计数修复</li>
+<li>[变体] 在 <a href="https://github.com/duckdb/duckdb/pull/21710">#21710</a> 中重新添加 @Tishj 删除的 <code>variant_legacy_encoding</code> 设置</li>
+<li>如果类型不再支持<a href="https://github.com/duckdb/duckdb/pull/21718">#21718</a>中@Maxxen的定期更新，则修复反序列化时的更新计划</li>
+<li>通过 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/21752">#21752</a> 中重新实例化 <code>ALTER TABLE ... DROP COLUMN</code> 和 <code>ALTER TABLE .. SET DEFAULT</code> 表的依赖关系</li>
+<li>对于 <a href="https://github.com/duckdb/duckdb/pull/21760">#21760</a> 中的 @JelteF 的表和视图之间的名称冲突，使用正确的错误消息</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/21781">#21781</a> 中 @taniabogatsch 的凹凸空间</li>
+<li>PEG 解析器严格模式：@Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/21709">#21709</a> 中的后续修复和改进</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21541">#21541</a> 中 @rustyconover 在同一事务中插入的行的 DELETE RETURNING</li>
+<li>通过 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/21792">#21792</a> 中的强制转换禁用布隆过滤器下推</li>
+<li>@lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/21793">#21793</a> 中修正了错误</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/21795">#21795</a> 中@taniabogatsch 的碰撞测试实用程序</li>
+<li>通过 @utay 在 <a href="https://github.com/duckdb/duckdb/pull/21764">#21764</a> 中将 HIDDEN 公开为 ATTACH 选项</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/21686">#21686</a> 中的 @feiichai0017 修复了使用外部 CTE 参考消除 TopN 窗口的问题</li>
+<li>问题 #21682：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/21775">#21775</a> 中设置 TopN 窗口</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/21763">#21763</a> 中的 @Maxxen 添加对 C-API 读取几何类型的支持</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21800">#21800</a> 中 @dentiny 的 ADBC 数据争用问题</li>
+<li>通过 @rustyconover 在 <a href="https://github.com/duckdb/duckdb/pull/21847">#21847</a> 中修复 Arrow REE INT64 run_ends 使用错误的模板参数</li>
+<li>通过<a href="https://github.com/duckdb/duckdb/pull/21873">#21873</a>中的@rustyconover修复列表重复函数中的整数溢出崩溃</li>
+<li>[次要] 修复 CreateViewInfo::Copy() 不复制 <a href="https://github.com/duckdb/duckdb/pull/21819">#21819</a> 中 @LucaSoato 的名称的问题</li>
+<li>修复区分大小写的默认数据库检查，允许通过 @rustyconover 在 <a href="https://github.com/duckdb/duckdb/pull/21863">#21863</a> 中分离默认数据库</li>
+<li>修复几何 TextWriter 在 <a href="https://github.com/duckdb/duckdb/pull/21893">#21893</a> 中通过@rustyconover 损坏科学记数法坐标的问题</li>
+<li>问题 #21820：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/21902">#21902</a> 中的 TopN 窗口投影</li>
+<li>通过 @staticlibs 在 <a href="https://github.com/duckdb/duckdb/pull/21899">#21899</a> 中对 Postgres、MySQL 和 SQLite 进行碰撞</li>
+<li>AddToBeRescheduled：在 <a href="https://github.com/duckdb/duckdb/pull/21912">#21912</a> 中通过@carlopi 分配与移动时避免 UB</li>
+<li>Vacuum_rebuild_indexes 阈值由 @artjomPlaunov 在 <a href="https://github.com/duckdb/duckdb/pull/21769">#21769</a> 中设置</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21840">#21840</a> 中@dentiny 对缓冲区出界访问的 CSV 处理</li>
+<li>修复<a href="https://github.com/duckdb/duckdb/pull/21841">#21841</a>中@dentiny的is_histogram_other_bin句柄为空</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/21919">#21919</a> 中的 @Mytherin 将 <code>v1.4-andium</code> 合并到 <code>v1.5-variegata</code></li>
+<li>修复就地更新，仅查看 <a href="https://github.com/duckdb/duckdb/pull/21922">#21922</a> 中 @jeewonhh 更新的列</li>
+<li>问题 #21905：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/21936">#21936</a> 中进行 AGO 溢出检查</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21932">#21932</a> 中 @kryonix 的常见子计划优化器错误</li>
+<li>问题 #21907：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/21929">#21929</a> 中的无效窗口宏</li>
+<li>[ART] 修复 @taniabogatsch 在 <a href="https://github.com/duckdb/duckdb/pull/21815">#21815</a> 中构建索引时的信息丢失</li>
+<li>改进几何 WKT 解析，并通过 @taniabogatsch 在 <a href="https://github.com/duckdb/duckdb/pull/21805">#21805</a> 中将几何添加到 <code>test_all_types</code> v2</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/21927">#21927</a> 中 @evertlammerts 在事务中运行 ArrowConverter::ToArrowSchema</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21822">#21822</a> 中 CSV 列数少于 @dentiny 预期时的无效内存访问</li>
+<li>@lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/21946">#21946</a> 中使用 <code>BLOB</code>，而不是 <code>VARCHAR</code> 进行行组修剪</li>
+<li>通过简单的无操作实现添加 HTTPUtil::CloseClient(…) ，并将 base_url 字段添加到 <a href="https://github.com/duckdb/duckdb/pull/21924">#21924</a> 中 @carlopi 的 HTTPClient</li>
+<li>修复 @jankramer 在 <a href="https://github.com/duckdb/duckdb/pull/21943">#21943</a> 中在 <code>if</code> 中使用 <code>try</code> 时的错误结果</li>
+<li>lance: 将 <a href="https://github.com/duckdb/duckdb/pull/21944">#21944</a> 中的 @Xuanwo 的 lance-duckdb 升级为 1b4ef68</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21848">#21848</a> 中 @rustyconover 忽略 chunk_offset 的 Arrow union type_ids 缓冲区</li>
+<li>使解析器覆盖与<a href="https://github.com/duckdb/duckdb/pull/21761">#21761</a>中@Dtenwolde的解析器扩展一起使用</li>
+<li>[Dev] 在 <a href="https://github.com/duckdb/duckdb/pull/21950">#21950</a> 中通过 @Tishj 修改 <code>merge_vcpkg_deps</code> 脚本以修改注册表的基线</li>
+<li>改进 httpfs 以包含最近的修复，还通过 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/21949">#21949</a> 中添加新的无操作设置</li>
+<li>Parquet writer：允许在 Parquet 中进行部分变体粉碎，而不是在单个结构字段与 <a href="https://github.com/duckdb/duckdb/pull/21959">#21959</a> 中的 @Mytherin 不匹配时退出</li>
+<li>通过 @staticlibs 在 <a href="https://github.com/duckdb/duckdb/pull/21958">#21958</a> 中凹凸 Postgres</li>
+<li>@Tmonster 在 <a href="https://github.com/duckdb/duckdb/pull/21967">#21967</a> 中碰撞冰山</li>
+<li>[Parquet][VARIANT] 在 <a href="https://github.com/duckdb/duckdb/pull/21814">#21814</a> 中添加对由 @Tishj 制作的 Snowflake 粉碎的 VARIANT Parquet 文件的支持</li>
+<li>让 Oids 从 20k 开始，以避免 @JelteF 在 <a href="https://github.com/duckdb/duckdb/pull/20979">#20979</a> 中发生意外碰撞</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/21969">#21969</a> 中 @Mytherin 写入回退 WAL 期间解锁事务锁</li>
+<li>由 @Tishj 在 <a href="https://github.com/duckdb/duckdb/pull/21974">#21974</a> 中碰撞 avro 哈希</li>
+<li>当 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/21973">#21973</a> 中写入 Parquet 时，粉碎 VARIANT 中的无符号类型</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/21981">#21981</a> 中 @JelteF 的“make clangd”</li>
+<li>MERGE INTO - 无需提取逻辑 get，我们已经知道它在 <a href="https://github.com/duckdb/duckdb/pull/21984">#21984</a> 中的 @Mytherin 的位置</li>
+<li>尝试修复<a href="https://github.com/duckdb/duckdb/pull/21985">#21985</a>中@dentiny的无效内存访问</li>
+<li>Json 函数应由 <a href="https://github.com/duckdb/duckdb/pull/21972">#21972</a> 中的 @tianjq16 设置 CanThrow</li>
+<li>v1.5.2 的 v1.5.2 的凹凸蓝色和 Delta 由 @benfleis 在 <a href="https://github.com/duckdb/duckdb/pull/21979">#21979</a> 中</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/21989">#21989</a> 中@pdet 撞击 DuckLake</li>
+<li>提升 httpfs，现在由 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/21982">#21982</a> 中实现了 httpfs_connection_caching（选择加入）</li>
+<li>恢复 <a href="https://github.com/duckdb/duckdb/pull/22007">#22007</a> 中 @evertlammerts 的“在事务中运行 ArrowConverter::ToArrowSchema”
+<strong>完整 Changelog</strong>：<a href="https://github.com/duckdb/duckdb/compare/v1.5.1...v1.5.2">变更对比链接</a></li>
+</ul>
+<hr></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v1.5.3" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>v1.5.3</span> </a> <a href="/zh/release_note/duckdb/duckdb_v1.5.1" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>v1.5.1</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/duckdb/duckdb/releases/tag/v1.5.2" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>duckdb/duckdb</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v2.0.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.0.1</span> <span class="d" data-astro-cid-leljebqj>26-11-20</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v2.0.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.0.0</span> <span class="d" data-astro-cid-leljebqj>26-10-21</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v1.5.6" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.6</span> <span class="d" data-astro-cid-leljebqj>26-09-28</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v1.5.5" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.5</span> <span class="d" data-astro-cid-leljebqj>26-07-22</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v1.5.4" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.4</span> <span class="d" data-astro-cid-leljebqj>26-06-17</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v1.4.5" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.4.5</span> <span class="d" data-astro-cid-leljebqj>26-06-17</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v1.5.3" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.3</span> <span class="d" data-astro-cid-leljebqj>26-05-20</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v1.5.2" aria-current="true" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.2</span> <span class="d" data-astro-cid-leljebqj>26-04-13</span> </a> </li> </ul> <a href="/zh/releases/duckdb" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 20 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kong — STAGS NextStack</title><meta name="description" content="站在请求入口的 API 网关，负责路由、鉴权、限流与插件扩展。"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/analysis/kong/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/analysis/kong"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/analysis/kong/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/analysis/kong"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="Kong — STAGS NextStack"><meta property="og:description" content="站在请求入口的 API 网关，负责路由、鉴权、限流与插件扩展。"><meta property="og:url" content="https://www.stags.cn/zh/analysis/kong/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/analysis/kong/#article","headline":"Kong · 项目深度分析","description":"站在请求入口的 API 网关，负责路由、鉴权、限流与插件扩展。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"author":{"@type":"Organization","name":"STAGS"},"mainEntityOfPage":"https://www.stags.cn/zh/analysis/kong/","about":{"@type":"SoftwareApplication","name":"kong","applicationCategory":"DeveloperApplication","url":"https://github.com/Kong/kong"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.analysis-hd[data-astro-cid-kodwvzan]{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:var(--s4);margin-top:var(--s4);padding-bottom:var(--s5);border-bottom:1px solid var(--ink)}.analysis-hd[data-astro-cid-kodwvzan] h1[data-astro-cid-kodwvzan]{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.04em}.analysis-notice[data-astro-cid-kodwvzan]{margin-top:var(--s6);padding:var(--s4) var(--s5);border-left:3px solid var(--accent);background:var(--surface-recessed);font-size:13px;line-height:1.7;color:var(--ink-2)}.analysis-body[data-astro-cid-kodwvzan]{margin-top:var(--s8)}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects" aria-current="page">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item" aria-current="page">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/analysis/kong/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" style="padding-top:var(--s10)" data-astro-cid-kodwvzan> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-kodwvzan> <a href="/zh/" data-astro-cid-kodwvzan>首页</a> <span class="sep" data-astro-cid-kodwvzan>/</span> <a href="/zh/projects" data-astro-cid-kodwvzan>项目</a> <span class="sep" data-astro-cid-kodwvzan>/</span> <span data-astro-cid-kodwvzan>Kong</span> </nav> <header class="analysis-hd" data-astro-cid-kodwvzan> <p class="eyebrow" data-astro-cid-kodwvzan>项目深度分析</p> <h1 data-astro-cid-kodwvzan>Kong</h1> <a href="/zh/releases/kong/" class="btn btn--ghost btn--sm" data-astro-cid-kodwvzan> kong · 版本历史 →
+</a> </header> <p class="analysis-notice" role="note" data-astro-cid-kodwvzan>这是 STAGS 基于上游公开发布记录做的原创分析，不是官方 changelog 的翻译。判断分三类：[事实] 有公开记录可核对，[推断] 根据记录做的判断，[待验证] 还需要上游或实测确认。</p> <article class="prose analysis-body" data-astro-cid-kodwvzan> <h1 id="kong">Kong</h1>
+<blockquote>
+<p><strong>一句话</strong>：站在请求入口的 API 网关，负责路由、鉴权、限流与插件扩展。</p>
+</blockquote>
+<p><strong>本文结论基于</strong>：英文镜像 <code>docs/release_note/kong/</code> 全部 78 篇、中文 78 篇（正文为自动翻译）。本地镜像逐字保留上游 release，但绝大多数只有下载链接与 CHANGELOG 链接；仅 <a href="https://github.com/Kong/kong/releases/tag/1.2.2">1.2.2</a> 写明 NGINX 1.13.6 的 HTTP/2 漏洞修复（CVE-2019-9511/9513/9516），<a href="https://github.com/Kong/kong/releases/tag/3.4.2">3.4.2</a> 写明为 CVE-2023-44487 的补丁版。
+<strong>含多少版本</strong>：1.0.0–3.9.5，共 78 个版本（2018-12-19 至 2026-11-19）；按主版本线为 1.x 19 个、2.x 35 个、3.x 24 个。</p>
+<p><strong>最该记住的三件事</strong></p>
+<ul>
+<li>[事实] 本地 78 篇里只有 2 篇正文含实质变更说明，其余都是“下载 + CHANGELOG 链接”。[推断] 这些页面能证明“某版本存在、指向哪里”，但不能当 changelog 用；功能与破坏性变更必须回到链接里的 CHANGELOG。</li>
+<li>[事实] 至少有 11 处版本号递增但发布日期更早：2.0.2（2020-02-27）早于 2.0.0（2020-03-20），3.1.0（2022-12-06）早于 3.0.2（2022-12-09），2.8.5 到 2024-06 仍在发补丁而 3.x 已推进。[推断] 多分支并行维护是常态，按版本号排序判断“哪个更新/是否含修复”会错。</li>
+<li>[事实] 唯一明确的安全条目是 1.2.2 的 NGINX HTTP/2 CVE 组与 3.4.2 的 CVE-2023-44487；两处都只给 CVE 号，没有端口、配置或触发条件。[推断] 安全决策不能只靠本站镜像，需结合 NVD 与上游 CHANGELOG。</li>
+</ul>
+<h2 id="给产品决策者看">给产品/决策者看</h2>
+<p>[事实] 项目历史跨度近 8 年，主版本线从 1.x 到 3.x，且旧线长期保留补丁。[推断] 网关 Proxyless Service Mesh 的选型必须考虑“长期分支支持”，但不能从这些镜像页推断支持政策。</p>
+<table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>该不该升</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>关注 CVE-2019-9511/9513/9516</td>
+<td>至少到 1.2.2 或后续分支</td>
+<td>本地只在该版本写明 NGINX 核心补丁 [事实]</td>
+</tr>
+<tr>
+<td>关注 CVE-2023-44487</td>
+<td>至少到 3.4.2</td>
+<td>本地只在该版本写明该补丁 [事实]</td>
+</tr>
+<tr>
+<td>需要判断 2.x 与 3.x 功能差异</td>
+<td>暂不下结论</td>
+<td>本地 release 无变更正文，需查上游 CHANGELOG [待验证]</td>
+</tr>
+<tr>
+<td>按版本号挑选“最新维护分支”</td>
+<td>改用发布日期 + 分支线</td>
+<td>本地存在 11 处版本与日期逆序 [事实]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="给研发看">给研发看</h2>
+<p>[事实] 可核对的只有两类信息：版本/日期元数据，以及两处安全文字。连接口地址方面，1.x 页面把 CHANGELOG 放在 <code>master</code> 分支路径，后期 3.9.x 页面改为 <code>release/3.9.x</code> 路径，说明上游 changelog 组织方式随版本变化。[推断] 自动化抓取若写死一个路径，跨大版本会失效。</p>
+<p>[事实] 中文页面内容由自动翻译生成，存在标题被译成“孔 1.0.0”之类的噪声。[推断] 中文页只适合做导航，不适合作为引用来源。</p>
+<table>
+<thead>
+<tr>
+<th>主版本线</th>
+<th>页面数</th>
+<th>起止版本</th>
+<th>时间范围</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.x</td>
+<td>19</td>
+<td>1.0.0–1.5.1</td>
+<td>2018-12-19～2020-03-20</td>
+<td>[事实] 元数据</td>
+</tr>
+<tr>
+<td>2.x</td>
+<td>35</td>
+<td>2.0.0–2.8.5</td>
+<td>2020-02-27～2024-06-24</td>
+<td>[事实] 元数据</td>
+</tr>
+<tr>
+<td>3.x</td>
+<td>24</td>
+<td>3.0.0–3.9.5</td>
+<td>2022-09-12～2026-11-19</td>
+<td>[事实] 元数据</td>
+</tr>
+</tbody>
+</table>
+<h2 id="给新人看">给新人看</h2>
+<p>[事实] API 网关位于客户端和后端服务之间，统一处理路由、认证和流量控制；Kong 用插件扩展这些能力。[推断] 这个文件不适合当作 Kong 教程：连“某个版本新增了什么”本地都没有记载，学习请直接看官方文档与各版本 CHANGELOG。</p>
+<h2 id="待验证">待验证</h2>
+<ul>
+<li>[待验证] 76 篇无实质正文的版本，其变更内容、破坏性变化与安全修复均无法从本站材料确认；需回到各页给出的 CHANGELOG 链接。</li>
+<li>[待验证] 1.x→2.x、2.x→3.x 的迁移要求与废弃功能，本地没有对应说明。</li>
+<li>[待验证] CVE-2023-44487 是否仅由 3.4.2 修复、其他分支是否同步回填，本地材料无法判断。</li>
+<li>[待验证] 11 处版本与日期逆序是分支回填、发布日期回填错误还是元数据误差，上游未解释。</li>
+<li>[待验证] 3.9.1（2025-06）到 3.9.2（2026-06）间隔一年，这期间是否有未收录版本，本地目录无法确认。</li>
+</ul> </article> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> 

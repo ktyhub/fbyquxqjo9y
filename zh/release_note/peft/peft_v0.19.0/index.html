@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>peft v0.19.0 — STAGS NextStack</title><meta name="description" content="This PEFT release contains no less than nine new PEFT methods, described below. It also contains numerous enhancements that should make PEFT more useful to many users."><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/peft/peft_v0.19.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/peft/0.19.0"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/peft/peft_v0.19.0/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/peft/0.19.0"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="peft v0.19.0 — STAGS NextStack"><meta property="og:description" content="This PEFT release contains no less than nine new PEFT methods, described below. It also contains numerous enhancements that should make PEFT more useful to many users."><meta property="og:url" content="https://www.stags.cn/zh/release_note/peft/peft_v0.19.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/peft/peft_v0.19.0/#article","headline":"peft v0.19.0 release notes","datePublished":"2026-04-14","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/peft"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/peft/0.19.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/peft/peft_v0.19.0/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/peft/0.19.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/peft/0.19.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/peft/0.19.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/peft/0.19.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/peft/0.19.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/peft/0.19.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/peft/0.19.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/peft/0.19.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/peft/0.19.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/peft/0.19.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/peft/0.19.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/peft/0.19.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/peft/0.19.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/peft/0.19.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/peft/0.19.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/peft/0.19.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/peft/0.19.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/peft/0.19.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/peft/0.19.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/peft/0.19.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/peft/0.19.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/peft/0.19.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/peft/0.19.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/peft/0.19.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/peft/0.19.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/peft/0.19.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/peft/0.19.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/peft/0.19.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/peft/0.19.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/peft/0.19.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/peft/0.19.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/peft/0.19.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/peft/0.19.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/peft" data-astro-cid-leljebqj>peft</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>peft</span> v0.19.0 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj> <span class="by-origin" data-astro-cid-leljebqj> 内容来自上游发布说明，未经人工改写 </span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span class="k" data-astro-cid-leljebqj>上游仓库</span> <a href="https://github.com/huggingface/peft" target="_blank" rel="noopener" data-astro-cid-leljebqj>huggingface/peft ↗</a>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>9251 字 · 24 分钟阅读</span>  <span class="by-mode mode-mirror" data-astro-cid-leljebqj>发布记录</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--minor" data-astro-cid-leljebqj>小版本</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2026年4月14日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/peft/peft_v0.19.0/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>     <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：peft v0.19.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">peft v0.19.0 · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">用户可见的配置项、示例脚</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="307.7" cy="70" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">PEFT 配置项 </text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无此配置项，权重绑定微调体验</text>
+<text x="309.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">可传 ensure_weig</text>
+<text x="309.7" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2803/#2922/#2870/#2879/#3126</text>
+<rect x="337.7" y="54" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="70" r="5" fill="var(--live)"></circle>
+<text x="351.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">示例脚本</text>
+<text x="351.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">SFT 示例存在 8 位量化</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复 SFT 示例、改进 M</text>
+<text x="465.3" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2857/#2894/#2953</text>
+<rect x="493.3" y="54" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">LoRA 转换工具</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增非 LoRA 检查点转 </text>
+<text x="621.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2939</text>
+<rect x="649.0" y="54" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">pyproject</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">旧 Python 版本要求</text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">凹凸（提升）Python 版</text>
+<text x="776.7" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2865</text>
+<rect x="804.7" y="54" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Bone 方法文档</text>
+<text x="818.7" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="960.3" y="54" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="974.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">权重绑定文档</text>
+<text x="974.3" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">训练流程、示例编排与测试</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="202" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">GPU 训练测试</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">p 调优和前缀调优缺少 GP</text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">添加 GPU 训练测试</text>
+<text x="387.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2844</text>
+<rect x="415.5" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">测试环境</text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">包含 macos-13 测试</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">删除 macos-13、修复</text>
+<text x="621.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2906/#2913/#2887</text>
+<rect x="649.0" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="202" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">模型迁移</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">部分模型未使用安全张量</text>
+<text x="854.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">将更多模型移至安全张量</text>
+<text x="854.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2920</text>
+<rect x="882.5" y="186" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">训练流程</text>
+<text x="896.5" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">核心 PEFT 方法引擎</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="268.8" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">PEFT 方法集</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不含 GraLoRA、BD-</text>
+<text x="270.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增九种 PEFT 方法</text>
+<text x="270.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2851/#2895/#2953/#2952/#3037/#2563/#3084/#3024</text>
+<rect x="298.8" y="318" width="104.8" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="334" r="5" fill="var(--amber)"></circle>
+<text x="312.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Bone 方法</text>
+<text x="312.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">支持 Bone PEFT 方</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="312.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">删除 Bone，改用 MiS</text>
+<text x="387.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3115</text>
+<rect x="415.5" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="502.2" cy="334" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">LoRA 初始化</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无 LoRA-GA 初始化方</text>
+<text x="504.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持 LoRA-GA 梯度近</text>
+<text x="504.2" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2926</text>
+<rect x="532.2" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="546.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">张量并行与低精度支</text>
+<text x="546.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">LoRA 不支持张量并行，不</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">添加 LoRA 张量并行支持</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3079/#3091/#3096/#3055</text>
+<rect x="649.0" y="318" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="735.8" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">PrefixTun</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">非零初始化，结果方差大</text>
+<text x="737.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">引入零初始化，显著降低结果方</text>
+<text x="737.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3128</text>
+<rect x="765.8" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="334" r="5" fill="var(--live)"></circle>
+<text x="779.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">LoftQ 量化</text>
+<text x="779.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不支持纠正 int8 量化错</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="779.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持纠正 int8 量化错误</text>
+<text x="854.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3088</text>
+<rect x="882.5" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="969.2" cy="334" r="5" fill="var(--live)"></circle>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">modules_t</text>
+<text x="896.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">modules_to_sav</text>
+<text x="971.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复该行为，禁用时不再启用 </text>
+<rect x="999.2" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="1013.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">入侵者维度处理</text>
+<text x="1013.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无删除入侵者维度的工具</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1013.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增 reduce_intr</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">量化后端、依赖与模型存储</text>
+<rect x="182.0" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="307.7" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AutoGPTQ/</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">原有量化后端</text>
+<text x="309.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">改用 GPTQModel 作</text>
+<text x="309.7" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2932</text>
+<rect x="337.7" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="466" r="5" fill="var(--live)"></circle>
+<text x="351.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Transform</text>
+<text x="351.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不支持 NVIDIA Tra</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">添加对 Transforme</text>
+<text x="465.3" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3048</text>
+<rect x="493.3" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="466" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">模型缓存</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">pickle 模型存在缓存问</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复 pickle 模型和缓</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2913</text>
+<rect x="649.0" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">依赖版本</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">版本 0.18.1.dev0</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">发布后版本提升到 0.18.</text>
+<text x="776.7" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2910</text>
+<rect x="804.7" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">安全张量存储</text>
+<text x="818.7" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="960.3" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="974.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MiSS 检查点</text>
+<text x="974.3" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">值得升级：新增九种 PEFT 方法及张量并行、低精度、量化后端等重要增强，但注意 Bone 被移除和 modules_to_save 的向后不兼容行为变更。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="peft-v0190">peft v0.19.0</h1>
+<h1 id="亮点">亮点</h1>
+<p>此 PEFT 版本包含不少于九种新的 PEFT 方法，如下所述。它还包含许多增强功能，使 PEFT 对许多用户更有用。</p>
+<p>&#x3C;img width=“1248” height=“560” alt=“peft-v0 19 0” src=“<a href="https://github.com/user-attachments/assets/f2878d0d-b1a1-46d0-9b61-55ab6097694c%22">github.com/user-attachments/assets/f2878d0d-b1a1-46d0-9b61-55ab6097694c”</a> /></p>
+
+<h2 id="新方法">新方法</h2>
+<h3 id="格拉洛拉">格拉洛拉</h3>
+<p>@yeonjoon-jung01 添加了 <a href="https://arxiv.org/abs/2505.20355">“GraLoRA：用于参数高效微调的粒度低阶适应”</a> 到 PEFT (#2851)。该方法将基本权重细分为更小的块，并将 LoRA 应用于这些块。这种更细粒度的适应有望提高表现力并提高性能，尤其是在更高级别（64+）时，缩小与全面微调的差距。</p>
+<h3 id="bd-lora">BD-LoRA</h3>
+<p>@Conzel 贡献了 BD-LoRA：<a href="https://openreview.net/forum?id=1cjLvtFOmL">“用于消除张量并行 LoRA 服务中的通信开销的块对角 LoRA”</a> (#2895)。对于 BD-LoRA，LoRA 权重以块对角线方式实现。这可以减少使用张量并行性 (TP) 时的通信开销，从而加快服务速度。</p>
+<p>vLLM 中有一个支持 BD-LoRA 的实验分支：vllm-project/vllm#28136。</p>
+<h3 id="墨盒">墨盒</h3>
+<p>感谢 @kashif，PEFT 现在还支持 <a href="https://arxiv.org/abs/2506.06266">Cartridges</a> (#2953)。此方法的主要目的是训练前缀以<a href="https://hazyresearch.stanford.edu/blog/2025-06-08-cartridges">将长上下文压缩为短大小</a>，从而节省令牌。在低级别上，这类似于<a href="https://huggingface.co/docs/peft/package_reference/prefix_tuning">前缀调整</a>。 PR 还添加了一个<a href="https://github.com/huggingface/peft/tree/main/examples/cartridge_self_study">示例配方</a> 以快速入门。</p>
+<h3 id="pvera">PVeRA</h3>
+<p><a href="https://arxiv.org/abs/2512.07703">“PVeRA：基于概率向量的随机矩阵适应”</a> 由 @leofillioux 在 #2952 中添加到 PEFT。它是 <a href="https://huggingface.co/docs/peft/package_reference/vera">VeRA</a> 的扩展，这是一种 PEFT 方法，利用层之间的权重共享来提高参数效率。 PVeRA 在此基础上添加了概率元素，从共享参数中进行采样，并承诺提供更好的整体性能。</p>
+<h3 id="普软件">普软件</h3>
+<p>@fei407 在 #3037 中向 PEFT 添加了 PSOFT，<a href="https://openreview.net/forum?id=FSHrinMArK">“具有主子空间自适应的高效正交微调”</a>。 <a href="https://huggingface.co/docs/peft/package_reference/oft">OFT</a> 和 <a href="https://huggingface.co/docs/peft/package_reference/boft">BOFT</a> 等正交微调技术擅长保留结构，从而保留底层基础模型的功能。 PSOFT 通过限制对低秩主子空间的适应来提高该技术的效率。</p>
+<h3 id="莉莉">莉莉</h3>
+<p>@yibozhong 在 #2563 中向 PEFT 添加了 Lily：<a href="https://arxiv.org/abs/2407.09946">“跨层低阶互连适应”</a>。 Lily 表面上与 LoRA 类似，但具有复杂的参数共享方案。 A 参数按块共享（例如，4 个连续的 q_proj 层共享相同的 A）。有一个全局共享的 B 参数池，实际的 B 是通过路由器以数据相关的方式选择的。这使得 Lily 能够使用比 LoRA 更高的等级，同时保持较低的可训练参数数量。</p>
+<h3 id="花生">花生</h3>
+<p>在 #3084 中，<a href="https://arxiv.org/abs/2410.01870">“PEANuT：具有重量感知神经调整器的参数高效适应”</a> 再次由 @yibozhong 添加到 PEFT。 PEANuT 在基础模型中添加了一个小型神经网络（所谓的权重感知神经调整器）。与 LoRA 相比，这增加了相同可训练参数数量的表达能力，或者允许在不牺牲表达能力的情况下大大降低参数数量。这是以相同的参数数量需要更高的内存以及降低速度为代价的。</p>
+<h3 id="小洛拉">小洛拉</h3>
+<p>我们还有另一位连续贡献者 @kashif，他也在 #3024 中贡献了 <a href="https://arxiv.org/abs/2602.04118">TinyLoRA：“学习 13 个参数的推理”</a>。这是一种 PEFT 方法，允许训练极少量的参数，远低于 LoRA 1 级所能达到的参数。论文表明，特别是在强化学习中，通常只需训练几个参数即可获得良好的结果。</p>
+<h3 id="阿达mss">阿达MSS</h3>
+<p>@LonglongaaaGo 在 PEFT 中添加了 <a href="https://neurips.cc/virtual/2025/loc/san-diego/poster/119606">“AdaMSS：用于参数高效微调的自适应多子空间方法”</a>。该方法将模型的基本权重分割成更小的子空间，以进行微调。此外，可以在训练期间动态地将较低的参数预算分配给不太重要的子空间，类似于 <a href="https://huggingface.co/docs/peft/package_reference/adalora">AdaLoRA</a> 的做法。与类似的 PEFT 方法相比，这有望提供更高的表达能力和更好的泛化能力。</p>
+<h2 id="增强功能">增强功能</h2>
+<h3 id="将非-lora-适配器转换为-lora">将非 LoRA 适配器转换为 LoRA</h3>
+<p>在#2939中，我们向 PEFT 添加了函数，以允许<a href="https://huggingface.co/docs/peft/main/en/package_reference/lora_conversion">将许多非 LoRA 方法的检查点转换为 LoRA 检查点</a>。这可能很有用，因为许多其他软件包仅支持 LoRA，但不支持其他 PEFT 方法，例如<a href="https://huggingface.co/docs/diffusers/v0.37.1/en/api/loaders/lora">扩散器</a> 和 <a href="https://docs.vllm.ai/en/latest/features/lora/">vLLM</a>。借助新的转换工具，这些软件包可以使用更多的 PEFT 方法，而不仅仅是 LoRA。转换是有损的，但经验测试表明，如果 LoRA 等级足够高，误差可能会相当低。</p>
+<h3 id="洛拉-ga">洛拉-GA</h3>
+<p>@sambhavnoobcoder 添加了一种使用 <a href="https://arxiv.org/abs/2407.05000">“LoRA-GA：梯度近似的低阶自适应”</a> (#2926) 初始化 LoRA 权重的新方法。这允许您以一种通过完全微调来对齐梯度的方式初始化 LoRA 权重，并且应该会导致更快的训练收敛。</p>
+<h3 id="减少入侵者尺寸">减少入侵者尺寸</h3>
+<p>在<a href="https://huggingface.co/papers/2410.21228">“LoRA vs Full Fine-tuning：An Illusion of Equivalence”</a>中，作者表明LoRA微调可以引入所谓的“入侵者维度”，从而导致遗忘。我们现在在 PEFT、<code>reduce_intruder_dimension</code> 中有一个<a href="https://huggingface.co/docs/peft/main/en/developer_guides/lora#recovering-base-model-performance-via-intruder-dimension-reduction">删除入侵者维度的实用函数</a>。当在微调的 LoRA 模型上调用此方法时，应该减少遗忘，同时微调的任务性能应保持几乎相同。</p>
+<h3 id="变压器引擎">变压器引擎</h3>
+<p>在 #3048 中，@balvisio 在 PEFT 中添加了对 <a href="https://github.com/NVIDIA/TransformerEngine">Transformer Engine</a>（NVIDIA 的一种量化方法）的支持。</p>
+<h3 id="张量并行支持">张量并行支持</h3>
+<p>在一系列 PR（#3079、#3091、#3096）中，@michaelbenayoun 添加了对 LoRA <a href="https://huggingface.co/docs/transformers/v5.4.0/en/perf_infer_gpu_multi#tensor-parallelism">张量并行</a> 的支持。</p>
+<h3 id="重量绑定改进">重量绑定改进</h3>
+<p>在许多 LLM 中，嵌入和 LM 头都绑定了权重以节省参数数量。然而，在尝试微调这些层时，这可能会导致棘手的情况。通过一系列 PR（#2803、#2922、#2870、#2879、#3126），我们改善了用户体验。最值得注意的是，用户现在可以将 <code>ensure_weight_tying=True</code> 传递到他们的 PEFT 配置，以强制支持权重绑定。请检查 <a href="https://huggingface.co/docs/peft/main/en/developer_guides/lora#weight-tying">PEFT 权重绑定文档</a> 了解权重绑定现在的处理方式。感谢 @romitjain、@sambhavnoobcoder 和 @Cursx 的贡献。</p>
+<h3 id="低精度浮动类型支持">低精度浮动类型支持</h3>
+<p>#3055 使 LoRA 能够与使用 <code>torch.float8_e4m3fn</code> 等精度非常低的浮点数的基本模型配合使用。 MiniMax-M2.5 就是一个例子。</p>
+<h3 id="prefixtuning-的零初始化">PrefixTuning 的零初始化</h3>
+<p>#3128 向前缀调整引入了零初始化，根据我们的基准测试，它显着降低了结果方差，并产生了良好的任务准确性，而无需立即进行工程设计。</p>
+<h3 id="loftq--int8-量化">LoftQ + int8 量化</h3>
+<p>通过#3088，LoftQ 实现现在支持纠正 int8 量化的错误，而无需在现有的 nf4 量化旁边使用激活阈值。</p>
+<h2 id="变化">变化</h2>
+<h3 id="去除骨头">去除骨头</h3>
+<p>骨 PEFT 方法在 #3115 中被删除。用户被指示使用 <a href="https://huggingface.co/docs/peft/package_reference/miss">MiSS</a>，这是 Bone 的改进替代品。如果您想移植旧的 Bone 检查点，请使用此 <a href="https://github.com/huggingface/peft/blob/main/scripts/convert-bone-to-miss.py">Bone 到 MiSS 转换脚本</a>。</p>
+<h3 id="autogptq-和-autoawq">AutoGPTQ 和 AutoAWQ</h3>
+<p>感谢 @ZX-ModelCloud，这两种量化方法现在使用 <a href="https://github.com/ModelCloud/GPTQModel">GPTQModel</a> 作为后端 (#2932)。</p>
+<h3 id="modules_to_save-中-requires_grad-的处理"><code>modules_to_save</code> 中 <code>requires_grad</code> 的处理</h3>
+<p>以前，如果相应的 <code>modules_to_save</code> 被禁用，PEFT 会在原始模块上启用 <code>requires_grad</code>。这几乎是不可取的，因此被修复。尽管此更改在技术上向后不兼容，但这是一个极端的小众案例，因此我们不希望任何用户受到它的负面影响。</p>
+<h1 id="所有更改">所有更改</h1>
+<ul>
+<li>由 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2857">#2857</a> 中修复 SFT 示例（8 位量化，trl）</li>
+<li>TST 在 <a href="https://github.com/huggingface/peft/pull/2844">#2844</a> 中添加 @BenjaminBossan 进行 p 调优和前缀调优的 GPU 训练测试</li>
+<li>CHORE：在<a href="https://github.com/huggingface/peft/pull/2865">#2865</a>中由@BenjaminBossan在pyproject.toml中凹凸Python版本</li>
+<li>MNT：清理<a href="https://github.com/huggingface/peft/pull/2876">#2876</a>中@BenjaminBossan未使用的方法set_auxiliary_adapters</li>
+<li>ENH：通过 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2894">#2894</a> 中改进 MetaMath 训练脚本运行时间</li>
+<li>CI：安装torchao所需的fbgemm包，由@BenjaminBossan在<a href="https://github.com/huggingface/peft/pull/2887">#2887</a>中更新测试</li>
+<li>解决 #2431：从 <a href="https://github.com/huggingface/peft/pull/2906">#2906</a> 中 @githubnemo 的测试中删除 macos-13</li>
+<li>FEAT 在 <a href="https://github.com/huggingface/peft/pull/2851">#2851</a> 中添加 @yeonjoon-jung01 的 GraLoRA</li>
+<li>TST 修复：@BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2913">#2913</a> 中的 pickle 模型和缓存问题</li>
+<li>@BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2910">#2910</a> 中发布后，将版本提升到 0.18.1.dev0</li>
+<li>修复 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2920">#2920</a> 中将更多模型移至安全张量</li>
+<li>通过 @BenjaminBossan 将 Marian 添加到 <a href="https://github.com/huggingface/peft/pull/2909">#2909</a> 的作者列表中</li>
+<li>修复在 <a href="https://github.com/huggingface/peft/pull/2915">#2915</a> 中使用 @BenjaminBossan 的 PEFT 混合模型加载量化权重</li>
+<li>修复 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2918">#2918</a> 中合并负权重适配器时的错误</li>
+<li>通过 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2921">#2921</a> 中使用混合适配器批次和编码器修复 Beam 搜索</li>
+<li>通过 @githubnemo 在 <a href="https://github.com/huggingface/peft/pull/2922">#2922</a> 中处理变压器 >=5 中的重量绑定</li>
+<li>通过 <a href="https://github.com/huggingface/peft/pull/2912">#2912</a> 中的 @jonnyli1125 修复 nn.Parameter 上 LoRA 参数化的缓存</li>
+<li>MetaMath：在 <a href="https://github.com/huggingface/peft/pull/2925">#2925</a> 中添加 @BenjaminBossan 的遗忘指标</li>
+<li>修复 @githubnemo 在 <a href="https://github.com/huggingface/peft/pull/2935">#2935</a> 中构建的 EETQ GPU Docker 映像</li>
+<li>修复变形金刚 v5 由 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2934">#2934</a> 中修复</li>
+<li>ENH：通过 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2900">#2900</a> 中改进 MetaMath 中的 torch.compile 支持</li>
+<li>TST：@BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2846">#2846</a> 中进行清理测试</li>
+<li>修复：由于 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2937">#2937</a> 中的 Transformer v5，某些 GPU 测试失败
+*修复不要在<a href="https://github.com/huggingface/peft/pull/2936">#2936</a>中@BenjaminBossan在原始模块上设置requires_grad</li>
+<li>[FEAT] 通过 @Conzel 在 <a href="https://github.com/huggingface/peft/pull/2895">#2895</a> 中将 BD-LoRA 集成到 PEFT 中</li>
+<li>通过 @githubnemo 在 <a href="https://github.com/huggingface/peft/pull/2938">#2938</a> 中测试清理 pytest 缓存</li>
+<li>修复了 <a href="https://github.com/huggingface/peft/pull/2947">#2947</a> 中@BenjaminBossan 将方法比较空间迁移到 Gradio 6 的问题</li>
+<li>TST 通过 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2942">#2942</a> 中删除不必要的 PREFIXES 常量</li>
+<li>TST：删除 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2955">#2955</a> 中不必要的前缀调整 dtype 测试</li>
+<li>检测 @vladmandic 在 <a href="https://github.com/huggingface/peft/pull/2963">#2963</a> 中 torch.distributed 是否可用</li>
+<li>修复：从 <a href="https://github.com/huggingface/peft/pull/2962">#2962</a> 中的 @BenjaminBossan 将状态字典注入到编译模型中</li>
+<li>修复：通过 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2893">#2893</a> 中使用 bnb 权重更正适配器 dtype</li>
+<li>CI 对于变压器主要测试，由 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2956">#2956</a> 中清理磁盘空间</li>
+<li>通过 @kashif 在 <a href="https://github.com/huggingface/peft/pull/2953">#2953</a> 中将墨盒添加到 PEFT</li>
+<li>修复了 <a href="https://github.com/huggingface/peft/pull/2978">#2978</a> 中 @jiqing-feng 经常进行的 gptq 转发</li>
+<li>修复在 <a href="https://github.com/huggingface/peft/pull/2976">#2976</a> 中不要隐式需要 @BenjaminBossan 的变压器 v4.52</li>
+<li>FEAT 在 <a href="https://github.com/huggingface/peft/pull/2939">#2939</a> 中添加 @BenjaminBossan 将非 LoRA PEFT 适配器转换为 LoRA 的功能</li>
+<li>修复了 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2986">#2986</a> 中忘记度量如何处理填充的错误</li>
+<li>将 <a href="https://github.com/huggingface/peft/pull/2966">#2966</a> 中的 GitHub Actions 升级到 @salmanmkc 的最新版本</li>
+<li>通过 @sambhavnoobcoder 在 <a href="https://github.com/huggingface/peft/pull/2870">#2870</a> 中实现 trainable_token_indices 的 Ensure_weight_tying (#2864)</li>
+<li>修复<a href="https://github.com/huggingface/peft/pull/2979">#2979</a>中@jiqing-feng的设备映射检查</li>
+<li>@githubnemo 在 <a href="https://github.com/huggingface/peft/pull/2984">#2984</a> 中更新了 MetaMathQA 结果</li>
+<li>在<a href="https://github.com/huggingface/peft/pull/2990">#2990</a>中添加@kaixuanliu对cartridge_self_study示例的Intel XPU平台支持</li>
+<li>在 <a href="https://github.com/huggingface/peft/pull/2992">#2992</a> 中为 CoRDA 添加 Conv1D 支持以实现 GPT-2 兼容性 #2991 by @sambhavnoobcoder
+*更新prompt_based_methods.md - 删除<a href="https://github.com/huggingface/peft/pull/2994">#2994</a>中@maerory的eval_preds</li>
+<li>@BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2985">#2985</a> 中发布后，将版本提升到 0.18.2.dev0</li>
+<li>@BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2989">#2989</a> 中对编码器-解码器模型进行 DOC 前缀调整</li>
+<li>TST 删除 <a href="https://github.com/huggingface/peft/pull/2965">#2965</a> 中 @BenjaminBossan 完全跳过的测试</li>
+<li>TST 修复 <a href="https://github.com/huggingface/peft/pull/2982">#2982</a> 中 @BenjaminBossan 的 GPT-OSS 和 Transformer v5 的容差问题</li>
+<li>TST 关于 <a href="https://github.com/huggingface/peft/pull/2961">#2961</a> 中 @BenjaminBossan 权重初始化的小清理</li>
+<li>@BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2661">#2661</a> 中用于推理的 ENH 缓存 DoRA 权重规范</li>
+<li>在<a href="https://github.com/huggingface/peft/pull/2897">#2897</a>中添加@NikhilNayak-debug的OSF持续学习示例</li>
+<li>@sambhavnoobcoder 在 <a href="https://github.com/huggingface/peft/pull/2926">#2926</a> 中集成 LoRA-GA</li>
+<li>修复在 <a href="https://github.com/huggingface/peft/pull/2997">#2997</a> 中使用 @BenjaminBossan 的目标参数时不警告未知图层类型</li>
+<li>@jiqing-feng 在 <a href="https://github.com/huggingface/peft/pull/2996">#2996</a> 中进行特定测试的较低公差</li>
+<li>重构层初始化以直接使用 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/2960">#2960</a> 中的 PEFT 配置</li>
+<li>CI：在<a href="https://github.com/huggingface/peft/pull/2856">#2856</a>中添加@BenjaminBossan在多GPU机器上的FSDP测试</li>
+<li>Bugfix 由 @githubnemo 在 <a href="https://github.com/huggingface/peft/pull/3003">#3003</a> 中转化为重组</li>
+<li>@githubnemo 在 <a href="https://github.com/huggingface/peft/pull/2999">#2999</a> 中对 LoRA 进行入侵者降维</li>
+<li>[LoRA] @kashif 在 <a href="https://github.com/huggingface/peft/pull/3007">#3007</a> 中为 LoRA 在 MOE 专家上的有效排名提供文档支持</li>
+<li>通过 <a href="https://github.com/huggingface/peft/pull/3010">#3010</a> 中的 @githubnemo 修复夜间 CI 中的 fbgemm 异常</li>
+<li>忽略 <a href="https://github.com/huggingface/peft/pull/3011">#3011</a> 中 @githubnemo 测试中的 BPE 错误</li>
+<li>修复 <a href="https://github.com/huggingface/peft/pull/3006">#3006</a> 中 @githubnemo 在 #2960 中引入的初始化错误</li>
+<li>在 <a href="https://github.com/huggingface/peft/pull/2932">#2932</a> 中完全弃用 @ZX-ModelCloud 的 GPT-QModel 的 AutoGPTQ 和 AutoAWQ</li>
+<li>修复 <a href="https://github.com/huggingface/peft/pull/3014">#3014</a> 中@githubnemo 在 AutoGPTQ 弃用中引入的两个问题</li>
+<li>修复 <a href="https://github.com/huggingface/peft/pull/3018">#3018</a> 中 @githubnemo 为 gptqmodel 构建的 docker GPU</li>
+<li>修复 @githubnemo 在 <a href="https://github.com/huggingface/peft/pull/3023">#3023</a> 中构建的 docker CPU</li>
+<li>nightly-gpu：确保所有步骤均由 @githubnemo 在 <a href="https://github.com/huggingface/peft/pull/3030">#3030</a> 中运行</li>
+<li>修复<a href="https://github.com/huggingface/peft/pull/3031">#3031</a>中@githubnemo在单GPU情况下的各种测试错误</li>
+<li>修复：<a href="https://github.com/huggingface/peft/pull/2950">#2950</a> 中的@shantanugupta2004 已弃用warmup_ratio（修复#2949）</li>
+<li><a href="https://github.com/huggingface/peft/pull/3008">#3008</a> 中的 @salmanmkc 升级 GitHub 操作以实现 Node 24 兼容性</li>
+<li>通过 @githubnemo 在 <a href="https://github.com/huggingface/peft/pull/3041">#3041</a> 中改进 LoftQ 文档</li>
+<li><code>no_split_modules</code> 现在通过 @githubnemo 在 <a href="https://github.com/huggingface/peft/pull/3032">#3032</a> 中递归捕获值</li>
+<li>修复 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3045">#3045</a> 中禁用适配器测试的问题</li>
+<li>通过 @Isalia20 在 <a href="https://github.com/huggingface/peft/pull/3001">#3001</a> 中修复 PEFT 禁用适配器和 FSDP 的错误</li>
+<li>通过 @salmanmkc 在 <a href="https://github.com/huggingface/peft/pull/3040">#3040</a> 中为 GitHub 操作添加 Dependabot 配置</li>
+<li>通过 @dependabot[bot] 在 <a href="https://github.com/huggingface/peft/pull/3060">#3060</a> 中进行 2 次更新来冲击 ci-actions 组</li>
+<li>通过 @dependabot[bot] 在 <a href="https://github.com/huggingface/peft/pull/3061">#3061</a> 中通过 7 项更新来冲击第三方操作组</li>
+<li>@leofillioux 将 PVeRA 集成到 <a href="https://github.com/huggingface/peft/pull/2952">#2952</a> 中</li>
+<li>修复 <a href="https://github.com/huggingface/peft/pull/3053">#3053</a> 中 @BenjaminBossan 从 v5 更改 dtype 后的 OPT 回归测试</li>
+<li>CI：Dependabot PR 不会触发 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3062">#3062</a> 中进行的单元测试</li>
+<li>CHORE：删除 <a href="https://github.com/huggingface/peft/pull/3051">#3051</a> 中@BenjaminBossan 已弃用的 Bone 方法</li>
+<li>修复 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3052">#3052</a> 中多次失败的夜间 GPU 测试</li>
+<li>TST 通过 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3046">#3046</a> 中提高 X-LoRA、Eva 和 Poly 测试的速度</li>
+<li>修复 <a href="https://github.com/huggingface/peft/pull/3065">#3065</a> 中 @BenjaminBossan 测试工作流程文件中的语法错误</li>
+<li>ENH：Lora 中 target_modules 的关联权重（#2864），作者：@romitjain，<a href="https://github.com/huggingface/peft/pull/2879">#2879</a></li>
+<li>修复了 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3064">#3064</a> 中生成 MetaMath 训练脚本时出现的两个变压器警告</li>
+<li>修复 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3068">#3068</a> 中添加缓存后的 Flaky X-LoRA 测试</li>
+<li>修复：通过 @zamal-db 在 <a href="https://github.com/huggingface/peft/pull/3067">#3067</a> 中的 unload() 和 merge_and_unload() 上清除模型中的 peft_config</li>
+<li>在 <a href="https://github.com/huggingface/peft/pull/3037">#3037</a> 中添加 @fei407 的 PSOFT 调谐器实现</li>
+<li>FEAT：通过 @kaixuanliu 在 <a href="https://github.com/huggingface/peft/pull/3074">#3074</a> 中为 pvera 添加更多通用设备支持</li>
+<li>在 <a href="https://github.com/huggingface/peft/pull/3048">#3048</a> 中添加 @balvisio 使用 Transformer Engine 对 LoRA 的支持</li>
+<li>修复 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3070">#3070</a> 中的 adalora 层初始化重构 2960</li>
+<li>CHORE：在 <a href="https://github.com/huggingface/peft/pull/3076">#3076</a> 中阻止 @BenjaminBossan 的第 3 方 GH 操作</li>
+<li>修复：在 <a href="https://github.com/huggingface/peft/pull/2931">#2931</a> 中通过 @ada-ggf25 设置 <code>modules_to_save</code> 适配器时尊重 <code>inference_mode</code>（问题 #2928）</li>
+<li>[Lily] @yibozhong 在 <a href="https://github.com/huggingface/peft/pull/3036">#3036</a> 中实现 peft 集成</li>
+<li>[feature] 通过 @zqiu24 在 <a href="https://github.com/huggingface/peft/pull/3005">#3005</a> 中进行微小修改以启用 OFT 来微调嵌入层</li>
+<li>修复 <a href="https://github.com/huggingface/peft/pull/3087">#3087</a> 中 @BenjaminBossan 在 GPU 上的 PSOFT fp16/bf16 错误</li>
+<li>通过 @githubnemo 确保 <a href="https://github.com/huggingface/peft/pull/3081">#3081</a> 中存在 te.pytorch</li>
+<li>修复在 <a href="https://github.com/huggingface/peft/pull/3042">#3042</a> 中检测 @BenjaminBossan 的最佳版本时添加防护</li>
+<li>通过 @githubnemo 在 <a href="https://github.com/huggingface/peft/pull/3088">#3088</a> 中部分修复 LoftQ + int8 量化</li>
+<li>更新 <a href="https://github.com/huggingface/peft/pull/3094">#3094</a> 中 @githubnemo 有关打字错误的贡献指南</li>
+<li>修复分布式训练测试并由 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3092">#3092</a> 中扩展它们</li>
+<li>[AdaLoRA] 修复 <a href="https://github.com/huggingface/peft/pull/3099">#3099</a> 中 @kashif 的 update_layer api</li>
+<li>[FEAT] 将 PEANuT 添加到 <a href="https://github.com/huggingface/peft/pull/3084">#3084</a> 中@yibozhong 的 peft</li>
+<li>修复 GraLoRA：在 <a href="https://github.com/huggingface/peft/pull/3105">#3105</a> 中使用@BenjaminBossan 自己的目标模块映射</li>
+<li>文档：由 @dhruvildarji 在 <a href="https://github.com/huggingface/peft/pull/3058">#3058</a> 中替换 IA3 教程中已弃用的 Financial_phrasebank 数据集</li>
+<li>LoRA 和变形金刚 TP，作者：@michaelbenayoun，<a href="https://github.com/huggingface/peft/pull/3079">#3079</a></li>
+<li>CHORE 删除 <a href="https://github.com/huggingface/peft/pull/3115">#3115</a> 中@BenjaminBossan 已弃用的骨骼实验</li>
+<li>@michaelbenayoun 在 <a href="https://github.com/huggingface/peft/pull/3091">#3091</a> 中嵌入 LoRA 和 TP</li>
+<li>改进 DeloRA：添加配置验证、专用测试，并修复 @joshuaswanson 在 <a href="https://github.com/huggingface/peft/pull/3097">#3097</a> 中的拼写错误</li>
+<li>DOC 改进了 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3118">#3118</a> 中的 LoRA 转换文档</li>
+<li>修复 <a href="https://github.com/huggingface/peft/pull/3109">#3109</a> 中@BenjaminBossan 处理模型配置中缺失属性的问题</li>
+<li>CHORE Zizmor：@BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3103">#3103</a> 中为 GH 工作流程提供分支保护</li>
+<li>错过@Joluck 在 <a href="https://github.com/huggingface/peft/pull/3122">#3122</a> 中的更新</li>
+<li>修复 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3101">#3101</a> 中使用 torchao >= 0.15 进行的损坏测试</li>
+<li>在 <a href="https://github.com/huggingface/peft/pull/3124">#3124</a> 中 @dependabot[bot] 将 ci-actions 组中的操作/缓存从 5.0.3 提升到 5.0.4</li>
+<li>@BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3083">#3083</a> 中对变形金刚 5 重量转换进行了更改</li>
+<li>[TinyLoRA]tinylora 由 @kashif 在 <a href="https://github.com/huggingface/peft/pull/3024">#3024</a> 中实现</li>
+<li>修复 <a href="https://github.com/huggingface/peft/pull/3120">#3120</a> 中 @BenjaminBossan 的变压器 v5.4 的缓存位置为 None</li>
+<li>修复 <a href="https://github.com/huggingface/peft/pull/3127">#3127</a> 中 @BenjaminBossan 的变压器重量转换代码问题</li>
+<li>在 <a href="https://github.com/huggingface/peft/pull/2987">#2987</a> 中添加 @LonglongaaaGo 具有自适应子空间分配 (ASA) 的 AdaMSS 调谐器</li>
+<li>CI 修复 一些测试需要 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3135">#3135</a> 中的 torchvision</li>
+<li>在<a href="https://github.com/huggingface/peft/pull/3128">#3128</a>中@githubnemo在前缀调整中添加零初始化支持</li>
+<li>@BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3119">#3119</a> 中更新 DOC 贡献指南</li>
+<li>修复在 <a href="https://github.com/huggingface/peft/pull/3126">#3126</a> 中 @Cursx 合并 PEFT 后 save_pretrained 写入不正确的 tie_word_embeddings=True 配置</li>
+<li>在 <a href="https://github.com/huggingface/peft/pull/3137">#3137</a> 中启用 XPU 对 PEFT 中 GPTQ 测试的支持，作者为 @jiqing-feng</li>
+<li>DOC：@BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3138">#3138</a> 中有关 MoE 上 LoRA 运行时性能的信息</li>
+<li>删除 <a href="https://github.com/huggingface/peft/pull/3140">#3140</a> 中 @andrewor14 对 torchao 的 AffineQuantizedTensor 的引用</li>
+<li>Enh为gemma4添加默认目标模块并由@BenjaminBossan在<a href="https://github.com/huggingface/peft/pull/3136">#3136</a>中进行测试</li>
+<li>DOC：@BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3066">#3066</a> 中关于使用 LoRA 进行重量绑定的部分</li>
+<li>修复 CI 删除 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3104">#3104</a> 中夜间 GPU 测试调用中的无效参数</li>
+<li>CI 将缓慢的 EVA 测试移至 <a href="https://github.com/huggingface/peft/pull/3108">#3108</a> 中 @BenjaminBossan 的夜间 GPU CI</li>
+<li>在 <a href="https://github.com/huggingface/peft/pull/3145">#3145</a> 中启用 @jiqing-feng 的 arrow xpu 测试</li>
+<li>通过 @michaelbenayoun 在 <a href="https://github.com/huggingface/peft/pull/3096">#3096</a> 中使用 TP 保存检查点</li>
+<li>通过 @dependabot[bot] 在 <a href="https://github.com/huggingface/peft/pull/3125">#3125</a> 中通过 8 项更新来冲击第三方操作组</li>
+<li>修复 <a href="https://github.com/huggingface/peft/pull/3152">#3152</a> 中 @Chessing234 的 random_pruning 中 DARE 重新缩放无操作的问题</li>
+<li>ENH 支持@BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3055">#3055</a> 中具有低精度浮点数据类型的模型</li>
+<li>修复 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3146">#3146</a> 中的 Mixtral 显式权重转换图</li>
+<li>由 @BenjaminBossan 在 <a href="https://github.com/huggingface/peft/pull/3155">#3155</a> 中发布 0.19.0</li>
+</ul>
+<h2 id="新贡献者">新贡献者</h2>
+<ul>
+<li>@yeonjoon-jung01 在 <a href="https://github.com/huggingface/peft/pull/2851">#2851</a> 中做出了第一个贡献</li>
+<li>@jonnyli1125 在 <a href="https://github.com/huggingface/peft/pull/2912">#2912</a> 中做出了第一个贡献</li>
+<li>@Conzel 在 <a href="https://github.com/huggingface/peft/pull/2895">#2895</a> 中做出了第一个贡献</li>
+<li>@vladmandic 在 <a href="https://github.com/huggingface/peft/pull/2963">#2963</a> 中做出了第一个贡献</li>
+<li>@salmanmkc 在 <a href="https://github.com/huggingface/peft/pull/2966">#2966</a> 中做出了第一个贡献</li>
+<li>@maerory 在 <a href="https://github.com/huggingface/peft/pull/2994">#2994</a> 中做出了第一个贡献</li>
+<li>@ZX-ModelCloud 在 <a href="https://github.com/huggingface/peft/pull/2932">#2932</a> 中做出了第一个贡献</li>
+<li>@Isalia20 在 <a href="https://github.com/huggingface/peft/pull/3001">#3001</a> 中做出了第一个贡献</li>
+<li>@dependabot[bot] 在 <a href="https://github.com/huggingface/peft/pull/3060">#3060</a> 中做出了第一个贡献</li>
+<li>@leofillioux 在 <a href="https://github.com/huggingface/peft/pull/2952">#2952</a> 中做出了第一个贡献</li>
+<li>@zamal-db 在 <a href="https://github.com/huggingface/peft/pull/3067">#3067</a> 中做出了第一个贡献</li>
+<li>@fei407 在 <a href="https://github.com/huggingface/peft/pull/3037">#3037</a> 中做出了第一个贡献</li>
+<li>@balvisio 在 <a href="https://github.com/huggingface/peft/pull/3048">#3048</a> 中做出了第一个贡献</li>
+<li>@ada-ggf25 在 <a href="https://github.com/huggingface/peft/pull/2931">#2931</a> 中做出了第一个贡献</li>
+<li>@yibozhong 在 <a href="https://github.com/huggingface/peft/pull/3036">#3036</a> 中做出了第一个贡献</li>
+<li>@dhruvildarji 在 <a href="https://github.com/huggingface/peft/pull/3058">#3058</a> 中做出了第一个贡献</li>
+<li>@michaelbenayoun 在 <a href="https://github.com/huggingface/peft/pull/3079">#3079</a> 中做出了第一个贡献</li>
+<li>@joshuaswanson 在 <a href="https://github.com/huggingface/peft/pull/3097">#3097</a> 中做出了第一个贡献</li>
+<li>@LonglongaaaGo 在 <a href="https://github.com/huggingface/peft/pull/2987">#2987</a> 中做出了第一个贡献</li>
+<li>@Cursx 在 <a href="https://github.com/huggingface/peft/pull/3126">#3126</a> 中做出了第一个贡献</li>
+<li>@andrewor14 在 <a href="https://github.com/huggingface/peft/pull/3140">#3140</a> 中做出了第一个贡献</li>
+<li>@Chessing234 在 <a href="https://github.com/huggingface/peft/pull/3152">#3152</a> 中做出了第一个贡献</li>
+</ul>
+<p><strong>完整 Changelog</strong>：<a href="https://github.com/huggingface/peft/compare/v0.18.1...v0.19.0">变更对比链接</a></p>
+<hr></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/peft/peft_0.19.1" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>v0.19.1</span> </a> <a href="/zh/release_note/peft/peft_v0.18.1" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>v0.18.1</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/huggingface/peft/releases/tag/v0.19.0" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/huggingface/peft" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>huggingface/peft</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold rail-toc" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>本页目录</summary> <nav data-astro-cid-leljebqj> <a href="#变更架构图" class data-astro-cid-leljebqj>变更架构图</a><a href="#新方法" class data-astro-cid-leljebqj>新方法</a><a href="#格拉洛拉" class="lv3" data-astro-cid-leljebqj>格拉洛拉</a><a href="#bd-lora" class="lv3" data-astro-cid-leljebqj>BD-LoRA</a><a href="#墨盒" class="lv3" data-astro-cid-leljebqj>墨盒</a><a href="#pvera" class="lv3" data-astro-cid-leljebqj>PVeRA</a><a href="#普软件" class="lv3" data-astro-cid-leljebqj>普软件</a><a href="#莉莉" class="lv3" data-astro-cid-leljebqj>莉莉</a><a href="#花生" class="lv3" data-astro-cid-leljebqj>花生</a><a href="#小洛拉" class="lv3" data-astro-cid-leljebqj>小洛拉</a><a href="#阿达mss" class="lv3" data-astro-cid-leljebqj>阿达MSS</a><a href="#增强功能" class data-astro-cid-leljebqj>增强功能</a><a href="#将非-lora-适配器转换为-lora" class="lv3" data-astro-cid-leljebqj>将非 LoRA 适配器转换为 LoRA</a><a href="#洛拉-ga" class="lv3" data-astro-cid-leljebqj>洛拉-GA</a><a href="#减少入侵者尺寸" class="lv3" data-astro-cid-leljebqj>减少入侵者尺寸</a><a href="#变压器引擎" class="lv3" data-astro-cid-leljebqj>变压器引擎</a><a href="#张量并行支持" class="lv3" data-astro-cid-leljebqj>张量并行支持</a><a href="#重量绑定改进" class="lv3" data-astro-cid-leljebqj>重量绑定改进</a><a href="#低精度浮动类型支持" class="lv3" data-astro-cid-leljebqj>低精度浮动类型支持</a><a href="#prefixtuning-的零初始化" class="lv3" data-astro-cid-leljebqj>PrefixTuning 的零初始化</a><a href="#loftq--int8-量化" class="lv3" data-astro-cid-leljebqj>LoftQ + int8 量化</a><a href="#变化" class data-astro-cid-leljebqj>变化</a><a href="#去除骨头" class="lv3" data-astro-cid-leljebqj>去除骨头</a><a href="#autogptq-和-autoawq" class="lv3" data-astro-cid-leljebqj>AutoGPTQ 和 AutoAWQ</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/release_note/peft/peft_0.21.3" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.21.3</span> <span class="d" data-astro-cid-leljebqj>26-11-13</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/peft/peft_0.21.2" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.21.2</span> <span class="d" data-astro-cid-leljebqj>26-10-01</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/peft/peft_0.21.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.21.1</span> <span class="d" data-astro-cid-leljebqj>26-09-29</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/peft/peft_v0.21.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.21.0</span> <span class="d" data-astro-cid-leljebqj>26-09-15</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/peft/peft_v0.20.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.20.0</span> <span class="d" data-astro-cid-leljebqj>26-07-28</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/peft/peft_0.19.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.19.1</span> <span class="d" data-astro-cid-leljebqj>26-04-16</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/peft/peft_v0.19.0" aria-current="true" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.19.0</span> <span class="d" data-astro-cid-leljebqj>26-04-14</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/peft/peft_v0.18.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.18.1</span> <span class="d" data-astro-cid-leljebqj>26-01-09</span> </a> </li> </ul> <a href="/zh/releases/peft" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 11 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

@@ -1,0 +1,793 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>tokenspeed v0.1.0 — STAGS NextStack</title><meta name="description" content="Use CUDA routing gemm for LongCat · Update README · Add PyTorch index-url for rocm.txt requirements · [AMD]Avoid Exceeding LDS Limit"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/tokenspeed/tokenspeed_v0.1.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/tokenspeed/0.1.0"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/tokenspeed/tokenspeed_v0.1.0/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/tokenspeed/0.1.0"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="tokenspeed v0.1.0 — STAGS NextStack"><meta property="og:description" content="Use CUDA routing gemm for LongCat · Update README · Add PyTorch index-url for rocm.txt requirements · [AMD]Avoid Exceeding LDS Limit"><meta property="og:url" content="https://www.stags.cn/zh/release_note/tokenspeed/tokenspeed_v0.1.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/tokenspeed/tokenspeed_v0.1.0/#article","headline":"tokenspeed v0.1.0 release notes","datePublished":"2026-07-24","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/lightseekorg/tokenspeed"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/tokenspeed/0.1.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/tokenspeed/tokenspeed_v0.1.0/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/tokenspeed/0.1.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/tokenspeed/0.1.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/tokenspeed/0.1.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/tokenspeed/0.1.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/tokenspeed/0.1.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/tokenspeed/0.1.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/tokenspeed/0.1.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/tokenspeed/0.1.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/tokenspeed/0.1.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/tokenspeed/0.1.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/tokenspeed/0.1.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/tokenspeed/0.1.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/tokenspeed/0.1.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/tokenspeed/0.1.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/tokenspeed/0.1.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/tokenspeed/0.1.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/tokenspeed/0.1.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/tokenspeed/0.1.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/tokenspeed/0.1.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/tokenspeed/0.1.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/tokenspeed/0.1.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/tokenspeed/0.1.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/tokenspeed/0.1.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/tokenspeed/0.1.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/tokenspeed/0.1.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/tokenspeed/0.1.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/tokenspeed/0.1.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/tokenspeed/0.1.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/tokenspeed/0.1.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/tokenspeed/0.1.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/tokenspeed/0.1.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/tokenspeed/0.1.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/tokenspeed/0.1.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/tokenspeed" data-astro-cid-leljebqj>tokenspeed</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>tokenspeed</span> v0.1.0 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj> <span class="by-origin" data-astro-cid-leljebqj> 内容来自上游发布说明，未经人工改写 </span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span class="k" data-astro-cid-leljebqj>上游仓库</span> <a href="https://github.com/lightseekorg/tokenspeed" target="_blank" rel="noopener" data-astro-cid-leljebqj>lightseekorg/tokenspeed ↗</a>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>26640 字 · 67 分钟阅读</span>  <span class="by-mode mode-mirror" data-astro-cid-leljebqj>发布记录</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--minor" data-astro-cid-leljebqj>小版本</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2026年7月24日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/tokenspeed/tokenspeed_v0.1.0/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>     <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：tokenspeed v0.1.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">tokenspeed v0.1.0 · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">面向用户的文档、默认配置</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">README文档</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">原有介绍与性能图</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">更新了新的介绍和性能图</text>
+<text x="387.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#9</text>
+<rect x="415.5" y="54" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">推测解码默认配置</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">推测解码默认值及草案量化默认</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">调整推测解码默认值，并将草案</text>
+<text x="621.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#40,#52</text>
+<rect x="649.0" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="70" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">代理性能CI</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">缺少Kimi K2.5代理性</text>
+<text x="854.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增Kimi K2.5代理性</text>
+<text x="854.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29,#34</text>
+<rect x="882.5" y="54" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">命令行参数说明</text>
+<text x="896.5" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">负责请求调度、基准执行与</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="202" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">调度器前向FSM</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">host_node_ref在</text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">保持host_node_re</text>
+<text x="387.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#41</text>
+<rect x="415.5" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">代理基准脚本</text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">agentic_bench.</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复agentic_benc</text>
+<text x="621.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#17</text>
+<rect x="649.0" y="186" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">缓存驱逐策略</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">缓存驱逐效率较低</text>
+<text x="854.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">采用持久LRU实现O(k l</text>
+<text x="854.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#18</text>
+<rect x="882.5" y="186" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">会话编排流程</text>
+<text x="896.5" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">提供模型执行、算子优化与</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">DeepSeek-</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">缺少mega_moe和压缩K</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增mega_moe和压缩K</text>
+<text x="387.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#30</text>
+<rect x="415.5" y="318" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AMD平台适配</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">MI300/MI350 LD</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">硬编码MI300/MI350</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#25</text>
+<rect x="649.0" y="318" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">指标收集器</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">收集器命名不清且包含无用代码</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">重命名收集器并清理无用代码</text>
+<text x="854.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7</text>
+<rect x="882.5" y="318" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">通用算子注册</text>
+<text x="896.5" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">管理缓存数据、依赖版本与</text>
+<rect x="182.0" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="466" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Mamba缓存</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Mamba缓存支持不完整且前</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持Mamba缓存并修复Ma</text>
+<text x="387.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#14,#15</text>
+<rect x="415.5" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">内核依赖</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">triton_kernels</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">升级triton_kerne</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#37,#49</text>
+<rect x="649.0" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="466" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ROCm依赖配置</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">rocm.txt缺少PyTo</text>
+<text x="854.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">为rocm.txt添加PyT</text>
+<text x="854.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3</text>
+<rect x="882.5" y="450" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">模型权重存储</text>
+<text x="896.5" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">该版本涵盖多项性能优化、平台适配与关键修复，若使用相关模型或AMD平台，值得升级。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="tokenspeed-v010">tokenspeed v0.1.0</h1>
+
+<h2 id="发生了什么变化">发生了什么变化</h2>
+<ul>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/1">#1</a> 中使用 @zhyncs 为 LongCat 使用 CUDA 路由 gemm</li>
+<li>由 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/2">#2</a> 中更新自述文件</li>
+<li>通过 @antiagainst 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/3">#3</a> 中添加 PyTorch 索引 url 以满足 rocm.txt 的要求</li>
+<li>[AMD]避免超出 <a href="https://github.com/lightseekorg/tokenspeed/pull/4">#4</a> 中 @knwng 的 LDS 限制</li>
+<li>跳过 <a href="https://github.com/lightseekorg/tokenspeed/pull/5">#5</a> 中 @antiagainst 在 B300 (SM 10.3) 上的 FA4 注册</li>
+<li>使用 <a href="https://github.com/lightseekorg/tokenspeed/pull/9">#9</a> 中 @yubofredwang 的新介绍和性能图更新自述文件</li>
+<li>修复：<a href="https://github.com/lightseekorg/tokenspeed/pull/17">#17</a> 中 @syuoni 在agentic_bench.sh 中通过 PID 杀死服务器</li>
+<li>修复：避免使用大型 FP32 init 来跳过 <a href="https://github.com/lightseekorg/tokenspeed/pull/12">#12</a> 中@huangzhilin-hzl 的 MLA 引用检查</li>
+<li>支持<a href="https://github.com/lightseekorg/tokenspeed/pull/19">#19</a>中@zhyncs的EvalScope箱表分数解析
+*解码器层：Python 3.10 compat（用TypeVar / Generic替换PEP 695泛型）由@andyluo7在<a href="https://github.com/lightseekorg/tokenspeed/pull/23">#23</a>中</li>
+<li>feat(PD): 通过 @XucSh 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/14">#14</a> 中支持曼巴缓存</li>
+<li>平台：硬编码 MI300/MI350 LDS 大小； @andyluo7 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/25">#25</a> 中探测 /sys/class/kfd 的 xGMI 拓扑</li>
+<li>perf(K2.5)：修复缓慢的 tokenize 并为 <a href="https://github.com/lightseekorg/tokenspeed/pull/31">#31</a> 中的 @syuoni 添加代理工作台预热</li>
+<li>perf(K2.5): 通过 @syuoni 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/33">#33</a> 中调整 router_gemm 和 fused_a_gemm 的 num_tokens</li>
+<li>通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/29">#29</a> 中添加 Kimi K2.5 代理性能 CI 任务</li>
+<li>修复 <a href="https://github.com/lightseekorg/tokenspeed/pull/34">#34</a> 中 @zhyncs 的代理性能 CI 触发器</li>
+<li>[AMD] 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/36">#36</a> 中通过 @borontion 添加 eval ci 并修复 mi355 上的 kv store addr</li>
+<li>[AMD]<a href="https://github.com/lightseekorg/tokenspeed/pull/38">#38</a> 中@knwng 默认使用虹膜通信操作</li>
+<li>perf：<a href="https://github.com/lightseekorg/tokenspeed/pull/35">#35</a> 中的 @LorrinWWW 对于 FP32 cuBLAS（路由器 GEMM）默认启用 TF32</li>
+<li>修复：<a href="https://github.com/lightseekorg/tokenspeed/pull/15">#15</a> 中 @tuanzhangCS 的曼巴前缀缓存</li>
+<li>通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/40">#40</a> 中调整推测解码默认值</li>
+<li>feat(deepseek-v4): 通过 @dongjiyingdjy 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/30">#30</a> 中添加 mega_moe 和压缩的 KV 性能路径</li>
+<li>通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/42">#42</a> 中修复 GPT-OSS MXFP4 缩放数据类型</li>
+<li>perf：通过@minedec在<a href="https://github.com/lightseekorg/tokenspeed/pull/32">#32</a>中优化qwen3.5运行时准备成本</li>
+<li>[AMD]在<a href="https://github.com/lightseekorg/tokenspeed/pull/37">#37</a>中通过@knwng升级triton_kernels软件包</li>
+<li>修复（调度程序）：通过 @roycho96 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/41">#41</a> 中保持 host_node_ref 在前向 FSM 状态下保持活动状态</li>
+<li>@FlamingoPg 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/10">#10</a> 中对 MiniMax-M2 H100 FP8 进行优化</li>
+<li>perf(eviction): O(k log N) 通过 @qywu 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/18">#18</a> 中设置的持久 LRU 进行驱逐</li>
+<li>通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/44">#44</a> 中移动运行时测试下的基准脚本</li>
+<li>perf：避免扩展元数据中的 GPU 同步，以恢复 @LorrinWWW 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/45">#45</a> 中的 trtllm mha 的重叠</li>
+<li>[指标] 1/N：重命名收集器并清理 <a href="https://github.com/lightseekorg/tokenspeed/pull/7">#7</a> 中 @yubofredwang 的无用代码</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/46">#46</a> 中添加 @zhyncs 更新 tokenspeed-kernel FlashInfer 的工作流程</li>
+<li>修复 <a href="https://github.com/lightseekorg/tokenspeed/pull/48">#48</a> 中 @zhyncs 推送的 FlashInfer 更新工作流分支</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/49">#49</a> 中将 tokenspeed-kernel FlashInfer 更新为 0.6.11</li>
+<li>通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/50">#50</a> 中的 @zhyncs 抑制 FlashAttention JIT 缓存调试日志</li>
+<li>默认推测草案量化为 <a href="https://github.com/lightseekorg/tokenspeed/pull/52">#52</a> 中 @zhyncs 未量化的</li>
+<li>@zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/53">#53</a> 中将默认预填充代币预算设置为 8k</li>
+<li>通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/54">#54</a> 中对齐推测配置令牌步骤</li>
+<li><a href="https://github.com/lightseekorg/tokenspeed/pull/55">#55</a> 中 @zhyncs 使用 FlashInfer 轮索引进行 JIT 缓存</li>
+<li>通过<a href="https://github.com/lightseekorg/tokenspeed/pull/56">#56</a>中的@zhyncs更新tokenspeed-fa4依赖</li>
+<li>评估：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/43">#43</a> 中添加 @minedec 的 qwen3.5 aime25 评估</li>
+<li>通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/59">#59</a> 中的 @zhyncs 删除运行时 cutlass DSL 依赖</li>
+<li>通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/60">#60</a> 中的 @zhyncs 将 nvtx 依赖项移至 tokenspeed-kernel</li>
+<li>通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/61">#61</a> 中更新代理依赖性指南</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/62">#62</a> 中抑制 @zhyncs 发出的嘈杂的 CUTLASS DSL 警告</li>
+<li>通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/63">#63</a> 中抑制 TensorRT-LLM INFO 启动日志</li>
+<li>通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/64">#64</a> 中测试 MTP 推测配置 CLI 奇偶校验</li>
+<li>删除 <a href="https://github.com/lightseekorg/tokenspeed/pull/65">#65</a> 中 @zhyncs 的默认 eval 预填充参数</li>
+<li>测试：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/66">#66</a> 中覆盖 @zhyncs 的张量并行别名</li>
+<li>ci：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/67">#67</a> 中的 @zhyncs 的 eval 配置中使用 tp 别名</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/68">#68</a> 中使用 @zhyncs 打包的 tokenspeed-triton-kernels 依赖项</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/70">#70</a> 中使用 @zhyncs 打包的 tokenspeed-iris 依赖项</li>
+<li>通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/71">#71</a> 中删除 FlashInfer JIT 缓存要求</li>
+<li>通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/73">#73</a> 中启用 FA4 预填充头 dim 256</li>
+<li>eval: temp 将 aime25 阈值设置为 0.86 by @minedec in <a href="https://github.com/lightseekorg/tokenspeed/pull/75">#75</a></li>
+<li>perf(K2.5)：<a href="https://github.com/lightseekorg/tokenspeed/pull/78">#78</a> 中@syuoni 在 MLA eagle3 中的熔断嵌入和隐藏规范</li>
+<li>修复 <a href="https://github.com/lightseekorg/tokenspeed/pull/79">#79</a> 中 @borontion 导入的 tokenspeed 质子</li>
+<li>feat(deepseek-v4)：通过@SimonCqk在<a href="https://github.com/lightseekorg/tokenspeed/pull/51">#51</a>中添加调度程序管理的滑动窗口缓存组</li>
+<li>修复（qwen3）：<a href="https://github.com/lightseekorg/tokenspeed/pull/80">#80</a> 中 @qywu 通过 MLP 层检测张量并行信息</li>
+<li>修复：<a href="https://github.com/lightseekorg/tokenspeed/pull/82">#82</a> 中的@raayandhar 的runtime_stats.py -> runtime_states.py</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/84">#84</a> 中细化第三方归属通知</li>
+<li>壮举：支持 num_heads = 64 用于 <a href="https://github.com/lightseekorg/tokenspeed/pull/85">#85</a> 中 @dishengbin 的 TokenSpeed MLA 解码</li>
+<li>在<a href="https://github.com/lightseekorg/tokenspeed/pull/8">#8</a>中通过@Aphoh将KV缓存事件添加到调度程序</li>
+<li>刷新 Python 安装路径，以通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/91">#91</a> 中的 @borontion 从子进程 pip 公开软件包</li>
+<li>将 attn 后端与 @borontion 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/90">#90</a> 中选择的 attn 内核集成</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/92">#92</a> 中为 @zhyncs 添加 —model 的 —model-path 别名</li>
+<li>通过 @Aphoh 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/87">#87</a> 中修复 KV 缓存事件父哈希性能</li>
+<li>perf(K2.5): 禁用嵌入 TP 并跳过 @syuoni 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/94">#94</a> 中的 EAGEL3 绘图循环的 concat</li>
+<li>feat(deepseek-v4)：通过 @dongjiyingdjy 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/93">#93</a> 中强化注意力快速路径</li>
+<li>perf：通过@minedec在<a href="https://github.com/lightseekorg/tokenspeed/pull/77">#77</a>中优化mamba前缀缓存性能
+*壮举（cli）：ts服务-@lite-keke在<a href="https://github.com/lightseekorg/tokenspeed/pull/97">#97</a>中的smg网关+gRPC引擎</li>
+<li>ci: 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/99">#99</a> 中通过 @zhyncs 从whl索引安装smg deps</li>
+<li>ci：通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/100">#100</a> 中 pin smg 安装 deps</li>
+<li>杂务：通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/98">#98</a> 中的 @LorrinWWW 删除过时的服务器和解析器</li>
+<li>通过 @zhyncs 更新 <a href="https://github.com/lightseekorg/tokenspeed/pull/101">#101</a> 中的 SMG 封装引脚</li>
+<li>修复(ci): 修复 <a href="https://github.com/lightseekorg/tokenspeed/pull/102">#102</a> 中 @LorrinWWW 的 ci 推理解析器</li>
+<li>通过@zhyncs将tokenspeed-mla二进制对象打包在<a href="https://github.com/lightseekorg/tokenspeed/pull/104">#104</a>中</li>
+<li>通过<a href="https://github.com/lightseekorg/tokenspeed/pull/106">#106</a>中的@zhyncs解析平台特定的MLA二进制对象</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/107">#107</a> 中添加 @zhyncs 的 tokenspeed-mla 版本更新工作流程</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/108">#108</a> 中将 tokenspeed-mla 更新为 0.1.2</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/109">#109</a> 中添加 @zhyncs 的 tokenspeed-kernel MLA 更新工作流程</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/110">#110</a> 中将 tokenspeed-kernel MLA 更新为 0.1.2</li>
+<li>@zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/111">#111</a> 中测试 tokenspeed-mla 二进制预填充</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/112">#112</a> 中使用 @zhyncs 提供的 tokenspeed-mla 图像的原始链接</li>
+<li><a href="https://github.com/lightseekorg/tokenspeed/pull/114">#114</a> 中 @zhyncs 默认 SMG 服务端口为 8000</li>
+<li><a href="https://github.com/lightseekorg/tokenspeed/pull/115">#115</a> 中的 @zhyncs 默认 SMG 推理解析器为 none</li>
+<li>通过<a href="https://github.com/lightseekorg/tokenspeed/pull/116">#116</a>中的@zhyncs删除多余的eval推理解析器</li>
+<li>清理 <a href="https://github.com/lightseekorg/tokenspeed/pull/117">#117</a> 中@zhyncs 过时的服务器启动引用</li>
+<li>测试：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/118">#118</a> 中添加 @dishengbin 的 tokenspeed Mla 测试</li>
+<li>[修复] <a href="https://github.com/lightseekorg/tokenspeed/pull/119">#119</a> 中的 @benenzhu 将 gfx950 LDS 大小更正为 160 KB</li>
+<li>修复：<a href="https://github.com/lightseekorg/tokenspeed/pull/76">#76</a> 中的 @tuanzhangCS 支持禁用 KV 前缀缓存，同时保持 Mamba 状态缓存功能</li>
+<li>修复 <a href="https://github.com/lightseekorg/tokenspeed/pull/125">#125</a> 中 @roycho96 使用 max_num_pages 进行规范解码 topk page_table 缓冲区</li>
+<li>perf(K2.5)：为 <a href="https://github.com/lightseekorg/tokenspeed/pull/124">#124</a> 中的 @syuoni 启用 AR-Norm 融合和融合 FP8 解码 MLA Eagle3</li>
+<li>perf：通过@syuoni在<a href="https://github.com/lightseekorg/tokenspeed/pull/105">#105</a>中优化flashinfer采样后端</li>
+<li>perf(K2.5): 在<a href="https://github.com/lightseekorg/tokenspeed/pull/126">#126</a>中通过@yweng0828优化lm_head</li>
+<li>feat(cli)：在<a href="https://github.com/lightseekorg/tokenspeed/pull/127">#127</a>中由@zhyncs在<code>ts serve</code>启动时打印TokenSpeed横幅</li>
+<li>ci(cli)：通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/129">#129</a> 中运行 <code>ut-runtime-1gpu</code> 中的 CLI 单元测试</li>
+<li>feat(cli)：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/128">#128</a>中的@zhyncs接受<code>ts serve</code>中的位置模型arg</li>
+<li>feat(cli)：<a href="https://github.com/lightseekorg/tokenspeed/pull/130">#130</a>中的@zhyncs默认禁用smg断路器并重试</li>
+<li>通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/131">#131</a> 中细化第三方归属声明</li>
+<li>通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/135">#135</a> 中修复非 NVIDIA 平台上的采样后端默认值</li>
+<li>feat(cli)：默认smg网关日志级别，由<a href="https://github.com/lightseekorg/tokenspeed/pull/136">#136</a>中的@zhyncs发出警告</li>
+<li>杂务：删除<a href="https://github.com/lightseekorg/tokenspeed/pull/137">#137</a>中@zhyncs遗留的agentic_benchmark树</li>
+<li>杂务（ci）：从<a href="https://github.com/lightseekorg/tokenspeed/pull/139">#139</a>中的@zhyncs的gpt-oss gpqa eval中删除<code>--stream</code>和生成配置</li>
+<li>修复：<a href="https://github.com/lightseekorg/tokenspeed/pull/141">#141</a> 中@LorrinWWW 取消设置默认最大新令牌</li>
+<li>[AMD] 修复 <a href="https://github.com/lightseekorg/tokenspeed/pull/143">#143</a> 中 @borontion 的 smg 采样后端</li>
+<li>deps: 通过<a href="https://github.com/lightseekorg/tokenspeed/pull/144">#144</a>中的@zhyncs将SMG网关包切换到<code>tokenspeed-smg</code></li>
+<li>feat(xgrammar)：带回xgrammar的结构标签以支持json，并由@LorrinWWW在<a href="https://github.com/lightseekorg/tokenspeed/pull/138">#138</a>中进行推理</li>
+<li>feat(deepseek-v4)：支持<a href="https://github.com/lightseekorg/tokenspeed/pull/122">#122</a>中@dongjiyingdjy的混合预填充/解码批次</li>
+<li>杂务：由 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/147">#147</a> 中清理 noqa
+*修复（cli）：在<a href="https://github.com/lightseekorg/tokenspeed/pull/148">#148</a>中通过@zhyncs启动smg网关之前预热HF tokenizer缓存</li>
+<li>perf(K2.5)：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/142">#142</a>中的@syuoni优化EAGEL3绘图循环中的小内核</li>
+<li>修复（工作台）：添加流 sock_read + 每个请求超时以解锁 @jasl 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/134">#134</a> 中的收集</li>
+<li>壮举（模型）：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/39">#39</a> 中添加 @qywu 的 Qwen2 / Qwen2.5 密集 LM 支持</li>
+<li>perf：<a href="https://github.com/lightseekorg/tokenspeed/pull/150">#150</a> 中 @LorrinWWW 的每层 h2d 复制的限制网格</li>
+<li>修复（cli）：<a href="https://github.com/lightseekorg/tokenspeed/pull/151">#151</a>中的@zhyncs默认将smg prometheus端口固定到8413</li>
+<li>ci（管道）：在<a href="https://github.com/lightseekorg/tokenspeed/pull/152">#152</a>中由@zhyncs在陈旧进程清理中pkill <code>smg::router</code></li>
+<li>修复（spec-decode）：在<a href="https://github.com/lightseekorg/tokenspeed/pull/155">#155</a>中由@elwhyjay在启动时拒绝speculative_eagle_topk > 1</li>
+<li>杂务：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/157">#157</a> 中 @syuoni 在 DSv4 中使用 StreamFork</li>
+<li>修复（服务器参数）：<a href="https://github.com/lightseekorg/tokenspeed/pull/158">#158</a> 中的 @zhyncs 将 —speculative-eagle-topk 限制为 1</li>
+<li>perf：默认打开分词器缓存。作者：@LorrinWWW，<a href="https://github.com/lightseekorg/tokenspeed/pull/160">#160</a></li>
+<li>文档：更新 @mmangkad 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/163">#163</a> 中的解析器启动示例</li>
+<li>修复（运行时）：通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/161">#161</a> 中的 @FlamingoPg 扩大 BF16 CUTLASS MoE 自动调谐范围</li>
+<li>[AMD]在<a href="https://github.com/lightseekorg/tokenspeed/pull/154">#154</a>中支持@knwng的a-fp8-w-mxfp4 gpt-oss-120b模型</li>
+<li>重构：@syuoni 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/164">#164</a> 中进行转发模式整合
+*修复（缓存）：仅在重置时发出AllBlocksCleared，而不是<a href="https://github.com/lightseekorg/tokenspeed/pull/166">#166</a>中@roycho96的每个match_prefix</li>
+<li>perf(cache)：通过 @roycho96 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/167">#167</a> 中的 free_group_end 将页面 id 张量保留在 GPU 上</li>
+<li>perf（采样）：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/156">#156</a> 中 @elwhyjay 在 flashinfer 完整后端中融合 min-p 重规范</li>
+<li>feat(deepseek-v4)：通过@dongjiyingdjy在<a href="https://github.com/lightseekorg/tokenspeed/pull/172">#172</a>中添加持久的topk路径</li>
+<li>perf: 通过 @borontion 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/165">#165</a> 中添加 gluon fp16 预填充内核</li>
+<li>修复（deepseek-v4）：更正分析以估计缓存容量。  作者：@SimonCqk，<a href="https://github.com/lightseekorg/tokenspeed/pull/173">#173</a></li>
+<li>测试：使用mi350平台通过@antiagainst在<a href="https://github.com/lightseekorg/tokenspeed/pull/175">#175</a>中表示mi350x/mi355x</li>
+<li>修复（服务器参数）：<a href="https://github.com/lightseekorg/tokenspeed/pull/177">#177</a> 中的@zhyncs 将 tp4 gpu_memory_utilization 提升至 0.95</li>
+<li>perf(qwen3)：通过 @qywu 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/81">#81</a> 中使用融合跨步感知内核，将 H100 解码内核时间缩短 -8%</li>
+<li>Perf[Qwen3.5]：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/159">#159</a>中的@tuanzhangCS消除MTP目标验证中的Mamba中间状态memcpy</li>
+<li>feat(mla)：默认预填充后端为二进制，通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/180">#180</a> 中碰撞到 0.1.3</li>
+<li>杂务：删除<a href="https://github.com/lightseekorg/tokenspeed/pull/185">#185</a>中@wtsung重复的LayerDoneCounte</li>
+<li>feat(qwen3)：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/181">#181</a> 中添加 @qywu 的 Qwen3 MoE 因果 LM 支持</li>
+<li>ci：通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/186">#186</a> 中添加工作流程来碰撞 tokenspeed-smg* pyproject 引脚</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/187">#187</a> 中将 tokenspeed-smg* 引脚更新为 1.4.1.post20260519 / 0.4.7.post20260519 / 0.5.3.post20260519</li>
+<li>杂务（cli）：在<a href="https://github.com/lightseekorg/tokenspeed/pull/188">#188</a>中删除@zhyncs的_overwrite_sampling_backend smg解决方法</li>
+<li>通过 @curious-whq 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/182">#182</a> 中修复调度程序请求池移动分配泄漏</li>
+<li>修复 <a href="https://github.com/lightseekorg/tokenspeed/pull/189">#189</a> 中@qywu 的 Qwen3 FP8 MoE 激活比例布局</li>
+<li>测试（inline-detokenizer）：通过 @qywu 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/190">#190</a> 中通过多引用 ROUGE-L 接受硬件变体参考输出</li>
+<li>壮举：<a href="https://github.com/lightseekorg/tokenspeed/pull/178">#178</a> 中的 @borontion 在 mha 后端使用拆分预填充进行前缀缓存</li>
+<li>feat(deepseek-v4)：@dongjiyingdjy 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/192">#192</a> 中重叠路由和共享 MoE 专家</li>
+<li>壮举：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/193">#193</a> 中添加 @dongjiyingdjy 的 DeepSeek V4 解析器支持</li>
+<li>perf(K2.5): 通过@yweng0828在<a href="https://github.com/lightseekorg/tokenspeed/pull/184">#184</a>中优化top_k_renorm_prob + top_p_renorm_prob</li>
+<li>@dishengbin 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/197">#197</a> 中对 Tokenspeed MLA 预填充内核性能进行优化</li>
+<li>杂务（mla）：默认预填充后端由<a href="https://github.com/lightseekorg/tokenspeed/pull/201">#201</a>中的@zhyncs返回cutedsl</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/202">#202</a> 中将 tokenspeed-kernel MLA 更新为 0.1.3</li>
+<li>feat(deepseek-v4)：设备端实现v4混合缓存的前缀缓存。作者：@SimonCqk，<a href="https://github.com/lightseekorg/tokenspeed/pull/146">#146</a></li>
+<li>重构（deepseek-v4）：通过 @dongjiyingdjy 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/203">#203</a> 中清理帮助程序和内核路径</li>
+<li>perf: 通过 @borontion 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/191">#191</a> 中添加 gluon fp16 解码内核</li>
+<li>修复：修复kv缓存池大小过小的问题。作者：@tuanzhangCS 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/194">#194</a></li>
+<li>避免在 <a href="https://github.com/lightseekorg/tokenspeed/pull/209">#209</a> 中通过 @zhyncs 清除 PR CI 中的 FlashInfer 缓存</li>
+<li>perf(qwen3.5)：将 q/k GemmaRMSNorm 融合到 @elwhyjay 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/196">#196</a> 中发射的一个 Triton 中</li>
+<li>杂务（ci）：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/211">#211</a>中的@zhyncs将代理性能路由到b300-4gpu</li>
+<li>feat(kernel): 通过 @borontion 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/208">#208</a> 中添加绳索内核 api</li>
+<li>修复（deepseek-v4）：通过 @dongjiyingdjy 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/213">#213</a> 中优化缓存大小和共享专家通信</li>
+<li>perf：<a href="https://github.com/lightseekorg/tokenspeed/pull/212">#212</a> 中 @dishengbin 对 num_heads=16 的 TokenSpeed MLA 解码内核优化</li>
+<li>perf(K2.5): 通过@yweng0828在<a href="https://github.com/lightseekorg/tokenspeed/pull/210">#210</a>中集成cutedsl argmax</li>
+<li>perf(K2.5): 支持确定性topk并删除<a href="https://github.com/lightseekorg/tokenspeed/pull/206">#206</a>中@yweng0828的maybe_broadcast</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/214">#214</a> 中将 tokenspeed-mla 更新为 0.1.4</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/215">#215</a> 中将 tokenspeed-kernel MLA 更新为 0.1.4</li>
+<li>恢复 <a href="https://github.com/lightseekorg/tokenspeed/pull/218">#218</a> 中 @zhyncs 的“将 tokenspeed-kernel MLA 更新为 0.1.4 (#215)”</li>
+<li>NFC：通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/219">#219</a> 中的 @antiagainst 将 MoE 参考内核移至数字</li>
+<li>NFC：通过 @antiagainst 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/220">#220</a> 中将 NVFP4 SwiGLU GEMM 包装器移至cute_dsl</li>
+<li>feat(kernel): 通过 @borontion 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/216">#216</a> 中添加量化内核 api</li>
+<li>测试（内核）：通过 @antiagainst 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/221">#221</a> 中锁定公共 API 内核选择</li>
+<li>恢复 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/222">#222</a> 中的“perf：TokenSpeed MLA 解码内核优化 num_heads=16 (#212)”</li>
+<li>ci：当 <a href="https://github.com/lightseekorg/tokenspeed/pull/223">#223</a> 中的 @zhyncs 更改源时，测试树内 tokenspeed-mla</li>
+<li>壮举：混合预填充解码批处理（第 3 部分：与 MLA 模型的推测解码的兼容性）作者：<a href="https://github.com/lightseekorg/tokenspeed/pull/205">#205</a> 中的 @syuoni</li>
+<li>perf(qwen3.5): 熔断 attn_output_gate sigmoid+mul + drop gateway reshape 由 @elwhyjay 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/198">#198</a> 中复制</li>
+<li>修复（deepseek-v4）：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/224">#224</a> 中通过@syuoni 在 CI 上启用 DeepSeek-V4 单元测试</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/225">#225</a> 中将 tokenspeed-mla 更新为 0.1.5</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/226">#226</a> 中将 tokenspeed-kernel MLA 更新为 0.1.5</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/195">#195</a> 中添加 @minedec 的 qwen3.5-397b-a17b nvfp4 perf CI 任务</li>
+<li>Perf[Qwen3.5]：一些内核熔断优化。作者：@tuanzhangCS 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/228">#228</a></li>
+<li>fix(hf_transformers_utils): 集中架构解析； @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/231">#231</a> 中不安全</li>
+<li>ci(pr-test)：通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/233">#233</a> 中将 HF_TOKEN 传递给单元测试作业</li>
+<li>feat(ci)：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/234">#234</a>中的@zhyncs向任务yaml添加可选优先级字段</li>
+<li>perf[Qwen3.5]：融合MoE块中的小内核。作者：@tuanzhangCS 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/235">#235</a></li>
+<li>perf(qwen3.5): 通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/229">#229</a> 中的 @minedec 减少预填充 memcpy 同步和 mamba 更新开销</li>
+<li>feat(ci): 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/237">#237</a> 中打印 @zhyncs 的性能参考比较表</li>
+<li>feat(kvstore): 支持 @XucSh 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/162">#162</a> 中的 mamba l2 缓存传输</li>
+<li>修复（env）：将缺少的运行时包添加到<a href="https://github.com/lightseekorg/tokenspeed/pull/240">#240</a>中的@yurekami的PACKAGE_LIST中</li>
+<li>重构（deepseek-v4）：由 @dongjiyingdjy 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/242">#242</a> 中清理注意力元数据和缓存助手</li>
+<li>杂务（qwen3.5）：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/241">#241</a>中的@minedec调整qwen perf tps阈值</li>
+<li>feat(runtime): 支持 @chenht2022 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/236">#236</a> 中的多模式 VLM</li>
+<li>ci(perf-qwen3.5-agentic)：<a href="https://github.com/lightseekorg/tokenspeed/pull/245">#245</a> 中 @zhyncs 到 gb200-4gpu-perf 运行程序的路由
+*修复（内核）：从<a href="https://github.com/lightseekorg/tokenspeed/pull/247">#247</a>中的@zhyncs的nvcc -I中删除Triton供应的CUDA包含路径</li>
+<li>ci(perf)：通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/250">#250</a> 中的 @zhyncs 在 b200-8gpu 上添加 Qwen3.5-NVFP4 代理性能</li>
+<li>修复（logits）：避免<a href="https://github.com/lightseekorg/tokenspeed/pull/183">#183</a>中@elwhyjay在融合软帽中出现nan</li>
+<li>杂务（smg）：将 deps 提升到 post20260525 + 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/252">#252</a> 中使用 @zhyncs 的直通解析器</li>
+<li>feat(moe): 当 <a href="https://github.com/lightseekorg/tokenspeed/pull/244">#244</a> 中的 @qywu 明确强制时，允许 ep_size=1 上的 Fp8FlashinferCutlassBackend</li>
+<li>修复：修复 tp 服务器中的一个挂起错误。作者：@tuanzhangCS 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/248">#248</a></li>
+<li>修复（deepseek-v4）：张量并行的分片 attn_sink > 1 由 @dongjiyingdjy 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/254">#254</a> 中</li>
+<li>修复（deepseek-v4）：由 @dongjiyingdjy 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/249">#249</a> 中纠正状态系列分页缓存组的准入过度信用</li>
+<li>重构：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/267">#267</a>中的@borontion清理triton内核moe后端</li>
+<li>ci(eval): 在 gpt-oss-120b gpqa-diamond 上使用 —repeats 3 来抑制 @qywu 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/278">#278</a> 中的噪音</li>
+<li>修复：<a href="https://github.com/lightseekorg/tokenspeed/pull/271">#271</a> 中 @borontion 缺少 attn 扩展内核的因果掩码</li>
+<li>修复(kvstore): 在<a href="https://github.com/lightseekorg/tokenspeed/pull/279">#279</a>中通过@XucSh解耦写入和执行流</li>
+<li>perf(sampling): 将 logits fp32 熔合到 <a href="https://github.com/lightseekorg/tokenspeed/pull/262">#262</a> 中的 @syuoni 的 argmax 或 softmax</li>
+<li>修复（vlm）：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/265">#265</a> 中的 @chenht2022 草稿 embed_tokens 之前替换草稿器中的 mm pad id</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/283">#283</a> 中将 tokenspeed-smg* 引脚更新为 1.4.1.post20260527 / 0.4.8.post20260527 / 0.5.3.post20260527</li>
+<li>在<a href="https://github.com/lightseekorg/tokenspeed/pull/230">#230</a>中通过@antiagainst使用操作数格式签名进行内核选择</li>
+<li>通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/289">#289</a> 中的 @antiagainst 明确 dtype-role 过滤</li>
+<li>perf: 保险丝 kv 写入仅由 <a href="https://github.com/lightseekorg/tokenspeed/pull/281">#281</a> 中的 @borontion 进行解码</li>
+<li>文档：在<a href="https://github.com/lightseekorg/tokenspeed/pull/292">#292</a>中@tuanzhangCS在README.md上添加新闻</li>
+<li>修复（vlm）：有条件地限制 gpu_memory_utilization 并在 <a href="https://github.com/lightseekorg/tokenspeed/pull/266">#266</a> 中添加 @chenht2022 的 —language-model-only</li>
+<li>ci(eval): 通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/253">#253</a> 中添加 Kimi-K2.5-NVFP4 ocr_bench 任务</li>
+<li>重构（deepseek-v4）：本机 deep_gemm FP8 GEMM + @dongjiyingdjy 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/288">#288</a> 中的快照修复</li>
+<li>ci(perf)：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/264">#264</a> 中为 @minedec 为 qwen3.5 添加 1m 性能工作台</li>
+<li>perf(Spec Decode)：在<a href="https://github.com/lightseekorg/tokenspeed/pull/217">#217</a>中通过@rjzhb跳过草稿追赶步骤(解码)中的死位置计算</li>
+<li>ci(eval): 通过 @chenht2022 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/299">#299</a> 中将 kimi-k2.5 ocr-bench Score_threshold 设置为 0.9</li>
+<li>ci(perf)：在<a href="https://github.com/lightseekorg/tokenspeed/pull/257">#257</a>中添加@minedec的qwen3.5代理perf ci bs16案例</li>
+<li>重构：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/307">#307</a> 中通过 @borontion 删除遗留的 attn 后端</li>
+<li>重构：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/303">#303</a>中的@borontion更新mha后端中的前向元数据</li>
+<li>perf：优化logits allgather并并行化@syuoni在<a href="https://github.com/lightseekorg/tokenspeed/pull/295">#295</a>中的eagle3输入投影</li>
+<li>通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/316">#316</a> 中清理过时的 GPU CI 进程组
+*技能：在<a href="https://github.com/lightseekorg/tokenspeed/pull/322">#322</a>中添加@antiagainst平分triton释放以进行回归的技能</li>
+<li>@zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/323">#323</a> 中记录 tokenspeed-kernel 后端指南</li>
+<li>deps（内核）：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/320">#320</a>中的@antiagainst将triton固定到3.7.10.post20260505</li>
+<li>@zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/324">#324</a> 中记录依赖项可选性指南</li>
+<li>deps(kernel): 通过<a href="https://github.com/lightseekorg/tokenspeed/pull/325">#325</a>中的@antiagainst将triton更新为3.7.10.post20260531</li>
+<li>仅在<a href="https://github.com/lightseekorg/tokenspeed/pull/327">#327</a>中@wangbo981016的gridDepSync之后加载上游生成的输入</li>
+<li>测试：@syuoni 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/312">#312</a> 中扩展代理工作台</li>
+<li>修复：在<a href="https://github.com/lightseekorg/tokenspeed/pull/334">#334</a>中通过@borontion在mha后端基于前向模式检查混合批次</li>
+<li>feat(entrypoints)：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/308">#308</a> 中通过 @qywu 添加 HTTP 服务器 sidecar 和 Smg 网关</li>
+<li>修复(deepseek-v4): 通过 @Xiangyi1996 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/207">#207</a> 中缩小 MTP 接受差距</li>
+<li>修复(dp): 修复 qwen 3.5 数据并行错误。作者：@tuanzhangCS 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/309">#309</a></li>
+<li>perf: 通过@yweng0828在<a href="https://github.com/lightseekorg/tokenspeed/pull/291">#291</a>中优化迭代间小操作</li>
+<li>杂务：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/285">#285</a> 中使用 -O3 -use_fast_math 进行 @syuoni 的 tokenspeed_kernel 编译
+*修复（PD）：修复<a href="https://github.com/lightseekorg/tokenspeed/pull/286">#286</a>中@XucSh的PD推测引导输入播种</li>
+<li>修复（规格解码）：追上 @rjzhb 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/335">#335</a> 中的修剪错误</li>
+<li>perf(kernel): 通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/336">#336</a> 中的 @borontion 优化 mha 内核以实现滑动窗口情况</li>
+<li>延迟 <a href="https://github.com/lightseekorg/tokenspeed/pull/340">#340</a> 中 @zhyncs 的性能参考失败报告</li>
+<li>perf(deepseek-v4): 通过 @dongjiyingdjy 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/339">#339</a> 中解码注意力优化</li>
+<li>perf: 通过 @knwng 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/314">#314</a> 中为 GPT-OSS 添加 Gluon MoE 内核</li>
+<li>壮举：通过 @SimonCqk 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/329">#329</a> 中重放来减少 DeepSeek V4 前缀状态快照</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/347">#347</a> 中将 tokenspeed-kernel FlashInfer 更新为 0.6.11.post3</li>
+<li>[Perf] 优化<a href="https://github.com/lightseekorg/tokenspeed/pull/313">#313</a>中@Yu-Zhewen在gfx950 fp16解码内核中的加载</li>
+<li>修复：<a href="https://github.com/lightseekorg/tokenspeed/pull/341">#341</a> 中 @tuanzhangCS 的虚拟输入/数据导致 dp 情况下出现 NAN 错误</li>
+<li>从 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/350">#350</a> 中的 TokenSpeed 安装中删除不存在的 cuda_${SM} 额外内容
+*修复（deepseek-v4）：推迟mega-MoE预热并修复<a href="https://github.com/lightseekorg/tokenspeed/pull/356">#356</a>中@dongjiyingdjy的MoE TP重量加载</li>
+<li>perf(gdn)：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/331">#331</a> 中使用 @elwhyjay 为 Qwen3.5 GDN 使用 flashinfer sm100 预填充内核</li>
+<li>[Perf] 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/353">#353</a> 中通过 @Yu-Zhewen 在 mha_decode_fp16_gfx950 内核中并行化 split-k reduce</li>
+<li>杂务（logits）：在<a href="https://github.com/lightseekorg/tokenspeed/pull/352">#352</a>中由@rjzhb删除LogitsProcessor中的预填充gather_ids回退</li>
+<li>修复（cute_dsl）：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/311">#311</a> 中由 @botieking98 在 H20 GPU 上跳过 CuTe DSL argmax 内核</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/371">#371</a> 中将 tokenspeed-smg* 引脚更新为 1.4.1.post20260607 / 0.4.8.post20260607 / 0.5.3.post20260607
+*壮举（引擎）：<a href="https://github.com/lightseekorg/tokenspeed/pull/346">#346</a>中的@HJSang暂停/恢复调度程序控制API</li>
+<li>perf(deepseek-v4): 由 @dongjiyingdjy 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/375">#375</a> 中解码内核融合和路由优化</li>
+<li>在<a href="https://github.com/lightseekorg/tokenspeed/pull/367">#367</a>中通过@antiagainst分割供应商内核包</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/378">#378</a> 中恢复 @antiagainst 的“拆分供应商内核包”</li>
+<li>修复（cudagraph）：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/369">#369</a> 中通过@tuanzhangCS 在捕获时设置 ctx.global_bs 以获取草稿 MoE 全收集</li>
+<li>feat(deepseek-v4): 支持 @SimonCqk 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/361">#361</a> 中重用 MTP 前缀缓存</li>
+<li>ci(eval): 在<a href="https://github.com/lightseekorg/tokenspeed/pull/344">#344</a>中添加@dongjiyingdjy的DeepSeek V4-Flash eval CI任务</li>
+<li>[AMD] moe：融合单内核 Gluon 路由快速路径，用于 <a href="https://github.com/lightseekorg/tokenspeed/pull/363">#363</a> 中的 @panditsa 小 M 解码 (gfx950)</li>
+<li>修复：CPU 缓冲区争用以进行采样。通过 @LorrinWWW 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/376">#376</a></li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/384">#384</a> 中删除迷你负载均衡器</li>
+<li>perf：<a href="https://github.com/lightseekorg/tokenspeed/pull/255">#255</a> 中 @dishengbin 对 num_heads=16 的 TokenSpeed MLA 解码内核优化</li>
+<li>Update tokenspeed-mla to 0.1.6 by @lightseek-bot in <a href="https://github.com/lightseekorg/tokenspeed/pull/385">#385</a></li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/386">#386</a> 中将 tokenspeed-kernel MLA 更新为 0.1.6</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/387">#387</a> 中将tilelang更新为0.1.11
+*修复（ci）：放松mm25确定性守卫以容忍<a href="https://github.com/lightseekorg/tokenspeed/pull/388">#388</a>中@LorrinWWW的-use_fast_math近平局</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/389">#389</a> 中添加 PD Qwen3.5 HTTP 工作线程</li>
+<li>fix(scheduler): untrack TreeNode from mamba_leaves_ before prune frees it by @tuanzhangCS in <a href="https://github.com/lightseekorg/tokenspeed/pull/357">#357</a></li>
+<li>feat(gdn): 将 gdn 使用 h_track 路径替换为 @minedec 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/377">#377</a> 中的 flashinfer 预填充 gdn</li>
+<li>在<a href="https://github.com/lightseekorg/tokenspeed/pull/391">#391</a>中添加@lightseek-bot对tokenspeed Mooncake的依赖</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/379">#379</a> 中添加 @antiagainst 的 AMD Gluon 采样 argmax</li>
+<li>Support DP sampling for spec decode by @yubofredwang in <a href="https://github.com/lightseekorg/tokenspeed/pull/232">#232</a></li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/396">#396</a> 中重试 @lightseek-bot 的 ROCm pip 安装</li>
+<li>修复（mamba）：@rucnyz 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/397">#397</a> 中对推测算法的每个草稿代币池预算进行门控</li>
+<li>feat(pd): heterogeneous tp support by @XucSh in <a href="https://github.com/lightseekorg/tokenspeed/pull/345">#345</a></li>
+<li>ci(qwen3.5): add qwen3.5 397b pd ci (1p1d) by @minedec in <a href="https://github.com/lightseekorg/tokenspeed/pull/400">#400</a></li>
+<li>Limit apache-tvm-ffi to 0.1.11 by @lightseek-bot in <a href="https://github.com/lightseekorg/tokenspeed/pull/401">#401</a></li>
+<li>@lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/402">#402</a> 中将 apache-tvm-ffi 限制在 CUDA 要求中</li>
+<li>ci：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/394">#394</a>中的@borontion在mi350上添加gpt-oss perf ci</li>
+<li>feat: add mla backend and kernels by @borontion in <a href="https://github.com/lightseekorg/tokenspeed/pull/373">#373</a></li>
+<li>perf(gdn): fused QKV split Triton kernel for GDN prefill by @elwhyjay in <a href="https://github.com/lightseekorg/tokenspeed/pull/380">#380</a></li>
+<li>Update tokenspeed-deepgemm to 2.5.0.post20260604 by @lightseek-bot in <a href="https://github.com/lightseekorg/tokenspeed/pull/410">#410</a></li>
+<li>[CI] 对 <a href="https://github.com/lightseekorg/tokenspeed/pull/408">#408</a> 中 @antiagainst 的 gfx950 基准测试作业使用新标签</li>
+<li>ci: switch AMD 2GPU runner label by @antiagainst in <a href="https://github.com/lightseekorg/tokenspeed/pull/414">#414</a></li>
+<li>Add small-M Gluon warp-decode MoE path for GPT-OSS by @panditsa in <a href="https://github.com/lightseekorg/tokenspeed/pull/403">#403</a></li>
+<li><a href="https://github.com/lightseekorg/tokenspeed/pull/404">#404</a> 中的 @antiagainst 拆分 AMD Gluon 内核包</li>
+<li>Fix ROCm CI AMD kernel install by @antiagainst in <a href="https://github.com/lightseekorg/tokenspeed/pull/417">#417</a></li>
+<li>重构（spec-decode）：简化<a href="https://github.com/lightseekorg/tokenspeed/pull/390">#390</a>中@rjzhb的#217（1/3）的Llama Eagle3注意力路径</li>
+<li>fix(moe): fix divide zero bug and guard nvfp4 flashinfer forward on empty input by @rjzhb in <a href="https://github.com/lightseekorg/tokenspeed/pull/415">#415</a></li>
+<li>perf(gdn): remove gdn prefill unnecessary h_state copy by @minedec in <a href="https://github.com/lightseekorg/tokenspeed/pull/409">#409</a></li>
+<li>Add sm103a to default CUDA archs by @lightseek-bot in <a href="https://github.com/lightseekorg/tokenspeed/pull/420">#420</a></li>
+<li>fix(kernel): Fix gluon MoE GEMM numerical bug by @Max191 in <a href="https://github.com/lightseekorg/tokenspeed/pull/421">#421</a></li>
+<li>perf(deepseek-v4): 在<a href="https://github.com/lightseekorg/tokenspeed/pull/398">#398</a>中由@dongjiyingdjy在启动时预编译deep_gemm JIT内核</li>
+<li>ci(gpt-oss)：在<a href="https://github.com/lightseekorg/tokenspeed/pull/422">#422</a>中用@borontion替换吞吐量为输出吞吐量</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/424">#424</a> 中更新自述文件状态</li>
+<li>在<a href="https://github.com/lightseekorg/tokenspeed/pull/425">#425</a>中通过@lightseek-bot同步env包列表和依赖项</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/426">#426</a> 中添加 @lightseek-bot 的 Qwen3.5 PD AIME25 eval CI</li>
+<li>feat(kernel): 在<a href="https://github.com/lightseekorg/tokenspeed/pull/374">#374</a>中通过@borontion引入统一萌系内核api</li>
+<li>perf(deepseek-v4)：<a href="https://github.com/lightseekorg/tokenspeed/pull/427">#427</a> 中 @dongjiyingdjy 的密集 deep_gemm 预热 M-sweep + fp8_einsum 覆盖</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/428">#428</a> 中更新 tokenspeed-smg 依赖引脚</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/430">#430</a> 中添加 @lightseek-bot 缺少的 tokenspeed 版权标头</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/431">#431</a> 中删除未使用的 Python 运行时助手</li>
+<li>perf(kernel): 在<a href="https://github.com/lightseekorg/tokenspeed/pull/432">#432</a>中通过@borontion优化mha滑动窗口预填充内核</li>
+<li>[AMD] @panditsa 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/423">#423</a> 中改进了 warp_decode</li>
+<li>ci: 通过 @antiagainst 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/435">#435</a> 中显示 AMD GPU 信息
+*修复：通过@borontion在<a href="https://github.com/lightseekorg/tokenspeed/pull/436">#436</a>中限制moe计划的内部激活dtype特征</li>
+<li>ci：通过 @antiagainst 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/438">#438</a> 中更新 AMD GPU 运行器标签</li>
+<li>修复（运行时错误）：<a href="https://github.com/lightseekorg/tokenspeed/pull/419">#419</a> 中 @rjzhb 在异构 TP 下的 MoE 集体大小调整和辅助隐藏捕获</li>
+<li>perf(qwen3.5): 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/433">#433</a> 中 @minedec 在共享专家中使用 nvfp4_gemm_swiglu_nvfp4_quant</li>
+<li>通过 @lightseek-bot 将 <a href="https://github.com/lightseekorg/tokenspeed/pull/440">#440</a> 中的变压器升级至 5.12.0</li>
+<li>perf(kernel): 限制全层 KV 写回网格，以避免 <a href="https://github.com/lightseekorg/tokenspeed/pull/439">#439</a> 中的 @LorrinWWW 导致并发计算不足</li>
+<li>在<a href="https://github.com/lightseekorg/tokenspeed/pull/441">#441</a>中通过@lightseek-bot将xgrammar升级到0.2.2</li>
+<li>@lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/442">#442</a> 中放松 openai 依赖下限</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/443">#443</a> 中删除未使用的tilelang依赖项</li>
+<li>feat(moe): 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/444">#444</a> 中添加 @chenht2022 的 Kimi-K2.x 的 trtllm mxint4 (INT4 W4A16 group-32) MoE 路径</li>
+<li>修复（cudagraph）：将 seq_lens 种子预热到 q_len 以避免 <a href="https://github.com/lightseekorg/tokenspeed/pull/446">#446</a> 中 @rjzhb 出现 NAN
+*壮举（引擎）：睡眠/唤醒API（释放/恢复内存_占用）由<a href="https://github.com/lightseekorg/tokenspeed/pull/393">#393</a>中的@HJSang</li>
+<li>杂务（许可证）：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/449">#449</a> 中的@HJSang 在睡眠/唤醒文件上使用 LightSeek 标头</li>
+<li>通过 @tuanzhangCS 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/448">#448</a> 中修复 pd 解码 TP4->DP4EP4 错误</li>
+<li>feat(mla)：<a href="https://github.com/lightseekorg/tokenspeed/pull/364">#364</a> 中的 @RomaA2000 在 MLA 解码内核中支持解码上下文并行 (DCP)</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/451">#451</a> 中将 tokenspeed-mla 更新为 0.1.7</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/452">#452</a> 中将 tokenspeed-kernel MLA 更新为 0.1.7</li>
+<li>在<a href="https://github.com/lightseekorg/tokenspeed/pull/418">#418</a>中添加@gongwei-130的InstantTensor权重加载器（—load-format instanttensor）</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/458">#458</a> 中将 tokenspeed-flashmla 更新为 1.0.0.post20260615</li>
+<li>文档：将 DeepSeek V4 移至 <a href="https://github.com/lightseekorg/tokenspeed/pull/463">#463</a> 中的 @dongjiyingdjy 的模型配方（Flash + Pro、MTP）</li>
+<li>恢复：通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/462">#462</a> 中删除 instanttensor 加载器</li>
+<li>[AMD] 支持 @qedawkins 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/454">#454</a> 中提供的 Kimi K2.5 MXFP4</li>
+<li>壮举：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/445">#445</a> 中通过 @borontion 支持 mha 后端中的 trtllm 后端功能</li>
+<li>清理：通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/467">#467</a> 中删除未使用的线性注意助手</li>
+<li>重构（spec-decode）：简化<a href="https://github.com/lightseekorg/tokenspeed/pull/429">#429</a>中@rjzhb的#217（2/3）的Qwen3.5 NextN注意力路径</li>
+<li>feat(runtime)：增强每个请求 NaN 检测、清理和隔离 @LorrinWWW 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/434">#434</a> 中的数字损坏请求</li>
+<li>杂务（deps）：通过@lightseek-bot在<a href="https://github.com/lightseekorg/tokenspeed/pull/471">#471</a>中更新smg包</li>
+<li>杂务（deps）：通过@lightseek-bot在<a href="https://github.com/lightseekorg/tokenspeed/pull/475">#475</a>中更新smg包
+*壮举：在<a href="https://github.com/lightseekorg/tokenspeed/pull/465">#465</a>中通过@borontion在mha后端采用trtllm风格规范解码api</li>
+<li>杂务（deps）：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/481">#481</a>中的@lightseek-bot更新tokenspeed-fa4</li>
+<li>feat(kernel): 通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/474">#474</a> 中为 SM 103 注册 FA4</li>
+<li>ci：使用 <a href="https://github.com/lightseekorg/tokenspeed/pull/479">#479</a> 中 @borontion 的 gpt-oss ci 默认 mha 和 moe 后端</li>
+<li>perf(Reduce Scatter)：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/457">#457</a>中的@rjzhb动态缩放减少分散CTA计数</li>
+<li>ci：使用 FA4 mm 注意力通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/482">#482</a> 中进行 Kimi OCR 评估</li>
+<li>删除 <a href="https://github.com/lightseekorg/tokenspeed/pull/483">#483</a> 中 @zhyncs 强制覆盖的 NCCL 记录流</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/484">#484</a> 中使用 @zhyncs 的变压器 dtype 配置字段</li>
+<li>修复（deepseek-v4）：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/460">#460</a> 中发布 @dongjiyingdjy 取代的内部连续状态快照</li>
+<li>perf(kernel): 通过 @qimcis 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/477">#477</a> 中优化 Kimi Vision FA4 QKV + RoPE</li>
+<li>perf(kernel): 通过@Max191在<a href="https://github.com/lightseekorg/tokenspeed/pull/464">#464</a>中优化gfx950的MoE预填充GEMM</li>
+<li>通过<a href="https://github.com/lightseekorg/tokenspeed/pull/485">#485</a>中的@zhyncs清理Qwen3.5绳索参数</li>
+<li>修复（日志）：防止 TP 因 <a href="https://github.com/lightseekorg/tokenspeed/pull/486">#486</a> 中的@LorrinWWW 在高请求日志量下的日志管道背压而死锁</li>
+<li>ci：通过 @antiagainst 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/487">#487</a> 中添加 mi350 1gpu gpt-oss 性能工作台</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/488">#488</a> 中将 tokenspeed-smg 引脚更新为 20260620</li>
+<li>ci：@antiagainst 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/489">#489</a> 中对 mi350/mi355 gpt-oss 工作台 yaml 进行重复数据删除</li>
+<li>修复（vlm）：在<a href="https://github.com/lightseekorg/tokenspeed/pull/490">#490</a>中@chenht2022在compute_mrope_positions中连接每项网格</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/492">#492</a> 中将 tokenspeed-smg 引脚更新为 20260621</li>
+<li>feat(serve): 默认 ts 通过 @slin1237 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/491">#491</a> 中服务于 smg 直通路由策略</li>
+<li>修复（cudagraph）：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/493">#493</a> 中通过 @chenht2022 在 max_num_seqs=1 处删除 bs=0 捕获</li>
+<li>修复了 @antiagainst 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/495">#495</a> 中 gfx950 Gluon MoE 预洗牌的 W2 OOB 访问</li>
+<li>feat(logprobs)：在<a href="https://github.com/lightseekorg/tokenspeed/pull/337">#337</a>中由@HJSang以vLLM和SGLang格式输出token logprobs</li>
+<li>perf(kernel)：通过 @panditsa 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/470">#470</a> 中以中等批量大小进行解码</li>
+<li>由 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/496">#496</a> 中更新陈旧内容</li>
+<li>[模型] GLM-5 支持：DSA 稀疏注意力、MTP 推测解码、<a href="https://github.com/lightseekorg/tokenspeed/pull/348">#348</a> 中@FlamingoPg 的 CUDA 图解码</li>
+<li>在<a href="https://github.com/lightseekorg/tokenspeed/pull/497">#497</a>中通过@lightseek-bot更新smg依赖项</li>
+<li>杂务：通过 @LorrinWWW 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/498">#498</a> 中配置 cuda arch</li>
+<li>feat(video) 推广多模式运行时支持并在 <a href="https://github.com/lightseekorg/tokenspeed/pull/354">#354</a> 中添加 @yechank-nvidia 的 Qwen3.5 视频</li>
+<li>修复(mla): 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/469">#469</a> 中的 @zcnrex 在 BF16/FP16 解码内核中应用 MTP 因果掩码</li>
+<li>修复（mla）：当 @zcnrex 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/468">#468</a> 中的 BF16 解码中 return_lse=False 时，保护 LSE 写入</li>
+<li>修复（缓存）：在 MLA KV 缓冲区 Triton 内核中将 loc 拓宽为 int64，以防止 <a href="https://github.com/lightseekorg/tokenspeed/pull/501">#501</a> 中的@LorrinWWW int32 地址溢出</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/504">#504</a> 中将 tokenspeed-mla 更新为 0.1.8</li>
+<li>通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/505">#505</a> 中的 @lightseek-bot 将 tokenspeed-kernel MLA 更新为 0.1.8</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/507">#507</a> 中添加 @lightseek-bot 的 tokenspeed-kernel-amd 发布工作流程</li>
+<li>修复 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/508">#508</a> 中的 tokenspeed-kernel-amd 发布目标</li>
+<li>修复(spec): 删除 <a href="https://github.com/lightseekorg/tokenspeed/pull/503">#503</a> 中 @Xiangyi1996 的 V4 MTP 特殊转发模式</li>
+<li>通过 @zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/511">#511</a> 中修复 b200 跑步者环境查找与标签覆盖</li>
+<li>feat(kernel)：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/480">#480</a>中的@Max191将权重预处理器与内核联系起来</li>
+<li>@lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/514">#514</a> 中降低 GPQA 钻石评估阈值</li>
+<li>修复：<a href="https://github.com/lightseekorg/tokenspeed/pull/509">#509</a> 中 @FlamingoPg 的 GLM5 DSA MTP TP4 IMA 错误</li>
+<li>修复：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/515">#515</a> 中重用 @syuoni 的 logits all-gather 工作区</li>
+<li>feat(dflash): 通过@yweng0828在<a href="https://github.com/lightseekorg/tokenspeed/pull/472">#472</a>中添加DFlash支持
+*修复（pd）：修复<a href="https://github.com/lightseekorg/tokenspeed/pull/516">#516</a>中@XucSh的Mamba检查点切换</li>
+<li>由 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/517">#517</a> 中创建 CODE_OF_CONDUCT</li>
+<li>通过 @torchspec-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/518">#518</a> 中创建安全</li>
+<li>perf(kernel): 通过@qimcis在<a href="https://github.com/lightseekorg/tokenspeed/pull/456">#456</a>中优化Qwen Vision QKV旋转布局</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/523">#523</a> 中更新@lightseek-bot 的自述新闻</li>
+<li>修复（内核）：<a href="https://github.com/lightseekorg/tokenspeed/pull/522">#522</a> 中 @borontion 的 kv 缓存偏移量超出范围</li>
+<li>修复 <a href="https://github.com/lightseekorg/tokenspeed/pull/524">#524</a> 中 @lightseek-bot 进行的过时操作缓存清理</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/525">#525</a> 中将 tokenspeed-kernel-amd 升级为 0.1.1</li>
+<li>perf(deepseek-v4)：延迟状态 MHC 前向，用于 <a href="https://github.com/lightseekorg/tokenspeed/pull/529">#529</a> 中的@dongjiyingdjy 的跨层融合</li>
+<li>修复（注意）：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/530">#530</a> 中的 @raikonenfnu 在 MHA Triton 内核中使用 int64 分页 KV 寻址</li>
+<li>壮举：@syuoni 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/519">#519</a> 中为 EAGLE 贪婪采样分布式 argmax</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/476">#476</a> 中添加 @qedawkins 的 AMD Kimi MXFP4 CI 作业</li>
+<li>修复（glm5.2）：修复<a href="https://github.com/lightseekorg/tokenspeed/pull/533">#533</a>中@syuoni批量长预填充IMA的indexer_topk_prefil参数</li>
+<li>修复：通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/535">#535</a> 中的 @borontion 从 tokenspeed-kernel-amd gluon moe 分解 PrecisionConfig</li>
+<li>修复（Quant）：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/527">#527</a> 中尊重 @jaywme 为 MoE 专家提供的逐层量化排除
+*修复（dflash）：修复dflash的服务器挂起问题并在<a href="https://github.com/lightseekorg/tokenspeed/pull/531">#531</a>中添加@yweng0828的ci eval</li>
+<li>@lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/537">#537</a> 中拆分 AMD 和 NVIDIA PR CI</li>
+<li>修复（规范）：从 <a href="https://github.com/lightseekorg/tokenspeed/pull/526">#526</a> 中 @jaywme 的草稿配置中驱动 EAGLE3 辅助捕获层</li>
+<li>修复（采样）： fused_topk_topp PDL 竞赛导致 <a href="https://github.com/lightseekorg/tokenspeed/pull/536">#536</a> 中 @jaywme 的 IMA</li>
+<li>ci：<a href="https://github.com/lightseekorg/tokenspeed/pull/538">#538</a> 中的 @antiagainst 暂时切换为使用 mi355-1gpu-bench 进行 1gpu ci</li>
+<li>ci：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/540">#540</a>中的@antiagainst将MI35x切换回标准1GPU CI</li>
+<li>文档：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/541">#541</a> 中添加 @lightseek-bot 的博客和谈话自述文件链接</li>
+<li>feat(log): 添加 —log-request-stats 每个请求的统计记录，由 @LorrinWWW 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/512">#512</a> 中记录</li>
+<li>修复（nvfp4）：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/543">#543</a> 中使用@jaywme 的 trtllm 融合 MoE 的每半门/向上全局尺度</li>
+<li>修复：修复 NaN 输入的 cutedsl argmax 并删除 <a href="https://github.com/lightseekorg/tokenspeed/pull/552">#552</a> 中 @syuoni 的冗余防护
+*修复（glm-5.2）：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/554">#554</a>中的@syuoni删除不必要的DSA KV缓存和flashmla DSA路径</li>
+<li>修复（运行时）：通过 @tuanzhangCS 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/506">#506</a> 中强化 MTP 解码路径以防止 NaN、溢出和状态损坏</li>
+<li>通过 @torchspec-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/559">#559</a> 中创建 CONTRIBUTING</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/561">#561</a> 中更新 tokenspeed-smg 依赖引脚</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/564">#564</a> 中创建治理</li>
+<li>修复（调度程序）：由 @dongjiyingdjy 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/562">#562</a> 中计算入场中的终端状态检查点</li>
+<li>杂务（内核）：将 flashinfer 碰撞到 0.6.13，在 <a href="https://github.com/lightseekorg/tokenspeed/pull/539">#539</a> 中添加 @jaywme 包含的 <cfloat></cfloat></li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/566">#566</a> 中并行化调度程序 C++ lint</li>
+<li>修复（调度程序）：钳制混合 TakeFirst 页面对齐以防止 OwnedP… by @khushgx in <a href="https://github.com/lightseekorg/tokenspeed/pull/565">#565</a></li>
+<li>修复了 <a href="https://github.com/lightseekorg/tokenspeed/pull/534">#534</a> 中 @qedawkins 在 Gluon MoE 中收集的 MXFP4 激活尺度</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/567">#567</a> 中修复 GB200 FlashInfer JIT 缓存同步</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/569">#569</a> 中添加 @lightseek-bot 的 GLM NVFP4 AIME26 CI</li>
+<li>修复（ci）：解决<a href="https://github.com/lightseekorg/tokenspeed/pull/570">#570</a>中@minedec的GB200 CI FlashInfer JIT缓存错误</li>
+<li>@borontion 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/528">#528</a> 中对 amd 的初始 glm 5.2 支持</li>
+<li>feat(glm-5.2)：支持 <a href="https://github.com/lightseekorg/tokenspeed/pull/572">#572</a> 中 @syuoni 的 DSA 分层（主机/L2）KV 缓存</li>
+<li>修复（采样）：CuteDSL argmax 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/545">#545</a> 中@rjzhb 的空行输入上导致服务器崩溃</li>
+<li>修复（注意）：从 <a href="https://github.com/lightseekorg/tokenspeed/pull/571">#571</a> 中的 @Yu-Zhewen 的 gluon mha 预填充中发出自然对数 LSE</li>
+<li>使用 tokenspeed-spdlog 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/576">#576</a> 中由 @lightseek-bot 进行调度程序构建</li>
+<li>修复 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/577">#577</a> 中导入 LSE 测试数学的注意力</li>
+<li>[GLM] 性能：通过 @FlamingoPg 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/573">#573</a> 中优化 GLM DSA 解码 top-k</li>
+<li>修复（注意）：<a href="https://github.com/lightseekorg/tokenspeed/pull/578">#578</a>中@Yu-Zhewen将window_left视为独占</li>
+<li>测试：@syuoni 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/532">#532</a> 中的 glm-5.2 代理工作台</li>
+<li>通过 @tuanzhangCS 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/574">#574</a> 中修复 DP 缓存大小</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/280">#280</a> 中添加 @FlamingoPg 的 Triton 采样后端和 FlashInfer</li>
+<li>测试：<a href="https://github.com/lightseekorg/tokenspeed/pull/453">#453</a> 中@tuanzhangCS 在 CI 中添加 dp4ep4 案例</li>
+<li>测试：通过 @syuoni 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/581">#581</a> 中修复 glm-5.2 代理工作台</li>
+<li>ci：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/582">#582</a> 中 @lightseek-bot 在 qwen3.5 MTP 起草器上禁用 Distributed_argmax</li>
+<li>perf(glm-5.2)：删除full-topk路径和hadamard变换，使用flashinfer LayerNorm作为<a href="https://github.com/lightseekorg/tokenspeed/pull/586">#586</a>中@syuoni的DSA解码路径</li>
+<li>@lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/588">#588</a> 中分割 NVIDIA ARM PR 测试</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/591">#591</a> 中添加 @lightseek-bot 的 SPDX 源属性</li>
+<li>杂务（glm-5.2）：由 @syuoni 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/590">#590</a> 中清理 DSA 的 bf16 index_k 缓存</li>
+<li>修复 <a href="https://github.com/lightseekorg/tokenspeed/pull/593">#593</a> 中 @lightseek-bot 的皱褶检查</li>
+<li>perf(deepseek-v4): 通过<a href="https://github.com/lightseekorg/tokenspeed/pull/583">#583</a>中的@dongjiyingdjy启用带有分页缓存的MTP重叠调度</li>
+<li>修复(perf)：通过 @minedec 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/594">#594</a> 中修复 qwen3.5 tp8 代理 ci 性能回归</li>
+<li>修复（规格）：修复 @chenht2022 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/596">#596</a> 中的 Kimi DP EAGLE3 混合步骤挂起</li>
+<li>壮举（注意）：为 <a href="https://github.com/lightseekorg/tokenspeed/pull/587">#587</a> 中的@Yu-Zhewen 添加 gluon MHA 扩展内核用于 gfx950</li>
+<li>壮举：@nperrin-fr 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/597">#597</a> 中用于预填充转发的可破坏 CUDA 图</li>
+<li>修复（deepseek-v3）：<a href="https://github.com/lightseekorg/tokenspeed/pull/602">#602</a> 中 @Max191 通过统一后端路由 DeepSeek 合并状态</li>
+<li>perf(glm-5.2)：删除 <a href="https://github.com/lightseekorg/tokenspeed/pull/599">#599</a> 中@syuoni 的 DSA 解码路径的 seq_lens 和 block_table 的每个令牌扩展</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/606">#606</a> 中更新 smg 依赖引脚
+*修复（内核）：修复<a href="https://github.com/lightseekorg/tokenspeed/pull/605">#605</a>中@Max191在gluon MoE topk实现中的越界访问</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/607">#607</a> 中更新代码所有者</li>
+<li>feat(gdn)：<a href="https://github.com/lightseekorg/tokenspeed/pull/595">#595</a> 中@raikonenfnu 初步支持通过内核注册表路由块预填充</li>
+<li>修复（deepseek-v4）：将 CUDA 图形滑动窗口捕获大小调整为全窗口。作者：@SimonCqk，<a href="https://github.com/lightseekorg/tokenspeed/pull/613">#613</a></li>
+<li>壮举（分解）：通过 @chenht2022 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/548">#548</a> 中添加 EPD 编码管道</li>
+<li>添加 Gluon fused MoE 支持，由 @qedawkins 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/603">#603</a> 中动态激活 MXFP4</li>
+<li>通过<a href="https://github.com/lightseekorg/tokenspeed/pull/615">#615</a>中的@lightseek-bot更新smg依赖项</li>
+<li>通过 @antiagainst 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/598">#598</a> 中添加 gfx950 Gluon dend16 GEMM</li>
+<li>perf(deepseek-v4): 在<a href="https://github.com/lightseekorg/tokenspeed/pull/614">#614</a>中由@Xiangyi1996每一步清理一次SWA槽映射</li>
+<li>修复（调度程序）：通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/612">#612</a> 中的 @lightseek-bot 在设备路径上保持混合曼巴匹配</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/619">#619</a> 中更新 smg 依赖引脚</li>
+<li>添加 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/623">#623</a> 中发布的调度程序 PyPI</li>
+<li>修复 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/624">#624</a> 中发布的调度程序 PyPI 轮</li>
+<li>重构（spec-decode）：简化<a href="https://github.com/lightseekorg/tokenspeed/pull/544">#544</a>中@rjzhb的#217（3/3）的deepseekV3/GLM注意力路径</li>
+<li>ci：@antiagainst 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/629">#629</a> 中删除 mi350-1gpu-bench</li>
+<li>ci：gate tokenspeed-kernel 由 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/628">#628</a> 中发布</li>
+<li>壮举（注意）：<a href="https://github.com/lightseekorg/tokenspeed/pull/625">#625</a> 中的@Yu-Zhewen 为 gfx950 gluon MHA 内核添加 fp8 支持
+*（内核）：GFX950 上的 BF16 MoE 的 Gluon 内核，作者：@panditsa，<a href="https://github.com/lightseekorg/tokenspeed/pull/626">#626</a></li>
+<li>ci：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/633">#633</a> 中重试 @lightseek-bot 失败的最新主要作业</li>
+<li>ci：重新启用 mi350-1gpu-bench 并支持 @antiagainst 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/632">#632</a> 中的可选作业</li>
+<li>重构（注意）：将 gfx950 gluon MHA 布局合并到 @Yu-Zhewen 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/635">#635</a> 中的共享助手中</li>
+<li>通过 @antiagainst 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/636">#636</a> 中将 triton 更新为 >= 3.8.10.post20260709</li>
+<li>ci：重试 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/637">#637</a> 中失败的已批准 PR 作业</li>
+<li>ci：放弃组织成员资格门，以通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/638">#638</a> 中批准 PR 重播</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/639">#639</a> 中添加 @lightseek-bot 的重试工作流程摘要</li>
+<li>KV-Cache 重构第 1 部分：<a href="https://github.com/lightseekorg/tokenspeed/pull/447">#447</a> 中@wangbo981016 引入统一块池</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/641">#641</a> 中发布 tokenspeed-mla 0.1.9</li>
+<li>支持<a href="https://github.com/lightseekorg/tokenspeed/pull/647">#647</a>中@wangbo981016的异构block_size</li>
+<li>壮举（注意）：trtllm 后端通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/642">#642</a> 中的 @nperrin-fr 消耗平坦的每组 KV 缓存表</li>
+<li>通过<a href="https://github.com/lightseekorg/tokenspeed/pull/640">#640</a>中的@lightseek-bot将CuTeDSL升级到4.6.0</li>
+<li>修复（内核）：避免在 <a href="https://github.com/lightseekorg/tokenspeed/pull/644">#644</a> 中通过 @lucifer1004 混合 CUDA 工具包标头</li>
+<li>清理 <a href="https://github.com/lightseekorg/tokenspeed/pull/650">#650</a> 中 @lightseek-bot 的 Flat KV 缓存测试</li>
+<li>feat(spec)：<a href="https://github.com/lightseekorg/tokenspeed/pull/649">#649</a> 中 @nperrin-fr 在平面 KV 缓存路径上进行 EAGLE3/MTP 推测解码</li>
+<li>修复（内核）：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/646">#646</a> 中 @lucifer1004 在 SM120 上使用 Triton FP8 量化</li>
+<li>构建（deps）：通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/653">#653</a> 中将 tokenspeed-deepgemm 提升到 2.5.0.post20260629</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/656">#656</a> 中将品牌横幅刷新为高分辨率透明资产</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/657">#657</a> 中更新自述文件</li>
+<li>壮举（多模式）：支持 ASR 和 Omni thinker by @chenht2022 in <a href="https://github.com/lightseekorg/tokenspeed/pull/654">#654</a></li>
+<li>feat: 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/611">#611</a> 中通过 @nperrin-fr 默认启用预填充 CUDA 图</li>
+<li>[AMD] 修复(gluon): 支持 <a href="https://github.com/lightseekorg/tokenspeed/pull/658">#658</a> 中 @raikonenfnu 的动态 MXFP4 组合 K=256</li>
+<li>[GLM] perf: 在<a href="https://github.com/lightseekorg/tokenspeed/pull/634">#634</a>中集成@yweng0828的TRT-LLM cutedsl topk</li>
+<li>ci：允许在 <a href="https://github.com/lightseekorg/tokenspeed/pull/663">#663</a> 中排除 @lightseek-bot 不可用的跑步者标签
+*修复（内核）：掩码胶子MoE tail-k由<a href="https://github.com/lightseekorg/tokenspeed/pull/666">#666</a>中的@Max191预加载</li>
+<li>feat(rl)：<a href="https://github.com/lightseekorg/tokenspeed/pull/546">#546</a>中@qywu用于RL在线重量同步的重量转移控制平面</li>
+<li>feat(profile)：在<a href="https://github.com/lightseekorg/tokenspeed/pull/655">#655</a>中通过@antiagainst通过/start_profile控制平面驱动Proton</li>
+<li>修复（调度程序）：通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/669">#669</a> 中的 @lightseek-bot 计算跨组的活动页面数</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/673">#673</a> 中将平面 KV 缓存切换添加到调度程序发布工作流程</li>
+<li>通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/674">#674</a> 中的 @lightseek-bot 将 tokenspeed-scheduler 提升至 0.1.1</li>
+<li>修复（prefill-graph）：@nperrin-fr 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/667">#667</a> 中对平面 KV 缓存路径进行非法内存访问</li>
+<li>feat(kernel)：为 <a href="https://github.com/lightseekorg/tokenspeed/pull/671">#671</a> 中的 @borontion 预先计算的 top-k 添加 a4w4 gluon moe</li>
+<li>路由 MLA RoPE KV 通过 @qedawkins 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/643">#643</a> 中嵌入 API 进行写入</li>
+<li>重构（内核）：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/675">#675</a> 中使用 @lightseek-bot 的运行时路由器专家计数</li>
+<li>重构：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/676">#676</a> 中删除@borontion 对 is hip 的临时使用</li>
+<li>ci：允许配置的存储库通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/677">#677</a> 中运行 GPU 工作流程</li>
+<li>[AMD] @raikonenfnu 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/592">#592</a> 中对 AMD 硬件上的 qwen3.5-397b-a17b-mxfp4 进行初步支持</li>
+<li>构建（deps）：将 tokenspeed-smg 包通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/679">#679</a> 中的 @lightseek-bot 升级到 post20260714</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/680">#680</a> 中将江湖内核添加到 CUDA 第三方要求</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/682">#682</a> 中添加 @lightseek-bot 的 MHA 后端缩放参数</li>
+<li>修复（采样）：通过 @nperrin-fr 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/683">#683</a> 中修复 fused_topk_topp 未对齐地址崩溃，而不丢失 float4 吞吐量</li>
+<li>perf：@nperrin-fr 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/681">#681</a> 中导出平面分页表</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/684">#684</a> 中将 tokenspeed-scheduler 提升到 0.1.2</li>
+<li>feat(kernel)：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/670">#670</a> 中添加 @panditsa 的 gfx950 Gluon mxfp4 MoE 解码和预填充内核</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/685">#685</a> 中添加 @lightseek-bot 的 NVIDIA 和 AMD 运行程序 Docker 文件</li>
+<li>ci：通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/686">#686</a> 中修复 AMD 图像命名空间
+*壮举：在<a href="https://github.com/lightseekorg/tokenspeed/pull/510">#510</a>中支持Qwen3.5 DFlash及其@minedec的优化</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/687">#687</a> 中添加 @lightseek-bot 缺少的版权标头</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/690">#690</a> 中添加 @lightseek-bot 的 Inkling 食谱</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/691">#691</a> 中更新 @lightseek-bot 的 Inkling 链接</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/692">#692</a> 中添加 @lightseek-bot 的 Inkling day 0 支持新闻</li>
+<li>feat(kernel): 通过 @Max191 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/627">#627</a> 中为 DSA 添加胶子内核</li>
+<li>perf（内核）：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/698">#698</a>中的@panditsa调整gfx950 A4W4 MXFP4 MoE for Kimi-K2.5（解码帽+预填充图块）</li>
+<li>在 <a href="https://github.com/lightseekorg/tokenspeed/pull/689">#689</a> 中添加 @lightseek-bot 的 TML Inkling 支持</li>
+<li>ci：通过<a href="https://github.com/lightseekorg/tokenspeed/pull/704">#704</a>中的@borontion删除m2 ui</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/705">#705</a> 中更新 SMG 封装引脚</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/707">#707</a> 中将 tokenspeed-mla 更新为 0.2.0</li>
+<li>通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/708">#708</a> 中的 @lightseek-bot 将 tokenspeed-kernel MLA 更新为 0.2.0</li>
+<li>壮举（内核）：通过 @qedawkins 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/668">#668</a> 中添加批量 matmul API</li>
+<li>ci：通过@borontion在<a href="https://github.com/lightseekorg/tokenspeed/pull/703">#703</a>中添加inkling eval ci</li>
+<li>ci：通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/713">#713</a> 中将 FlashInfer 更新为 0.6.15</li>
+<li>修复（inkling）：<a href="https://github.com/lightseekorg/tokenspeed/pull/712">#712</a> 中的 @chenht2022 在启动时需要 SMG 解析器</li>
+<li>修复（kvcache）：将负页面路由到 <a href="https://github.com/lightseekorg/tokenspeed/pull/709">#709</a> 中 @nperrin-fr 中的 flat_decode_locs 中的虚拟页面</li>
+<li>修复：通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/716">#716</a> 中将 NVFP4 延迟路由权重投射到 bf16</li>
+<li>壮举（内核）：通过 @knwng 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/710">#710</a> 中的 gfx1250 上添加 mxfp MoE Gluon 内核</li>
+<li>feat(kernel): 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/664">#664</a> 中添加 @Yu-Zhewen 的 gfx950 Gluon bf16 MLA 解码和预填充内核</li>
+<li>[AMD] 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/719">#719</a> 中添加 @lightseek-bot 对流水线 GFX1250 Gluon MHA 预填充的初始支持</li>
+<li>修复（运行时）：恢复 Qwen3.5 OCRBench 准确性以解锁 <a href="https://github.com/lightseekorg/tokenspeed/pull/715">#715</a> 中 @chenht2022 的 CI</li>
+<li>ci(eval)：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/549">#549</a> 中添加 @chenht2022 的 Qwen3.5 聚合和 EPD OCRBench 覆盖率</li>
+<li>perf(kernel): 通过@Yu-Zhewen在<a href="https://github.com/lightseekorg/tokenspeed/pull/717">#717</a>中优化gfx950 gluon MHA扩展内核
+*修复（配置文件）：在<a href="https://github.com/lightseekorg/tokenspeed/pull/722">#722</a>中@antiagainst回复质子/stop_profile之前屏障TP对等点</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/725">#725</a> 中稳定 B200 代理执行</li>
+<li>feat(profile)：将 Proton 和 VizTracer 痕迹合并到 <a href="https://github.com/lightseekorg/tokenspeed/pull/662">#662</a> 中 @antiagainst 的一条时间线上</li>
+<li>构建：通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/726">#726</a> 中删除重复的 quack-kernels 要求</li>
+<li>杂务：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/727">#727</a> 中添加 @lightseek-bot 的 tokenspeed-kernel-amd 版权标头</li>
+<li>构建：通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/728">#728</a> 中的 @lightseek-bot 将 tokenspeed 内核包提升到 0.1.2</li>
+<li>构建：通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/729">#729</a> 中固定 tokenspeed-kernel-amd 0.1.2</li>
+<li>ci：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/732">#732</a> 中通过 @antiagainst 重新启用 mi355x 并删除 mi350x 1gpu 工作台</li>
+<li>重构（规范）：<a href="https://github.com/lightseekorg/tokenspeed/pull/730">#730</a> 中@syuoni 将多层 MTP 从 Eagle 中分离出来</li>
+<li>feat(multimodal)：通过@chenht2022在<a href="https://github.com/lightseekorg/tokenspeed/pull/731">#731</a>中添加项目级编码器数据并行性</li>
+<li>测试（内核）：跨平台验证内核选择并通过 @antiagainst 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/659">#659</a> 中删除预期内核名称</li>
+<li>feat(profile)：在<a href="https://github.com/lightseekorg/tokenspeed/pull/734">#734</a>中添加@antiagainst的多等级跟踪合并支持</li>
+<li>杂务：删除<a href="https://github.com/lightseekorg/tokenspeed/pull/739">#739</a>中@syuoni遗留的spec_decode包和无效的ScheduleBatch路径</li>
+<li>重构(epd)：@FC-Li在<a href="https://github.com/lightseekorg/tokenspeed/pull/743">#743</a>中推广epd包和分体月饼传输模块</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/744">#744</a> 中将 tokenspeed-smg* 引脚更新为 1.8.0.post20260720 / 0.4.14.post20260720 / 0.7.0.post20260720</li>
+<li>[GLM] perf：通过@yweng0828在<a href="https://github.com/lightseekorg/tokenspeed/pull/742">#742</a>中优化索引器小内核</li>
+<li>perf(gdn): 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/700">#700</a> 中使用 @tuanzhangCS 的 flashinfer 解码 gdn 内核</li>
+<li>壮举：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/733">#733</a> 中添加 @FlamingoPg 的基本 MiniMax M3 支持</li>
+<li>feat(m3): 支持 <a href="https://github.com/lightseekorg/tokenspeed/pull/751">#751</a> 中 @FlamingoPg 的 Eagle3.1 草稿检查点</li>
+<li>feat(m3)：@syuoni 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/749">#749</a> 中支持 NVFP4 混合精度检查点</li>
+<li>修复（内核）：<a href="https://github.com/lightseekorg/tokenspeed/pull/748">#748</a> 中的 @Max191 将融合 RoPE KV triton 内核缓存偏移量扩大到 i64</li>
+<li>修复：@FlamingoPg 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/741">#741</a> 中清除填充的易碎图形切换</li>
+<li>deps: 通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/753">#753</a> 中的 @antiagainst 更新 TokenSpeed Triton 依赖项</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/755">#755</a> 中将 tokenspeed-mla 更新为 0.2.1</li>
+<li>通过 <a href="https://github.com/lightseekorg/tokenspeed/pull/754">#754</a> 中的 @lightseek-bot 将 tokenspeed-kernel MLA 更新为 0.2.1</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/757">#757</a> 中将 FlashInfer 更新为 0.6.15.post1</li>
+<li>ci：通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/756">#756</a> 中添加 tokenspeed-kernel-amd 发布生命周期工作流程</li>
+<li>构建：通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/760">#760</a> 中将 tokenspeed-kernel-amd 更新为 0.1.3</li>
+<li>构建：通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/761">#761</a> 中将 tokenspeed-kernel 与 AMD 0.1.3 同步</li>
+<li>feat(m3): 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/759">#759</a> 中支持 @syuoni 的 FP8 KV 缓存</li>
+<li>重构（缓存）：使BlockRef成为<a href="https://github.com/lightseekorg/tokenspeed/pull/762">#762</a>中@wangbo981016的共享句柄</li>
+<li>修复(qwen3.5): 修复@minedec在<a href="https://github.com/lightseekorg/tokenspeed/pull/766">#766</a>中的Qwen3.5 FP8重量加载</li>
+<li>feat(m3)：采用MiniMax MSA CuTe-DSL稀疏预填充参加@syuoni在<a href="https://github.com/lightseekorg/tokenspeed/pull/764">#764</a>的SM100</li>
+<li>修复（inkling）：通过 @nperrin-fr 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/771">#771</a> 中融合 dMel 查找+求和来绑定音频编码内存</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/772">#772</a> 中将 tokenspeed-scheduler 升级到 0.1.3</li>
+<li>ci：删除<a href="https://github.com/lightseekorg/tokenspeed/pull/773">#773</a>中@lightseek-bot遗留的Docker发布文件</li>
+<li>ci：支持 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/774">#774</a> 中发布的过时的 tokenspeed-kernel</li>
+<li>perf(m3)：<a href="https://github.com/lightseekorg/tokenspeed/pull/765">#765</a> 中 @syuoni 的 MXFP8 (1,32) 密集 GEMM 的 flashinfer 可爱 dsl 后端</li>
+<li>perf(m3)：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/775">#775</a> 中集成 @syuoni 的 CuTeDSL MSA 块分数内核</li>
+<li>ci：禁止思考并允许 @minedec 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/776">#776</a> 中为 qwen3.5 eval/pd 案例提供更长的上下文</li>
+<li>通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/778">#778</a> 中修复 tokenspeed-kernel 运行时依赖元数据</li>
+<li>perf(m3)：通过 @syuoni 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/779">#779</a> 中优化 MiniMax M3 MoE 和 MSA</li>
+<li>perf(m3)：通过@syuoni在<a href="https://github.com/lightseekorg/tokenspeed/pull/781">#781</a>中优化MiniMax M3注意力模块</li>
+<li>构建：通过 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/783">#783</a> 中声明 TokenSpeed 运行时依赖项</li>
+<li>ci：使用 @lightseek-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/784">#784</a> 中为 PyPI 发布 trusted
+*测试（m3）：启用MiniMax-M3 CI（替换M2.7）并在<a href="https://github.com/lightseekorg/tokenspeed/pull/785">#785</a>中添加@syuoni的代理基准测试</li>
+<li>ci：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/788">#788</a> 中添加 @lightseek-bot 发布的 Docker 版本</li>
+<li>ci：通过 @borontion 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/787">#787</a> 中添加 ROCm 7.2 tokenspeed-kernel 发布工作流程</li>
+<li>ci：在 <a href="https://github.com/lightseekorg/tokenspeed/pull/792">#792</a> 中添加 @lightseek-bot 的 TokenSpeed 发布工作流程</li>
+</ul>
+<h2 id="新贡献者">新贡献者</h2>
+<ul>
+<li>@zhyncs 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/1">#1</a> 中做出了第一个贡献</li>
+<li>@antiagainst 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/3">#3</a> 中做出了第一个贡献</li>
+<li>@knwng 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/4">#4</a> 中做出了第一个贡献</li>
+<li>@yubofredwang 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/9">#9</a> 中做出了第一个贡献</li>
+<li>@syuoni 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/17">#17</a> 中做出了第一个贡献</li>
+<li>@huangzhilin-hzl 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/12">#12</a> 中做出了第一个贡献</li>
+<li>@andyluo7 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/23">#23</a> 中做出了第一个贡献</li>
+<li>@XucSh 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/14">#14</a> 中做出了第一个贡献</li>
+<li>@LorrinWWW 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/35">#35</a> 中做出了第一个贡献</li>
+<li>@tuanzhangCS 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/15">#15</a> 中做出了第一个贡献</li>
+<li>@dongjiyingdjy 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/30">#30</a> 中做出了第一个贡献</li>
+<li>@minedec 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/32">#32</a> 中做出了第一个贡献</li>
+<li>@roycho96 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/41">#41</a> 中做出了第一个贡献</li>
+<li>@FlamingoPg 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/10">#10</a> 中做出了第一个贡献</li>
+<li>@SimonCqk 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/51">#51</a> 中做出了第一个贡献</li>
+<li>@raayandhar 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/82">#82</a> 中做出了第一个贡献</li>
+<li>@Aphoh 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/8">#8</a> 中做出了第一个贡献</li>
+<li>@lite-keke 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/97">#97</a> 中做出了第一个贡献</li>
+<li>@benenzhu 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/119">#119</a> 中做出了第一个贡献</li>
+<li>@yweng0828 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/126">#126</a> 中做出了第一个贡献</li>
+<li>@jasl 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/134">#134</a> 中做出了第一个贡献</li>
+<li>@elwhyjay 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/155">#155</a> 中做出了第一个贡献</li>
+<li>@mmangkad 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/163">#163</a> 中做出了第一个贡献</li>
+<li>@wtsung 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/185">#185</a> 中做出了第一个贡献</li>
+<li>@curious-whq 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/182">#182</a> 中做出了第一个贡献</li>
+<li>@yurekami 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/240">#240</a> 中做出了第一个贡献</li>
+<li>@rjzhb 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/217">#217</a> 中做出了第一个贡献</li>
+<li>@wangbo981016 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/327">#327</a> 中做出了第一个贡献</li>
+<li>@Xiangyi1996 在<a href="https://github.com/lightseekorg/tokenspeed/pull/207">#207</a>中做出了他们的第一个贡献</li>
+<li>@Yu-Zhewen 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/313">#313</a> 中做出了第一个贡献</li>
+<li>@botieking98 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/311">#311</a> 中做出了第一个贡献</li>
+<li>@HJSang 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/346">#346</a> 中做出了第一个贡献</li>
+<li>@panditsa 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/363">#363</a> 中做出了第一个贡献</li>
+<li>@rucnyz 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/397">#397</a> 中做出了第一个贡献</li>
+<li>@Max191 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/421">#421</a> 中做出了第一个贡献</li>
+<li>@RomaA2000 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/364">#364</a> 中做出了他们的第一个贡献</li>
+<li>@gongwei-130 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/418">#418</a> 中做出了第一个贡献</li>
+<li>@qedawkins 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/454">#454</a> 中做出了第一个贡献</li>
+<li>@slin1237 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/491">#491</a> 中做出了第一个贡献</li>
+<li>@yechank-nvidia 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/354">#354</a> 中做出了第一个贡献</li>
+<li>@zcnrex 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/469">#469</a> 中做出了第一个贡献</li>
+<li>@torchspec-bot 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/518">#518</a> 中做出了第一个贡献</li>
+<li>@jaywme 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/527">#527</a> 中做出了第一个贡献</li>
+<li>@khushgx 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/565">#565</a> 中做出了第一个贡献</li>
+<li>@nperrin-fr 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/597">#597</a> 中做出了第一个贡献</li>
+<li>@lucifer1004 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/644">#644</a> 中做出了第一个贡献</li>
+<li>@FC-Li 在 <a href="https://github.com/lightseekorg/tokenspeed/pull/743">#743</a> 中做出了第一个贡献
+<strong>完整 Changelog</strong>：<a href="https://github.com/lightseekorg/tokenspeed/commits/v0.1.0">github.com/lightseekorg/tokenspeed/commits/v0.1.0</a></li>
+</ul>
+<hr></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/tokenspeed/tokenspeed_v0.1.1" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>v0.1.1</span> </a> <span data-astro-cid-leljebqj></span> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/lightseekorg/tokenspeed/releases/tag/v0.1.0" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/lightseekorg/tokenspeed" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>lightseekorg/tokenspeed</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold rail-toc" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>本页目录</summary> <nav data-astro-cid-leljebqj> <a href="#变更架构图" class data-astro-cid-leljebqj>变更架构图</a><a href="#发生了什么变化" class data-astro-cid-leljebqj>发生了什么变化</a><a href="#新贡献者" class data-astro-cid-leljebqj>新贡献者</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/release_note/tokenspeed/tokenspeed_v0.1.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.1.1</span> <span class="d" data-astro-cid-leljebqj>26-10-06</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/tokenspeed/tokenspeed_v0.1.0" aria-current="true" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.1.0</span> <span class="d" data-astro-cid-leljebqj>26-07-24</span> </a> </li> </ul> <a href="/zh/releases/tokenspeed" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 2 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

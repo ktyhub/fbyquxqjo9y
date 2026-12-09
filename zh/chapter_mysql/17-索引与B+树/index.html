@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>索引与 B+ 树：为什么 MySQL 这样组织数据 — STAGS NextStack</title><meta name="description" content="STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/chapter_mysql/17-%E7%B4%A2%E5%BC%95%E4%B8%8EB+%E6%A0%91/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/chapter_mysql/17-%E7%B4%A2%E5%BC%95%E4%B8%8EB+%E6%A0%91"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/chapter_mysql/17-%E7%B4%A2%E5%BC%95%E4%B8%8EB+%E6%A0%91/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/chapter_mysql/17-%E7%B4%A2%E5%BC%95%E4%B8%8EB+%E6%A0%91"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="website"><meta property="og:title" content="索引与 B+ 树：为什么 MySQL 这样组织数据 — STAGS NextStack"><meta property="og:description" content="STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。"><meta property="og:url" content="https://www.stags.cn/zh/chapter_mysql/17-%E7%B4%A2%E5%BC%95%E4%B8%8EB+%E6%A0%91/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/chapter_mysql/17-%E7%B4%A2%E5%BC%95%E4%B8%8EB+%E6%A0%91/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div> <div class="wrap doc-shell"> <details class="doc-side rail-fold" data-rail-fold> <summary class="rail-title">mysql</summary> <details class="rail-toc rail-fold" data-rail-fold> <summary class="rail-title">本页目录</summary> <nav> <a href="#1-先建立直觉查字典而不是翻堆" class>1. 先建立直觉：查字典，而不是翻堆</a><a href="#2-为什么是-b-树少读盘还要能范围扫" class>2. 为什么是 B+ 树：少读盘，还要能范围扫</a><a href="#3-回表与覆盖索引一次查找还是两次查找" class>3. 回表与覆盖索引：一次查找还是两次查找</a><a href="#4-联合索引字典序决定能不能用" class>4. 联合索引：字典序决定能不能用</a><a href="#5-给应用开发者怎么建怎么验" class>5. 给应用开发者：怎么建、怎么验</a><a href="#6-给-dba--研发主键统计信息与版本差异" class>6. 给 DBA / 研发：主键、统计信息与版本差异</a><a href="#61-主键短稳有序" class="lv3">6.1 主键：短、稳、有序</a><a href="#62-统计信息优化器不是按有没有索引决策" class="lv3">6.2 统计信息：优化器不是按“有没有索引”决策</a><a href="#63-57-与-80索引相关的可靠差异" class="lv3">6.3 5.7 与 8.0：索引相关的可靠差异</a><a href="#7-索引失效多数时候不是失效" class>7. “索引失效”多数时候不是失效</a><a href="#总结" class>总结</a> </nav> </details> <h3>mysql</h3> <ul> <li> <a href="/zh/chapter_mysql/1-transaction-concept" class="lv0" title="MySQL事务基本概念"> MySQL事务基本概念 </a> </li><li> <a href="/zh/chapter_mysql/2-lock" class="lv0" title="2-lock"> 2-lock </a> </li><li> <a href="/zh/chapter_mysql/3-innodb_mvcc" class="lv0" title="InnoDB的MVCC实现机制"> InnoDB的MVCC实现机制 </a> </li><li> <a href="/zh/chapter_mysql/4-redolog" class="lv0" title="4-redolog"> 4-redolog </a> </li><li> <a href="/zh/chapter_mysql/5-undolog" class="lv0" title="5-undolog"> 5-undolog </a> </li><li> <a href="/zh/chapter_mysql/6-binlog" class="lv0" title="深入理解MySQL BinLog：原理、机制与实战"> 深入理解MySQL BinLog：原理、机制与实战 </a> </li><li> <a href="/zh/chapter_mysql/7-transaction" class="lv0" title="MySQL事务流程深度解析：从执行到恢复的全链路原理与实战"> MySQL事务流程深度解析：从执行到恢复的全链路原理与实战 </a> </li><li> <a href="/zh/chapter_mysql/8-xatransaction" class="lv0" title="MySQL XA事务深度解析与实战"> MySQL XA事务深度解析与实战 </a> </li><li> <a href="/zh/chapter_mysql/9-springtransaction" class="lv0" title="Spring事务管理核心原理与实战"> Spring事务管理核心原理与实战 </a> </li><li> <a href="/zh/chapter_mysql/10-distransaction" class="lv0" title="分布式系统架构核心原理与实战"> 分布式系统架构核心原理与实战 </a> </li><li> <a href="/zh/chapter_mysql/11-distransaction-2" class="lv0" title="分布式事务场景深度解析与实战"> 分布式事务场景深度解析与实战 </a> </li><li> <a href="/zh/chapter_mysql/12-distransaction-3" class="lv0" title="分布式系统数据一致性原理与实战"> 分布式系统数据一致性原理与实战 </a> </li><li> <a href="/zh/chapter_mysql/13-cap" class="lv0" title="CAP理论与强一致性分布式事务解决方案"> CAP理论与强一致性分布式事务解决方案 </a> </li><li> <a href="/zh/chapter_mysql/14-final-equals" class="lv0" title="最终一致性分布式事务深度解析与实战"> 最终一致性分布式事务深度解析与实战 </a> </li><li> <a href="/zh/chapter_mysql/15-notify" class="lv0" title="最大努力通知型分布式事务解决方案"> 最大努力通知型分布式事务解决方案 </a> </li><li> <a href="/zh/chapter_mysql/16-xa" class="lv0" title="16-xa"> 16-xa </a> </li><li> <a href="/zh/chapter_mysql/17-索引与B+树" class="lv0" title="索引与 B+ 树：为什么 MySQL 这样组织数据"> 索引与 B+ 树：为什么 MySQL 这样组织数据 </a> </li><li> <a href="/zh/chapter_mysql/18-Buffer-Pool与Change-Buffer" class="lv0" title="Buffer Pool 与 Change Buffer：为什么 MySQL 把磁盘当慢设备来哄"> Buffer Pool 与 Change Buffer：为什么 MySQL 把磁盘当慢设备来哄 </a> </li><li> <a href="/zh/chapter_mysql/19-执行计划与优化器" class="lv0" title="执行计划与优化器：EXPLAIN 不是判决书，是成本估算的快照"> 执行计划与优化器：EXPLAIN 不是判决书，是成本估算的快照 </a> </li><li> <a href="/zh/chapter_mysql/20-死锁排查" class="lv0" title="死锁排查：不是谁写错了，而是两个事务互相等"> 死锁排查：不是谁写错了，而是两个事务互相等 </a> </li><li> <a href="/zh/chapter_mysql/problem" class="lv0" title="空回滚问题详解"> 空回滚问题详解 </a> </li> </ul> <h3>导航</h3> <ul> <li><a href="/zh/chapters/">全部章节</a></li> <li><a href="/zh/releases/">版本发布</a></li> <li><a href="/">英文站</a></li> </ul> </details> <article> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/">首页</a><span class="sep">/</span><a href="/zh/chapter_mysql">mysql</a><span class="sep">/</span><span>索引与B+树</span> </nav> <div class="prose">  <h1 id="索引与-b-树为什么-mysql-这样组织数据">索引与 B+ 树：为什么 MySQL 这样组织数据</h1>
+<p><strong>先给结论</strong>：在 InnoDB 里，“表”不是一堆行旁边挂了个索引，而是<strong>按主键聚簇的一棵 B+ 树</strong>；二级索引的叶子只放“索引列 + 主键值”。这两件事决定了日常调优的大半规则：主键顺序影响写入放大，覆盖索引能省掉回表，<code>WHERE</code> 里的函数或隐式转换会让字典序失效，优化器则按代价决定要不要用索引。</p>
+<h2 id="1-先建立直觉查字典而不是翻堆">1. 先建立直觉：查字典，而不是翻堆</h2>
+<p>把表想成一本按主键排序的字典：正文按拼音顺序排，目录页只告诉你某个字母段落在哪一页。InnoDB 的做法更彻底——<strong>正文本身就是目录的最后一层</strong>。</p>
+<ul>
+<li><strong>聚簇索引（clustered index）</strong>：一棵 B+ 树，叶子节点放完整行记录。表的物理顺序就是主键顺序。</li>
+<li><strong>二级索引（secondary index）</strong>：另一棵 B+ 树，叶子节点只放索引列和对应的主键值。</li>
+<li><strong>回表</strong>：先从二级索引拿到主键，再去聚簇索引取完整行，等于查两次树。</li>
+</ul>
+<p>一个表只能有一个聚簇索引。建表时优先用主键；没有主键就选第一个非空唯一索引；再没有，InnoDB 会生成隐藏行号 [待验证：不同版本/行格式下隐藏列长度与可见性]。</p>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>聚簇索引</th>
+<th>二级索引</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数量</td>
+<td>每表一棵</td>
+<td>可建多棵</td>
+</tr>
+<tr>
+<td>叶子节点</td>
+<td>完整行 + 事务ID、回滚指针等行头</td>
+<td>索引列 + 主键值</td>
+</tr>
+<tr>
+<td>是否决定物理顺序</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>典型查找路径</td>
+<td>一次树查找</td>
+<td>树查找 + 可能回表</td>
+</tr>
+<tr>
+<td>主要代价</td>
+<td>主键更新等于搬行</td>
+<td>主键越长，所有二级索引都变大</td>
+</tr>
+</tbody>
+</table>
+<p>这里有个容易被忽略的连带效应：<code>PRIMARY KEY</code> 选 <code>VARCHAR(64)</code>，不是只有主键索引变胖，而是<strong>每一棵二级索引都跟着变胖</strong>。主键设计不是“这一列的事”，而是全表索引的事。</p>
+<h2 id="2-为什么是-b-树少读盘还要能范围扫">2. 为什么是 B+ 树：少读盘，还要能范围扫</h2>
+<p>数据库索引的目标不是算法好看，而是让磁盘少转几圈。B+ 树把两件事一起解决了：</p>
+<ol>
+<li><strong>非叶子节点只存键和指针</strong>，一个页能塞更多路由信息，树高更低，点查通常只需少数几次页 IO。</li>
+<li><strong>所有数据都在叶子层，叶子页用链表串起来</strong>，找到范围起点后顺序往后扫，正好匹配 <code>BETWEEN</code>、<code>>=</code>、<code>ORDER BY</code>。</li>
+</ol>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#0E1116">graph TD</span></span>
+<span class="line"><span style="color:#0E1116">    R[根节点：只存键和子页指针] --> B1[分支页]</span></span>
+<span class="line"><span style="color:#0E1116">    R --> B2[分支页]</span></span>
+<span class="line"><span style="color:#0E1116">    B1 --> L1[叶子页：有序记录]</span></span>
+<span class="line"><span style="color:#0E1116">    B2 --> L2[叶子页：有序记录]</span></span>
+<span class="line"><span style="color:#0E1116">    L1 &#x3C;-->|双向链表| L2</span></span></code></pre>
+<p>常见的页大小是 16KB，但实例可能改过 <code>innodb_page_size</code>，所以树高与扇出要按实际配置算，[待验证：目标实例的页大小与索引页填充率]。</p>
+<table>
+<thead>
+<tr>
+<th>结构</th>
+<th>非叶子是否存数据</th>
+<th>范围查询</th>
+<th>等值查询</th>
+<th>数据库里的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B+ 树</td>
+<td>否，只做路由</td>
+<td>叶子链表顺序扫，强</td>
+<td>好</td>
+<td>InnoDB 默认索引结构</td>
+</tr>
+<tr>
+<td>B 树</td>
+<td>是</td>
+<td>数据分散在各层，跨层往返</td>
+<td>好</td>
+<td>通用结构，非 InnoDB 默认</td>
+</tr>
+<tr>
+<td>哈希索引</td>
+<td>无有序结构</td>
+<td>不支持范围/排序</td>
+<td>平均很快，需处理冲突</td>
+<td>自适应哈希只在内存里做热点优化</td>
+</tr>
+</tbody>
+</table>
+<p>注意最后一行：<strong>自适应哈希索引不是你建的索引</strong>，它是 Buffer Pool 里对热点页的内存加速，不能替代磁盘上的 B+ 树。把它当成“建了哈希索引就能替代联合索引”是常见误判。</p>
+<h2 id="3-回表与覆盖索引一次查找还是两次查找">3. 回表与覆盖索引：一次查找还是两次查找</h2>
+<p>看一组很具体的 SQL：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#66707B">-- 方言：MySQL 5.7 / 8.0 通用</span></span>
+<span class="line"><span style="color:#A0111F">CREATE</span><span style="color:#A0111F"> TABLE</span><span style="color:#622CBC"> orders</span><span style="color:#0E1116"> (</span></span>
+<span class="line"><span style="color:#0E1116">  id </span><span style="color:#A0111F">BIGINT</span><span style="color:#A0111F"> PRIMARY KEY</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#0E1116">  user_id </span><span style="color:#A0111F">BIGINT</span><span style="color:#A0111F"> NOT NULL</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#A0111F">  status</span><span style="color:#A0111F"> TINYINT</span><span style="color:#A0111F"> NOT NULL</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#0E1116">  amount </span><span style="color:#A0111F">DECIMAL</span><span style="color:#0E1116">(</span><span style="color:#023B95">10</span><span style="color:#0E1116">,</span><span style="color:#023B95">2</span><span style="color:#0E1116">) </span><span style="color:#A0111F">NOT NULL</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#0E1116">  created_at </span><span style="color:#A0111F">DATETIME</span><span style="color:#A0111F"> NOT NULL</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#A0111F">  KEY</span><span style="color:#0E1116"> idx_user_status (user_id, </span><span style="color:#A0111F">status</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">-- 需要回表：amount 不在索引里</span></span>
+<span class="line"><span style="color:#A0111F">SELECT</span><span style="color:#0E1116"> amount </span><span style="color:#A0111F">FROM</span><span style="color:#0E1116"> orders </span><span style="color:#A0111F">WHERE</span><span style="color:#0E1116"> user_id </span><span style="color:#A0111F">=</span><span style="color:#023B95"> 42</span><span style="color:#A0111F"> AND</span><span style="color:#A0111F"> status</span><span style="color:#A0111F"> =</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">-- 覆盖索引：二级索引叶子已含 id 与 status，不用回表</span></span>
+<span class="line"><span style="color:#A0111F">SELECT</span><span style="color:#0E1116"> id, </span><span style="color:#A0111F">status</span><span style="color:#A0111F"> FROM</span><span style="color:#0E1116"> orders </span><span style="color:#A0111F">WHERE</span><span style="color:#0E1116"> user_id </span><span style="color:#A0111F">=</span><span style="color:#023B95"> 42</span><span style="color:#A0111F"> AND</span><span style="color:#A0111F"> status</span><span style="color:#A0111F"> =</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">;</span></span></code></pre>
+<p>第二条查询能覆盖，是因为二级索引叶子隐含了主键 <code>id</code>。这不是“优化器聪明”，而是数据结构本来就存了。</p>
+<p><code>EXPLAIN</code> 里三个 <code>Extra</code> 值最容易被混为一谈：</p>
+<table>
+<thead>
+<tr>
+<th>Extra</th>
+<th>含义</th>
+<th>和回表的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Using index</code></td>
+<td>覆盖索引，查询列都在索引里</td>
+<td>不回表</td>
+</tr>
+<tr>
+<td><code>Using index condition</code></td>
+<td>ICP：在引擎层先用索引列过滤再回表</td>
+<td>仍可能回表，但回表行数变少</td>
+</tr>
+<tr>
+<td><code>Using where</code></td>
+<td>Server 层收到行后再过滤</td>
+<td>不代表没用索引，也不代表已过滤完</td>
+</tr>
+</tbody>
+</table>
+<p>判断覆盖索引别看 SQL 写得像不像，要问一句：<strong>查询需要的每一列，是否都在同一棵索引树的叶子节点里？</strong> 只要漏一列，就回到聚簇索引查。命中几行无所谓；命中几十万行时，随机主键查找会把优势吃光，优化器可能直接改走全表扫描。</p>
+<h2 id="4-联合索引字典序决定能不能用">4. 联合索引：字典序决定能不能用</h2>
+<p>联合索引 <code>(a, b, c)</code> 不是三棵索引，而是一棵树，按“先比 a，再比 b，再比 c”的字典序排列。由此推出最左前缀规则：</p>
+<ul>
+<li><code>WHERE a = 1</code>：可以定位。</li>
+<li><code>WHERE a = 1 AND b = 2</code>：可以定位。</li>
+<li><code>WHERE b = 2</code>：没有 a 的起点，通常无法直接定位这棵树。</li>
+<li><code>WHERE a = 1 AND b > 10 AND c = 3</code>：a、b 参与定位范围，c 多数情况下只用于过滤，不一定能继续收窄扫描边界。</li>
+<li><code>ORDER BY a, b</code>：顺序与索引一致时，有机会省掉排序。</li>
+</ul>
+<p>一个实用口诀：<strong>等值列在前，范围列靠后；既要过滤又要排序时，先满足过滤定位，再看排序能否搭车</strong>。但口诀不是法律，最终以 <code>EXPLAIN</code> 的 <code>key_len</code>、<code>rows</code> 和排序是否消失为准。</p>
+<p><code>c = 3</code> 这类“索引里有但定位用不上”的条件，MySQL 5.6 起可以用 ICP 下推到引擎层，在回表前先过滤。MySQL 5.6 引入 ICP（不同小版本对可下推表达式的支持有差异，[待验证]）。它的收益是<strong>少回表</strong>，不是少扫索引页；如果已经是覆盖索引，ICP 基本没有额外价值。</p>
+<h2 id="5-给应用开发者怎么建怎么验">5. 给应用开发者：怎么建、怎么验</h2>
+<p>按真实查询倒推索引，别先造“万能索引”。一个最小的落地流程：</p>
+<ol>
+<li>列出高频、慢、返回行数少的 SQL。</li>
+<li>看 <code>WHERE</code> 的等值列、范围列和 <code>ORDER BY</code>，决定联合索引列顺序。</li>
+<li>看 <code>SELECT</code> 字段，判断是否能用少量额外列换掉回表。</li>
+<li>用 <code>EXPLAIN</code> 看 <code>key</code>、<code>key_len</code>、<code>rows</code>、<code>Extra</code>，不是看“有没有索引”。</li>
+<li>上线后看慢查询与写入延迟：索引不是免费的，每次写都要维护。</li>
+</ol>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>-- 判读示例：不要只看 type=ref 就以为万事大吉</span></span>
+<span class="line"><span>-- type=ref 说明用了索引等值查找</span></span>
+<span class="line"><span>-- key_len 比预期短，说明只命中了联合索引的前几列</span></span>
+<span class="line"><span>-- rows 很大而 Extra 有 Using where，说明引擎返回后还要过滤</span></span></code></pre>
+<p>常见坑按“为什么错”归类：</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>真正原因</th>
+<th>处理方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>给 <code>status</code> 单列建索引却没被用</td>
+<td>低选择性，优化器算下来全扫更便宜</td>
+<td>做联合索引或覆盖索引</td>
+</tr>
+<tr>
+<td><code>SELECT *</code> 永远不覆盖</td>
+<td>必然有列不在索引里</td>
+<td>只查需要的列</td>
+</tr>
+<tr>
+<td><code>WHERE DATE(created_at) = '2026-01-01'</code></td>
+<td>函数包住索引列，字典序被打断</td>
+<td>改写成半开区间</td>
+</tr>
+<tr>
+<td>字符串列传数字比较</td>
+<td>隐式类型转换可能改变比较规则</td>
+<td>参数类型与列类型对齐</td>
+</tr>
+<tr>
+<td><code>LIKE '%abc'</code></td>
+<td>前缀不确定，无法定位 B+ 树起点</td>
+<td>换全文索引/倒排等方案</td>
+</tr>
+<tr>
+<td>深分页 <code>LIMIT 100000, 20</code></td>
+<td>先扫掉前面大量行</td>
+<td>用上一页最大主键做游标</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-给-dba--研发主键统计信息与版本差异">6. 给 DBA / 研发：主键、统计信息与版本差异</h2>
+<h3 id="61-主键短稳有序">6.1 主键：短、稳、有序</h3>
+<p>聚簇索引的行位置由主键决定，所以主键更新不是改个值那么简单，而是搬行，并同步改所有二级索引里的主键引用，还会放大 Undo 与锁成本。业务规则应该很硬：<strong>主键不可更新</strong>。</p>
+<p>随机 UUID 与自增主键的差异，也不只是“看起来乱不乱”：</p>
+<ul>
+<li>自增/时间有序 ID：新行倾向于追加到最右叶子页，页分裂少。</li>
+<li>随机 UUID：插入点分散，页分裂、碎片和缓冲池抖动更明显；主键越长，二级索引越胖。</li>
+<li>分布式场景想要全局唯一又想顺序：可以考虑雪花类有序 ID 或 UUIDv7，[待验证：目标 MySQL 版本、字段类型与真实负载下的页分裂表现]。</li>
+</ul>
+<h3 id="62-统计信息优化器不是按有没有索引决策">6.2 统计信息：优化器不是按“有没有索引”决策</h3>
+<p>优化器看的是代价估算。大批量写入、数据分布突变后，基数估算可能失真，本来该走的索引被放弃。这时 <code>ANALYZE TABLE</code> 刷新的是统计信息，不是重建索引数据结构。</p>
+<table>
+<thead>
+<tr>
+<th>EXPLAIN 字段</th>
+<th>该看什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td><code>const/eq_ref/ref/range</code> 通常理想；<code>index/ALL</code> 要追问原因</td>
+</tr>
+<tr>
+<td><code>possible_keys</code> / <code>key</code></td>
+<td>候选索引与实际选择，不一致时看代价与统计</td>
+</tr>
+<tr>
+<td><code>key_len</code></td>
+<td>联合索引到底命中了几列</td>
+</tr>
+<tr>
+<td><code>rows</code> / <code>filtered</code></td>
+<td>估算扫描量与过滤后保留比例</td>
+</tr>
+<tr>
+<td><code>Extra</code></td>
+<td>覆盖、ICP、临时表、文件排序等细节</td>
+</tr>
+</tbody>
+</table>
+<p>统计相关参数如 <code>innodb_stats_persistent</code>、<code>innodb_stats_auto_recalc</code> 及采样页数量，[待验证：各版本默认值与本单位标准配置]。</p>
+<h3 id="63-57-与-80索引相关的可靠差异">6.3 5.7 与 8.0：索引相关的可靠差异</h3>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>MySQL 5.7</th>
+<th>MySQL 8.0</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>降序索引</td>
+<td>语法接受 <code>DESC</code>，实际按升序组织</td>
+<td>支持真正降序索引</td>
+<td>混合 <code>ASC/DESC</code> 排序前先实测 [待验证：具体生效边界]</td>
+</tr>
+<tr>
+<td>函数索引</td>
+<td>靠生成列 + 普通索引模拟</td>
+<td>原生函数索引 [待验证：具体小版本]</td>
+<td>优先改写 SQL 为范围条件</td>
+</tr>
+<tr>
+<td>不可见索引</td>
+<td>无</td>
+<td>支持 <code>INVISIBLE</code></td>
+<td>下线索引前先设为不可见观察</td>
+</tr>
+<tr>
+<td>直方图</td>
+<td>无</td>
+<td>支持列统计直方图</td>
+<td>是统计信息，不是索引</td>
+</tr>
+<tr>
+<td>Index Skip Scan</td>
+<td>通常不可用</td>
+<td>8.0.13+ 有条件支持 [待验证]</td>
+<td>别把它当成替代最左前缀的万能药</td>
+</tr>
+<tr>
+<td>多值索引</td>
+<td>无</td>
+<td>8.0.17+ 支持 [待验证]</td>
+<td>JSON 数组查询再评估</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-索引失效多数时候不是失效">7. “索引失效”多数时候不是失效</h2>
+<p>索引还在，只是优化器觉得不划算，或者查询写法让它无法用于定位：</p>
+<ul>
+<li>小表、低选择性列、结果集占比很大：全表扫描更便宜。</li>
+<li>索引列被函数、表达式、隐式类型转换包裹：无法用 B+ 树有序性定位。</li>
+<li>前导列缺失、前导通配 <code>LIKE '%x'</code>、<code>OR</code> 分支无可用索引。</li>
+<li>数据倾斜或统计信息过期：代价估算偏离现实。</li>
+<li>覆盖索引没必要回表时，ICP 显示不出来，不等于优化降档。</li>
+</ul>
+<p>要判断“到底用没用”，以 <code>EXPLAIN</code> 的 <code>key</code>、<code>key_len</code>、<code>rows</code>、<code>Extra</code> 为准；需要更细的代价信息可看 <code>EXPLAIN FORMAT=JSON</code>，[待验证：5.7 与 8.0 输出字段差异]。</p>
+<h2 id="总结">总结</h2>
+<ol>
+<li><strong>结构决定规则</strong>：聚簇索引决定物理顺序，二级索引叶子存主键，所以回表、覆盖索引、主键长度影响都能从结构推出来。</li>
+<li><strong>B+ 树解决的是页 IO 与范围扫描</strong>：非叶子只路由、叶子链表顺序扫，这是它胜过 B 树与哈希的关键。</li>
+<li><strong>索引不是越多越好</strong>：联合索引列顺序要按真实 SQL 推，统计信息要维护，所有判断回到 <code>EXPLAIN</code> 与线上延迟，不回到“我建了索引”这个心理安慰。</li>
+</ol>  </div>  </article> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function d(){const e=window.matchMedia("(min-width: 901px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(n=>{n.open=e.matches})};t(),e.addEventListener?.("change",t)}d();const o=document.querySelector("[data-reading-progress]");if(o){const e=()=>{const t=document.documentElement,n=t.scrollHeight-window.innerHeight;o.style.width=`${n>0?Math.min(100,Math.max(0,t.scrollTop/n*100)):0}%`};window.addEventListener("scroll",e,{passive:!0}),window.addEventListener("resize",e),e()}</script>

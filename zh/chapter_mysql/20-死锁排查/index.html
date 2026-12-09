@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>死锁排查：不是谁写错了，而是两个事务互相等 — STAGS NextStack</title><meta name="description" content="STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/chapter_mysql/20-%E6%AD%BB%E9%94%81%E6%8E%92%E6%9F%A5/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/chapter_mysql/20-%E6%AD%BB%E9%94%81%E6%8E%92%E6%9F%A5"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/chapter_mysql/20-%E6%AD%BB%E9%94%81%E6%8E%92%E6%9F%A5/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/chapter_mysql/20-%E6%AD%BB%E9%94%81%E6%8E%92%E6%9F%A5"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="website"><meta property="og:title" content="死锁排查：不是谁写错了，而是两个事务互相等 — STAGS NextStack"><meta property="og:description" content="STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。"><meta property="og:url" content="https://www.stags.cn/zh/chapter_mysql/20-%E6%AD%BB%E9%94%81%E6%8E%92%E6%9F%A5/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/chapter_mysql/20-%E6%AD%BB%E9%94%81%E6%8E%92%E6%9F%A5/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div> <div class="wrap doc-shell"> <details class="doc-side rail-fold" data-rail-fold> <summary class="rail-title">mysql</summary> <details class="rail-toc rail-fold" data-rail-fold> <summary class="rail-title">本页目录</summary> <nav> <a href="#1-先建立直觉两个人各拿一把钥匙" class>1. 先建立直觉：两个人各拿一把钥匙</a><a href="#2-先把锁的词汇说人话" class>2. 先把锁的词汇说人话</a><a href="#3-索引决定锁多大范围" class>3. 索引决定锁多大范围</a><a href="#31-一个最小复现" class="lv3">3.1 一个最小复现</a><a href="#4-现场证据先别猜" class>4. 现场证据：先别猜</a><a href="#5-给应用开发者把死锁变成可恢复错误" class>5. 给应用开发者：把死锁变成可恢复错误</a><a href="#51-必须写重试" class="lv3">5.1 必须写重试</a><a href="#52-固定加锁顺序" class="lv3">5.2 固定加锁顺序</a><a href="#53-缩短事务" class="lv3">5.3 缩短事务</a><a href="#54-别把外部副作用放进事务" class="lv3">5.4 别把外部副作用放进事务</a><a href="#6-给-dba--研发从日志到配置" class>6. 给 DBA / 研发：从日志到配置</a><a href="#61-归因表" class="lv3">6.1 归因表</a><a href="#62-配置不要当万能药" class="lv3">6.2 配置不要当万能药</a><a href="#63-版本差异" class="lv3">6.3 版本差异</a><a href="#总结" class>总结</a> </nav> </details> <h3>mysql</h3> <ul> <li> <a href="/zh/chapter_mysql/1-transaction-concept" class="lv0" title="MySQL事务基本概念"> MySQL事务基本概念 </a> </li><li> <a href="/zh/chapter_mysql/2-lock" class="lv0" title="2-lock"> 2-lock </a> </li><li> <a href="/zh/chapter_mysql/3-innodb_mvcc" class="lv0" title="InnoDB的MVCC实现机制"> InnoDB的MVCC实现机制 </a> </li><li> <a href="/zh/chapter_mysql/4-redolog" class="lv0" title="4-redolog"> 4-redolog </a> </li><li> <a href="/zh/chapter_mysql/5-undolog" class="lv0" title="5-undolog"> 5-undolog </a> </li><li> <a href="/zh/chapter_mysql/6-binlog" class="lv0" title="深入理解MySQL BinLog：原理、机制与实战"> 深入理解MySQL BinLog：原理、机制与实战 </a> </li><li> <a href="/zh/chapter_mysql/7-transaction" class="lv0" title="MySQL事务流程深度解析：从执行到恢复的全链路原理与实战"> MySQL事务流程深度解析：从执行到恢复的全链路原理与实战 </a> </li><li> <a href="/zh/chapter_mysql/8-xatransaction" class="lv0" title="MySQL XA事务深度解析与实战"> MySQL XA事务深度解析与实战 </a> </li><li> <a href="/zh/chapter_mysql/9-springtransaction" class="lv0" title="Spring事务管理核心原理与实战"> Spring事务管理核心原理与实战 </a> </li><li> <a href="/zh/chapter_mysql/10-distransaction" class="lv0" title="分布式系统架构核心原理与实战"> 分布式系统架构核心原理与实战 </a> </li><li> <a href="/zh/chapter_mysql/11-distransaction-2" class="lv0" title="分布式事务场景深度解析与实战"> 分布式事务场景深度解析与实战 </a> </li><li> <a href="/zh/chapter_mysql/12-distransaction-3" class="lv0" title="分布式系统数据一致性原理与实战"> 分布式系统数据一致性原理与实战 </a> </li><li> <a href="/zh/chapter_mysql/13-cap" class="lv0" title="CAP理论与强一致性分布式事务解决方案"> CAP理论与强一致性分布式事务解决方案 </a> </li><li> <a href="/zh/chapter_mysql/14-final-equals" class="lv0" title="最终一致性分布式事务深度解析与实战"> 最终一致性分布式事务深度解析与实战 </a> </li><li> <a href="/zh/chapter_mysql/15-notify" class="lv0" title="最大努力通知型分布式事务解决方案"> 最大努力通知型分布式事务解决方案 </a> </li><li> <a href="/zh/chapter_mysql/16-xa" class="lv0" title="16-xa"> 16-xa </a> </li><li> <a href="/zh/chapter_mysql/17-索引与B+树" class="lv0" title="索引与 B+ 树：为什么 MySQL 这样组织数据"> 索引与 B+ 树：为什么 MySQL 这样组织数据 </a> </li><li> <a href="/zh/chapter_mysql/18-Buffer-Pool与Change-Buffer" class="lv0" title="Buffer Pool 与 Change Buffer：为什么 MySQL 把磁盘当慢设备来哄"> Buffer Pool 与 Change Buffer：为什么 MySQL 把磁盘当慢设备来哄 </a> </li><li> <a href="/zh/chapter_mysql/19-执行计划与优化器" class="lv0" title="执行计划与优化器：EXPLAIN 不是判决书，是成本估算的快照"> 执行计划与优化器：EXPLAIN 不是判决书，是成本估算的快照 </a> </li><li> <a href="/zh/chapter_mysql/20-死锁排查" class="lv0" title="死锁排查：不是谁写错了，而是两个事务互相等"> 死锁排查：不是谁写错了，而是两个事务互相等 </a> </li><li> <a href="/zh/chapter_mysql/problem" class="lv0" title="空回滚问题详解"> 空回滚问题详解 </a> </li> </ul> <h3>导航</h3> <ul> <li><a href="/zh/chapters/">全部章节</a></li> <li><a href="/zh/releases/">版本发布</a></li> <li><a href="/">英文站</a></li> </ul> </details> <article> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/">首页</a><span class="sep">/</span><a href="/zh/chapter_mysql">mysql</a><span class="sep">/</span><span>死锁排查</span> </nav> <div class="prose">  <h1 id="死锁排查不是谁写错了而是两个事务互相等">死锁排查：不是谁写错了，而是两个事务互相等</h1>
+<p><strong>先给结论</strong>：死锁不是数据库坏了，而是两个事务按不同顺序拿锁，最后互相等对方放手。InnoDB 会检测等待环并回滚其中一个事务，应用必须把死锁当成<strong>可重试错误</strong>，而不是当成永不超过的异常。真正要做的不是“消灭所有死锁”，而是缩小锁范围、固定加锁顺序、缩短事务，并保留现场证据。</p>
+<h2 id="1-先建立直觉两个人各拿一把钥匙">1. 先建立直觉：两个人各拿一把钥匙</h2>
+<p>事务 A 拿着 1 号行的锁，想要 2 号行；事务 B 拿着 2 号行的锁，想要 1 号行。谁都不放手，就卡住了。</p>
+<p>这不是 SQL 写“错”了，而是并发顺序撞车。只要业务允许重试，死锁是可以通过重试恢复的；真正危险的是：事务里夹了外部调用、消息发送、文件写入，回滚后副作用收不回来。</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#0E1116">sequenceDiagram</span></span>
+<span class="line"><span style="color:#0E1116">    participant T1 as 事务1</span></span>
+<span class="line"><span style="color:#0E1116">    participant T2 as 事务2</span></span>
+<span class="line"><span style="color:#0E1116">    participant DB as InnoDB</span></span>
+<span class="line"><span style="color:#0E1116">    T1->>DB: UPDATE id=1，拿到 X 锁</span></span>
+<span class="line"><span style="color:#0E1116">    T2->>DB: UPDATE id=2，拿到 X 锁</span></span>
+<span class="line"><span style="color:#0E1116">    T1->>DB: UPDATE id=2，等待</span></span>
+<span class="line"><span style="color:#0E1116">    T2->>DB: UPDATE id=1，等待</span></span>
+<span class="line"><span style="color:#0E1116">    DB-->>T2: 检测到等待环，回滚牺牲者</span></span>
+<span class="line"><span style="color:#0E1116">    T1->>DB: 获得锁，继续提交</span></span></code></pre>
+<h2 id="2-先把锁的词汇说人话">2. 先把锁的词汇说人话</h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>人话解释</th>
+<th>排查意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>共享锁 S</td>
+<td>多个事务可以一起读，但不让写</td>
+<td><code>LOCK IN SHARE MODE</code> 类语句</td>
+</tr>
+<tr>
+<td>排他锁 X</td>
+<td>我改这行，别人不能读锁版本或改</td>
+<td><code>UPDATE</code>/<code>DELETE</code>/<code>FOR UPDATE</code></td>
+</tr>
+<tr>
+<td>记录锁</td>
+<td>锁住某条索引记录</td>
+<td>主键等值更新常见</td>
+</tr>
+<tr>
+<td>间隙锁</td>
+<td>锁住记录之间的“空隙”，防止插入</td>
+<td>可重复读下防幻读</td>
+</tr>
+<tr>
+<td>Next-Key Lock</td>
+<td>记录锁 + 前面的间隙锁</td>
+<td>InnoDB 在 RR 下常用形态</td>
+</tr>
+<tr>
+<td>插入意向锁</td>
+<td>表示“我想往这个间隙插”</td>
+<td>与已有间隙锁冲突时会等</td>
+</tr>
+</tbody>
+</table>
+<p>普通 <code>SELECT</code> 在一致读下通常不加锁，读的是快照；<code>SELECT ... FOR UPDATE</code> 和写语句才会按扫描路径加锁。可重复读（RR）用 Next-Key Lock 防幻读，读已提交（RC）通常减少间隙锁使用，但外键检查、唯一性检查等场景仍有例外，[待验证：目标版本与隔离级别下的精确行为]。</p>
+<p>一个反直觉的点：<strong>间隙锁之间互不冲突，冲突发生在“插入意向锁 vs 间隙锁”</strong>。所以两个事务可能都持有同一段间隙的锁，然后各自尝试插入，结果互相等，形成死锁。这类死锁比“两人互改两行”更难一眼看出。</p>
+<h2 id="3-索引决定锁多大范围">3. 索引决定锁多大范围</h2>
+<p><code>UPDATE ... WHERE user_id = 42</code> 如果有 <code>user_id</code> 索引，可能只锁相关索引记录；如果没有，存储引擎要扫描聚簇索引，扫到哪锁到哪，锁范围被放大。</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#66707B">-- 方言：MySQL 5.7 / 8.0 通用</span></span>
+<span class="line"><span style="color:#66707B">-- 先看 WHERE 是否会走索引，再谈死锁</span></span>
+<span class="line"><span style="color:#0E1116">EXPLAIN </span><span style="color:#A0111F">UPDATE</span><span style="color:#0E1116"> accounts </span><span style="color:#A0111F">SET</span><span style="color:#A0111F"> status</span><span style="color:#A0111F"> =</span><span style="color:#023B95"> 2</span><span style="color:#A0111F"> WHERE</span><span style="color:#0E1116"> user_id </span><span style="color:#A0111F">=</span><span style="color:#023B95"> 10086</span><span style="color:#0E1116">;</span></span></code></pre>
+<p>判断口径和第 17 篇一致：</p>
+<ol>
+<li>看 <code>key</code> 和 <code>key_len</code>，确认索引是否用于定位。</li>
+<li>看 <code>rows</code>，它越接近全表，潜在锁范围越大。</li>
+<li>看条件是否使用函数或隐式转换，避免“有索引但用不上”。</li>
+</ol>
+<p>所以外键列、JOIN 关联列、高频更新条件列缺索引，不只是慢查询问题，也是死锁制造机。</p>
+<h3 id="31-一个最小复现">3.1 一个最小复现</h3>
+<p>准备两行账户数据，然后按交错顺序执行两个会话：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#66707B">-- 方言：MySQL 5.7 / 8.0 通用；会话 A</span></span>
+<span class="line"><span style="color:#A0111F">START TRANSACTION</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#A0111F">UPDATE</span><span style="color:#0E1116"> accounts </span><span style="color:#A0111F">SET</span><span style="color:#0E1116"> balance </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> balance </span><span style="color:#A0111F">-</span><span style="color:#023B95"> 100</span><span style="color:#A0111F"> WHERE</span><span style="color:#0E1116"> id </span><span style="color:#A0111F">=</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#66707B">-- 此时先不提交，去会话 B 执行下一段</span></span>
+<span class="line"><span style="color:#A0111F">UPDATE</span><span style="color:#0E1116"> accounts </span><span style="color:#A0111F">SET</span><span style="color:#0E1116"> balance </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> balance </span><span style="color:#A0111F">+</span><span style="color:#023B95"> 100</span><span style="color:#A0111F"> WHERE</span><span style="color:#0E1116"> id </span><span style="color:#A0111F">=</span><span style="color:#023B95"> 2</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#A0111F">COMMIT</span><span style="color:#0E1116">;</span></span></code></pre>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#66707B">-- 方言：MySQL 5.7 / 8.0 通用；会话 B</span></span>
+<span class="line"><span style="color:#A0111F">START TRANSACTION</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#A0111F">UPDATE</span><span style="color:#0E1116"> accounts </span><span style="color:#A0111F">SET</span><span style="color:#0E1116"> balance </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> balance </span><span style="color:#A0111F">-</span><span style="color:#023B95"> 100</span><span style="color:#A0111F"> WHERE</span><span style="color:#0E1116"> id </span><span style="color:#A0111F">=</span><span style="color:#023B95"> 2</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#A0111F">UPDATE</span><span style="color:#0E1116"> accounts </span><span style="color:#A0111F">SET</span><span style="color:#0E1116"> balance </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> balance </span><span style="color:#A0111F">+</span><span style="color:#023B95"> 100</span><span style="color:#A0111F"> WHERE</span><span style="color:#0E1116"> id </span><span style="color:#A0111F">=</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#A0111F">COMMIT</span><span style="color:#0E1116">;</span></span></code></pre>
+<p>两边都拿到第一行的排他锁后，再去要对方手里的锁，等待环就形成了。若把两笔转账都改成按 <code>id</code> 升序申请锁，环就不存在。这个实验的价值在于：它证明死锁通常不需要复杂 SQL，只需要“两个事务、两种顺序”。</p>
+<h2 id="4-现场证据先别猜">4. 现场证据：先别猜</h2>
+<p>最常用的入口是：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>-- 文本：SHOW ENGINE INNODB STATUS\G 的排查顺序</span></span>
+<span class="line"><span>1 找到 LATEST DETECTED DEADLOCK 段</span></span>
+<span class="line"><span>2 看两个 TRANSACTION 正在执行的 SQL</span></span>
+<span class="line"><span>3 看 HOLDS THE LOCK 与 WAITING FOR THIS LOCK</span></span>
+<span class="line"><span>4 看 WE ROLL BACK TRANSACTION 哪个事务</span></span>
+<span class="line"><span>5 回到应用日志，按时间与 SQL 还原调用顺序</span></span></code></pre>
+<p>补充入口：</p>
+<ul>
+<li><code>innodb_print_all_deadlocks=ON</code> 可以把死锁写入错误日志，而不是只看“最近一次”，[待验证：默认值与日志位置]。</li>
+<li>8.0 常用 <code>performance_schema.data_locks</code>、<code>data_lock_waits</code> 观察锁等待，[待验证：字段与权限]。</li>
+<li>5.7 常用 <code>information_schema.INNODB_TRX</code>、<code>INNODB_LOCKS</code>、<code>INNODB_LOCK_WAITS</code>；其中后两者在 8.0 中有变化，[待验证]。</li>
+<li>错误码 <code>1213</code> 通常是死锁，<code>1205</code> 是锁等待超时。<strong>后者不是死锁检测结果</strong>，只是等太久了。</li>
+</ul>
+<p>牺牲者选择涉及回滚成本等因素，不要假设“后开启的一定被回滚”，[待验证：具体选择算法]。</p>
+<h2 id="5-给应用开发者把死锁变成可恢复错误">5. 给应用开发者：把死锁变成可恢复错误</h2>
+<h3 id="51-必须写重试">5.1 必须写重试</h3>
+<p>捕获死锁后，做有界重试：固定上限次数、指数退避加随机抖动、保证事务整体幂等。不要无限重试，也不要在重试里重复发送外部副作用。</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>-- 伪代码，非 SQL 方言</span></span>
+<span class="line"><span>for attempt in 1..N:</span></span>
+<span class="line"><span>    try:</span></span>
+<span class="line"><span>        BEGIN</span></span>
+<span class="line"><span>        执行业务 SQL</span></span>
+<span class="line"><span>        COMMIT</span></span>
+<span class="line"><span>        break</span></span>
+<span class="line"><span>    except deadlock_or_lock_timeout:</span></span>
+<span class="line"><span>        ROLLBACK</span></span>
+<span class="line"><span>        sleep(backoff(attempt) + jitter)</span></span></code></pre>
+<h3 id="52-固定加锁顺序">5.2 固定加锁顺序</h3>
+<p>最经典的死锁来自交叉更新：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#66707B">-- 危险：两个事务可能一个先 id=1，一个先 id=2</span></span>
+<span class="line"><span style="color:#A0111F">START TRANSACTION</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#A0111F">UPDATE</span><span style="color:#0E1116"> accounts </span><span style="color:#A0111F">SET</span><span style="color:#0E1116"> balance </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> balance </span><span style="color:#A0111F">-</span><span style="color:#023B95"> 100</span><span style="color:#A0111F"> WHERE</span><span style="color:#0E1116"> id </span><span style="color:#A0111F">=</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#A0111F">UPDATE</span><span style="color:#0E1116"> accounts </span><span style="color:#A0111F">SET</span><span style="color:#0E1116"> balance </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> balance </span><span style="color:#A0111F">+</span><span style="color:#023B95"> 100</span><span style="color:#A0111F"> WHERE</span><span style="color:#0E1116"> id </span><span style="color:#A0111F">=</span><span style="color:#023B95"> 2</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#A0111F">COMMIT</span><span style="color:#0E1116">;</span></span></code></pre>
+<p>改成所有事务都按主键升序申请锁：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#66707B">-- 改进：一条语句覆盖两行，锁按索引顺序获取</span></span>
+<span class="line"><span style="color:#A0111F">UPDATE</span><span style="color:#0E1116"> accounts</span></span>
+<span class="line"><span style="color:#A0111F">SET</span><span style="color:#0E1116"> balance </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> balance </span><span style="color:#A0111F">+</span><span style="color:#A0111F"> CASE</span><span style="color:#0E1116"> id </span><span style="color:#A0111F">WHEN</span><span style="color:#023B95"> 1</span><span style="color:#A0111F"> THEN</span><span style="color:#A0111F"> -</span><span style="color:#023B95">100</span><span style="color:#A0111F"> WHEN</span><span style="color:#023B95"> 2</span><span style="color:#A0111F"> THEN</span><span style="color:#023B95"> 100</span><span style="color:#A0111F"> END</span></span>
+<span class="line"><span style="color:#A0111F">WHERE</span><span style="color:#0E1116"> id </span><span style="color:#A0111F">IN</span><span style="color:#0E1116"> (</span><span style="color:#023B95">1</span><span style="color:#0E1116">, </span><span style="color:#023B95">2</span><span style="color:#0E1116">);</span></span></code></pre>
+<p>如果必须分多条语句，先在应用里对 ID 排序，再逐条更新。</p>
+<h3 id="53-缩短事务">5.3 缩短事务</h3>
+<ul>
+<li>事务里不要做 RPC、发邮件、读文件、等用户输入。</li>
+<li>不要把大批量更新塞进一个超长事务；按主键分片提交，减少持锁时间。</li>
+<li>“先查再改”尽量合成一条条件更新，例如 <code>UPDATE ... WHERE id=? AND balance>=?</code>，用影响行数判断是否成功。</li>
+<li>热点行（库存、计数器）不要靠数据库硬扛，考虑队列、分段计数或异步合并。</li>
+</ul>
+<h3 id="54-别把外部副作用放进事务">5.4 别把外部副作用放进事务</h3>
+<p>死锁回滚只会撤销数据库里的修改，撤销不了已经发出的 HTTP 请求、消息和邮件。正确顺序是：事务内只做数据修改，提交成功后由应用发消息；如果必须“业务成功才发”，用本地消息表或事务消息之类的模式承接。[待验证：具体中间件方案与一致性语义]</p>
+<p>重试时也要注意：只有数据库操作可重入才安全。若重试会重复扣款、重复发货，应该先改成幂等键 + 唯一约束，再谈重试。死锁处理不是捕获异常那么简单，它是事务边界设计的一部分。把外部调用移出去，回滚影响就被限制在数据库内部，重试逻辑也才真正可控。</p>
+<h2 id="6-给-dba--研发从日志到配置">6. 给 DBA / 研发：从日志到配置</h2>
+<h3 id="61-归因表">6.1 归因表</h3>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先看</th>
+<th>常见原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>死锁 SQL 都是多表更新</td>
+<td>SQL 顺序</td>
+<td>加锁顺序不一致</td>
+<td>应用排序 ID</td>
+</tr>
+<tr>
+<td>死锁 SQL 的 WHERE 很简单但 <code>rows</code> 巨大</td>
+<td>EXPLAIN</td>
+<td>缺索引导致锁范围放大</td>
+<td>补索引</td>
+</tr>
+<tr>
+<td>大量“插入型”死锁</td>
+<td>间隙锁与插入意向锁</td>
+<td>RR 下范围条件锁住间隙</td>
+<td>缩小范围；评估 RC [待验证]</td>
+</tr>
+<tr>
+<td>死锁集中在少数热点行</td>
+<td>行访问分布</td>
+<td>热点竞争</td>
+<td>拆分计数/排队</td>
+</tr>
+<tr>
+<td>超时很多但看不到死锁</td>
+<td>长事务、锁等待</td>
+<td>慢 SQL 持锁不放</td>
+<td>优化 SQL，缩短事务</td>
+</tr>
+<tr>
+<td>重启后短暂正常又复发</td>
+<td>日志采样</td>
+<td>只看了“最近一次”</td>
+<td>打开全量死锁日志</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-配置不要当万能药">6.2 配置不要当万能药</h3>
+<p>常见相关项：<code>innodb_lock_wait_timeout</code>、<code>innodb_deadlock_detect</code>、<code>innodb_rollback_on_timeout</code>、<code>innodb_print_all_deadlocks</code>，[待验证：默认值、版本支持与本单位配置]。</p>
+<ul>
+<li>调大锁等待超时只是让等待更久，不解决环。</li>
+<li>关闭死锁检测会把问题变成长时间挂起，除非有明确压测结论，否则不要做，[待验证]。</li>
+<li>改隔离级别能减少间隙锁，但会改变一致性与幻读语义，必须业务确认，并注意与 binlog 格式的联动 [待验证]。</li>
+</ul>
+<h3 id="63-版本差异">6.3 版本差异</h3>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>MySQL 5.7</th>
+<th>MySQL 8.0</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>死锁日志</td>
+<td><code>SHOW ENGINE INNODB STATUS</code></td>
+<td>同左，格式细节可能不同</td>
+<td>[待验证]</td>
+</tr>
+<tr>
+<td>锁监控表</td>
+<td><code>information_schema</code> 三张表</td>
+<td><code>performance_schema.data_locks</code> 等</td>
+<td>[待验证：字段与移除情况]</td>
+</tr>
+<tr>
+<td>全量死锁日志</td>
+<td><code>innodb_print_all_deadlocks</code></td>
+<td>同左</td>
+<td>[待验证：默认值]</td>
+</tr>
+<tr>
+<td>死锁检测开关</td>
+<td><code>innodb_deadlock_detect</code></td>
+<td>同左</td>
+<td>[待验证：版本支持边界]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="总结">总结</h2>
+<ol>
+<li><strong>死锁是可重试的并发结果</strong>：应用必须有幂等 + 有界重试，别把它当永久故障。</li>
+<li><strong>锁范围由访问路径决定</strong>：没有合适索引，UPDATE 会从“改一行”变成“锁一片”。</li>
+<li><strong>排查顺序是日志 → SQL → 索引 → 事务顺序 → 配置</strong>：先还原两个事务各自持有什么、等什么，再谈改参数。</li>
+</ol>  </div>  </article> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function d(){const e=window.matchMedia("(min-width: 901px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(n=>{n.open=e.matches})};t(),e.addEventListener?.("change",t)}d();const o=document.querySelector("[data-reading-progress]");if(o){const e=()=>{const t=document.documentElement,n=t.scrollHeight-window.innerHeight;o.style.width=`${n>0?Math.min(100,Math.max(0,t.scrollTop/n*100)):0}%`};window.addEventListener("scroll",e,{passive:!0}),window.addEventListener("resize",e),e()}</script>

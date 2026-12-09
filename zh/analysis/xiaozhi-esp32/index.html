@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>xiaozhi-esp32 — STAGS NextStack</title><meta name="description" content="给 ESP32 开发板用的开源 AI 语音助手固件，按开发板分别提供烧录包。"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/analysis/xiaozhi-esp32/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/analysis/xiaozhi-esp32"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/analysis/xiaozhi-esp32/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/analysis/xiaozhi-esp32"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="xiaozhi-esp32 — STAGS NextStack"><meta property="og:description" content="给 ESP32 开发板用的开源 AI 语音助手固件，按开发板分别提供烧录包。"><meta property="og:url" content="https://www.stags.cn/zh/analysis/xiaozhi-esp32/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/analysis/xiaozhi-esp32/#article","headline":"xiaozhi-esp32 · 项目深度分析","description":"给 ESP32 开发板用的开源 AI 语音助手固件，按开发板分别提供烧录包。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"author":{"@type":"Organization","name":"STAGS"},"mainEntityOfPage":"https://www.stags.cn/zh/analysis/xiaozhi-esp32/","about":{"@type":"SoftwareApplication","name":"xiaozhi-esp32","applicationCategory":"DeveloperApplication","url":"https://github.com/78/xiaozhi-esp32"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.analysis-hd[data-astro-cid-kodwvzan]{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:var(--s4);margin-top:var(--s4);padding-bottom:var(--s5);border-bottom:1px solid var(--ink)}.analysis-hd[data-astro-cid-kodwvzan] h1[data-astro-cid-kodwvzan]{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.04em}.analysis-notice[data-astro-cid-kodwvzan]{margin-top:var(--s6);padding:var(--s4) var(--s5);border-left:3px solid var(--accent);background:var(--surface-recessed);font-size:13px;line-height:1.7;color:var(--ink-2)}.analysis-body[data-astro-cid-kodwvzan]{margin-top:var(--s8)}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects" aria-current="page">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item" aria-current="page">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/analysis/xiaozhi-esp32/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" style="padding-top:var(--s10)" data-astro-cid-kodwvzan> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-kodwvzan> <a href="/zh/" data-astro-cid-kodwvzan>首页</a> <span class="sep" data-astro-cid-kodwvzan>/</span> <a href="/zh/projects" data-astro-cid-kodwvzan>项目</a> <span class="sep" data-astro-cid-kodwvzan>/</span> <span data-astro-cid-kodwvzan>xiaozhi-esp32</span> </nav> <header class="analysis-hd" data-astro-cid-kodwvzan> <p class="eyebrow" data-astro-cid-kodwvzan>项目深度分析</p> <h1 data-astro-cid-kodwvzan>xiaozhi-esp32</h1> <a href="/zh/releases/xiaozhi-esp32/" class="btn btn--ghost btn--sm" data-astro-cid-kodwvzan> xiaozhi-esp32 · 版本历史 →
+</a> </header> <p class="analysis-notice" role="note" data-astro-cid-kodwvzan>这是 STAGS 基于上游公开发布记录做的原创分析，不是官方 changelog 的翻译。判断分三类：[事实] 有公开记录可核对，[推断] 根据记录做的判断，[待验证] 还需要上游或实测确认。</p> <article class="prose analysis-body" data-astro-cid-kodwvzan> <h1 id="xiaozhi-esp32">xiaozhi-esp32</h1>
+<blockquote>
+<p><strong>一句话</strong>：给 ESP32 开发板用的开源 AI 语音助手固件，按开发板分别提供烧录包。</p>
+</blockquote>
+<p><strong>本文结论基于</strong>：中英文 release note 各 59 篇（上游本身就是中文功能列表）；重点引用 <a href="https://github.com/78/xiaozhi-esp32/releases/tag/v0.6.0">v0.6.0</a>、<a href="https://github.com/78/xiaozhi-esp32/releases/tag/v0.8.2">v0.8.2</a>、<a href="https://github.com/78/xiaozhi-esp32/releases/tag/v0.9.9">v0.9.9</a>、<a href="https://github.com/78/xiaozhi-esp32/releases/tag/v1.7.0">v1.7.0</a>、<a href="https://github.com/78/xiaozhi-esp32/releases/tag/v1.9.4">v1.9.4</a>、<a href="https://github.com/78/xiaozhi-esp32/releases/tag/v2.0.0">v2.0.0</a>、<a href="https://github.com/78/xiaozhi-esp32/releases/tag/v2.4.0">v2.4.0</a>、<a href="https://github.com/78/xiaozhi-esp32/releases/tag/v2.5.2">v2.5.2</a>。
+<strong>含多少版本</strong>：v0.2.0–v2.6.0，共 59 个版本，2024-09-11 至 2026-11-13。</p>
+<p><strong>最该记住的三件事</strong></p>
+<ul>
+<li>[事实] 一个版本号对应的是一组按开发板/网络制式切分的固件包：v0.3.0 明确区分 <code>ML307</code> 4G 版与 <code>WiFi</code> 版，后续又出现 <code>bread-</code> 面包板、<code>lichuang-dev</code> 等命名；v2.5.2 直接列出 188 个固件变体、154 个开发板目录。[推断] “升级到最新版”必须先确定板型和连接方式，版本号不能单独决定下载哪个包。</li>
+<li>[事实] 固件与服务器协议绑定演进：v0.6.0 改用 Protocol Version 3、把 16 字节头缩到 4 字节，v0.8.2 改用 MQTT + UDP，v1.7.0 把 MCP 设为默认控制协议。[推断] 设备端与服务端能力需要配套；只刷固件不确认服务端协议，可能表现为“能联网但功能异常”。</li>
+<li>[事实] v1.9.4 明说自己属于 v1 分支，最新在 v2.0.4；v2.0.0 同时改了分区表与资源构建方式，v2.4.0 迁移到 ESP-IDF 6.0。[推断] 1.x→2.x 是构建链与分区的迁移，旧设备应确认 flash 分区和编译工具链后升级。</li>
+</ul>
+<h2 id="给产品决策者看">给产品/决策者看</h2>
+<p>[事实] 项目重心从“能唤醒、能对话”扩展到多语言、屏幕表情、摄像头、MCP 工具与上百种开发板；v2.5.2 还给出固件构建入口与校验信息。[推断] 适合做硬件原型、教育套件和自定义语音设备；若要量产，需自行承担板型适配、烧录和供应链验证。</p>
+<table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>该不该升</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已按板型刷了旧版固件</td>
+<td>先确认板型与 4G/WiFi 包</td>
+<td>同版本多包，选错即不可用 [事实]</td>
+</tr>
+<tr>
+<td>使用自有服务器</td>
+<td>先核对协议版本</td>
+<td>v0.6.0/v0.8.2/v1.7.0 都改过协议或默认控制方式 [事实]</td>
+</tr>
+<tr>
+<td>想从 1.x 跨到 2.x</td>
+<td>做分区与构建链验证</td>
+<td>v2.0.0 改分区表，v2.4.0 迁 IDF 6 [事实]</td>
+</tr>
+<tr>
+<td>遇到唤醒困难/卡屏</td>
+<td>升到包含相关修复的版本</td>
+<td>v0.6.2 修 WiFi 配网内存不足，v0.7.2 修 SRAM 不足导致无响应/重启，v1.6.0 修 OPUS 队列导致卡屏 [事实]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="给研发看">给研发看</h2>
+<p>[事实] 可核对的判据：</p>
+<ul>
+<li><strong>资源约束是第一性约束</strong>：v0.6.2、v0.7.2、v1.6.0 都在处理内存不足；v1.5.5 把 LCD 动画帧时长从 5ms 调到 50ms。[推断] 新增屏幕、摄像头、MCP 工具前，应先测目标板剩余内存，而不是只看功能开关。</li>
+<li><strong>板级配置外置</strong>：v0.5.0 把 GPIO 配置移入 <code>boards/</code> 下各板 <code>config.h</code>，后续大量版本只做“新增开发板”。[事实][推断] 移植工作的边界是板级配置，不是核心对话逻辑。</li>
+<li><strong>发布产物可校验</strong>：v2.5.2 列出固件变体数量、源码提交与 SHA-256 校验，并说明每个 ZIP 含 <code>merged-binary.bin</code>。[事实] 量产或批量升级应核对校验值，别按发布日期猜包。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>时间</th>
+<th>发生了什么</th>
+<th>谁受影响</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v0.6.0</td>
+<td>2024-10-29</td>
+<td>协议 v3、包头 16→4 字节</td>
+<td>服务端/研发</td>
+<td>[事实] v0.6.0</td>
+</tr>
+<tr>
+<td>v0.8.2</td>
+<td>2024-11-15</td>
+<td>MQTT + UDP 协议</td>
+<td>服务端/研发</td>
+<td>[事实] v0.8.2</td>
+</tr>
+<tr>
+<td>v1.7.0</td>
+<td>2025-06-04</td>
+<td>MCP 成为默认控制协议、摄像头、ESP32-P4</td>
+<td>全部</td>
+<td>[事实] v1.7.0</td>
+</tr>
+<tr>
+<td>v1.9.4</td>
+<td>2025-11-04</td>
+<td>声明属于 v1 分支，最新在 v2.0.4</td>
+<td>决策者</td>
+<td>[事实] v1.9.4</td>
+</tr>
+<tr>
+<td>v2.0.0</td>
+<td>2025-09-12</td>
+<td>新分区表与资源构建</td>
+<td>研发</td>
+<td>[事实] v2.0.0</td>
+</tr>
+<tr>
+<td>v2.4.0</td>
+<td>2026-07-19</td>
+<td>迁移 ESP-IDF 6.0</td>
+<td>研发</td>
+<td>[事实] v2.4.0</td>
+</tr>
+<tr>
+<td>v2.5.2</td>
+<td>2026-10-11</td>
+<td>188 个固件变体，提供校验信息</td>
+<td>运维/量产</td>
+<td>[事实] v2.5.2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="给新人看">给新人看</h2>
+<p>[事实] 这是固件不是 App：要把程序烧进 ESP32 开发板，板子通过 WiFi 或 4G 连到服务器完成语音识别与对话。[推断] 先弄清“开发板型号 + 联网方式 + 是否有屏幕”三件事，再下载对应 ZIP；这三件事比版本号更容易决定成败。</p>
+<h2 id="待验证">待验证</h2>
+<ul>
+<li>[待验证] 不同固件包与服务器版本的最低兼容关系，本地 release note 没有给出配对表。</li>
+<li>[待验证] v0.7.1、v1.0.0、v2.1.x 等版本在目录中缺失，是否为跳号或未被收录无法确认。</li>
+<li>[待验证] v2.5.2 的“188 个变体/154 个板目录”是否覆盖全部历史板型，本地只有该版说明。</li>
+<li>[待验证] 内存与分区修复在不同 flash 容量设备上的实际效果，需要按板型实测。</li>
+</ul> </article> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> 

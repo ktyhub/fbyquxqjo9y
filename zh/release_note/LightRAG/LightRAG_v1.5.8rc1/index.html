@@ -1,0 +1,522 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LightRAG v1.5.8rc1 — STAGS NextStack</title><meta name="description" content="1. Configuration storage: LightRAG now remembers which embedding model built your vectors"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/LightRAG/LightRAG_v1.5.8rc1/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/lightrag/1.5.8rc1"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/LightRAG/LightRAG_v1.5.8rc1/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/lightrag/1.5.8rc1"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="LightRAG v1.5.8rc1 — STAGS NextStack"><meta property="og:description" content="1. Configuration storage: LightRAG now remembers which embedding model built your vectors"><meta property="og:url" content="https://www.stags.cn/zh/release_note/LightRAG/LightRAG_v1.5.8rc1/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/LightRAG/LightRAG_v1.5.8rc1/#article","headline":"LightRAG v1.5.8rc1 release notes","datePublished":"2026-11-15","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/HKUDS/LightRAG"},"opinion":"要试新配置存储的在预发评估；生产升前须验证，求稳可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/lightrag/1.5.8rc1/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/LightRAG/LightRAG_v1.5.8rc1/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/lightrag/1.5.8rc1/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/lightrag/1.5.8rc1/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/lightrag/1.5.8rc1/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/lightrag/1.5.8rc1/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/lightrag/1.5.8rc1/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/lightrag/1.5.8rc1/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/lightrag/1.5.8rc1/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/lightrag/1.5.8rc1/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/lightrag/1.5.8rc1/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/lightrag/1.5.8rc1/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/lightrag/1.5.8rc1/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/lightrag/1.5.8rc1/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/lightrag/1.5.8rc1/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/lightrag/1.5.8rc1/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/lightrag/1.5.8rc1/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/lightrag/1.5.8rc1/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/lightrag/1.5.8rc1/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/lightrag/1.5.8rc1/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/lightrag/1.5.8rc1/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/lightrag/1.5.8rc1/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/lightrag/1.5.8rc1/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/lightrag/1.5.8rc1/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/lightrag/1.5.8rc1/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/lightrag/1.5.8rc1/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/lightrag/1.5.8rc1/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/lightrag/1.5.8rc1/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/lightrag/1.5.8rc1/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/lightrag/1.5.8rc1/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/lightrag/1.5.8rc1/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/lightrag/1.5.8rc1/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/lightrag/1.5.8rc1/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/lightrag/1.5.8rc1/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/lightrag/1.5.8rc1/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/lightrag" data-astro-cid-leljebqj>LightRAG</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>LightRAG</span> v1.5.8rc1 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj>  <span class="by-author" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>STAGS 研究组</span> </span> <span class="by-role" data-astro-cid-leljebqj>编辑解读</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>19024 字 · 48 分钟阅读</span>  <span class="by-mode mode-analysis" data-astro-cid-leljebqj>原创解读</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--patch" data-astro-cid-leljebqj>修订</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2026年11月15日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/LightRAG/LightRAG_v1.5.8rc1/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>   <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised" data-astro-cid-leljebqj> <p class="verdict-eyebrow" data-astro-cid-leljebqj>STAGS 解读</p> <div class="verdict-hd" data-astro-cid-leljebqj> <h2 id="verdict-h" data-astro-cid-leljebqj>升级判断</h2> <span class="verdict-level level-schedule" data-astro-cid-leljebqj>可排期</span> </div> <p class="verdict-text" data-astro-cid-leljebqj>要试新配置存储的在预发评估；生产升前须验证，求稳可等</p> <div class="verdict-row" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>适用对象</span> <span class="verdict-tags" data-astro-cid-leljebqj> <span class="tag" data-astro-cid-leljebqj>配置存储</span><span class="tag" data-astro-cid-leljebqj>PG用户</span><span class="tag" data-astro-cid-leljebqj>Ollama路由</span> </span> </div> <div class="verdict-row verdict-risk" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>风险提醒</span> <span data-astro-cid-leljebqj>RC 版，嵌入配置变化会拒启动，AGE/Redis 存储弃用</span> </div> <div class="verdict-row verdict-evidence" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>证据链接</span> <span class="verdict-links" data-astro-cid-leljebqj> <a href="https://github.com/HKUDS/LightRAG/pull/3700" target="_blank" rel="noopener" data-astro-cid-leljebqj>证据链接 1 ↗</a> </span> </div>  </section>  <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)"> · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">谁在用</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="455.0" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">更换 EMBEDDING</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">旧版更改嵌入配置会失败或返回</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">配置存储按基线检查并在变化时</text>
+<rect x="649.0" y="54" width="455.0" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Redis 部署</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">使用 RedisKVStor</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">RedisKVStorage</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">功能/界面</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="202" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">配置存储</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无嵌入基线记录，更改配置静默</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">config KV 命名空间</text>
+<rect x="493.3" y="186" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">部署锚点</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">更改 KV 后端/数据库/卷</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">config_storage</text>
+<rect x="804.7" y="186" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">图写入序列化</text>
+<text x="818.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">手动图编辑与摄取管道并发</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="818.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">在 NetworkXStor</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">平台基础能力</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">离线工具</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无专用工具</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增 lightrag-re</text>
+<rect x="493.3" y="318" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">图写入提交顺序</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">提交顺序可能在操作中断时丢失</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">重新设计创建/编辑/合并/重</text>
+<rect x="804.7" y="318" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">PDF 子进程提取</text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">pypdf 在主进程提取</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">在资源受限的子进程中运行 p</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">存储/配置/后端</text>
+<rect x="182.0" y="450" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">PG 存储默认值</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">向导使用含 Apache A</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">改用官方 pgvector/</text>
+<rect x="493.3" y="450" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">弃用存储后端</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">PGGraphStorage</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">弃用，继续工作但启动时记录警</text>
+<rect x="804.7" y="450" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="466" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">安全与提供方</text>
+<text x="818.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Ollama 兼容 /api</text>
+<text x="1088.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">受 LIGHTRAG_API</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">这是候选版，配置存储会在嵌入配置变化时拒绝启动并需通过 lightrag-rebuild-vdb 等离线工具处理；PG 默认改为 pgvector+普通表，AGE 与 Redis 相关存储弃用，Ollama 兼容路由现受 API-Key 保护。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="lightrag-v158rc1">LightRAG v1.5.8rc1</h1>
+<blockquote>
+<p><strong>这个项目是干啥的</strong>：是一个轻量级的检索增强框架，让开发者用更低成本把文档变成能问答的知识库，并借助图结构提升回答质量。</p>
+</blockquote>
+<h2 id="重要提示">重要提示</h2>
+<blockquote>
+<p>v1.5.8rc1 是候选版本。在升级生产之前，请在数据副本上进行测试。</p>
+</blockquote>
+
+<h2 id="亮点">亮点</h2>
+<p><strong>1.配置存储：LightRAG 现在会记住哪个嵌入模型构建了您的向量</strong></p>
+<p>在早期版本中，在现有部署上更改 <code>EMBEDDING_MODEL</code> 或 <code>EMBEDDING_DIM</code> 会失败且无提示。根据后端的不同，LightRAG 要么保留旧向量并返回错误的邻居，要么打开一个新的空向量容器（Milvus / Qdrant / PostgreSQL）并提供根本没有向量的知识图。</p>
+<p>v1.5.8 添加了<strong>配置存储</strong>。它是一个小型 KV 命名空间 (<code>config</code>)，保存每个工作区的<strong>嵌入基线</strong>：对于每个向量目标（实体、关系、块），其向量写入的嵌入空间。启动会根据当前嵌入配置检查基线。如果空间发生变化，服务器<strong>拒绝启动</strong>并指定目标和出路，而不是提供不好的结果。</p>
+<ul>
+<li><strong>后端：</strong> <code>JsonKVStorage</code>、<code>PGKVStorage</code>、<code>MongoKVStorage</code> 和 <code>OpenSearchKVStorage</code>，使用 <code>LIGHTRAG_CONFIG_STORAGE</code> 选择。如果未设置，它遵循 <code>LIGHTRAG_KV_STORAGE</code>，因此大多数部署不需要新设置。 <code>RedisKVStorage</code> 未被承认，因此 Redis 部署默认为 <code>JsonKVStorage</code>，并带有启动警告。</li>
+<li><strong>无需准备。</strong> 在首次启动 v1.5.8 时，现有部署会自行记录其基线。仅在证据上记录基线：<strong>采用探针</strong>重新嵌入一些存储的记录（每个目标最多 8 个）并将它们与存储的向量进行比较，或者确认容器为空。无法运行的探测器（例如，嵌入服务已关闭）不会记录任何内容，并会在下次启动时重试。</li>
+<li><strong>部署锚点。</strong> 第一次启动还将部署绑定到它打开的配置容器，在 <code>WORKING_DIR/config_storage_anchor.json</code>（后端类型 + 容器 UUID）中。每次稍后启动都会拒绝其他类型或其他 UUID 的容器。因此，更改的 <code>LIGHTRAG_KV_STORAGE</code>、不同的数据库或更换的卷不再默默地移动您的配置。</li>
+<li><strong>新的离线工具：</strong>
+<ul>
+<li><code>lightrag-rebuild-vdb</code> 使用当前模型重新嵌入工作区并记录新基线。这是有意改款后的出路。</li>
+<li><code>lightrag-migrate-config</code> 将配置存储移动到另一种类型的后端，例如从 JSON 文件移动到 PostgreSQL。</li>
+<li><code>lightrag-clear-storage</code> 清除工作区离线状态，包括配置记录。</li>
+</ul>
+</li>
+<li><strong>多台服务器，一台 <code>WORKING_DIR</code>：</strong> 当每台服务器都有自己的 <code>WORKSPACE</code> 和端口时受支持。如果文件系统支持文件锁，则拒绝<strong>同一</strong>工作区上的第二个服务器。</li>
+</ul>
+<p>有关更多信息，请参阅：</p>
+<ul>
+<li><a href="https://github.com/HKUDS/LightRAG/blob/main/docs/LightRAG-API-Server.md"><code>docs/LightRAG-API-Server.md</code></a>: <em>后端类型之间的配置存储迁移</em></li>
+<li><a href="https://github.com/HKUDS/LightRAG/blob/main/lightrag/tools/README_REBUILD_VDB.md"><code>lightrag/tools/README_REBUILD_VDB.md</code></a>、<a href="https://github.com/HKUDS/LightRAG/blob/main/lightrag/tools/README_MIGRATE_CONFIG.md"><code>README_MIGRATE_CONFIG.md</code></a>、<a href="https://github.com/HKUDS/LightRAG/blob/main/lightrag/tools/README_CLEAR_STORAGE.md"><code>README_CLEAR_STORAGE.md</code></a></li>
+<li><a href="https://github.com/HKUDS/LightRAG/blob/main/docs/design/ConfigurationStorageDesign.md"><code>docs/design/ConfigurationStorageDesign.md</code></a>：设计概述</li>
+</ul>
+<p><strong>2.更安全的图形写入和文档删除</strong></p>
+<ul>
+<li>手动图形编辑（创建/编辑/删除/合并实体和关系，<code>insert_custom_kg</code>）现在针对彼此以及针对 <code>NetworkXStorage</code> 上的摄取管道进行序列化。</li>
+<li>重新设计了实体/关系创建、编辑、合并和重命名的提交顺序，以防止操作中断时丢失数据。</li>
+<li>中断的文档删除可见且可重试。</li>
+<li>新的 <code>lightrag-repair-chunk-tracking</code> 工具可删除因中断删除而留下的孤立块跟踪行。</li>
+</ul>
+<p><strong>3. PostgreSQL 存储默认值</strong>
+设置向导现在从官方 <code>pgvector/pgvector</code> 映像生成 PostgreSQL，并为图表提供 <code>PGTableGraphStorage</code>（普通表，无 Apache AGE）。 <code>PGGraphStorage</code> (AGE) 和 Redis 存储（<code>RedisKVStorage</code>、<code>RedisDocStatusStorage</code>）已<strong>弃用</strong>。他们继续工作并在启动时记录警告。</p>
+<p><strong>4.安全强化和新提供商</strong></p>
+<ul>
+<li>Ollama 兼容的 <code>/api/*</code> 路由受 <code>LIGHTRAG_API_KEY</code> 保护（请参阅<em>重大更改</em>）。</li>
+<li>PDF 提取在资源有限的子进程中运行 pypdf。</li>
+<li>流式错误行不再回显原始提供程序异常文本。</li>
+<li>OpenAI Responses API 的新 <code>openai_responses</code> LLM 绑定。</li>
+</ul></section>  <section aria-labelledby="cl-h" data-strength="weak" class="weak-section" data-astro-cid-leljebqj> <h2 id="cl-h" data-astro-cid-leljebqj>变更清单</h2> <details class="weak-fold" data-astro-cid-leljebqj> <summary data-astro-cid-leljebqj>展开变更清单（296 条）</summary> <div class="prose" data-astro-cid-leljebqj><h3 id="重大变化">重大变化</h3>
+<ul>
+<li><strong>需要 Python 3.11 或更高版本。</strong> 不再支持 Python 3.10。 Docker 图像 (Python 3.12) 不受影响。</li>
+<li><strong>更改现有工作区上的嵌入模型现在会拒绝启动</strong>，它过去会提供错误或空的结果。恢复以前的 <code>EMBEDDING_MODEL</code> / <code>EMBEDDING_DIM</code>，或运行 <code>lightrag-rebuild-vdb</code> 以重新嵌入新模型。</li>
+<li><strong>在第一次 v1.5.8 启动后更改 <code>LIGHTRAG_KV_STORAGE</code> 被拒绝</strong>，而 <code>LIGHTRAG_CONFIG_STORAGE</code> 未设置，因为配置存储会默默地随之移动。要么将 <code>LIGHTRAG_CONFIG_STORAGE</code> 显式设置为锚定后端，要么使用 <code>lightrag-migrate-config</code> 移动配置。</li>
+<li><strong>Ollama 路由需要 API 密钥。</strong> 当设置 <code>LIGHTRAG_API_KEY</code> 并且取消设置 <code>WHITELIST_PATHS</code> 时，没有密钥的 <code>/api/*</code> 请求现在会收到 HTTP 403。在 Open WebUI 中，<code>lightrag:latest</code> 模型将从列表中消失。修复：输入密钥作为 Ollama 连接的 API 密钥（作为 <code>Authorization: Bearer &#x3C;key></code> 发送），或设置 <code>WHITELIST_PATHS=/health,/api/*</code> 以保留旧行为。</li>
+<li><strong><code>POST /documents/clear_cache</code> 已删除。</strong> 使用 <code>DELETE /documents?clear_llm_cache=true</code> 代替。清除 LLM 缓存现在与破坏性清除一起发生。</li>
+<li><strong>以 <code>$</code> 开头的工作空间名称被保留。</strong> 用于将 <code>WORKSPACE=$team</code> 提供为 <code>_team</code> 的服务器。设置 <code>WORKSPACE=_team</code>（数据已存储的名称），并且没有数据移动。</li>
+</ul>
+<h3 id="升级注意事项">升级注意事项</h3>
+<ol>
+<li><strong>首先备份，然后在启动 v1.5.8 之前停止每个旧实例。</strong> 这包括所有工作线程、共享存储的服务器和维护工具。第一次启动创建配置容器并绑定锚点。不要进行滚动升级，让旧的编写器继续运行。</li>
+<li><strong><code>WORKING_DIR</code> 必须持久存在，即使每个存储都是数据库。</strong> 它现在保存 <code>config_storage_anchor.json</code>，对于 JSON 配置还保存 <code>&#x3C;workspace>/kv_workspace_config.json</code>。在 Docker 中，将其保留在已安装的卷上。在 Helm 中，保留 <code>persistence.enabled: true</code>。每次重新启动时，临时 <code>WORKING_DIR</code> 都会丢失锚点和 JSON 配置。将其包含在您的备份中。</li>
+<li><strong>嵌入服务必须在首次启动期间可达</strong>，以便采用探针可以记录基线。检查 <code>WARNING</code> 的启动日志，发现无法建立基线。如果由于嵌入空间不匹配而拒绝启动，则您存储的向量与配置的模型不匹配：修复配置，或运行 <code>lightrag-rebuild-vdb</code>。</li>
+<li><strong>Redis 用户：</strong> 对于 <code>LIGHTRAG_KV_STORAGE=RedisKVStorage</code>，配置存储默认为 <code>WORKING_DIR</code> 中的 JSON 文件（参见注释 2）。 Redis 存储已弃用；计划搬到 PostgreSQL。</li>
+<li><strong><code>PGGraphStorage</code> 用户：</strong> 您的部署将继续工作，并且向导会为其保留启用 AGE 的映像。要离开 AGE，请先迁移图形（<code>python -m lightrag.tools.migrate_graph_storage --apply</code>，无需重新索引），然后切换到 <code>PGTableGraphStorage</code> 和 pgvector 图像。</li>
+<li><strong>可选：</strong> 要将配置保留在数据库中而不是 JSON 文件中，请在每个服务器停止的情况下运行 <code>lightrag-migrate-config --target-backend PGKVStorage</code>（或 <code>MongoKVStorage</code> / <code>OpenSearchKVStorage</code>）。然后将 <code>LIGHTRAG_CONFIG_STORAGE</code> 设置为该后端。</li>
+<li><strong>要重新开始新的嵌入模型</strong>，请使用 <code>lightrag-clear-storage</code> 而不是手动删除文件。如果您手动删除文件，请同时删除 <code>kv_workspace_config.json</code> 和 <code>config_storage_anchor.json</code>。否则记录的基线会拒绝新模型。</li>
+<li><strong><code>TOKEN_SECRET</code></strong> 应是至少 32 字节的随机值（例如，<code>openssl rand -hex 32</code>）。升级后的 PyJWT 会对较短的秘密发出警告。</li>
+<li><strong>流式错误消息是通用的。</strong> <code>/query/stream</code>、<code>/api/generate</code> 或 <code>/api/chat</code> 上流中间的故障现在读取 <code>Internal server error (error_id: …)</code>，并且不再包含 LLM 提供程序的异常文本。流格式不变。在 <code>error_id</code> 的服务器日志中查找详细信息。需要更新从流中解析提供程序错误文本（例如，检测速率限制）的 client。</li>
+</ol>
+<h2 id="新消息">新消息</h2>
+<ul>
+<li>在<a href="https://github.com/HKUDS/LightRAG/pull/3700">#3700</a>中@yzxcj797合并之前添加可选的kg_extraction_validator钩子</li>
+<li>壮举（存储）：在 <a href="https://github.com/HKUDS/LightRAG/pull/3859">#3859</a> 中添加 @danielaskdd 的离线块跟踪修复工具（#3838 R4）
+*壮举（api）：添加delete_parsed_files标志到<a href="https://github.com/HKUDS/LightRAG/pull/3851">#3851</a>中@Shizoqua的DELETE /documents</li>
+<li>feat(k8s)：记录单实例约束并通过 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/3893">#3893</a> 中添加 StatefulSet 工作负载开关</li>
+<li>feat(storage): 序列化管理图相互写入和管道写入 (#3899) by @danielaskdd in <a href="https://github.com/HKUDS/LightRAG/pull/3901">#3901</a></li>
+<li>perf(opensearch)：仅在 <a href="https://github.com/HKUDS/LightRAG/pull/3927">#3927</a> 中 @danielaskdd 搜索读取时刷新 KV 索引</li>
+<li>♻️重构（api）：将LLM缓存清除折叠到<a href="https://github.com/HKUDS/LightRAG/pull/3926">#3926</a>中@danielaskdd的破坏性清除中</li>
+<li>perf(mongo)：<a href="https://github.com/HKUDS/LightRAG/pull/3908">#3908</a> 中的 @AdalbertoDam 批量边缘查找和索引边缘端点</li>
+<li>壮举：在 <a href="https://github.com/HKUDS/LightRAG/pull/3869">#3869</a> 中 @er-s-an 在服务器启动时选择已安装的自定义分块器</li>
+<li>在 <a href="https://github.com/HKUDS/LightRAG/pull/3986">#3986</a> 中添加 @danielaskdd 的向量空间出处和嵌入空间拒绝处理</li>
+<li>feat(opensearch)：拒绝另一个嵌入模型构建的索引，并在<a href="https://github.com/HKUDS/LightRAG/pull/3987">#3987</a>中被@danielaskdd拒绝时保持可删除状态</li>
+<li>feat(vdb)：<a href="https://github.com/HKUDS/LightRAG/pull/3988">#3988</a> 中 @danielaskdd 的 MongoDB、FAISS 和 Nano 嵌入空间出处</li>
+<li>修复（vdb）：更改的嵌入空间是 <a href="https://github.com/HKUDS/LightRAG/pull/3989">#3989</a> 中 @danielaskdd 在 Milvus、Qdrant 和 PostgreSQL 上的类型化拒绝</li>
+<li>feat(config)：通过<a href="https://github.com/HKUDS/LightRAG/pull/4011">#4011</a>中的@danielaskdd将每个工作区的嵌入基线记录在配置存储中</li>
+<li>refactor(config)：配置存储作为自己的类别，通过@danielaskdd在<a href="https://github.com/HKUDS/LightRAG/pull/4025">#4025</a>中退休保留的工作空间</li>
+<li>壮举（工具）：添加 lightrag-clear-storage，这是 <a href="https://github.com/HKUDS/LightRAG/pull/4039">#4039</a> 中 @danielaskdd 清理的离线工作空间</li>
+<li>feat(config)：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4065">#4065</a> 中的 @danielaskdd 将每个部署锚定到其配置容器的身份 (1/3)</li>
+<li>feat(tools): lightrag-migrate-config，跨类型离线配置迁移 (2/3) by @danielaskdd in <a href="https://github.com/HKUDS/LightRAG/pull/4066">#4066</a></li>
+<li>feat(setup)：报告并验证配置存储锚点；通过 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4067">#4067</a> 中记录它 (3/3)</li>
+<li>杂务（存储）：启动时警告 <a href="https://github.com/HKUDS/LightRAG/pull/4120">#4120</a> 中的 @danielaskdd 已弃用 Redis 存储</li>
+<li>feat(llm)：通过 @YashvantHange 在 <a href="https://github.com/HKUDS/LightRAG/pull/3701">#3701</a> 中为 OpenAI 响应 API 添加 openai_responses 绑定</li>
+<li>feat(parser): 允许 @lottshin 在 <a href="https://github.com/HKUDS/LightRAG/pull/4346">#4346</a> 中通过 env 执行 docling VLM 管道</li>
+<li>perf(redis)：从 sidecar 计算文档状态，而不是由 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4401">#4401</a> 中进行完整扫描</li>
+<li>feat(config)：<a href="https://github.com/HKUDS/LightRAG/pull/4107">#4107</a> 中 @danielaskdd 的每个工作空间 JSON 配置快照，带有根锚点</li>
+<li>壮举：默认 PostgreSQL 为 pgvector，弃用 PGGraphStorage（保留已在其上的部署）；指南步骤 1 涵盖了 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4409">#4409</a> 中的配置存储</li>
+</ul>
+<h2 id="发生了什么变化">发生了什么变化</h2>
+<p>*修复（anthropic）：在<a href="https://github.com/HKUDS/LightRAG/pull/3800">#3800</a>中标记@Shizoqua的令牌限制响应</p>
+<ul>
+<li>文档：在 <a href="https://github.com/HKUDS/LightRAG/pull/3799">#3799</a> 中添加 @Yoruxyv 的印度尼西亚语自述文件
+*修复（hf）：避免在<a href="https://github.com/HKUDS/LightRAG/pull/3803">#3803</a>中缓存@Shizoqua截断的响应</li>
+<li>修复（缓存）：在<a href="https://github.com/HKUDS/LightRAG/pull/3802">#3802</a>中通过@Shizoqua在查询缓存键中包含系统提示</li>
+<li>文档：通过将四份长合同移至 <a href="https://github.com/HKUDS/LightRAG/pull/3814">#3814</a> 中 @danielaskdd 的专用文档中来精简 AGENTS.md</li>
+<li>杂务（deps）：将react-router-dom从7.18.2提升到<a href="https://github.com/HKUDS/LightRAG/pull/3807%E4%B8%AD%E7%9A%84/lightrag_webui%E4%B8%AD%E7%9A%84%5B#3807%5D(https://github.com/HKUDS/LightRAG/pull/3807)">#3807</a>中的@dependabot[bot]反应组中的7.18.3</li>
+<li>杂务（deps）：将 lucide-react 从 1.33.0 提升到 <a href="https://github.com/HKUDS/LightRAG/pull/3808">#3808</a> 中的 /lightrag_webui 中的 ui-components 组中的 <a href="https://github.com/HKUDS/LightRAG/pull/3808">#3808</a> 中的 @dependabot[bot]</li>
+<li>杂务（deps-dev）：通过 @dependabot[bot] 在 <a href="https://github.com/HKUDS/LightRAG/pull/3809">#3809</a> 中对 /lightrag_webui 中的构建工具组进行 5 次更新</li>
+<li>杂务（deps）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/3810">#3810</a> 中的 @dependabot[bot] 进行 2 次更新，在 1 个目录中碰撞内容渲染组</li>
+<li>杂务（deps）：在<a href="https://github.com/HKUDS/LightRAG/pull/3815">#3815</a>中@dependabot [bot]通过5个更新在1个目录中碰撞前端次要补丁组</li>
+<li>修复（chunker）：通过<a href="https://github.com/HKUDS/LightRAG/pull/3816">#3816</a>中@danielaskdd的项目计数绑定V的句子嵌入请求</li>
+<li>修复(webui): 通过@danielaskdd在<a href="https://github.com/HKUDS/LightRAG/pull/3818">#3818</a>中读取管道级别来确认文档删除</li>
+<li>测试（utils）：在<a href="https://github.com/HKUDS/LightRAG/pull/3813">#3813</a>中覆盖@loseintwilight的normalize_rerank_result
+*修复（lmdeploy）：处理<a href="https://github.com/HKUDS/LightRAG/pull/3824">#3824</a>中@Shizoqua的截断响应</li>
+<li>修复：正确复制粘贴<a href="https://github.com/HKUDS/LightRAG/pull/3821">#3821</a>中@simpleqt推荐的—summary-length-help文本</li>
+<li>修复：纠正 <a href="https://github.com/HKUDS/LightRAG/pull/3822">#3822</a> 中操作员可见的查询日志和 @simpleqt 注释中的拼写错误</li>
+<li>修复：修复 <a href="https://github.com/HKUDS/LightRAG/pull/3819">#3819</a> 中 @simpleqt 的 k8s 部署指南和工作区测试自述文件中损坏的相关链接</li>
+<li>通过 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/3829">#3829</a> 中阐明 Neo4j URI 方案选择和故障排除</li>
+<li>修复（opensearch）：拒绝在<a href="https://github.com/HKUDS/LightRAG/pull/3828">#3828</a>中通过@danielaskdd附加到另一个工作区的索引</li>
+<li>修复（基岩）：跟踪 @Shizoqua 在 <a href="https://github.com/HKUDS/LightRAG/pull/3832">#3832</a> 中的代币使用情况</li>
+<li>修复（anthropic）：在 <a href="https://github.com/HKUDS/LightRAG/pull/3825">#3825</a> 中跟踪 @Shizoqua 的代币使用情况</li>
+<li>修复：将过时的文档字符串参数名称与 <a href="https://github.com/HKUDS/LightRAG/pull/3820">#3820</a> 中 @simpleqt 的实际签名对齐</li>
+<li>文档：通过 <a href="https://github.com/HKUDS/LightRAG/pull/3834">#3834</a> 中的 @simpleqt 修复 parse_args 和 process_chunks_unified 中的文档字符串幽灵</li>
+<li>修复：@be-student 在 <a href="https://github.com/HKUDS/LightRAG/pull/3836">#3836</a> 中清除实体和关系删除的块跟踪</li>
+<li>修复（图）：仅在 <a href="https://github.com/HKUDS/LightRAG/pull/3846">#3846</a> 中的 @danielaskdd 合并或重命名持久后才撤回块跟踪行</li>
+<li>修复（markdown）：在<a href="https://github.com/HKUDS/LightRAG/pull/3801">#3801</a>中通过@Shizoqua保留HTML表格后的文本</li>
+<li>修复：通过 @Iams4kura 在 <a href="https://github.com/HKUDS/LightRAG/pull/3837">#3837</a> 中使插件参数更新原子化</li>
+<li>修复（图）：重置 <a href="https://github.com/HKUDS/LightRAG/pull/3856">#3856</a> 中 @danielaskdd 显式创建的证据 (#3838 R1)</li>
+<li>修复(zhipu): 支持token_tracker，而不是通过<a href="https://github.com/HKUDS/LightRAG/pull/3843">#3843</a>中的@Shizoqua转发到API</li>
+<li>修复（存储）：保留 @be-student 在 <a href="https://github.com/HKUDS/LightRAG/pull/3853">#3853</a> 中成功掉落的 NetworkX</li>
+<li>🐛 修复（kg）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/3857">#3857</a> 中的 @danielaskdd 持久删除来报告文件支持的向量丢失
+*修复（检索）：通过@Anormalm在<a href="https://github.com/HKUDS/LightRAG/pull/3850">#3850</a>中保留向量相似性关系的候选顺序</li>
+<li>修复（utils）：直接验证嵌入形状，而不是通过<a href="https://github.com/HKUDS/LightRAG/pull/3841">#3841</a>中@Shizoqua的元素计数</li>
+<li>修复（存储）：使落地写入与失败写入区分开来（#3838 R2），由 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/3858">#3858</a> 中实现</li>
+<li>修复（解析器）：在 <a href="https://github.com/HKUDS/LightRAG/pull/3865">#3865</a> 中通过 @er-s-an 保留嵌套 PPTX 组中的文本
+*修复（zhipu）：运行阻塞client通过<a href="https://github.com/HKUDS/LightRAG/pull/3842">#3842</a>中的@Shizoqua调用关闭事件循环</li>
+<li>修复（llama_index）：修复 llm_instance 转发并阻止 @Shizoqua 在 <a href="https://github.com/HKUDS/LightRAG/pull/3844">#3844</a> 中的嵌入调用</li>
+<li>修复（api）：<a href="https://github.com/HKUDS/LightRAG/pull/3864">#3864</a> 中的 @AdalbertoDam 在 Swagger UI 资源 URL 上添加 ASGI root_path 前缀</li>
+<li>修复（kg）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/3861">#3861</a> 中的 @danielaskdd 为 NetworkX 的重载栅栏提供一个管理器不会丢失的通道</li>
+<li>修复（milvus）：通过 @Shizoqua 在 <a href="https://github.com/HKUDS/LightRAG/pull/3862">#3862</a> 中运行搜索/更新插入/删除事件循环线程</li>
+<li>修复（kg）：通过<a href="https://github.com/HKUDS/LightRAG/pull/3867">#3867</a>中的@danielaskdd将重新加载栅栏扩展到矢量后端
+*修复（存储）：在<a href="https://github.com/HKUDS/LightRAG/pull/3872">#3872</a>中保留@leilei3167在KV替换更新插入上的create_time</li>
+<li>修复实体/关系创建的提交顺序，以防止 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/3878">#3878</a> 中丢失数据
+*修复（zhipu）：在<a href="https://github.com/HKUDS/LightRAG/pull/3883">#3883</a>中标记@Shizoqua的截断响应
+*修复（nvidia）：在<a href="https://github.com/HKUDS/LightRAG/pull/3888">#3888</a>中启用@Shizoqua的非对称嵌入支持</li>
+<li>关闭 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/3889">#3889</a> 中实体/关系创建编辑返工留下的三个排序漏洞</li>
+<li>修复（milvus）：在 <a href="https://github.com/HKUDS/LightRAG/pull/3876">#3876</a> 中由 @AdalbertoDam 首次启动时处理并发数据库创建竞赛</li>
+<li>在<a href="https://github.com/HKUDS/LightRAG/pull/3892">#3892</a>中@danielaskdd在节点突变之前暂存aedit_entity的非重命名块跟踪行</li>
+<li>重构（networkx）：通过<a href="https://github.com/HKUDS/LightRAG/pull/3874">#3874</a>中的@danielaskdd使恢复重新加载进程本地标志</li>
+<li>通过 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/3897">#3897</a> 中解决 aedit_relation 在取消延迟区域内的跟踪收缩</li>
+<li>修复（存储）：在Windows NTFS锁c上重试atomic_write中的os.replace…作者：<a href="https://github.com/HKUDS/LightRAG/pull/3880">#3880</a>中的@zhiwu215</li>
+<li>测试（管道）：通过 @TiSsaa 在 <a href="https://github.com/HKUDS/LightRAG/pull/3900">#3900</a> 中固定重复文档 track_id 可检索性（#2468）</li>
+<li>文档（存储）：将存储合约移出文档字符串，并删除 <a href="https://github.com/HKUDS/LightRAG/pull/3915">#3915</a> 中 @danielaskdd 的问题引用</li>
+<li>构建（deps-dev）：将@types/react-dom从19.2.5撞到<a href="https://github.com/HKUDS/LightRAG/pull/3909">#3909</a>中的/lightrag_webui中的19.2.7，由@dependabot[bot]在react组中</li>
+<li>构建（deps）：将 lucide-react 从 1.34.0 提升到 <a href="https://github.com/HKUDS/LightRAG/pull/3910">#3910</a> 中的 /lightrag_webui 中的 ui-components 组中的 <a href="https://github.com/HKUDS/LightRAG/pull/3910">#3910</a> 中的 @dependabot[bot]</li>
+<li>构建（deps-dev）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/3911">#3911</a> 中的 @dependabot[bot] 进行 3 次更新，对 /lightrag_webui 中的构建工具组进行碰撞</li>
+<li>build(deps)：在 <a href="https://github.com/HKUDS/LightRAG/pull/3913">#3913</a> 中通过 @dependabot[bot] 进行 6 次更新，在 1 个目录中碰撞前端次要补丁组</li>
+<li>构建（deps）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/3912">#3912</a> 中的 @dependabot[bot] 在 1 个目录的内容渲染组中的 /lightrag_webui 中将 katex 从 0.18.5 提升到 0.18.7</li>
+<li>修复（llm）：在 <a href="https://github.com/HKUDS/LightRAG/pull/3925">#3925</a> 中由 @danielaskdd 保护的导入之前运行 llama_index 安装防护
+*修复（提取）：在<a href="https://github.com/HKUDS/LightRAG/pull/3916">#3916</a>中通过@danielaskdd写入行之前将缓存键附加到其块</li>
+<li>fix(kg): 使自循环规则成为数据不变式，并通过@danielaskdd在<a href="https://github.com/HKUDS/LightRAG/pull/3929">#3929</a>中批量查找度数</li>
+<li>修复令牌截断，以在 <a href="https://github.com/HKUDS/LightRAG/pull/3918">#3918</a> 中 @danielaskdd 保留过滤列表中的第 2 阶段重新排序
+*修复（查询）：在<a href="https://github.com/HKUDS/LightRAG/pull/3887">#3887</a>中通过@Shizoqua保留最小向量块配额</li>
+<li>修复（查询）：在 <a href="https://github.com/HKUDS/LightRAG/pull/3904">#3904</a> 中删除 @Solaris-star 的空实体块组</li>
+<li>修复（存储）：当 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/3932">#3932</a> 中引发块提交时，区分丢失的引用和持久的引用</li>
+<li>修复：识别 <a href="https://github.com/HKUDS/LightRAG/pull/3905">#3905</a> 中 @jabrailkhalil 的 smart_heading 中重复字母的字母序数（aa、zz、aaa）
+*修复（缓存）：通过@Shizoqua在<a href="https://github.com/HKUDS/LightRAG/pull/3877">#3877</a>中选择块来分区KG答案</li>
+<li>修复（合并）：使 join_unique 具有确定性，以便 source_id 限制保留它们在 <a href="https://github.com/HKUDS/LightRAG/pull/3928">#3928</a> 中由 @linhongyu510 命名的块
+*修复（docx）：在<a href="https://github.com/HKUDS/LightRAG/pull/3936">#3936</a>中@Shizoqua驱动无界循环之前拒绝超出范围的w：ilvl</li>
+<li>修复（smart_heading）：在<a href="https://github.com/HKUDS/LightRAG/pull/3938">#3938</a>中按@leilei3167对带括号的罗马列表标签进行分类</li>
+<li>修复（分块）：正确的自定义分块漂移诊断和选择人体工程学，由 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/3941">#3941</a> 中完成</li>
+<li>修复（hf）：运行generate（）并通过@Shizoqua在<a href="https://github.com/HKUDS/LightRAG/pull/3860">#3860</a>中嵌入前向传递事件循环线程</li>
+<li>修复（docx）：通过 @RizgarOzan 在 <a href="https://github.com/HKUDS/LightRAG/pull/3940">#3940</a> 中记录超出其域的罗马和表意文字计数
+*修复（kg）：将合并的遗留边缘权重降低到<a href="https://github.com/HKUDS/LightRAG/pull/3937">#3937</a>中@Shizoqua的证据计数</li>
+<li>修复（解析器/mineru）：保留 MinerU 图表项目，而不是通过 @boeschbenjamin-jpg 在 <a href="https://github.com/HKUDS/LightRAG/pull/3775">#3775</a> 中删除它们</li>
+<li>修复（解析器/mineru）：记录 <a href="https://github.com/HKUDS/LightRAG/pull/3789">#3789</a> 中 @boeschbenjamin-jpg 的文本后备丢弃的项目，无踪迹</li>
+<li>测试：通过 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/3947">#3947</a> 中清理 HF 推理执行器装置</li>
+<li>修复（auth）：删除<a href="https://github.com/HKUDS/LightRAG/pull/3944">#3944</a>中@RizgarOzan的AUTH_ACCOUNTS条目周围的空白</li>
+<li>修复：通过 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/3946">#3946</a> 中修复数学跨度中的空白类 LaTeX 转义</li>
+<li>修复（llm）：报告 <a href="https://github.com/HKUDS/LightRAG/pull/3952">#3952</a> 中 @danielaskdd 的 LaTeX 转义损坏，后跟非 ASCII 字符</li>
+<li>修复（milvus）：将事件循环卸载扩展到<a href="https://github.com/HKUDS/LightRAG/pull/3943">#3943</a>中@AdalbertoDam的delete_entity_relation和id查找</li>
+<li>修复（milvus）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/3945">#3945</a> 中的 @danielaskdd 运行 drop() 的集合重建事件循环线程（堆叠在 #3943）</li>
+<li>修复（解析器）：在 <a href="https://github.com/HKUDS/LightRAG/pull/3951">#3951</a> 中通过 @Lu1sDV 保留块内容中的 Markdown 表头</li>
+<li>修复（opensearch）：让向量读取在 <a href="https://github.com/HKUDS/LightRAG/pull/3954">#3954</a> 中提升 @danielaskdd 的陈旧缺失索引标记</li>
+<li>修复：在 <a href="https://github.com/HKUDS/LightRAG/pull/3953">#3953</a> 中 @kokhlo 处理之前，入队后释放准入令牌</li>
+<li>修复（chunker）：当尾部吸收合并 <a href="https://github.com/HKUDS/LightRAG/pull/3972">#3972</a> 中的 @Shizoqua 的尾随块时，保留块 ID</li>
+<li>修复（api）：<a href="https://github.com/HKUDS/LightRAG/pull/3985">#3985</a> 中的 @hxxxi-malog 在无后缀的上下文模式键后需要一个字边界</li>
+<li>修复（解析器）：在 <a href="https://github.com/HKUDS/LightRAG/pull/3977">#3977</a> 中为 @RizgarOzan 的 Word 方程发出 LaTeX 有效的分隔符</li>
+<li>修复（markdown）：将转义管道视为单元格文本，而不是 @RizgarOzan 在 <a href="https://github.com/HKUDS/LightRAG/pull/3976">#3976</a> 中的列分隔符</li>
+<li>修复（解析器）：通过 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/3992">#3992</a> 中为 CJK 和全角分隔符提供自己的字形
+*修复（kg）：在<a href="https://github.com/HKUDS/LightRAG/pull/3994">#3994</a>中@Shizoqua取消扫描作业之前收获过期租约</li>
+<li>build(deps)：在 <a href="https://github.com/HKUDS/LightRAG/pull/3998">#3998</a> 中通过 @dependabot[bot] 进行 4 次更新，在 /lightrag_webui 中碰撞反应组
+*构建（deps）：通过<a href="https://github.com/HKUDS/LightRAG/pull/3999">#3999</a>中的@dependabot [bot]在1个目录中的ui组件组中的/lightrag_webui中将lucide-react从1.40.0提升到1.44.0</li>
+<li>build(deps-dev)：在 <a href="https://github.com/HKUDS/LightRAG/pull/4000">#4000</a> 中 @dependabot[bot] 通过 5 个更新将构建工具组跨越 1 个目录</li>
+<li>build(deps)：在<a href="https://github.com/HKUDS/LightRAG/pull/4001">#4001</a>中@dependabot[bot]通过3个更新在1个目录中碰撞前端次要补丁组</li>
+<li>构建（deps）：将react-dropzone从<a href="https://github.com/HKUDS/LightRAG/pull/4002">#4002</a>中的@dependabot[bot]在/lightrag_webui中从19.3.0提升到20.1.0</li>
+<li>文档：修复陈旧的 :func: 目标和 <a href="https://github.com/HKUDS/LightRAG/pull/4014">#4014</a> 中 @simpleqt 的双空格标题</li>
+<li>修复：通过 @simpleqt 在 <a href="https://github.com/HKUDS/LightRAG/pull/4013">#4013</a> 中更正异常和日志中的四个拼写错误的字符串</li>
+<li>文档：删除<a href="https://github.com/HKUDS/LightRAG/pull/4015">#4015</a>中@simpleqt对已删除的parse_native方法的引用</li>
+<li>修复：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4010">#4010</a> 中的 @dafyy321-pixel 将文档上下文传递给自定义分块器</li>
+<li>修复（memgraph）：通过 @Shizoqua 在 <a href="https://github.com/HKUDS/LightRAG/pull/3982">#3982</a> 中的关系 id 对 get_all_edges 和 iter_edges 进行重复数据删除</li>
+<li>修复（neo4j）：在 <a href="https://github.com/HKUDS/LightRAG/pull/3981">#3981</a> 中通过 @Shizoqua 的关系 id 对 get_all_edges 和 iter_edges 进行重复数据删除</li>
+<li>测试（管道）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4024">#4024</a> 中的 @danielaskdd 使多模式快速失败断言与经过的时间无关</li>
+<li>由 @chao Huang-ai 在 <a href="https://github.com/HKUDS/LightRAG/pull/4042">#4042</a> 中更新 README.md</li>
+<li>由 @chao Huang-ai 在 <a href="https://github.com/HKUDS/LightRAG/pull/4044">#4044</a> 中更新 README.md
+*修复（测试）：停止<a href="https://github.com/HKUDS/LightRAG/pull/4032">#4032</a>中@YHC66在pytest 9.1上双重捕获lightrag日志记录
+*修复（mongo）：在<a href="https://github.com/HKUDS/LightRAG/pull/4031">#4031</a>中遵循@S0rrryHorizon的文档ID分页排序</li>
+<li>修复（分块）：在 <a href="https://github.com/HKUDS/LightRAG/pull/4030">#4030</a> 中通过 @Shizoqua 拒绝重叠 >= 块大小</li>
+<li>修复（gemini）：在 <a href="https://github.com/HKUDS/LightRAG/pull/4029">#4029</a> 中匹配 @Shizoqua 的真实 google-genai 异常类型</li>
+<li>修复（azure）：在<a href="https://github.com/HKUDS/LightRAG/pull/4027">#4027</a>中由@Shizoqua转发azure_openai_embed中的max_token_size</li>
+<li>修复（评估）：将所有 NaN RAGAS 案例报告为失败，而不是 @pablo-legeren 在 <a href="https://github.com/HKUDS/LightRAG/pull/4041">#4041</a> 中的 0.0 成功
+*修复（mongo）：将余弦阈值与<a href="https://github.com/HKUDS/LightRAG/pull/3956">#3956</a>中@Shizoqua的原始相似度进行比较
+*修复（opensearch）：将余弦阈值与@Shizoqua在<a href="https://github.com/HKUDS/LightRAG/pull/3957">#3957</a>中的原始相似度进行比较</li>
+<li>修复（存储）：<a href="https://github.com/HKUDS/LightRAG/pull/4036">#4036</a> 中@danielaskdd 准确报告矢量快照删除错误</li>
+<li>修复（api）：通过 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4037">#4037</a> 中澄清空向量索引启动错误</li>
+<li>ci：将 PostgreSQL 烟雾测试限制在 <a href="https://github.com/HKUDS/LightRAG/pull/4038">#4038</a> 中 @danielaskdd 的相关路径</li>
+<li>refactor(config): 在<a href="https://github.com/HKUDS/LightRAG/pull/4053">#4053</a>中通过@danielaskdd将JSON配置文件命名为kv_server_config.json</li>
+<li>修复（管道）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4096">#4096</a> 中的 @danielaskdd 将作用域工作区的解析器源查找保留在其自己的目录中</li>
+<li>文档：<a href="https://github.com/HKUDS/LightRAG/pull/4070">#4070</a> 中的 @danielaskdd 将 ConfigurationStorage.md 替换为 ConfigurationStorageContract.md 和 slim AGENTS.md</li>
+<li>测试：通过 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4095">#4095</a> 中消除取消和叉式探针的负载敏感性</li>
+<li>修复（多模式）：<a href="https://github.com/HKUDS/LightRAG/pull/4100">#4100</a> 中 @danielaskdd 修剪超大表格时平分行数</li>
+<li>测试：更快的离线套件（env 探针、设置 CI 拆分、本地 xdist），由 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4101">#4101</a> 中进行</li>
+<li>测试：更快的本地测试运行（默认情况下跳过测试/设置、并发 RSS 子项、更快的 .env 生成）由 <a href="https://github.com/HKUDS/LightRAG/pull/4102">#4102</a> 中的 @danielaskdd</li>
+<li>修复（设置）：将配置存储固定到 <a href="https://github.com/HKUDS/LightRAG/pull/4103">#4103</a> 中 @danielaskdd 的可读锚点</li>
+<li>修复（配置）：<a href="https://github.com/HKUDS/LightRAG/pull/4104">#4104</a> 中 @danielaskdd 默认将 Redis 部署到 JSON 配置</li>
+<li>构建（deps）：将react-router-dom从7.18.3提升到<a href="https://github.com/HKUDS/LightRAG/pull/4089%E4%B8%AD%E7%9A%84/lightrag_webui%E4%B8%AD%E7%9A%84%5B#4089%5D(https://github.com/HKUDS/LightRAG/pull/4089)">#4089</a>中的@dependabot[bot]反应组中的7.18.4</li>
+<li>build(deps)：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4090">#4090</a> 中的 @dependabot[bot] 进行 2 次更新，在 /lightrag_webui 中碰撞 ui 组件组</li>
+<li>构建（deps-dev）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4091">#4091</a> 中的 @dependabot[bot] 进行 2 次更新，对 /lightrag_webui 中的构建工具组进行碰撞</li>
+<li>build(deps)：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4092">#4092</a> 中的 @dependabot[bot] 进行 3 次更新，在 /lightrag_webui 中碰撞前端次要补丁组</li>
+<li>重构（配置）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4105">#4105</a> 中的 @danielaskdd 澄清配置存储锚文件名</li>
+<li>修复（milvus）：永远不要在 <a href="https://github.com/HKUDS/LightRAG/pull/4146">#4146</a> 中 @AdalbertoDam 的强制创建后备中删除现有集合</li>
+<li>修复（postgres）：过滤向量搜索对于 <a href="https://github.com/HKUDS/LightRAG/pull/4210">#4210</a> 中@ModestXin 持有少数行的工作区不返回任何内容</li>
+<li>构建（deps）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4142">#4142</a> 中的 @dependabot[bot] 在 1 个目录的内容渲染组中的 /lightrag_webui 中将 katex 从 0.18.7 提升到 0.19.0</li>
+<li>build(deps-dev)：在 <a href="https://github.com/HKUDS/LightRAG/pull/4234">#4234</a> 中通过 @dependabot[bot] 进行 6 次更新，将构建工具组跨越 1 个目录</li>
+<li>build(deps)：通过<a href="https://github.com/HKUDS/LightRAG/pull/4315">#4315</a>中的@danielaskdd删除冗余的pycryptodome依赖</li>
+<li>build(deps): 将人为要求从 &#x3C;2.0.0,>=0.18.0 更新为 >=0.18.0,&#x3C;3.0.0 by @dependabot[bot] in <a href="https://github.com/HKUDS/LightRAG/pull/4277">#4277</a></li>
+<li>ci(deps)：将 Dependabot 移至 uv 生态系统，并因 <a href="https://github.com/HKUDS/LightRAG/pull/4316">#4316</a> 中 @danielaskdd 的陈旧 uv.lock 失败</li>
+<li>build(deps)：在 python-minor-patch 组中由 @dependabot[bot] 在 <a href="https://github.com/HKUDS/LightRAG/pull/4295">#4295</a> 中将 spacy-pkuseg 从 1.0.1 提升到 1.0.2
+*构建（deps）：在&#x3C;3.9处限制空间并通过<a href="https://github.com/HKUDS/LightRAG/pull/4296">#4296</a>中的@dependabot [bot]锁定到3.8.18</li>
+<li>build(deps)：通过<a href="https://github.com/HKUDS/LightRAG/pull/4305">#4305</a>中的@dependabot[bot]进行3次更新，在1个目录中碰撞反应组</li>
+<li>build(deps)：在 1 个目录中通过 @dependabot[bot] 在 <a href="https://github.com/HKUDS/LightRAG/pull/4321">#4321</a> 中对前端次要补丁组进行 11 次更新</li>
+<li>构建（deps）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4313">#4313</a> 中的 @dependabot[bot] 将 sigstore/cosign-installer 从 4.1.2 中的 github-actions 组中的 4.1.3 跨越 1 个目录</li>
+<li>build(deps-dev)：在 <a href="https://github.com/HKUDS/LightRAG/pull/4317">#4317</a> 中 @dependabot[bot] 通过 4 个更新将构建工具组跨越 1 个目录</li>
+<li>build(deps)：在<a href="https://github.com/HKUDS/LightRAG/pull/4314">#4314</a>中@dependabot[bot]通过15个更新在1个目录中碰撞ui组件组</li>
+<li>构建（deps）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4318">#4318</a> 中的 @dependabot[bot] 在 1 个目录的内容渲染组中的 /lightrag_webui 中将 katex 从 0.19.0 提升到 0.19.1</li>
+<li>build(deps)：通过 @dependabot[bot] 在 <a href="https://github.com/HKUDS/LightRAG/pull/4319">#4319</a> 中进行 3 次更新来提升 llm-providers 组</li>
+<li>build(deps)：在<a href="https://github.com/HKUDS/LightRAG/pull/4320">#4320</a>中@dependabot[bot]的数据处理组中将tiktoken从0.12.0提升到0.14.0</li>
+<li>build(deps)：通过 @dependabot[bot] 在 <a href="https://github.com/HKUDS/LightRAG/pull/4322">#4322</a> 中对存储组进行 5 次更新</li>
+<li>build(deps)：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4323">#4323</a> 中的 @dependabot[bot] 进行 5 次更新，在 1 个目录中构建 Web 框架组</li>
+<li>build(deps)：在<a href="https://github.com/HKUDS/LightRAG/pull/4324">#4324</a>中@dependabot[bot]通过4个更新将开发工具组跨越1个目录</li>
+<li>build(deps): 在 api 中额外声明 spacy-pkuseg，这样 uv.lock 在 <a href="https://github.com/HKUDS/LightRAG/pull/4325">#4325</a> 中由 @danielaskdd 拥有它</li>
+<li>build(ruff): 将 <a href="https://github.com/HKUDS/LightRAG/pull/4326">#4326</a> 中 @danielaskdd 的 lint 规则设置固定为以前的默认值</li>
+<li>测试（存储）：停止在<a href="https://github.com/HKUDS/LightRAG/pull/4327">#4327</a>中由@danielaskdd在pytest 9.2上双重捕获Redis弃用警告</li>
+<li>测试：在 <a href="https://github.com/HKUDS/LightRAG/pull/4328">#4328</a> 中 @danielaskdd 的任何 pytest 版本上将 lightrag 记录路由到 caplog 一次</li>
+<li>测试（存储）：在 <a href="https://github.com/HKUDS/LightRAG/pull/4329">#4329</a> 中 @danielaskdd 的 Redis 弃用测试中使用共享 lightrag 日志捕获</li>
+<li>修复：<a href="https://github.com/HKUDS/LightRAG/pull/4202">#4202</a> 中@dakjdakd 最终检索证据为空时停止回答
+*修复（查询）：返回<a href="https://github.com/HKUDS/LightRAG/pull/4144">#4144</a>中@Zhuoxi2000在kg_query和naive_query中未修改的非流答案</li>
+<li>修复：当 @tuanzirwar 在 <a href="https://github.com/HKUDS/LightRAG/pull/4137">#4137</a> 中取消待处理请求时，关闭 OpenAI clients</li>
+<li>修复（ollama）：在 <a href="https://github.com/HKUDS/LightRAG/pull/4139">#4139</a> 中重试 @Shizoqua 的瞬时嵌入请求失败</li>
+<li>修复（openai）：一旦 <a href="https://github.com/HKUDS/LightRAG/pull/4336">#4336</a> 中的 @danielaskdd 重试次数耗尽，重新引发提供者的错误</li>
+<li>修复（webui）：通过 @dakjdakd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4206">#4206</a> 中保留跨历史持久性的查询失败分类</li>
+<li>修复（webui）：仅发送已完成的回合作为历史记录；通过 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4337">#4337</a> 中使查询草稿成为单一事实来源</li>
+<li>修复（工具）：让 —spacy-install 在 <a href="https://github.com/HKUDS/LightRAG/pull/4344">#4344</a> 中的 @danielaskdd 的 uv 环境中工作，无需 pip</li>
+<li>修复（llm）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4349">#4349</a> 中的 @danielaskdd 从 openai 流媒体中部 COT 传播取消
+*修复（postgres）：拒绝<a href="https://github.com/HKUDS/LightRAG/pull/4347">#4347</a>中@danielaskdd无法保存嵌入暗淡的向量索引类型</li>
+<li>修复（docx）：当 smart_heading 在 <a href="https://github.com/HKUDS/LightRAG/pull/4348">#4348</a> 中跳过 @danielaskdd 的短文档时记录</li>
+<li>build(deps)：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4339">#4339</a> 中的 @dependabot[bot] 进行 2 次更新来提升 Web 框架组</li>
+<li>构建（deps）：在<a href="https://github.com/HKUDS/LightRAG/pull/4340">#4340</a>中由@dependabot[bot]在开发工具组中将ruff从0.17.3提升到0.17.4</li>
+<li>修复（设置）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4350">#4350</a> 中的 @danielaskdd 在向导中提供 openai_responses 作为 LLM 提供者</li>
+<li>build(deps)：通过 @dependabot[bot] 在 <a href="https://github.com/HKUDS/LightRAG/pull/4341">#4341</a> 中对 python-minor-patch 组进行 21 次更新</li>
+<li>修复(tiktoken): 默认缓存为 ~/.tiktoken_cache 而不是 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4351">#4351</a> 中的 /tmp</li>
+<li>构建（deps）：通过 @dependabot[bot] 在 <a href="https://github.com/HKUDS/LightRAG/pull/4342">#4342</a> 中将加密从 48.0.1 提升到 50.0.2</li>
+<li>修复（评估）：限制 langchain 社区，以便 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4353">#4353</a> 中再次导入 ragas</li>
+<li>build(deps)：通过<a href="https://github.com/HKUDS/LightRAG/pull/4343">#4343</a>中的@dependabot[bot]将数据集从4.8.5提升到5.1.0
+*测试：运行<a href="https://github.com/HKUDS/LightRAG/pull/4355">#4355</a>中@danielaskdd默默跳过CI的-m离线的1492个测试</li>
+<li>测试：<a href="https://github.com/HKUDS/LightRAG/pull/4356">#4356</a> 中的 @danielaskdd 将每个 .env 排除在测试过程之外</li>
+<li>测试：<a href="https://github.com/HKUDS/LightRAG/pull/4357">#4357</a> 中 @danielaskdd 静默 root_path 弃用和未等待的协程警告
+*构建：将requires-python提高到3.11，并在<a href="https://github.com/HKUDS/LightRAG/pull/4359">#4359</a>中测试@danielaskdd的推动地板</li>
+<li>测试：通过 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4358">#4358</a> 中恢复 lightrag.api 模块身份会话范围
+*构建：在uv.lock中碰撞anyio和grpcio以静音<a href="https://github.com/HKUDS/LightRAG/pull/4360">#4360</a>中@danielaskdd的测试警告</li>
+<li>测试：停止 time.sleep 模拟捕获其他线程；由 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4361">#4361</a> 中单独运行 RAGAS 测试</li>
+<li>修复（vlm）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4354">#4354</a> 中的 @remote-control-man 检测超出大型元数据段的 JPEG 尺寸</li>
+<li>修复（deps）：删除 python-jose 并通过 @shaqosano 在 <a href="https://github.com/HKUDS/LightRAG/pull/4330">#4330</a> 中修改 PyJWT、pyasn1、certifi、setuptools for CVE
+*修复（llm）：重试Zhipu调用zai-sdk错误，而不是<a href="https://github.com/HKUDS/LightRAG/pull/4365">#4365</a>中@danielaskdd的openai</li>
+<li>修复（auth）：在测试中使用 32 字节 JWT 机密，并通过 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4367">#4367</a> 中记录长度
+*修复（llm）：在<a href="https://github.com/HKUDS/LightRAG/pull/4311">#4311</a>中由@MohammadHijjawi97覆盖的特定于角色的布尔选项中去除空格</li>
+<li>修复（分块）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4352">#4352</a> 中的 @wToTw123 处理可选表头中无效的 UTF-8</li>
+<li>修复（chunker）：当块时回退。jsonl 在 <a href="https://github.com/HKUDS/LightRAG/pull/4369">#4369</a> 中由 @danielaskdd 保留无效的 UTF-8</li>
+<li>修复：在 <a href="https://github.com/HKUDS/LightRAG/pull/4363">#4363</a> 中通过 @LimbC-C 保留管道表后的 Markdown 标题</li>
+<li>测试：在 <a href="https://github.com/HKUDS/LightRAG/pull/4370">#4370</a> 中强制 @danielaskdd 的 README 翻译逐行对齐</li>
+<li>修复（llm）：在<a href="https://github.com/HKUDS/LightRAG/pull/4371">#4371</a>中由@danielaskdd去除布尔绑定选项CLI标志中的空白
+*修复（redis）：在<a href="https://github.com/HKUDS/LightRAG/pull/4334">#4334</a>中被@remote-control-man拒绝启动后保持驱逐守卫处于活动状态</li>
+<li>修复（markdown）：接受<a href="https://github.com/HKUDS/LightRAG/pull/4372">#4372</a>中@danielaskdd带有空格或平衡括号的图像路径
+*修复（操作）：在<a href="https://github.com/HKUDS/LightRAG/pull/4332">#4332</a>中解析@shaqosano的关键字时接受json_repair列表回复</li>
+<li>修复（api）：接受 <a href="https://github.com/HKUDS/LightRAG/pull/4307">#4307</a> 中 @MohammadHijjawi97 的 Ollama 查询模式前缀后的任何空格</li>
+<li>修复（neo4j）：删除 APOC labelFilter，以便特殊字符工作空间在 <a href="https://github.com/HKUDS/LightRAG/pull/4310">#4310</a> 中通过 @zzjiho 保留其节点</li>
+<li>修复（查询）：当 <a href="https://github.com/HKUDS/LightRAG/pull/4374">#4374</a> 中的 @danielaskdd 关键字列表为空时，搜索模式自己的商店</li>
+<li>修复：<a href="https://github.com/HKUDS/LightRAG/pull/4376">#4376</a> 中的 @danielaskdd 在启动时拒绝非正的 embedding_batch_num 和 max_async 值</li>
+<li>修复：<a href="https://github.com/HKUDS/LightRAG/pull/4300">#4300</a> 中@xiong-wei1 在启动时拒绝非正的 embedding_batch_num 和 max_async 值</li>
+<li>修复（解析器）：通过 @pengpengyi92 在 <a href="https://github.com/HKUDS/LightRAG/pull/4364">#4364</a> 中识别仅限实体的空白 HTML 表头</li>
+<li>修复（chunker）：在损坏的块上使文档失败。jsonl，而不是由 <a href="https://github.com/HKUDS/LightRAG/pull/4377">#4377</a> 中的 @danielaskdd 降级</li>
+<li>修复（postgres）：通过 @its-amann 在 <a href="https://github.com/HKUDS/LightRAG/pull/4373">#4373</a> 中的每个图形连接上加载 AGE</li>
+<li>修复（postgres）：在 <a href="https://github.com/HKUDS/LightRAG/pull/4368">#4368</a> 中的 @Aurantium-47 的一个已验证事务中迁移遗留向量</li>
+<li>修复（解析器）：从不通过 <a href="https://github.com/HKUDS/LightRAG/pull/4378">#4378</a> 中的 @danielaskdd 从未缓存的 XLSX 单元格中索引 openpyxl 公式对象</li>
+<li>修复（解析器）：在 <a href="https://github.com/HKUDS/LightRAG/pull/4197">#4197</a> 中保留 @er-s-an 未缓存的 XLSX 数组公式</li>
+<li>修复（解析器）：从 <a href="https://github.com/HKUDS/LightRAG/pull/4241">#4241</a> 中的 @passionworkeer 无效的 UTF-8 本机图像缓存清单中恢复</li>
+<li>修复（解析器）：<a href="https://github.com/HKUDS/LightRAG/pull/4386">#4386</a> 中的 @danielaskdd 将无效的 UTF-8 MinerU/Docling 原始文件视为过时文件</li>
+<li>修复（解析器）：在 <a href="https://github.com/HKUDS/LightRAG/pull/4385">#4385</a> 中 @partthchilwerwar 的遗留提取中保留一次水平合并的 DOCX 单元格文本</li>
+<li>修复（解析器）：对齐在 <a href="https://github.com/HKUDS/LightRAG/pull/4387">#4387</a> 中 @danielaskdd 遗留提取中跳过网格列的 DOCX 行</li>
+<li>杂务（部门）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4388">#4388</a> 中的 @danielaskdd 将 python-docx 下限提高到 1.1.2</li>
+<li>修复（提取）：从 <a href="https://github.com/HKUDS/LightRAG/pull/4384">#4384</a> 中 @partthchilwerwar 提取的名称和描述中剥离 <br> 和 <p></p></li>
+<li>修复（解析器）：读取 DOCX 内容控件并通过 <a href="https://github.com/HKUDS/LightRAG/pull/4094">#4094</a> 中的 @L4XB 跟踪遗留提取器中的插入</li>
+<li>修复（提取）：在描述中保留换行符，在 <a href="https://github.com/HKUDS/LightRAG/pull/4389">#4389</a> 中@danielaskdd 折叠实体名称中的空格</li>
+<li>修复（postgres）：在数据库中断后恢复池，通过<a href="https://github.com/HKUDS/LightRAG/pull/4390">#4390</a>中的@danielaskdd进行单次重新连接</li>
+<li>修复（postgres）：<a href="https://github.com/HKUDS/LightRAG/pull/4231">#4231</a> 中的 @yarka-guru 在数据库中断后恢复池</li>
+<li>修复：当 <a href="https://github.com/HKUDS/LightRAG/pull/4333">#4333</a> 中的 @remote-control-man 放弃呼叫时，取消正在进行的队列呼叫</li>
+<li>修复：在 <a href="https://github.com/HKUDS/LightRAG/pull/4338">#4338</a> 中 @remote-control-man 启动关闭时拒绝阻塞的队列提交</li>
+<li>修复（管道）：绑定多模式项目并发，并通过 @magicyuan876 在 <a href="https://github.com/HKUDS/LightRAG/pull/4245">#4245</a> 中对意外项目错误进行失败分析</li>
+<li>修复：当<a href="https://github.com/HKUDS/LightRAG/pull/4391">#4391</a>中的@danielaskdd提前退出阶段时，取消并耗尽分析项目任务</li>
+<li>修复（管道）：当 <a href="https://github.com/HKUDS/LightRAG/pull/4161">#4161</a> 中的 @dajiao Huang 取消父母时，会流失舞台拥有的孩子</li>
+<li>修复（webui）：在<a href="https://github.com/HKUDS/LightRAG/pull/4272">#4272</a>中通过@passionworkeer进入多行模式时保留查询插入符号</li>
+<li>build(deps-dev)：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4380">#4380</a> 中的 @dependabot[bot] 进行 3 次更新，对 /lightrag_webui 中的构建工具组进行碰撞</li>
+<li>build(deps)：在 <a href="https://github.com/HKUDS/LightRAG/pull/4379">#4379</a> 中通过 @dependabot[bot] 进行 3 次更新，将 ui 组件组跨越 1 个目录</li>
+<li>build(deps)：在 <a href="https://github.com/HKUDS/LightRAG/pull/4394">#4394</a> 中通过 @dependabot[bot] 进行 5 次更新，在 1 个目录中碰撞前端次要补丁组</li>
+<li>构建（deps-dev）：通过 @dependabot[bot] 在 <a href="https://github.com/HKUDS/LightRAG/pull/4383">#4383</a> 中将 /lightrag_webui 中的 @happy-dom/global-registrator 从 20.14.6 提升到 21.0.1</li>
+<li>修复（图形）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4395">#4395</a> 中的 @danielaskdd 解析每个图形入口点上的手动实体名称</li>
+<li>修复（提取）：删除 <a href="https://github.com/HKUDS/LightRAG/pull/4393">#4393</a> 中 @partthchilwerwar 删除内部引号在名称中留下的空格</li>
+<li>修复（图）：地址合并源并通过 <a href="https://github.com/HKUDS/LightRAG/pull/4397">#4397</a> 中的 @danielaskdd 存储的名称重命名实体</li>
+<li>修复：当 <a href="https://github.com/HKUDS/LightRAG/pull/4396">#4396</a> 中的 @danielaskdd 中断 Finalize 时，保持嵌入队列打开</li>
+<li>修复（api）：停止在<a href="https://github.com/HKUDS/LightRAG/pull/4398">#4398</a>中@danielaskdd在流式错误行中回显原始异常文本
+*修复（工具）：在<a href="https://github.com/HKUDS/LightRAG/pull/4255">#4255</a>中也通过@simpleqt迁移智能标题LLM缓存</li>
+<li>修复（sidecar）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4261">#4261</a> 中的 @simpleqt 在每个平台上编写带有 LF 行结尾的解析工件</li>
+<li>修复（解析器）：通过 read_only 工作簿流式传输 xlsx 并由 @shanning123 在 <a href="https://github.com/HKUDS/LightRAG/pull/4303">#4303</a> 中释放它们</li>
+<li>修复(api)：<a href="https://github.com/HKUDS/LightRAG/pull/4399">#4399</a> 中@danielaskdd 默认使用 LIGHTRAG_API_KEY 保护 Ollama 路由</li>
+<li>修复：使中断的文档删除可见并可由 @Ovi-Poddar 在 <a href="https://github.com/HKUDS/LightRAG/pull/4312">#4312</a> 中重试</li>
+<li>修复（解析器）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4400">#4400</a> 中的 @danielaskdd 在资源有限的子进程中运行 pypdf</li>
+<li>修复（配置）：删除在 <a href="https://github.com/HKUDS/LightRAG/pull/4410">#4410</a> 中 @danielaskdd 审查开发版本时发现的错误启动拒绝</li>
+<li>@danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4406">#4406</a> 中为开发人员提供的虚拟 PR</li>
+<li>修复（milvus）：在 <a href="https://github.com/HKUDS/LightRAG/pull/4414">#4414</a> 中通过 @danielaskdd 读取具有强一致性的点查找</li>
+<li>修复（设置）：替换已删除的 minio/minio 镜像，并通过 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4411">#4411</a> 中将 Milvus 升级为 v2.6.27
+*修复（docx）：通过<a href="https://github.com/HKUDS/LightRAG/pull/4402">#4402</a>中的@remote-control-man继承的编号ID来尊重直接列表级别</li>
+<li>修复（docx）：尊重 <a href="https://github.com/HKUDS/LightRAG/pull/4415">#4415</a> 中 @danielaskdd 没有编号 ID 的样式编写的列表级别</li>
+<li>修复：将空的 DOCX 单元格保留在 <a href="https://github.com/HKUDS/LightRAG/pull/4413">#4413</a> 中 @LimbC-C 的垂直合并之外</li>
+<li>修复（chunker）：在 <a href="https://github.com/HKUDS/LightRAG/pull/4405">#4405</a> 中拒绝 @remote-control-man 无效的 sidecar 内容字段</li>
+<li>修复（设置）：将 Redis 模板固定到 <a href="https://github.com/HKUDS/LightRAG/pull/4416">#4416</a> 中的 @danielaskdd 的 redis:8</li>
+<li>修复（人为）：避免在 <a href="https://github.com/HKUDS/LightRAG/pull/4404">#4404</a> 中通过 @remote-control-man 增加 SDK 重试尝试</li>
+<li>修复（docx）：通过 <a href="https://github.com/HKUDS/LightRAG/pull/4417">#4417</a> 中的 @danielaskdd 对齐跳过前导网格列的本机表行
+*修复（docx）：读取本机解析器中的内容控件，减去目录和占位符；通过 @danielaskdd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4418">#4418</a> 中标记 drop_rf 的参考书目</li>
+</ul>
+<h2 id="新贡献者">新贡献者</h2>
+<ul>
+<li>@Yoruxyv 在 <a href="https://github.com/HKUDS/LightRAG/pull/3799">#3799</a> 中做出了第一个贡献</li>
+<li>@loseintwilight 在 <a href="https://github.com/HKUDS/LightRAG/pull/3813">#3813</a> 中做出了第一个贡献</li>
+<li>@simpleqt 在 <a href="https://github.com/HKUDS/LightRAG/pull/3821">#3821</a> 中做出了第一个贡献</li>
+<li>@be-student 在 <a href="https://github.com/HKUDS/LightRAG/pull/3836">#3836</a> 中做出了第一个贡献</li>
+<li>@Anormalm 在 <a href="https://github.com/HKUDS/LightRAG/pull/3850">#3850</a> 中做出了第一个贡献</li>
+<li>@AdalbertoDam 在 <a href="https://github.com/HKUDS/LightRAG/pull/3864">#3864</a> 中做出了第一个贡献</li>
+<li>@leilei3167 在 <a href="https://github.com/HKUDS/LightRAG/pull/3872">#3872</a> 中做出了第一个贡献</li>
+<li>@zhiwu215 在 <a href="https://github.com/HKUDS/LightRAG/pull/3880">#3880</a> 中做出了第一个贡献</li>
+<li>@TiSsaa 在 <a href="https://github.com/HKUDS/LightRAG/pull/3900">#3900</a> 中做出了第一个贡献</li>
+<li>@jabrailkhalil 在 <a href="https://github.com/HKUDS/LightRAG/pull/3905">#3905</a> 中做出了第一个贡献</li>
+<li>@linhongyu510 在 <a href="https://github.com/HKUDS/LightRAG/pull/3928">#3928</a> 中做出了第一个贡献</li>
+<li>@RizgarOzan 在 <a href="https://github.com/HKUDS/LightRAG/pull/3940">#3940</a> 中做出了第一个贡献</li>
+<li>@boeschbenjamin-jpg 在 <a href="https://github.com/HKUDS/LightRAG/pull/3775">#3775</a> 中做出了第一个贡献</li>
+<li>@Lu1sDV 在 <a href="https://github.com/HKUDS/LightRAG/pull/3951">#3951</a> 中做出了第一个贡献</li>
+<li>@kokhlo 在 <a href="https://github.com/HKUDS/LightRAG/pull/3953">#3953</a> 中做出了第一个贡献</li>
+<li>@hxxxi-malog 在 <a href="https://github.com/HKUDS/LightRAG/pull/3985">#3985</a> 中做出了第一个贡献</li>
+<li>@dafyy321-pixel 在 <a href="https://github.com/HKUDS/LightRAG/pull/4010">#4010</a> 中做出了第一个贡献</li>
+<li>@YHC66 在 <a href="https://github.com/HKUDS/LightRAG/pull/4032">#4032</a> 中做出了第一个贡献</li>
+<li>@S0rrryHorizon 在 <a href="https://github.com/HKUDS/LightRAG/pull/4031">#4031</a> 中做出了第一个贡献</li>
+<li>@pablo-legeren 在 <a href="https://github.com/HKUDS/LightRAG/pull/4041">#4041</a> 中做出了第一个贡献</li>
+<li>@ModestXin 在 <a href="https://github.com/HKUDS/LightRAG/pull/4210">#4210</a> 中做出了第一个贡献</li>
+<li>@dakjdakd 在 <a href="https://github.com/HKUDS/LightRAG/pull/4202">#4202</a> 中做出了第一个贡献</li>
+<li>@Zhuoxi2000 在 <a href="https://github.com/HKUDS/LightRAG/pull/4144">#4144</a> 中做出了第一个贡献</li>
+<li>@tuanzirwar 在 <a href="https://github.com/HKUDS/LightRAG/pull/4137">#4137</a> 中做出了第一个贡献</li>
+<li>@remote-control-man 在 <a href="https://github.com/HKUDS/LightRAG/pull/4354">#4354</a> 中做出了第一个贡献</li>
+<li>@shaqosano 在 <a href="https://github.com/HKUDS/LightRAG/pull/4330">#4330</a> 中做出了第一个贡献</li>
+<li>@MohammadHijjawi97 在 <a href="https://github.com/HKUDS/LightRAG/pull/4311">#4311</a> 中做出了第一个贡献</li>
+<li>@wToTw123 在 <a href="https://github.com/HKUDS/LightRAG/pull/4352">#4352</a> 中做出了第一个贡献</li>
+<li>@LimbC-C 在 <a href="https://github.com/HKUDS/LightRAG/pull/4363">#4363</a> 中做出了第一个贡献</li>
+<li>@zzjiho 在 <a href="https://github.com/HKUDS/LightRAG/pull/4310">#4310</a> 中做出了第一个贡献</li>
+<li>@xiong-wei1 在 <a href="https://github.com/HKUDS/LightRAG/pull/4300">#4300</a> 中做出了第一个贡献</li>
+<li>@its-amann 在 <a href="https://github.com/HKUDS/LightRAG/pull/4373">#4373</a> 中做出了第一个贡献</li>
+<li>@Aurantium-47 在 <a href="https://github.com/HKUDS/LightRAG/pull/4368">#4368</a> 中做出了第一个贡献</li>
+<li>@lottshin 在 <a href="https://github.com/HKUDS/LightRAG/pull/4346">#4346</a> 中做出了第一个贡献</li>
+<li>@passionworkeer 在 <a href="https://github.com/HKUDS/LightRAG/pull/4241">#4241</a> 中做出了第一个贡献</li>
+<li>@partthchilwerwar 在 <a href="https://github.com/HKUDS/LightRAG/pull/4385">#4385</a> 中做出了第一个贡献</li>
+<li>@L4XB 在 <a href="https://github.com/HKUDS/LightRAG/pull/4094">#4094</a> 中做出了第一个贡献</li>
+<li>@yarka-guru 在 <a href="https://github.com/HKUDS/LightRAG/pull/4231">#4231</a> 中做出了第一个贡献</li>
+<li>@dajiao Huang 在 <a href="https://github.com/HKUDS/LightRAG/pull/4161">#4161</a> 中做出了第一个贡献</li>
+<li>@shanning123 在 <a href="https://github.com/HKUDS/LightRAG/pull/4303">#4303</a> 中做出了第一个贡献</li>
+<li>@Ovi-Poddar 在 <a href="https://github.com/HKUDS/LightRAG/pull/4312">#4312</a> 中做出了第一个贡献</li>
+</ul>
+<p><strong>完整 Changelog</strong>：<a href="https://github.com/HKUDS/LightRAG/compare/v1.5.7...v1.5.8rc1">变更对比链接</a></p>
+<hr></div> </details> </section>   </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/LightRAG/LightRAG_v1.5.8rc2" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>v1.5.8rc2</span> </a> <a href="/zh/release_note/LightRAG/lightrag_1.5.7" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>v1.5.7</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/HKUDS/LightRAG/releases/tag/v1.5.8rc1" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/HKUDS/LightRAG" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>HKUDS/LightRAG</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold rail-toc" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>本页目录</summary> <nav data-astro-cid-leljebqj> <a href="#重要提示" class data-astro-cid-leljebqj>重要提示</a><a href="#变更架构图" class="lv3" data-astro-cid-leljebqj>变更架构图</a><a href="#亮点" class data-astro-cid-leljebqj>亮点</a><a href="#重大变化" class="lv3" data-astro-cid-leljebqj>重大变化</a><a href="#升级注意事项" class="lv3" data-astro-cid-leljebqj>升级注意事项</a><a href="#新消息" class data-astro-cid-leljebqj>新消息</a><a href="#发生了什么变化" class data-astro-cid-leljebqj>发生了什么变化</a><a href="#新贡献者" class data-astro-cid-leljebqj>新贡献者</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/releases/lightrag/1.5.8" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.8</span> <span class="d" data-astro-cid-leljebqj>26-11-23</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/LightRAG/LightRAG_v1.5.8rc2" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.8rc2</span> <span class="d" data-astro-cid-leljebqj>26-11-21</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/LightRAG/LightRAG_v1.5.8rc1" aria-current="true" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.8rc1</span> <span class="d" data-astro-cid-leljebqj>26-11-15</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/LightRAG/lightrag_1.5.7" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.7</span> <span class="d" data-astro-cid-leljebqj>26-09-02</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/LightRAG/lightrag_1.5.7rc2" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.7rc2</span> <span class="d" data-astro-cid-leljebqj>26-08-19</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/LightRAG/lightrag_1.5.6" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.6</span> <span class="d" data-astro-cid-leljebqj>26-08-06</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/LightRAG/LightRAG_v1.5.5" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.5</span> <span class="d" data-astro-cid-leljebqj>26-07-31</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/LightRAG/LightRAG_v1.5.4" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.4</span> <span class="d" data-astro-cid-leljebqj>26-06-24</span> </a> </li> </ul> <a href="/zh/releases/lightrag" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 82 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

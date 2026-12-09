@@ -1,0 +1,1389 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pytorch v2.7.0 — STAGS NextStack</title><meta name="description" content="Highlights · Tracked Regressions · Backwards Incompatible Changes · Deprecations"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/pytorch/pytorch_v2.7.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/pytorch/2.7.0"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/pytorch/pytorch_v2.7.0/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/pytorch/2.7.0"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pytorch v2.7.0 — STAGS NextStack"><meta property="og:description" content="Highlights · Tracked Regressions · Backwards Incompatible Changes · Deprecations"><meta property="og:url" content="https://www.stags.cn/zh/release_note/pytorch/pytorch_v2.7.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/pytorch/pytorch_v2.7.0/#article","headline":"pytorch v2.7.0 release notes","datePublished":"2025-04-23","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/pytorch/pytorch"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/pytorch/2.7.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pytorch/pytorch_v2.7.0/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pytorch/2.7.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pytorch/2.7.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pytorch/2.7.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pytorch/2.7.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pytorch/2.7.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pytorch/2.7.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pytorch/2.7.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pytorch/2.7.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pytorch/2.7.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pytorch/2.7.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pytorch/2.7.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pytorch/2.7.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pytorch/2.7.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pytorch/2.7.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pytorch/2.7.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pytorch/2.7.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pytorch/2.7.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pytorch/2.7.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pytorch/2.7.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pytorch/2.7.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pytorch/2.7.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pytorch/2.7.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pytorch/2.7.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pytorch/2.7.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pytorch/2.7.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pytorch/2.7.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pytorch/2.7.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pytorch/2.7.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pytorch/2.7.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pytorch/2.7.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pytorch/2.7.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pytorch/2.7.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pytorch/2.7.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/pytorch" data-astro-cid-leljebqj>pytorch</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>pytorch</span> v2.7.0 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj> <span class="by-origin" data-astro-cid-leljebqj> 内容来自上游发布说明，未经人工改写 </span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span class="k" data-astro-cid-leljebqj>上游仓库</span> <a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener" data-astro-cid-leljebqj>pytorch/pytorch ↗</a>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>31507 字 · 79 分钟阅读</span>  <span class="by-mode mode-mirror" data-astro-cid-leljebqj>发布记录</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--minor" data-astro-cid-leljebqj>小版本</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2025年4月23日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/pytorch/pytorch_v2.7.0/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>     <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：pytorch v2.7.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">pytorch v2.7.0 · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">面向用户的API接口与调</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">torch.onn</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">使用独立导出路径，Expor</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">改用ExportedProg</text>
+<text x="387.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#137296</text>
+<rect x="415.5" y="54" width="221.5" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="70" r="5" fill="var(--amber)"></circle>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">LRSchedul</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">LRScheduler构造函</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">移除verbose参数和pr</text>
+<text x="621.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#147301</text>
+<rect x="649.0" y="54" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">PyTorch文档</text>
+<text x="663.0" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="882.5" y="54" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">torch.com</text>
+<text x="896.5" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">构建发布流程与平台兼容策</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Linux Wheel发</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">支持旧manylinux标准</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">采用Manylinux 2.</text>
+<text x="465.3" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#143423</text>
+<rect x="493.3" y="186" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CI/CD构建流程</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">CI/CD中支持CUDA 1</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">移除CI/CD中的CUDA </text>
+<text x="776.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#148895</text>
+<rect x="804.7" y="186" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Windows发布流程</text>
+<text x="818.7" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">核心张量行为、扩展构建与</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">torch.Ten</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">默认始终在CPU设备上创建新</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">默认在给定Tensor所在设</text>
+<text x="387.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#144958</text>
+<rect x="415.5" y="318" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">C++扩展py_l</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">设置py_limited_a</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">设置py_limited_a</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#145764</text>
+<rect x="649.0" y="318" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Autograd自</text>
+<text x="663.0" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="882.5" y="318" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">TorchIndu</text>
+<text x="896.5" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">运行时依赖与环境兼容性相</text>
+<rect x="182.0" y="450" width="299.3" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="466" r="5" fill="var(--amber)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Triton依赖</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">支持Triton &#x3C; </text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">放弃对Triton &#x3C;</text>
+<text x="465.3" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#143817</text>
+<rect x="493.3" y="450" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="466" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">NCCL/CUDA驱动兼</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">使用12.2 CUDA驱动（</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">部分12.2 CUDA驱动用</text>
+<text x="776.7" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#150852</text>
+<rect x="804.7" y="450" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">模型检查点存储格式</text>
+<text x="818.7" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">值得升级以获取2.7.0新特性，但需重点评估ONNX导出API迁移、LRScheduler移除、Tensor.new_tensor设备行为变化、C++扩展构建限制及Linux发行版兼容性，同时注意CUDA 12.2驱动上的NCCL已知回归。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="pytorch-v270">pytorch v2.7.0</h1>
+<h1 id="pytorch-270-release-notes">PyTorch 2.7.0 Release Notes</h1>
+<ul>
+<li><a href="#highlights">亮点</a></li>
+<li><a href="#tracked-regressions">跟踪回归</a></li>
+<li><a href="#backwards-incomplete-changes">向后不兼容的更改</a></li>
+<li><a href="#deprecations">弃用</a></li>
+<li><a href="#new-features">新功能</a></li>
+<li><a href="#improvements">改进</a></li>
+<li><a href="#bug-fixes">错误修复</a></li>
+<li><a href="#%E6%80%A7%E8%83%BD">性能</a></li>
+<li><a href="#%E6%96%87%E6%A1%A3">文档</a></li>
+<li><a href="#%E5%BC%80%E5%8F%91%E4%BA%BA%E5%91%98">开发人员</a></li>
+</ul>
+<h1 id="亮点">亮点</h1>
+<p>&#x3C;表></p>
+  
+   <strong>测试版</strong>
+   
+   <strong>原型</strong>
+   
+  
+  
+   Torch.Compile 对 Torch 功能模式的支持
+   
+   NVIDIA Blackwell 架构支持
+   
+  
+  
+   大型缓存
+   
+   PyTorch 本机上下文并行
+   
+  
+  
+   
+   
+   增强 Intel GPU 加速
+   
+  
+  
+   
+   
+   X86 CPU 上的 FlexAttention LLM <span style="text-decoration:underline;">首次令牌处理</span> 
+   
+  
+  
+   
+   
+   X86 CPU 上的 FlexAttention LLM <span style="text-decoration:underline;">吞吐量模式优化</span>
+   
+  
+  
+   
+   
+   Foreach 地图
+   
+  
+  
+   
+   
+   Flex Attention 推理
+   
+  
+  
+   
+   
+   电感器中的 Prologue Fusion 支持
+   
+  
+<!--表-->
+有关这些突出功能的更多详细信息，您可以查看[发布博文](https://pytorch.org/blog/pytorch2-7/)。
+以下是此版本的完整 release note。
+# 跟踪回归
+### NCCL init 在 12.2 驱动程序上遇到 CUDA 故障“无效参数”
+一些使用 12.2 CUDA 驱动程序（535 版本）的用户报告在 NCCL 或对称内存初始化期间看到“CUDA 驱动程序错误：无效参数”。此问题目前正在调查中，请参阅#150852。如果您从源代码使用 PyTorch，已知的解决方法是使用 CUDA 12.2 工具包重建 PyTorch。否则，您可以尝试升级系统上的 CUDA 驱动程序。
+# 向后不兼容的更改
+### 放弃了对 Triton &#x3C; 2.2.0 的支持。删除了 CI/CD 中对 CUDA 12.4、Anaconda 的支持。
+- 删除了 CI/CD 中的 CUDA 12.4 支持，转而支持 12.8 (#148895、#142856、#144118、#145566、#145844、#148602、#143076、#148717)
+- 删除了 CI/CD 中的 Anaconda 支持（#144870、#145015、#147792）
+- 放弃了对 Triton &#x3C; 2.2.0（没有 ASTSource 的版本）的支持 (#143817)
+### C++ 扩展 `py_limited_api=True` 现在使用 `-DPy_LIMITED_API` 构建 (#145764)
+我们正式开始尊重 2.6 中的 `py_limited_api=True` kwarg，并在指定该标志时停止链接 `libtorch_python.so`，因为 libtorch_python.so 不保证使用来自稳定版 Python 受限 API 的 API。在 2.7 中，我们进一步指定 `-DPy_LIMITED_API` 标志，该标志将强制可以使用有限的 API 构建扩展。由于此强制执行，**设置 `py_limited_api=True` 但不遵守有限 API 的自定义扩展可能无法构建**。有关示例，请参阅#152243。
+这绝对是更好的行为，因为在不使用标志强制执行的情况下声称 CPython 不可知论是粗略的。如果您遇到此问题，请确保您正在构建的扩展不使用 Python 限制 API 之外的任何 API，例如 `pybind`。
+### 将 `torch.Tensor.new_tensor()` 更改为默认在给定 Tensor 的设备上 (#144958)
+该函数始终在“cpu”设备上创建新的 Tensor，现在将使用与当前 Tensor 对象相同的设备。此行为现​​在与其他 `.new_*` 方法一致。
+### 将 Manylinux 2.28 和 CXX11_ABI=1 用于未来发布的 Linux Wheel 版本。 
+迁移到 Manylinux_2_28（基于 AlmaLinux 8）后，我们不再支持 glibc2_26 的操作系统发行版。其中包括流行的 Amazon Linux 2 和 CentOS 7。（#143423、#146200、#148028、#148135、#148195、#148129）
+### `torch.onnx.dynamo_export` 现在使用 ExportedProgram 逻辑路径 (#137296)
+使用 `torch.onnx.dynamo_export` API 的用户可能会看到一些 `ExportOptions` 变成
+由于使用 `torch.onnx.export(..., dynamo=True)` 的内部开关而不受支持：`ExportOptions` 删除/忽略了 `diagnostic_options`、`fake_context` 和 `onnx_registry`。仅保留`dynamic_shapes`。
+用户应改为在 `torch.onnx.export` 上使用 `dynamo=True` 选项，因为
+`torch.onnx.dynamo_export` 现已弃用。利用 `torch.onnx.export` 中的 [`dynamic_shapes`](https://pytorch.org/docs/stable/export.html#torch.export.export) 参数来指定模型上的动态形状。
+版本2.6.0
+```python
+torch.onnx.dynamo_export(model, *args, **kwargs)
+```
+版本2.7.0
+```python
+torch.onnx.export(model, args, kwargs=kwargs, dynamo=True)
+```
+### 完成对 LRScheduler 构造函数的 `LRScheduler.print_lr()` 以及 `verbose` kwarg 的弃用。 (#147301)
+自 2.2 以来，这两个 API 均已弃用。请使用 `LRScheduler.get_last_lr()` 来访问学习率。`print_lr` 和 `verbose` 令人困惑，没有正确记录，并且很少使用，如 #99270 中所述，因此我们在 2.2 中弃用了它们。现在，我们通过完全删除它们来完成弃用。要访问并打印 LRScheduler 的学习率：
+版本2.6.0
+```python
+optim = ...
+lrsched = torch.optim.lr_scheduler.ReduceLROnPlateau(optim, verbose=True)
+// lrsched will internally call print_lr() and print the learning rate      
+```
+版本2.7.0
+```python
+optim = ...
+lrsched = torch.optim.lr_scheduler.ReduceLROnPlateau(optim)
+print(lrsched.get_last_lr())
+```
+### libtorch_python.so 符号现在默认在除 Apple 之外的所有平台上不可见 (#142214)
+以前，libtorch_python.so 中的符号以默认可见性公开。我们已经转变为更加有意地公开 C++ 中 python API 的公共符号。 #142214 之后，公共符号将被显式标记，而其他所有符号将被隐藏。由于此更改，某些使用私有符号的扩展将出现链接器失败。
+### 请使用 `torch.export.export` 而不是 `capture_pre_autograd_graph` 导出模型以进行 pytorch 2 导出量化 (#139505)
+`capture_pre_autograd_graph`是`torch.export`中的临时API。由于现在我们有更好的长期 API：`export` 可用，我们可以弃用它。
+版本 2.6.0
+```python
+from torch._export import capture_pre_autograd_graph
+from torch.ao.quantization.quantize_pt2e import prepare_pt2e
+from torch.ao.quantization.quantizer.xnnpack_quantizer import (
+    XNNPACKQuantizer,
+    get_symmetric_quantization_config,
+)
+quantizer = XNNPACKQuantizer().set_global(
+    get_symmetric_quantization_config()
+)
+m = capture_pre_autograd_graph(m, *example_inputs)
+m = prepare_pt2e(m, quantizer)
+```
+版本2.7.0
+```python
+from torch.export import export
+from torch.ao.quantization.quantize_pt2e import prepare_pt2e
+# please get xnnpack quantizer from executorch (https://github.com/pytorch/executorch/)
+from executorch.backends.xnnpack.quantizer.xnnpack_quantizer import (
+    XNNPACKQuantizer,
+    get_symmetric_quantization_config,
+)
+quantizer = XNNPACKQuantizer().set_global(
+    get_symmetric_quantization_config()
+)
+m = export(m, *example_inputs)
+m = prepare_pt2e(m, quantizer)
+```
+### `torch.fx.passes.graph_transform_observer.GraphTransformObserver` 的新接口可启用节点级来源跟踪 (#144277)
+我们现在跟踪毕业前和毕业后图中节点之间的映射。请参阅问题以获取示例前端以可视化转换。要更新 `GraphTransformObserver` 子类，请使用新函数 `get_node_creation_hook`、`get_node_erase_hook`、`get_node_replace_hook` 和 `get_deepcopy_hook`，而不是覆盖 `on_node_creation` 和 `on_node_erase`。这些在 `with` 块的进入和退出时注册在 `GraphTransformObserver` 的 `GraphModule` 成员上
+版本 2.6.0
+```python
+class MyPrintObserver(GraphTransformObserver):
+    def on_node_creation(self, node: torch.fx.Node):
+        print(node)
+```
+2.7.0 版本
+```python
+class MyPrintObserver(GraphTransformObserver):
+    def get_node_creation_hook(self):
+        def hook(node: torch.fx.Node):
+            print(node)
+        return hook
+```
+### `torch.ao.quantization.pt2e.graph_utils.get_control_flow_submodules` 不再公开 (#141612)
+我们计划将 `torch.ao.quantization.pt2e.graph_utils` 下的所有功能设为私有。此更新将 `get_control_flow_submodules` 标记为私有 API。如果您必须或想要继续使用 `get_control_flow_submodules`，请使用 `_get_control_flow_submodules` 拨打私人电话。
+**示例：**
+版本2.6：
+```python
+>>> from torch.ao.quantization.pt2e.graph_utils import get_control_flow_submodules
+  ```
+版本2.7：
+```python
+>>> from torch.ao.quantization.pt2e.graph_utils import get_control_flow_submodules
+ImportError: cannot import name 'get_control_flow_submodules' from 'torch.ao.quantization.pt2e.graph_utils'
+>>> from torch.ao.quantization.pt2e.graph_utils import _get_control_flow_submodules  # Note: Use _get_control_flow_submodules for private access
+```
+# 弃用
+### `torch.onnx.dynamo_export` 已弃用（#146425、#146639、#146923）
+用户应在 `torch.onnx.export` 上使用 `dynamo=True` 选项。
+版本2.6.0
+```python
+torch.onnx.dynamo_export(model, *args, **kwargs)
+```
+版本2.7.0
+```python
+torch.onnx.export(model, args, kwargs=kwargs, dynamo=True)
+```
+### `XNNPACKQuantizer` 在 PyTorch 中已弃用并移至 ExecuTorch，请从 `executorch.backends.xnnpack.quantizer.xnnpack_quantizer` 而不是 `torch.ao.quantization.quantizer.xnnpack_quantizer` 使用它。 (#144940)
+`XNNPACKQuantizer` 是 xnnpack 的量化器，已添加到 pytorch/pytorch 中进行初始开发。但是，由于它与我们的核心量化工作流程无关，因此我们已将其移至 ExecuTorch。请使用 `executorch.backends.xnnpack.quantizer.xnnpack_quantizer` 代替 `torch.ao.quantization.quantizer.xnnpack_quantizer`。
+版本2.6.0
+```python
+from torch._export import capture_pre_autograd_graph
+from torch.ao.quantization.quantize_pt2e import prepare_pt2e
+from torch.ao.quantization.quantizer.xnnpack_quantizer import (
+    XNNPACKQuantizer,
+    get_symmetric_quantization_config,
+)
+quantizer = XNNPACKQuantizer().set_global(
+    get_symmetric_quantization_config()
+)
+m = capture_pre_autograd_graph(m, *example_inputs)
+m = prepare_pt2e(m, quantizer)
+```
+版本2.7.0
+```python
+# we also updated the export call
+from torch.export import export
+from torch.ao.quantization.quantize_pt2e import prepare_pt2e
+# please get xnnpack quantizer from executorch (https://github.com/pytorch/executorch/)
+from executorch.backends.xnnpack.quantizer.xnnpack_quantizer import (
+    XNNPACKQuantizer,
+    get_symmetric_quantization_config,
+)
+quantizer = XNNPACKQuantizer().set_global(
+    get_symmetric_quantization_config()
+)
+m = export(m, *example_inputs)
+m = prepare_pt2e(m, quantizer)
+```
+# 新功能
+
+<h2 id="发布工程">发布工程</h2>
+<ul>
+<li>在 CI/CD 中添加了对 CUDA 12.8 的支持（#145567、#145789、#145792、#145765、#146019、#146378、#146957、#147037、#146265、#147607、#148000、#149584）</li>
+<li>在 CI/CD 中添加了 Python 3.13 和 3.13t 支持（#144698、#143078、#144697、#143074、#141806、#146614）</li>
+<li>添加了对 pytorch-triton 包的 aarch64 支持（#148768、#148705）</li>
+<li>添加了对 Windows XPU CI/CD 的支持（#148755、#147637、#148313、#143185、#148319、#144316、#144644、#144034、#145255）</li>
+<li>添加了对 ROCm MI300 CI/CD 的支持（#143673、#145504、#146675、#147904、#145398、#145621、#145829、#145790、#144594）</li>
+<li>添加了对 <a href="https://peps.python.org/pep-0585/">PEP585</a>、标准集合中的类型提示泛型的支持（#145707、#145177、#145708、#145342、#145101）</li>
+<li>添加了 Windows Arm64 Nightly Builds (#139760)</li>
+</ul>
+<h2 id="python-前端">Python 前端</h2>
+<ul>
+<li>为所有序列化相关配置引入新的 <code>torch.utils.serialization.config</code> 命名空间 (#143324)</li>
+<li>添加 <code>torch.serialization.config.save.use_pinned_memory_for_d2h</code> 以在通过 GPU 设备时加速 <code>torch.save</code> (#143342)</li>
+<li>添加 <code>torch.utils.serialization.config.load.calculate_storage_offsets</code> 以减少随机读取并显着提高随机访问性能较差的存储的性能 (#143880)</li>
+<li>在 dtype 参数上添加对 <code>__torch_function__</code> 处理程序的支持，类似于子类对象 (#145085)</li>
+</ul>
+<h2 id="c-扩展">C++ 扩展</h2>
+<ul>
+<li>通过稳定的 torch ABI 支持与 libtorch 无关的扩展（#148892、#148832、#148124、#149208、#149052）</li>
+</ul>
+<h2 id="分布式">分布式</h2>
+<h4 id="上下文并行">上下文并行</h4>
+<ul>
+<li>我们提供了一个上下文并行 API (#131351)，供用户在序列维度上并行化 <code>torch.nn.functional.scaled_dot_product_attention</code>。我们实施了
+Ring Attention (#131351) 和基于 AllGather 的方法 (#132820)，其中 all-gather 在第一个本地 SDPA 之前发出
+随后的本地 SDPA 将必须等到全部收集完成，并为用户 API (#142093) 提供选择所需的方法。实施情况
+目前支持三个 SDPA 内核：<code>SDPBackend.FLASH_ATTENTION</code>、<code>SDPBackend.EFFICIENT_ATTENTION</code> 和 <code>SDPBackend.CUDNN_ATTENTION</code> (#148537)。我们也
+验证了我们的上下文并行实现与其他并行性和 <code>torch.compile</code> 兼容。</li>
+</ul>
+<h4 id="c10d">c10d</h4>
+<ul>
+<li>实现了 ncclCommInitRankScalable（合并#136789）（#144794）</li>
+</ul>
+<h4 id="分布式检查点-dcp">分布式检查点 (DCP)</h4>
+<ul>
+<li>缓存保存计划：减少规划步骤的开销（#147116、#147343）</li>
+<li>构建一个存储读取器/写入器以 HF 格式写入检查点 (#148089)</li>
+</ul>
+<h2 id="cuda">CUDA</h2>
+<ul>
+<li>在本机内核、CUDA 数学库和 <code>torch.compile</code> 中添加了 Blackwell 支持 (#145270)</li>
+<li>公开 <code>torch.cuda.gds</code> API (#147120)</li>
+</ul>
+<h2 id="mps">MPS</h2>
+<ul>
+<li>Metal 的 torch.compile 原型 (#143893)</li>
+<li>通过 Python 提供 Metal 内核创作 (#148972)</li>
+</ul>
+<h2 id="rocm">ROCm</h2>
+<ul>
+<li>CK Memory-Efficient Attention（注意力偏差支持）（#147778）</li>
+<li>CK Flash 注意后端 (#143695)</li>
+<li>增强了 Windows 对 ROCm 上 PyTorch 的支持（#148563、#144098）</li>
+<li>在车轮构建中支持 gfx1102 arch (Navi33) (#147761)</li>
+<li>hipblaslt rowwise f8 gemm (#144432)</li>
+</ul>
+<h2 id="xpu">XPU</h2>
+<ul>
+<li>添加对 Intel GPU 的 AOT 电感器支持（#140269、#140664、#149175）</li>
+<li>在 XPU 的 Windows 平台上支持 <code>torch.compile</code>（#147637、#144316、#149511）</li>
+<li>支持 SYCL 与 <code>torch.utils.cpp_extension</code> APIs (#132945)</li>
+<li>增强 PyTorch 2 Export Post Training Quantization 上的 Intel GPU 性能（#136753、#135465、#135337、#135189）</li>
+<li>启用 Windows Kineto 分析器(#148319)</li>
+<li>为基于 oneDNN 后端的 XPU 启用 TF32 支持 (#137570)</li>
+</ul>
+<h2 id="火炬编译">火炬.编译</h2>
+<h4 id="发电机">发电机</h4>
+<ul>
+<li>支持在 Dynamo 中追踪 <code>contextlib.contextmanager</code> (#136033)</li>
+<li><code>nonstrict_trace</code> 逃生舱口将非严格跟踪应用于难以编译的代码 (#146367)</li>
+<li>动态形状的延迟编译 (#147983)</li>
+<li>支持跟踪生成器 (#141055)</li>
+<li>应用动态形状的源文件白名单 (#147979)</li>
+<li>支持追踪 <code>list</code> 子类 (#146819)</li>
+</ul>
+<h4 id="电感器">电感器</h4>
+<ul>
+<li>为 FlexAttention 启用非 2 幂 <code>head_dim</code> (#133495)。</li>
+<li>添加 FlexAttention 内核参数调整选项：<code>num_warps</code> 和 <code>num_stages</code> (#139639)。</li>
+<li>支持 FlexAttention CPU 中分数和掩码的矢量化 (#143638)。</li>
+<li><code>ConfigFuzzer</code>：一种新的调试工具，旨在模糊 Torch 编译配置。给定一个测试函数，它将识别在编译和执行期间引发错误的配置组合 (#139736) (#145565)。</li>
+<li>支持将逐点操作融合到模板序言中。 <code>TORCHINDUCTOR_PROLOGUE_FUSION</code> 启用此功能 (#147008)。</li>
+<li>添加实例化级别以在 CUTLASS 后端生成配置。设置<code>TORCHINDUCTOR_CUTLASS_INSTANTIATION_LEVEL</code>。请参阅 config.py 以获取信息 (#146230)。</li>
+<li>为 CUTLASS 后端添加 L2 Swizzle 配置：<code>cuda.cutlass_max_profiling_swizzle_options</code> (#146088)。</li>
+<li>在 AOTI 中指定 <code>package_cpp_only</code> 时发出 CMakeLists.txt (#143352)。</li>
+<li>一张 Dynamo 图现在可以映射到具有不同 <code>graph_partition</code> 功能的多个电感图。将电感器配置中的 <code>graph_partition</code> 设置为启用 (#147038)。</li>
+</ul>
+<h2 id="分析器">分析器</h2>
+<ul>
+<li>将重载名称添加到探查器 (#143114)</li>
+<li>通过 <code>experimentalConfig</code> 对所有线程启用分析 (#143659)</li>
+</ul>
+<h2 id="量化">量化</h2>
+<ul>
+<li>使 KleidAI 的内核能够运行量化的模型，使权重采用 int4（使用通道方式或分组方式进行对称量化，组大小为 32 的倍数），而在运行时，激活从 fp32 动态量化为 int8，权重从 int4 向上转换为 int8，以便执行 int8 矩阵乘法。激活和矩阵乘法的动态量化在函数 <code>torch.ops.aten._dyn_quant_matmul_4bit</code> 内部执行，而权重、缩放和可选偏差则打包在 <code>torch.ops.aten._dyn_quant_pack_4bit_weight</code> 中。要在您的模型上使用它，您可以使用以下利用 <code>torchao</code> 的示例对其进行量化：</li>
+</ul>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> torchao.dtypes </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> PlainLayout</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> torchao.experimental.packed_linear_int8_dynamic_activation_intx_weight_layout </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> (</span></span>
+<span class="line"><span style="color:#0E1116">    PackedLinearInt8DynamicActivationIntxWeightLayout,</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> torchao.experimental.quant_api </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> (</span></span>
+<span class="line"><span style="color:#0E1116">    int8_dynamic_activation_intx_weight,</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> torchao.quantization.granularity </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> (</span></span>
+<span class="line"><span style="color:#0E1116">    PerGroup,</span></span>
+<span class="line"><span style="color:#0E1116">    PerRow,</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> torchao.quantization.quant_api </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> quantize_</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> torchao.quantization.quant_primitives </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> MappingType</span></span>
+<span class="line"><span style="color:#0E1116">my_model </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Model()</span></span>
+<span class="line"><span style="color:#0E1116">quantize_(</span></span>
+<span class="line"><span style="color:#0E1116">    my_model,</span></span>
+<span class="line"><span style="color:#0E1116">    int8_dynamic_activation_intx_weight(</span></span>
+<span class="line"><span style="color:#702C00">        weight_dtype</span><span style="color:#A0111F">=</span><span style="color:#0E1116">torch.int4,</span></span>
+<span class="line"><span style="color:#702C00">        granularity</span><span style="color:#A0111F">=</span><span style="color:#0E1116">PerGroup(</span><span style="color:#023B95">32</span><span style="color:#0E1116">), </span><span style="color:#66707B"># PerRow() is also supported</span></span>
+<span class="line"><span style="color:#702C00">        has_weight_zeros</span><span style="color:#A0111F">=</span><span style="color:#023B95">True</span><span style="color:#0E1116">, </span><span style="color:#66707B"># Should be True</span></span>
+<span class="line"><span style="color:#702C00">        weight_mapping_type</span><span style="color:#A0111F">=</span><span style="color:#0E1116">MappingType.</span><span style="color:#023B95">SYMMETRIC_NO_CLIPPING_ERR</span><span style="color:#66707B"> # MappingType.SYMMETRIC can also be used but increases error</span></span>
+<span class="line"><span style="color:#702C00">        layout</span><span style="color:#A0111F">=</span><span style="color:#0E1116">PackedLinearInt8DynamicActivationIntxWeightLayout(</span><span style="color:#702C00">target</span><span style="color:#A0111F">=</span><span style="color:#032563">"aten"</span><span style="color:#0E1116">),</span></span>
+<span class="line"><span style="color:#0E1116">    ),</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span></code></pre>
+<h2 id="onnx">ONNX</h2>
+<h4 id="torchonnxverificationverify_onnx_program148396148706148730148707"><code>torch.onnx.verification.verify_onnx_program</code>（＃148396，＃148706，＃148730，＃148707）</h4>
+<p>新的验证 API <code>torch.onnx.verification.verify_onnx_program</code> 现在可用于验证导出的 ONNX 模型的数值准确性。用户可以使用 <code>compare_intermediates</code> 选项来识别导致中间张量数值差异的任何运算符。可以使用 <a href="https://github.com/justinchuby/model-explorer-onnx">model-explorer</a> 等工具来可视化验证结果。</p>
+<ul>
+<li>支持通过 <code>dynamic_shapes</code> 自定义轴名称 (#146321)</li>
+<li><code>torch.onnx.export(dynamo=True)</code> 现在默认优化输出模型 (#146187)</li>
+</ul>
+<h1 id="改进">改进</h1>
+<h2 id="发布工程-1">发布工程</h2>
+<ul>
+<li>添加了 TorchCache 基准测试（#147641、#147688、#147782、#147780、#147781、#147783、#147546）</li>
+<li>将 ROCm CD 升级到 6.3 (#142152、#142151、#143613)</li>
+<li>将 cufile 添加到 CUDA 12.x 构建的依赖项列表并默认启用（#145748、#148465、#148137）</li>
+<li>在 ROCm Wheel 和 libtorch 版本中添加对 gfx1102 和 gfx12 的支持（#147761、#148562）</li>
+</ul>
+<h2 id="python-前端-1">Python 前端</h2>
+<ul>
+<li>在 <code>torch.addcmul</code> 中添加对 CPU 标量的支持 (#143264)</li>
+<li>为 <code>py_limited_api=True</code> cpp_extensions 设置 <code>-DPy_LIMITED_API</code> 标志 (#145764)</li>
+<li>在weights_only中添加对uintx/intx序列化的支持（#147500）</li>
+<li>添加警告到 <code>torch.jit.load</code> (#143403)</li>
+<li>使 <code>torch.save</code> 中的记录/存储对齐可配置 (#147788)</li>
+<li>支持 torch.Stream 上的 <code>with</code> 语句 (#140138)</li>
+</ul>
+<h2 id="自动毕业">自动毕业</h2>
+<ul>
+<li>允许 <code>torch.autograd.graph.GradientEdge</code> 作为 <code>torch.autograd.backward</code> 输出 #144744</li>
+<li>为 <code>torch.linalg.lstsq</code> 的 <code>residuals</code> 实现渐变 #148526</li>
+<li>为 <code>reflection_pad2d_backward</code> 添加确定性内核 (#136241)</li>
+<li>改进 softmax 向后传递本机 CUDA 实现 (#145866)</li>
+<li>改进 AutoAC 的帕累托前沿图 (#148678)</li>
+</ul>
+<h2 id="数据加载器">数据加载器</h2>
+<ul>
+<li>当 <code>in_order</code> 为 <code>False</code> 时，Dataloader 将任务分配给可用的工作人员 (#142324)</li>
+<li>更新与 API 相关的引脚内存，以不传递 <code>device</code> 参数。 <code>device</code> 和 <code>pin_memory_device</code> 不鼓励使用，将来将被弃用。 (#131858)</li>
+</ul>
+<h2 id="线性代数">线性代数</h2>
+<ul>
+<li>改进 <code>torch.cum{min,max}</code> 空输入的暗淡参数验证。 (#143920)</li>
+<li>尝试对复数进行排序时正确抛出错误。 (#144113)</li>
+</ul>
+<h2 id="嵌套张量-njt">嵌套张量 (NJT)</h2>
+<ul>
+<li>在批量调暗上向后支持 NJT <code>chunk()</code> (#144584)</li>
+<li>支持 NJT 的剩余 <code>*_like</code> 工厂功能 (#144889)</li>
+<li>通过后向支持和稠密张量组合，使用 NJT 改进 <code>matmul</code> (#144587、#146405)</li>
+</ul>
+<h2 id="火炬nn">火炬.nn</h2>
+<ul>
+<li>将 <code>strict</code> kwarg 添加到 <code>nn.Module.set_submodule</code> 并修复非点划定字符串的错误 (#143455)</li>
+<li>改进 <code>reflection_pad1d</code>、<code>reflection_pad2d</code> 和 <code>reflection_pad3d</code> 的输入尺寸检查 (#141670)</li>
+</ul>
+<h2 id="火炬optim">火炬.optim</h2>
+<ul>
+<li>将 AdamW 重构为 Adam 子类（#143710、#144972）</li>
+<li>在 SGD 中添加对可微分 LR 和 Weight_decay 的支持，Adam(W) (#143510、#143679、#143726)</li>
+</ul>
+<h2 id="构建前端">构建前端</h2>
+<ul>
+<li>使用安装了 OpenMP 的 HomeBrew 制作 PyTorch (#145870)</li>
+<li>在 pytorch 中为 ppc64le 架构启用 onednn (#143743)</li>
+<li>启用 Blackwell GPU 系列构建 (#145436)</li>
+<li>通过分片代码生成的文件修复在 RasberryPi 上构建时的 OOM (#144364)</li>
+</ul>
+<h2 id="c-前端">C++ 前端</h2>
+<ul>
+<li>引入新的 API <code>isAcceleratorExcluded</code> (#144959)</li>
+</ul>
+<h2 id="分布式-1">分布式</h2>
+<h4 id="c10d-1">c10d</h4>
+<ul>
+<li>通过添加到 <code>Backend</code> 和 <code>ProcessGroup</code> 对象来简化 <code>abort</code> 和 <code>shutdown</code> (#148798)</li>
+<li>在非 CUDA 设备上使用 <code>new_group</code> 代替 <code>split_group</code> (#141469)</li>
+<li>删除了 c10d 的 pybind 对象 init 中的 <code>call_guard</code> (#143598)</li>
+<li>如果指定了 XCCL 后端，则启用 XPU 上的合并路径并分派到 XPU 张量屏障。 (#143735)</li>
+<li>在功能集合中使用时保留 PyWork 的 Python 引用计数 (#146376)</li>
+<li>当代理存储在 TCPStore 内处于活动状态时启用软失败绑定 (#147465)</li>
+<li>使 <code>getDefaultBackend</code> 更具容错能力 (#148596)</li>
+</ul>
+<h4 id="分布式数据并行-ddp">分布式数据并行 (DDP)</h4>
+<ul>
+<li>添加了 <code>init_sync</code> 选项以在初始化期间控制集合 (#142824)</li>
+<li>将 python 减速器与编译模式解耦 (#147123)</li>
+</ul>
+<h4 id="全分片数据并行2-fsdp2">全分片数据并行2 (FSDP2)</h4>
+<ul>
+<li>在惰性初始化中夹住 <code>reduce_dtype</code> (#143297)</li>
+<li>在 XPU 设备上启用 FSDP2 (#143737)</li>
+<li>使后退条件更加稳健（#144781）</li>
+<li>在 FSDP2 库代码中启用 MTIA 设备 (#145842)</li>
+<li>避免在 inference_mode 中重置 all_gather_output 的版本计数器 (#146709)</li>
+<li>支持忽略 FSDP2 中的参数 (#146631)</li>
+<li>在 XPU 设备上启用 FSDP 测试 (#147518)</li>
+<li>在 HPU 设备上启用 FSDP2 (#148667)</li>
+</ul>
+<h4 id="d-张量">D 张量</h4>
+<ul>
+<li>将 <code>aten.amin/amax</code> 添加到 <code>linear_reduction_strategy</code> (#143747)</li>
+<li>将 <code>src_data_rank</code> 添加到 <code>distribute_tensor</code> API (#143883)</li>
+<li>添加了 <code>_scaled_mm</code> 的策略 (#143760)</li>
+<li>添加了 <code>aten.view.dtype</code> 操作支持 (#144404)</li>
+<li>启用分片属性来处理交叉网格计算（#147869）</li>
+<li>为 DTensor 添加了 CuDNN SDPA 操作支持 (#148537)</li>
+<li>优化 <code>shard_dim_alltoall</code> 以使用 <code>alltoall_single</code> (#148868)</li>
+<li>弃用 <code>_shard_tensor</code> 以使用 <code>src_data_rank=None</code> (#144171)</li>
+<li>添加了 <code>aten.minimum</code> 的逐点操作策略 (#145816)</li>
+</ul>
+<h4 id="张量并行">张量并行</h4>
+<ul>
+<li>在 TP API 中传播 <code>src_data_rank</code> kwarg (#144005)</li>
+</ul>
+<h4 id="火炬弹性">火炬弹性</h4>
+<ul>
+<li>杀死工人时为当前进程添加了杀死逻辑（#141060）</li>
+<li>使 <code>etcd_rendezvous</code> 可以公开导入 (#145396)</li>
+<li>公开了集合点保活参数 (#145228)</li>
+</ul>
+<h4 id="流水线">流水线</h4>
+<ul>
+<li>添加了 <code>generate_stage_to_rank_mapping</code> 实用程序 (#146193)</li>
+<li>从计划中删除了 <code>stage_index_to_group_rank</code> (#146217)
+##CPU</li>
+</ul>
+<h4 id="一般">一般</h4>
+<ul>
+<li>在 SVE 的 VEC ATen 后端中实现 float、double、int 的混合操作 (#146479)</li>
+<li>将子模块 oneDNN 升级到 v3.7.1 (#148293)</li>
+</ul>
+<h4 id="x86">x86</h4>
+<ul>
+<li>添加对 int8 <code>brgemm</code> 的支持 (#143384)</li>
+</ul>
+<h2 id="cuda-1">CUDA</h2>
+<ul>
+<li>优化 CUDA 流优先级 (#143849)</li>
+<li>将 <code>sharedMemPerMultiprocessor</code> 设备属性公开给 python (#143119)</li>
+<li>将剩余的共享内存 <code>cudaDeviceProps</code> 暴露给 python (#143226)</li>
+<li>在 cuda 设备的输入 <code>index >= 0</code> 上添加 embedding_bag 的范围检查 (#140791)</li>
+<li>修复 linter 警告 (#147386)</li>
+<li>更改固定内存的行为，以便在不存在的情况下它不会初始化 cuda 上下文（#145752、#149033）</li>
+<li>在 SM 10.0 (blackwell) 上添加用于按行缩放 mm 的 cutlass 内核 (#148421)</li>
+<li>为 CUDA 后端添加 <code>get_stream_from_external</code> API (#143799)</li>
+<li>将 cuDNN 前端子模块更新为 1.10.0，供 cuDNN 卷积和 SDPA 集成使用 (#145780)</li>
+</ul>
+<h2 id="mps-1">MPS</h2>
+<ul>
+<li>为运营商添加对 MPS 的支持：<code>angle</code>、<code>entr</code>、<code>spherical_bessel_j0</code>、<code>xlog1py</code>、<code> sinc</code>、<code>round.decimals</code>、<code>linalg.det</code>、<code> cholesky.ex</code>、<code> bilineard2d_aa</code>、<code>linalg.solve</code>、<code>zeta</code>、<code>cholesky</code>、 <code>fused_rms_norm</code>、<code>lu_unpack</code>、<code>lu_factor_ex</code>、<code>slogdet</code> 和 <code>logdet</code>（#143449、#147948、#146818、#147687、#146539、#147266、#146279、#146799、#145526、 ＃146531，＃146465，＃145701，＃145301，＃146681，＃144651，＃145341，＃146771，＃147914）</li>
+<li>扩展对 <code>angle</code> 和 <code>atan2</code> 长类型、<code>torch.special.sinc</code> 复数类型、<code>torch.mm</code> / <code>torch.bmm</code> 整数类型的数据类型支持（#149017、#146648、#145809、#147526）</li>
+<li>在 MPS 上支持 <code>torch.accelerator.synchronize()</code> (#143171)</li>
+<li>在调度内核时添加错误检查 (#146458)</li>
+<li>对于MPS电感器
+<ul>
+<li>修复转置索引生成 (#143973)</li>
+<li>修复多 rangevar 内核调用 (#144050)</li>
+<li>内核编译失败时出现更好的错误 (#144649)
+*修复大量生产和总和减少（#148975）</li>
+<li>添加对 MPSInductor 对运算符的支持：<code>gamma</code>、<code>zeta</code>、<code>sinc</code>、<code>spherical_bessel_j0</code>、<code>entr</code> (#145341、#146465、#146539、#147650、#148128)</li>
+</ul>
+</li>
+</ul>
+<h2 id="rocm-1">ROCm</h2>
+<ul>
+<li>修复 TunableOp UT：旋转缓冲区 (#143172)</li>
+<li>为 BFloat16 和 Half 启用 *_load_dwordx4 ISA。 (#141397)</li>
+<li>修复小张量调整的条件（#144087）</li>
+</ul>
+<h2 id="xpu-1">XPU</h2>
+<ul>
+<li>启用 FP64 GEMM (#140677)</li>
+<li>启用稀疏 CSR 支持 (#144722)</li>
+<li>改进 XPU Stream 实现(#141123,#141119,#142347)</li>
+<li>为电感器 MM Triton 内核基准启用 XPU (#148237)</li>
+<li>在假张量和真实输出张量之间对齐 XPU <code>convolution_backward</code> 输出布局 (#146880)</li>
+<li>改进 CMake 文件中的错误处理和报告 (#149353)</li>
+<li>优化 <code>torch.xpu.get_device_properties</code> API 错误消息 (#144379)</li>
+<li>启用 XPU 的 <code>nested_layer_norm</code> 支持 (#148593)</li>
+<li>概括 <code>is_big_gpu()</code> 检查电感器 (#143491)</li>
+<li>允许稀疏压缩张量工厂函数中的 XPU 设备 (#147306)</li>
+</ul>
+<h2 id="分析器-1">分析器</h2>
+<ul>
+<li>向探查器添加可选标志以切换外部关联 (#143314)</li>
+<li>在内存可视化器中添加分隔符以显示分配地址开始的位置 (#147461)</li>
+<li>将最后一个条目添加到 Kineto args 中的截断值 (#148576)</li>
+<li>添加 HPU 设备的分析器活动 (#148182)</li>
+<li>将 HPU 可用性添加到分析器 (#149115)</li>
+</ul>
+<h2 id="火炬编译-1">火炬.编译</h2>
+<h4 id="发电机-1">发电机</h4>
+<ul>
+<li>更好地支持用户定义的 <code>dict</code> 子类 (#143548)</li>
+<li>改进了一些常见图形中断站点的图形中断消息 (#146525)</li>
+<li>改进了异常跟踪 (#146492)</li>
+<li>从 <code>trace_rules.py</code> 跳过文件中删除许多内置和第三方模块 (#145856)</li>
+<li>删除特定第三方类的一些专用变量（例如 <code>transformers</code> <code>ModelOutput</code>）（#143567）</li>
+<li>编译后的 Autograd 删除了自定义 autograd 函数的注释要求（#146229、#146720）</li>
+</ul>
+<h4 id="aot调度程序">AOT调度程序</h4>
+<ul>
+<li>当您有长并行计算链时，修复训练期间的二次编译时间边缘情况 (#145082)</li>
+<li>处理自定义 autograd.Functions 中切线的编译突变 (#141131)</li>
+<li>处理 <code>buffer.copy_(int)</code> 形式的编译缓冲区输入突变 (#141161)</li>
+<li>修复与 <code>torch.inference_mode</code> 一起使用时在编译中处理可变自定义运算符的问题 (#147925)</li>
+</ul>
+<h4 id="动态形状">动态形状</h4>
+<ul>
+<li>更好地处理 <code>topk</code> 的无支持 symint (#147017)</li>
+<li>对 <code>interpolate(antialias=True)</code> 向后的动态形状支持 (#141198)</li>
+<li>分区器中更好的无支持 symint 处理 (#143877)</li>
+<li>支持 <code>nonzer_static</code> 的动态形状输入 (#146006)</li>
+<li>改进符号形状框架中的日志记录（出处跟踪、错误消息）（#143378、#146625、#146583、#146532、#145354、#146858、#146939、#146955、#147240、#146413m #145848、#147836、 #146298）</li>
+<li>简化并加速 <code>_compute_symbolic_stride()</code> (#138844)</li>
+<li>将最大 kwarg 添加到 <code>torch._check</code> (#144471)</li>
+<li>在分区器中具体化无支持的张量中间体时，对符号而不是 expr 应用提示 (#144097)</li>
+<li>添加 <code>backed_size_oblivious</code> 配置 (#148696)</li>
+<li>添加 <code>mark_unbacked</code> 严格模式 (#147333, #147342)</li>
+</ul>
+<h4 id="分解faketensor-和元张量">分解、FakeTensor 和元张量</h4>
+<p>几个操作符分解得到了改进/错误修复：</p>
+<ul>
+<li><code>torch._refs.tensor</code> (#143461)</li>
+<li><code>torch._refs.mean</code> (#147188)</li>
+<li><code>linspace</code> (#147997)</li>
+<li><code>addmv</code> (#143792)
+一些 pytorch 运算符的新元张量实现：</li>
+<li><code>nonzero</code> (#144727)</li>
+<li><code>silu</code>、<code>sigmoid</code>、<code>_softmax</code>、<code>embedding</code> (#147862)
+一些 pytorch 运算符的新假张量实现：</li>
+<li><code>unique_consecutive</code> (#145649)
+FakeTensor 的几个常规改进</li>
+<li>强制 <code>UntypedStorage.from_buffer(buf)</code> 在 FakeTensorMode 下返回元存储 (#146642)</li>
+<li>支持 <code>fake_mode</code> 下的 <code>meta_tensor.to(device='cpu')</code> (#146729)</li>
+</ul>
+<h4 id="电感器-1">电感器</h4>
+<ul>
+<li>添加对代码生成的 CPU FlexAttention 内核的分析支持 (#145894)。</li>
+<li>其他 FlexAttention 改进：(#147765) (#147435) (#147010) (#146657) (#145059) (#144938) (#143299) (#142281) (#147918) (#148857)。</li>
+<li>添加对非 2 幂协作 RSPLIT 的电感器支持 (#145689)。</li>
+<li>删除对打包的运行时依赖 (#149125)</li>
+<li>添加 Cutlass 对运行时参数选择的支持，从 <code>swizzle</code> 开始 (#147223)。</li>
+<li>使Inductor cpp后端enable_floating_point_contract_flag采用字符串。以前，唯一的选项是“打开”或“关闭”。现在 <code>INDUCTOR_CPP_ENABLE_FLOATING_POINT_CONTRACT_FLAG</code> 的值将传递给 <code>ffp-contract</code> (#143450)。</li>
+<li>在 Triton 中将 FP16/BF16 数学简化添加到 FP32 (#141052)。</li>
+<li>支持更多类型的 async_compile 池。将变量 <code>TORCHINDUCTOR_WORKER_START</code> 设置为“subprocess”、“fork”或“spawn”之一（#144491）。</li>
+<li>创建一个新的基准测试仪来替换 Triton 的 <code>do_bench</code> (#133058)。</li>
+<li>对 cpp-wrapper 的就地填充支持 (#145325)。</li>
+<li><code>emulate_precision_casts</code> 的新环境变量：<code>TORCHINDUCTOR_EMULATE_PRECISION_CASTS</code> (#145948)。</li>
+<li>用于过滤 cutlass kernel 的新环境变量：<code>TORCHINDUCTOR_CUTLASS_ALLOWLIST</code> 和 <code>TORCHINDUCTOR_CUTLASS_DENYLIST</code> (#148161)。</li>
+<li>添加选项以禁用运行时标量断言：<code>TORCHINDUCTOR_SCALAR_ASSERTS</code> (#146462)。</li>
+<li>将新的电感器配置添加到编译器平分线：<code>layout_optimization</code> 和 <code>comprehensive_padding</code> (#148450)。</li>
+<li>添加一个选项来跳过优化生成的包装器代码。设置 <code>AOT_INDUCTOR_COMPILE_WRAPPER_WITH_O0=1</code> (#144866)。</li>
+<li>支持导出中的动态形状约束 (#146044)。</li>
+<li>在用户 Triton 代码中更准确地处理 MLIR scf.yield (#147762)。</li>
+<li>支持 Triton 3.3：添加 <code>global_scratch</code> arg，修复 cpp_wrapper (#148051，#149973)。</li>
+<li>删除了不必要的结构运行时对齐断言，允许更灵活的 AOTI 用例 (#143236)。</li>
+<li>在 AOTI 中支持 <code>_int_mm</code> (#144571)。</li>
+<li>从 Python 调用时支持 AOTI + CUDAGraphs (#148601)。</li>
+<li>新的研究生通行证删除了 AOTI 的 <code>torch.ops.aten._assert_tensor_metadata.default</code> (#145028)。</li>
+<li>支持 <code>aot_compile</code> 和 <code>aoti_compile_and_package</code> 中的基本 TorchBind (#148506)。</li>
+<li>为 AOTI 添加顶级 tlparse 日志记录 (#147760)</li>
+<li>添加了电感器仪表板基准（#144427、#145791、#145654、#145655、#146449、#145683、#141371、#143223）</li>
+<li>为 <code>_weight_int4pack_mm_cpu_tensor</code> 添加 AOTI 垫片 (#149031)</li>
+</ul>
+<h2 id="火炬fx">火炬.fx</h2>
+<ul>
+<li>修复子图重写器以支持没有用户的匹配模式 (#143842)</li>
+<li>改进错误消息以包含整个 GraphModule (#146197、#148090)</li>
+<li>允许覆盖 ShapeProp (#148784)</li>
+</ul>
+<h2 id="火炬导出">火炬.导出</h2>
+<h4 id="序列化">序列化</h4>
+<ul>
+<li>在序列化模式中添加 float8 支持 (#143343)</li>
+<li>允许覆盖 pickle 协议以进行序列化 (#142253)</li>
+<li>在高阶操作子图中添加对 SymInt 输入的序列化支持 (#142284)</li>
+<li>统一高阶运算子图的单输出和多输出序列化模式（#143227）</li>
+<li>将 <code>"+export"</code> 日志记录添加到反/序列化过程中 (#145283)</li>
+<li>将模型容器类型同步到序列化模式 (#145959)</li>
+<li>在输入规范中序列化 pytree 命名元组字段名称 (#145956)</li>
+<li>将 <code>builtins.getattr</code> 替换为张量子类的可序列化高阶运算 (#145772)</li>
+</ul>
+<h4 id="动态形状-1">动态形状</h4>
+<ul>
+<li>支持非严格导出中使用 SymInt 索引的切片操作 (#143217)</li>
+<li>使用 TorchScript 的自动动态形状 (<code>Dim.AUTO</code>) 导出 -> 导出转换器 (#138273)</li>
+<li>支持在 <code>ShapesCollection</code> 中部分指定尺寸 (#147534)</li>
+</ul>
+<h4 id="草稿导出">草稿导出</h4>
+<ul>
+<li>报告草稿导出中数据相关错误的频率 (#145030)</li>
+<li>报告草稿导出中与数据相关的错误的 LOC (#145443)</li>
+<li>添加用于草稿导出的 tlparse (#145810)</li>
+<li>在草稿导出中删除重复的 <code>expression_created</code> 日志记录 (#146859)</li>
+<li>删除 <code>report</code> 作为草稿导出的返回输出，附加为 <code>ep._report</code> (#147558)</li>
+</ul>
+<h4 id="杂项">杂项</h4>
+<ul>
+<li>导出时不要分解自定义 Triton 操作 (#144284)</li>
+<li>处理联合图导出的输入/缓冲区突变（#144806）</li>
+<li>允许验证器中的 <code>builtin</code> 位移操作 (#145802)</li>
+<li>引入 <code>aoti_call_delegate</code> 高阶运算以实现急切模式的可运行性 (#145630)</li>
+<li>在参数化规则中包含张量子类缓冲区 (#145991)</li>
+<li>将 pytreenamedtuple 元数据公开给 <code>FlatArgsAdapter</code> (#146107)</li>
+<li>实现仅 OSS 模型运行器 (#146440)</li>
+<li>从默认分解表中排除核心 ATen 操作 <code>upsample_bilinear2d.vec</code>、<code>nearest2d.vec</code> (#147153)</li>
+<li>改进了不支持的输入类型的错误消息 (#147532)</li>
+<li>对导出方法的初步支持 (#147573)</li>
+</ul>
+<h2 id="量化-1">量化</h2>
+<ul>
+<li>在 <code>_lower_to_native_backend</code> 中添加选项 <code>keep_original_weights</code> (#141049)</li>
+<li>处理 FX 量化中的元张量 (#144726)</li>
+<li>向index_cuda 添加 fp8 支持 (#144747)</li>
+<li>将 <code>torch.float8_e8m0fnu</code> dtype 添加到 PyTorch (#147466)</li>
+<li>通过利用 Arm 计算库的运算，提高 AArch64 上 8 位量化线性和加法运算的性能 (#148585)</li>
+<li>当激活、权重和累加都是带符号的 8 位整数时，允许 int8 线性运算使用 mkl-dnn (#139887)</li>
+</ul>
+<h2 id="onnx-1">ONNX</h2>
+<ul>
+<li>改进了动态形状支持（#144801）</li>
+<li>使用 <code>torch.export.Dim.AUTO</code> 自动将 <code>dynamic_axes</code> 转换为 <code>dynamic_shapes</code> (#143158)</li>
+<li>修复将 <code>torch.cdist</code> 导出到 onnx 并支持“compute_mode”的错误 (#144213)</li>
+<li>删除 <code>LegacyDynamoStrategy</code> (#145442)</li>
+<li>设置警告堆栈级别，使其出现在 <code>torch.onnx</code> 调用站点 (#147165)</li>
+<li>拾取 <code>dynamic_shapes</code> 重命名中缺失的类型 (#147407)</li>
+<li>如果导出通过 <code>run_decomposition()</code>，则更新调试报告中保存的导出程序 (#148617)</li>
+<li>使用 <code>torch export</code> 获取 <code>dynamic_shapes</code> 用于 JIT 转换策略 (#148627)</li>
+<li>在 <code>dynamo_export</code> 中使用 <code>torch.export.Dim.AUTO</code> (#144356)</li>
+<li><code>verify=True</code> 时支持复杂比较 (#148619)</li>
+</ul>
+<h2 id="即时生产">即时生产</h2>
+<ul>
+<li>放松对空字典的类型检查（#147167）</li>
+</ul>
+<h2 id="惰性张量">惰性张量</h2>
+<ul>
+<li>为惰性图执行器引入缓存清除 APIs (#144489)</li>
+</ul>
+<h2 id="火炬package">火炬.package</h2>
+<ul>
+<li>添加对 UntypedStorage 张量的支持 (#143930)</li>
+</ul>
+<h1 id="错误修复">错误修复</h1>
+<h2 id="python-前端-2">Python 前端</h2>
+<ul>
+<li>修复 <code>torch.lerp</code> 类型升级 (#141117)</li>
+<li>修复了同时使用插槽和 python gc 时 <code>torch.Tensor</code> 上的内存泄漏 (#143203)</li>
+<li>修复 <code>torch.bfloat16</code> 对 <code>__cuda_array_interface__</code> 的支持。 (#143042)</li>
+<li>修复了就地操作的罕见调度程序错误，该错误会导致返回的 <code>torch.Tensor</code> 不正确。 (#145530)</li>
+<li>停止使用 MKL 在 CPU 上生成随机性 (#146174)</li>
+<li>移动加速器检测以使用构建时间 (#146098)</li>
+<li>修复 <code>FakeTensorMode</code> 下的 <code>torch.load</code> 以使用正确的设备创建 <code>FakeTensor</code>（对于普通张量）(#147786)</li>
+<li>修复 <code>torch.acos</code>、<code>torch.asin</code>、<code>torch.atan</code>、<code>torch.exp</code>、<code>torch.sigmoid</code>、<code>torch.div</code>、<code>torch.complex</code> CPU 上的数据类型（#134838、#140358、#140391、#140375、#144749）</li>
+</ul>
+<h2 id="自动毕业-1">自动毕业</h2>
+<ul>
+<li>修复 <code>torch.autograd.graph.allow_mutation_on_saved_tensors</code> 的就地 foreach 操作 #145520</li>
+<li>修复 <code>hardswish</code> 向后的边界条件 (#143899)</li>
+<li>在 CPU 上向后执行 <code>batchnorm</code> 的回退实现中使用浮点数据类型进行 Half sum (#147353)</li>
+<li>修复 <code>torch.compile</code> + ddp + 不可重入 AC 包钩子触发计数 (#144271)</li>
+</ul>
+<h2 id="线性代数-1">线性代数</h2>
+<ul>
+<li>修复 <code>eigh</code> 中的工作区计算 (#146456)</li>
+</ul>
+<h2 id="嵌套张量-njt-1">嵌套张量 (NJT)</h2>
+<ul>
+<li>修复 NJT <code>min</code> / <code>max</code>向后（）以进行非锯齿减少（＃144583）</li>
+<li>修复 NJT <code>frexp()</code> 以处理两个输出 (#144585)</li>
+<li>修复 NJT <code>fill.Scalar</code> 的连续输入 (#144586)</li>
+<li>修复没有嵌套特定内核的复合隐式操作的推理模式 (#146633)</li>
+<li>修复 SDPA 的触发器计数器并进行测试 (#147032)</li>
+</ul>
+<h2 id="火炬nn-1">火炬.nn</h2>
+<ul>
+<li>修复了向后弯曲注意力的损坏的元功能（#146563）</li>
+</ul>
+<h2 id="构建前端-1">构建前端</h2>
+<ul>
+<li>修复 VecLib 中不平衡的 <code>#pragma diagnostic pop</code> (#148354)</li>
+<li>通过调整编译标志修复 ARMv8-A (Raspberry Pi 4) 的原子操作兼容性 (#148070)</li>
+<li>使 PyTorch 可通过 CMake-4.x 构建 (#150203)</li>
+</ul>
+<h2 id="c-前端-1">C++ 前端</h2>
+<ul>
+<li>修复使用 -march=armv8.6a 构建时的 Apple Clang ICE (#142879)</li>
+<li>通过禁用树向量化修复 aarch64 neoverse-v1 上的电感器回归和 gcc10.2 (#148489)</li>
+</ul>
+<h2 id="分布式-2">分布式</h2>
+<h4 id="分布式检查点-dcp-1">分布式检查点 (DCP)</h4>
+<ul>
+<li>修复 dcp Gather_object/scatter_object_list (#147675)</li>
+</ul>
+<h4 id="分布式-c10d">分布式 (c10d)</h4>
+<ul>
+<li>修复了 <code>CudaEventCache</code> 的悬空引用 (#144496)</li>
+<li>使 <code>all-reduce</code> 输入在 <code>distributed.nn.all_reduce</code> 中连续 (#144267)</li>
+<li>删除了 PyTorch 通用 <code>all_to_all</code> 的 <code>Alltoallv</code> 专业化 (#145045)</li>
+<li>添加了远程对等点关闭 TCPStore 连接时的处理情况 (#145757)</li>
+<li>修复了关闭时的内存泄漏问题 (#145507)</li>
+<li>修复了编译时功能集合不会强制输入上的 fx 步幅的问题 (#146467)</li>
+<li>NCCL 版本的关联张量分配支持 (#146842)</li>
+<li>修改了 API 以从使用 <code>torch.device</code> 的设备获取设备字符串 (#146290)</li>
+<li>修复了 Windows 上的 <code>dist.init_process_group</code> (#148266)</li>
+<li>修复了 <code>isend</code> 和 <code>irecv</code> 的捕获能力 (#148462)</li>
+</ul>
+<h4 id="分布式状态字典-dsd">分布式状态字典 (DSD)</h4>
+<ul>
+<li>修复了 DDP 的 <code>strict=False</code> 外壳 (#143038)</li>
+<li>修复了没有参数的 PG 时的问题 (#147730)</li>
+<li>修复了使用扁平 FQN 时优化器 state_dict 的共享参数不匹配的问题 (#148825)</li>
+</ul>
+<h4 id="全分片数据并行2-fsdp2-1">全分片数据并行2 (FSDP2)</h4>
+<ul>
+<li>FP8 张量的根修复 (#143248)</li>
+<li>添加了解决方法来修复没有 root 参数的 <code>buffer_dtype</code> (#143989)</li>
+<li>支持跨 FSDP 单元的自定义所有减少钩子 (#147114)</li>
+<li>修复了 FSDP 包装模块中参数为零的错误 (#147771)</li>
+</ul>
+<h4 id="d-张量-1">D 张量</h4>
+<ul>
+<li>修复了 <code>aten.to</code> 的 <code>torch.distributed._functional_collectives.AsyncCollectiveTensor</code>。 (#134661)</li>
+<li>推迟 DTensor RNG 状态同步，直到第一次随机操作调用或manual_seed 调用，以支持更灵活的 OffsetBasedRNGTracker init (#147025)</li>
+<li>修复了 <code>_scaled_dot_product_flash_attention</code> 分片 (#148125)</li>
+<li>修复了 <code>all-reduce</code> 的 redis 贡献成本 (#148761)</li>
+</ul>
+<h4 id="流水线-1">流水线</h4>
+<ul>
+<li>当模型的输出是视图时修复backward_one_chunk (#142237)</li>
+<li>ZB 和编译抛出错误 (#143599)</li>
+<li>修复了 FSDP+PP 流同步错误 (#144535)</li>
+<li>修复了 PP 梯度缩放 (#144352)</li>
+<li>单阶段计划不允许 num_microbatches > num_stages (#144702)</li>
+<li>修复了 V 计划的 shape_inference (#147000)
+##CPU</li>
+</ul>
+<h4 id="一般-1">一般</h4>
+<ul>
+<li>对 CPP 后端 <code>asinh</code> 代码生成使用 sleef 实现 (#142360)</li>
+</ul>
+<h4 id="x86-1">x86</h4>
+<ul>
+<li>约束 <code>Conv/Linear</code> + 广播 <code>add</code> 融合的其他张量的形状 (#141759)</li>
+</ul>
+<h2 id="cuda-2">CUDA</h2>
+<ul>
+<li>让 <code>PYTORCH_NO_CUDA_MEMORY_CACHING</code> 仅在值为 1 时有效 (#145905)</li>
+<li>修复 cuda 初始化中的竞争条件 (#143238)</li>
+<li>修复了一些 64 位索引问题，考虑了 <code>complex128</code> 扫描中的线程数 (#143401)</li>
+<li>修复 topk 中的获取模式（内存模型的正确性）（#144945）</li>
+<li><code>UpSampleNearest3D</code> 的 <code>Int64</code> 索引修复 (#144865)</li>
+<li>修复引发某些断言时 GPU 数量的打印 (#146838)</li>
+<li>向后更新 SM 10.0 中 <code>avg_pool2d</code> 中的线程数以防止运行时崩溃 (#145669)</li>
+<li>仅使用 <code>f8f8bf16</code> 行缩放 matmul 到 SM 9.0（在 #148421 添加内核之前）(#145728)</li>
+<li>修复 <code>Upsample2D</code> 的 64 位索引 (#141923)</li>
+<li>修复 <code>_preload_cuda_deps</code> 中的路径查找 (#149808)</li>
+<li>帮助支持 Blackwell：再次修复 <code>sm100</code>、<code>sm120</code> 的向后发射边界 (#150640)</li>
+</ul>
+<h2 id="mps-2">MPS</h2>
+<ul>
+<li>MPS 后端中 <code>gather_out</code> 的解决方法 (#135543)</li>
+<li>修复标量参数的 fmin/fmax (#143934)</li>
+<li>修复使用混合数据类型调用 mm 时的崩溃问题 (#143948)</li>
+<li>修复 <code>torch.add(x,y, alpha=2)</code> 崩溃问题 (#143949)</li>
+<li>修复 <code>nllnd_loss_backward</code> 不同 dtypes 崩溃的问题 (#144170)</li>
+<li>确保 MPSStream 可在 C++ 中使用 (#144559)</li>
+<li>使 MPSProfiler 可在 C++ 中使用 (#144560)</li>
+<li>修复连续按位运算中的回归 (#146085)</li>
+<li>修复 bs>1 的大张量的 lu 因子 (#146753)</li>
+<li>确保 <code>_scaled_dot_product_attention_math_mps</code> 中的 4d 输入 (#146623)</li>
+<li>修复 <code>cholesky_ex</code> 的空输入 (#147159)</li>
+<li>修复对 >4d 张量的关注 (#147545)</li>
+<li>修复空占位符错误以实现平滑的 l1 损失 (#148133)</li>
+<li>修复 <code>torch.chalf</code> 的 sqrt 和其他问题 (#148285)</li>
+<li>修复 <code>unary_kernel_strided</code> 逻辑 (#148512)</li>
+<li>修复标量到张量的位移 (#148686)</li>
+<li>修复非连续张量的多项式采样 (#141515)</li>
+<li>修复 >3D 张量的三角形 (#144545)</li>
+<li>修复 <code>lstm_mps</code> 中缺少自动释放导致内存泄漏的问题 (#145503)</li>
+<li>修复 runUniqueGraph 周围缺少的 autoreleasepool 以防止泄漏 (#145512)</li>
+<li>5D 张量的解决 rng 错误 (#147667)</li>
+<li>修复 Wreorder-init-list (#148839)</li>
+<li>修复 libfmt 调用中无效的格式字符串 (#148855)</li>
+<li>修复 M4 上的 <code>c10::metal::log_gamma</code> 正确性 (#145740)</li>
+<li>修复非连续张量的 lu 因子 (#146279)</li>
+<li>修复 MPS 上的注意力 <code>enable_gqa</code> 崩溃问题 (#149147)</li>
+<li>修复 conj_tensors 的 dot/mm (#150157)</li>
+<li>修复 <code>tril</code> op 无法正确处理 infs (#149866)</li>
+<li>在 MPS 电感器中：
+<ul>
+<li>修复 <code>min</code>/<code>max</code> 因大尺寸而减少的问题 (#149004)</li>
+<li>修复 argmin/max 签名 (#149020)</li>
+<li>修复 <code>masked</code>/<code>where</code> 的 inf 值 (#144500)</li>
+<li>将 threadfence 移至首次从共享内存读取之前，而不是之后 (#149437)</li>
+</ul>
+</li>
+</ul>
+<h2 id="rocm-2">ROCm</h2>
+<ul>
+<li>TunableOp 使用线程安全的 getenv 函数 (#142274)</li>
+<li>修复当输入大张量时 torch.layer_norm 无效配置问题 (#144007)</li>
+<li>[Inductor][CK] 针对 <code>addmm</code> op 中的段错误进行 hackfix (#144519)</li>
+<li>修复 <code>torch.layer_norm</code> 当输入大张量时无效配置 (#144007)</li>
+<li>修复 Microsoft STL 上的 <code>isnan</code> 整数重载错误 (#146605)</li>
+<li>修复和改进了 CPP 扩展的 CUDA->HIP 标志转换 (#149245)</li>
+</ul>
+<h2 id="xpu-2">XPU</h2>
+<ul>
+<li>修复 SDPA 虚拟 log_sum_exmp 输出以匹配元函数 (#148652)</li>
+<li>修复向后 deconv 中的内存泄漏 (#144385)</li>
+<li>向 <code>torch.utils._content_store</code> 添加 XPU 支持，以加速张量序列化的 XPU 张量哈希 (#147785)</li>
+<li>在 <code>OffsetBasedRNGTracker</code> 中启用 XPU 来破解 <code>torch.distributed</code> (#148360)</li>
+<li><code>torch.backends.mkldnn.flags()</code> CM 不应发出警告 (#150358)</li>
+</ul>
+<h2 id="分析器-2">分析器</h2>
+<ul>
+<li>隐藏 Kineto <code>step()</code> 以在环境变量后面进行迭代按需跟踪 (#144494)</li>
+<li>在 Windows 上启用 CUPTI (#141454)</li>
+<li>修复 <code>torch.profiler</code> 中其他后端的设备设置错误 (#144237)</li>
+<li>修复 PyTorch 分析器中的断言失败 (#143940)</li>
+</ul>
+<h2 id="火炬编译-2">火炬.编译</h2>
+<ul>
+<li><code>torch._functorch</code> 导入期间不依赖 numpy (#149683)</li>
+</ul>
+<h4 id="发电机-2">发电机</h4>
+<ul>
+<li>保护全局自动施法状态 (#143592)</li>
+<li>修复一些涉及未定义名称的内部崩溃 (#144784)</li>
+<li>修复了编译 Autograd 的多个无提示错误 (#144707)</li>
+<li>修复使用 Compiled Autograd 时 FlexAttention 中的图形中断 (#144533)</li>
+</ul>
+<h4 id="电感器-2">电感器</h4>
+<ul>
+<li>修复了 <code>torch.compile</code> 调用上的选项字典被忽略的错误 (#145131)。</li>
+<li>Inductor 现在支持 cpp 包装 CPU 中的 <code>nanj</code> (#144064)。</li>
+<li>修复了 <code>fractional_max_pool</code> 电感器降低的错误 (#144395)。</li>
+<li>FlexAttention：修复了一些更多的符号形状问题（#142816）。</li>
+<li>修复 <code>associative_scan</code> 中的错误 (#143048)。</li>
+<li>使用相同的自我输入和值修复指数看跌期权降低（#139366）。</li>
+<li>修复了当 n == 0 时 <code>torch.polygamma(n)</code> 中的错误 (#144058)。</li>
+<li>修复整数 <code>avg_pool</code> 中导致 0 舍入的错误 (#144059)。</li>
+<li>将 <code>avg_pool</code> 更改为 <code>uint</code> 以匹配 eager (#144313)。</li>
+<li>修复较小 GPU（&#x3C;68 SM）上最大自动调谐的错误（#145133）。</li>
+<li>修复 <code>torch.logit</code> 分解中的错误 (#145576)。</li>
+<li>修复降低自定义操作时的步幅错误 (#148367)。</li>
+<li>更新 triton 支持以考虑 AttrsDescriptor 中的更改 (#145051) (#145348) (#145575) (#145583) (#145515)。</li>
+<li>修复未生成 <code>benchmark_harness</code> 但在某些情况下被调用的错误 (#145532)。</li>
+<li>确保在设置 nvtx 训练注释时不使用 cpp 包装器 (#145538)。</li>
+<li>修复了 <code>SVE256</code> 功能在 <code>SVE128</code> 系统上运行的错误 (#146207)。</li>
+<li>修复 <code>mm_template</code> 中未对齐的内存访问问题 (#146293)。</li>
+<li>使用 <code>cpp_wrapper</code> 修复中间调试信息 (#145527)。</li>
+<li>修复了当感应器作为尾声融合时，感应器为分桶化生成错误形状的错误 (#148769)。</li>
+<li>修复打开最大自动调谐时 AOTI 一次性代码生成中的错误 (#143098)。</li>
+<li>修复 <code>AOTIModelPackageLoaderPybind::boxed_run</code> 包中的内存泄漏 (#146100)。</li>
+<li>修复 AOTI 生成的 Triton 内核中的 <code>None</code> 和 <code>equal_to_1</code> 参数问题 (#148102)</li>
+<li>修复 <code>AOTIModelPackageLoader()</code> 构造函数默认值的向后兼容性 (#149082)</li>
+<li>修复空格破坏 Windows 文件路径 (#149388)</li>
+<li>修复电感器窗口链接器错误 (#150256)</li>
+</ul>
+<h2 id="火炬fx-1">火炬.fx</h2>
+<ul>
+<li>修复 <code>get_source_partitions</code> 当重量被捆绑时 (#142446)</li>
+<li>防止 ATen rng 节点的 DCE (#144319)</li>
+<li>修复不正确的类型比较 (#145449)</li>
+<li>修复 setitem 节点的 DCE (#145714)</li>
+<li>修复 pytree.register_constant 以可在导出中使用 (#147533)</li>
+<li>修复翻译验证平分线中的边缘情况 (#145414)</li>
+</ul>
+<h2 id="火炬导出-1">火炬.导出</h2>
+<h4 id="序列化-1">序列化</h4>
+<ul>
+<li>重写导出模式格式以存档而不会损坏 BC (#142511)</li>
+<li>在导出模式中序列化所有数据类字段，包括默认值成员 (#142286)</li>
+<li>修复 SymBool 错误地序列化为布尔值 (#144295)</li>
+<li>修复具有默认参数的节点的序列化往返能力 (#144686)</li>
+<li>修复反序列化布尔图输出 (#144791)</li>
+<li>修复 <code>and_</code> 运算符的反序列化 (#145506)</li>
+<li>显式序列化 <code>unbacked_bindings</code> (#144894)</li>
+<li>放宽序列化断言以警告 <code>unbacked_bindings</code> 密钥 (#145777)</li>
+<li>避免总是在反/序列化日志记录中打印 GraphModule (#145857)</li>
+<li>反序列化中 <code>unbacked_bindings</code> 的凹凸 ShapeEnv 无支持符号计数器 (#145882)</li>
+<li>修复 <code>nn_module_stack</code> 中嵌套术语的序列化 (#145901)</li>
+<li>修复 SymFloat 序列化中的拼写错误 (#146112)</li>
+<li>修复 <code>.requires_grad</code> 字段的反序列化 (#146351)</li>
+<li>支持 <code>math.trunc</code> 操作进行序列化 (#146715)</li>
+<li>将 <code>math.inf</code> 和 <code>NaN</code> 序列化为字符串 (#146490)</li>
+<li>放松 Inductor 的 SymInt 输入序列化 (#147237)</li>
+</ul>
+<h4 id="草稿导出-1">草稿导出</h4>
+<ul>
+<li>修复用于草稿导出的假内核推理的密集内存检查（#145653）</li>
+<li>修复草稿导出日志记录中的 <code>lazy_trace_handler</code> 错误 (#146106)</li>
+<li>仅清除用于草稿导出的覆盖假内核的未决无支持符号 (#147427)</li>
+<li>草稿导出中实张量回退失败时忽略 (#147779)</li>
+</ul>
+<h4 id="杂项-1">杂项</h4>
+<ul>
+<li>修复非严格回溯时的动态形状约束检查 (#143442)</li>
+<li>修复严格模式下 <code>nn_module_stack</code> 元数据的 <code>._modules</code> 极端情况 (#142823)</li>
+<li>修复非严格模式下 kwargs 的占位符名称排序 (#144278)</li>
+<li>在非严格模式下扩展对分布式操作（<code>all_reduce</code>、<code>all_gather</code>、<code>all_gather_into_tensor</code>、<code>all_to_all_single</code>、<code>reduce_scatter_tensor</code>）的支持（#147133、#147417）</li>
+<li>修复 unflattener 子模块重新排序的错误 (#146181)</li>
+<li>在 <code>insert_custom_op_guards</code> 通行证中使 <code>stack_trace</code> 字段可选（#146438）</li>
+<li>区分 TorchBind 的 <code>ScriptModules</code> 和 <code>ScriptObjects</code> (#147399)</li>
+<li>使用 <code>export_tracepoint</code> 恢复丢失的输入突变 (#148709)</li>
+<li>Symintify <code>transpose_</code> (#149057)</li>
+</ul>
+<h2 id="onnx-2">ONNX</h2>
+<ul>
+<li>支持具有 1+ 个输出的子图 (#145860)</li>
+<li>删除 <code>rename_dynamic_shapes_with_model_inputs</code> (#146002)</li>
+<li>处理构建器中的输出数量（#147164）</li>
+<li>修复 <code>dynamic_shapes</code> 字符串情况下缺失的 None 类型支持 (#148025)</li>
+</ul>
+<h1 id="性能">性能</h1>
+<h2 id="发布工程-2">发布工程</h2>
+<ul>
+<li>在 H100 上添加性能测试（#146868、#147947）</li>
+</ul>
+<h2 id="稀疏前端">稀疏前端</h2>
+<ul>
+<li>删除整个代码库中不必要的张量 <code>clone</code> (#148159)</li>
+</ul>
+<h2 id="分布式-3">分布式</h2>
+<h4 id="分布式检查点-dcp-2">分布式检查点 (DCP)</h4>
+<ul>
+<li>引入基于进程的异步检查点（#147039）</li>
+</ul>
+<h4 id="c10d-2">c10d</h4>
+<ul>
+<li>将 TCPStore 的 <code>ALLOC_BUFFER_SIZE</code> 从 4000 更改为 4096 为 2 的幂 (#145759)</li>
+<li>在 WorkNCCL 析构函数中删除 <code>ExpandableSegments</code> 对象和 GIL 时释放 IpcMutex，从而提高了 IPC 张量释放性能 (#148805)
+##CPU</li>
+</ul>
+<h4 id="一般-2">一般</h4>
+<ul>
+<li>简化 vec128 bfloat16/half <code>fmadds</code> (#144486)</li>
+<li>并行化 <code>sort</code> (#142391)</li>
+</ul>
+<h4 id="x86-2">x86</h4>
+<ul>
+<li>当 <code>mkldnn_convolution_pointwise</code> 不需要梯度时，将 <code>prop_kind</code> 设置为 <code>forward_inference</code> (#142855)</li>
+<li>支持 <code>add</code> 和 <code>max</code> 的减少操作 (#144065)</li>
+<li>使用零点来决定 <code>conv</code> src zp mask (#149473)</li>
+</ul>
+<h2 id="cuda-3">CUDA</h2>
+<ul>
+<li>让 <code>PYTORCH_NO_CUDA_MEMORY_CACHING</code> 仅在值为 1 时有效 (#145905)</li>
+<li>修复 cuda 初始化中的竞争条件 (#143238)</li>
+<li>修复了一些 64 位索引问题，考虑了 <code>complex128</code> 扫描中的线程数 (#143401)</li>
+<li>修复 topk 中的获取模式（内存模型的正确性）（#144945）</li>
+<li><code>Int64</code> 索引修复 <code>UpSampleNearest3D</code> (#144865)</li>
+<li>修复引发某些断言时 GPU 数量的打印 (#146838)</li>
+<li>向后更新 SM 10.0 中 <code>avg_pool2d</code> 中的线程数以防止运行时崩溃 (#145669)</li>
+<li>仅使用 <code>f8f8bf16</code> 行缩放 matmul 到 SM 9.0（在 #148421 添加内核之前）(#145728)</li>
+<li>修复 <code>Upsample2D</code> 的 64 位索引 (#141923)</li>
+</ul>
+<h2 id="mps-3">MPS</h2>
+<ul>
+<li>更快的整数批处理 matmul (#147877)</li>
+<li>实现 Linear1d 作为着色器 (#148154)</li>
+<li>sqrt 的金属一元内核 (#148272)</li>
+<li>跨步张量的更快一元运算 (#148350)</li>
+<li>引入 strides 一元运算 (#148468)</li>
+<li>将 <code>masked_fill_scalar</code> 实现为着色器 (#147369)</li>
+<li>实现 <code>bilineard2d</code> 作为着色器 (#145581)</li>
+<li>优化 Cholesky (#145722)</li>
+<li>加速插值 (#148277)</li>
+</ul>
+<h2 id="rocm-3">ROCm</h2>
+<ul>
+<li>当步幅不为 1 时改进向后索引 (#147630)</li>
+<li>向量化元素内核的改进 (#143269)</li>
+<li>在 tl.load 中跳过 L1 缓存以获取一次性缓冲区 (#143115)</li>
+<li>改进 3D 形状求和的性能 (#143137)</li>
+<li>为 BFloat16 和 Half 启用 <code>_load_dwordx4</code> ISA (#141397)</li>
+<li>改进低 CU 数量的归约计算 (#141378)</li>
+<li>在不使用最快维度时调整 3d 张量和 (#146170)</li>
+<li>优化跨步向后索引内核 (#146420)</li>
+<li>使用 IPT=8 进行块基数排序 (#147657)</li>
+<li>改进 3D 形状求和的性能 (#143137)</li>
+<li>更改首选 blas lib 默认值 (#150212)</li>
+</ul>
+<h2 id="xpu-3">XPU</h2>
+<ul>
+<li>优化 XPU 的 SDPA 推理性能（#147614、#147612）</li>
+<li>改进零点内存创建 (#148640)</li>
+<li>当 Matmul 的目标张量不连续或广播输入时，避免不必要的复制（#144759、#143784）</li>
+</ul>
+<h2 id="火炬编译-3">火炬.编译</h2>
+<h4 id="发电机-3">发电机</h4>
+<ul>
+<li>在 C++ 中实现动态形状防护 (#139899)</li>
+<li>在守卫检查中直接访问 Python 框架局部变量 (#140063)</li>
+<li>其他。 Dynamo 跟踪时间改进 (#143066)</li>
+</ul>
+<h4 id="电感器-3">电感器</h4>
+<ul>
+<li>支持 Arm Neon 和 SVE 支持 FP32 Gemm Wrapper (#144327)。</li>
+<li>新的 GEMM 内核：<code>persistent_tma</code> (#142101)。</li>
+<li>启用 CPP 分组 GEMM 模板 (#143796)。</li>
+<li>AMX ISA 上对 i8 x i8 -> i32 GEMM 内核的自动调整支持 (#143187)。</li>
+<li>为 CPU AVX512 添加新的 GEMM 模板：<code>_weight_int4pack_mm_for_cpu</code> (#146756)。</li>
+<li>保险丝 <code>SmoothQuant</code> int8 线性模式 (#142036)。</li>
+<li>添加具有对称量化激活和权重的 torchao da8w8 模式 (#142110)。</li>
+<li>支持平铺缩减维度：我们现在可以支持具有“r0_”和“r1_”维度的 2D 缩减，而不是使用称为“r”的单一缩减维度。 2D 归约生成两个嵌套循环，每个循环体中具有不同的块指针前进 (#137243)。</li>
+<li>新配置可跳过 Triton Codegen 中一次性缓冲区的 L1 缓存 (#143115)。</li>
+<li>实现 <code>max_pool2d_with_indices</code> 作为大窗口尺寸的减少（#147876）。</li>
+<li>优化 Inductor CPU 后端外环融合的启发式 (#147523)。</li>
+<li>支持 Inductor CPU 后端的 GroupNorm 并行缩减 (#144020)。</li>
+<li>添加对在线 softmax 的支持。在线 softmax 使用定制的归约，通过一次性访问数据来同时计算最大值和总和 (#127011)。</li>
+<li>添加 ROCm 特定的 matmul 调整参数 (#148437)。</li>
+</ul>
+<h2 id="火炬fx-2">火炬.fx</h2>
+<ul>
+<li><code>Graph.nodes.__iter__</code> 中的微优化 (#144631)</li>
+<li><code>map_aggregate(immutable_dict)</code> 中的微优化 (#147691)</li>
+<li>将 DCE rand 检查移至导入时间 (#145118)</li>
+</ul>
+<h2 id="量化-2">量化</h2>
+<ul>
+<li>直接通过 ACL 为 AArch64 启用快速 q线性静态/动态路径 (#148585)</li>
+<li>改进 KleidiAI 4 位内核性能 (#146476)</li>
+<li>在 AArch64 上添加 NEON 实现 8 位量化嵌入包，以将 Neoverse V1 内核的性能提高约 5.5 倍 (#147322)</li>
+</ul>
+<h1 id="文档">文档</h1>
+<h2 id="python-前端-3">Python 前端</h2>
+<ul>
+<li>修复了 <code>torch.addbmm()</code> 中 <code>input</code> 的描述 (#146664)</li>
+<li>修复 numpy 文档参考 (#147697)</li>
+<li>添加<code>torch.cat</code>类型升级文档（#141339）</li>
+<li>添加重复值时 <code>torch.topk</code> 索引稳定性的详细信息 (#143736)</li>
+<li>将重载添加到 <code>torch.diagonal</code> 文档 (#144214)</li>
+<li>从 <code>torch.{min,max}</code> 文档中删除不正确的警告 (#146725)</li>
+<li>更新 addbmm、addmm、addmv 和 baddbmm 描述 (#146689)</li>
+<li>修复 <code>torch.max</code> 可选参数 <code>dim</code>、<code>keepdim</code> 描述 (#147177)</li>
+<li>更新 <code>torch.bucketize</code> 文档 (#148400)</li>
+<li>修复推荐低效张量运算顺序的文档 (#144270)</li>
+</ul>
+<h2 id="自动毕业-2">自动毕业</h2>
+<ul>
+<li>抑制来自 <code>torch.autograd.gradcheck</code> 的 vmap 警告 #144287</li>
+</ul>
+<h2 id="嵌套张量-njt-2">嵌套张量 (NJT)</h2>
+<ul>
+<li>更新 OSS 嵌套张量文档以关注 NJT (#145402)</li>
+</ul>
+<h2 id="火炬nn-2">火炬.nn</h2>
+<ul>
+<li>在 <code>CrossEntropyLoss</code> 文档中添加目标类型的说明 (#145444)</li>
+</ul>
+<h2 id="火炬optim-1">火炬.optim</h2>
+<ul>
+<li>澄清 *AdamWs 中解耦权重衰减的含义（#144101、#144984）</li>
+<li>更正了 AMSGrad 算法的描述 (#142351)</li>
+</ul>
+<h2 id="构建前端-2">构建前端</h2>
+<ul>
+<li>删除对 PRE_CXX11_ABI 的文档引用。 (#149756)</li>
+</ul>
+<h2 id="分布式-4">分布式</h2>
+<h4 id="全分片数据并行2-fsdp2-2">全分片数据并行2 (FSDP2)</h4>
+<ul>
+<li>突出显示 <code>set_requires_gradient_sync</code> 和 <code>no_sync</code> 的等效项 (#148715)</li>
+</ul>
+<h4 id="分布式-c10d-1">分布式 (c10d)</h4>
+<ul>
+<li>更新了 <code>wait()</code> 的文档 (#143305)</li>
+<li>在宏末尾添加了注释以提高可读性 (#144789)</li>
+</ul>
+<h4 id="d-张量-2">D 张量</h4>
+<ul>
+<li>添加了 <code>from_group</code> API 的一些文档并添加了 2D 测试 (#146364)</li>
+<li>在文档中公开 <code>__create_chunk_list__</code> (#144100)</li>
+</ul>
+<h4 id="分布式状态字典-dsd-1">分布式状态字典 (DSD)</h4>
+<ul>
+<li>更新了文档以提及 <code>set_optimizer_state_dict</code> 的限制 (#148918)</li>
+</ul>
+<h2 id="火炬弹性-1">火炬弹性</h2>
+<ul>
+<li>替换了不正确的 .. note:: 调用 (#142868)</li>
+<li>修复了 <code>record</code> 的文档字符串 (#146968)</li>
+</ul>
+<h4 id="流水线-2">流水线</h4>
+<ul>
+<li>更新了教程和文档 (#143045)</li>
+</ul>
+<h2 id="cuda-4">CUDA</h2>
+<ul>
+<li>将时钟速率更正为 MHz 的文档，修复了 #147098 (#147393)</li>
+</ul>
+<h2 id="xpu-4">XPU</h2>
+<ul>
+<li>改进“Intel GPU 入门”硬件要求和说明（#147802、#148168、#150397）</li>
+<li>改进 SYCL 扩展、源构建和 AOT 电感器文档（#147988、#143476、#149299）</li>
+<li>Intel XPU 分析更新文档 (#134515)</li>
+<li>更新 XPU Windows 自述文件的 CMAKE_PREFIX_PATH (#148863)</li>
+</ul>
+<h2 id="火炬编译-4">火炬.编译</h2>
+<h4 id="发电机-4">发电机</h4>
+<ul>
+<li>删除在编译器错误时使用 <code>suppress_errors</code> 的建议 (#146553)</li>
+<li>自动生成 Dynamo 文档 (#146736)</li>
+</ul>
+<h4 id="电感器-4">电感器</h4>
+<ul>
+<li>整理 <code>emulate_precision_casts</code> 的文档 (#145579)。</li>
+<li>对导出和 AOTI 文档的小修复 (#144513)。</li>
+<li>更新 AOTI 教程 (#143390)。</li>
+<li><code>inductor.config.descriptive_names = False</code> 不再是建议选项 (#145523)。</li>
+</ul>
+<h2 id="火炬fx-3">火炬.fx</h2>
+<ul>
+<li>改进拆分器的日志记录 (#143771)</li>
+<li>更新 torch/fx/graph 节点列表的文字输入 (#144650)</li>
+<li>改进 torch/fx/_pytree.py 和 torch/utils/_pytree.py 的输入 (#145173)</li>
+<li>修复replace_pattern文档字符串中的小错误（#147611）</li>
+</ul>
+<h2 id="火炬导出-2">火炬.导出</h2>
+<ul>
+<li><a href="https://pytorch.org/docs/main/export.programming_model.html">导出编程模型</a>: #143546</li>
+<li>更新 <code>dims()</code> 的动态形状文档并建议修复解析器：#142510</li>
+<li>清理 <code>torch.export.load()</code> 的文档字符串：#141490</li>
+</ul>
+<h2 id="量化-3">量化</h2>
+<ul>
+<li>将 torchao 文档链接添加到 PyTorch 库 (#145412)</li>
+</ul>
+<h2 id="onnx-3">ONNX</h2>
+<ul>
+<li>更新基于 TorchDynamo 的 ONNX Exporter 内存使用示例代码。 (#144139)</li>
+<li>弃用消息跟进 (#147005)</li>
+<li>公开验证实用程序 (#148603)</li>
+</ul>
+<h1 id="开发者">开发者</h1>
+<h2 id="python-前端-4">Python 前端</h2>
+<ul>
+<li>在collect_env中使用importlib收集包（#144616）</li>
+<li>为 <code>torch.Size</code> 添加了 <code>__add__</code> 和 <code>__mul__</code> 提示 (#144322)</li>
+</ul>
+<h2 id="分布式-5">分布式</h2>
+<h4 id="全分片数据并行2-fsdp2-3">全分片数据并行2 (FSDP2)</h4>
+<ul>
+<li>启用 <code>fully_shard</code> 的类型，以便可以在启用类型的情况下链接返回值 (#147489)</li>
+</ul>
+<h4 id="分布式-c10d-2">分布式 (c10d)</h4>
+<ul>
+<li>改进了飞行记录器的转储机制（#143446）</li>
+<li>添加了在飞行记录器中启用或未启用的日志跟踪捕获（#143865）</li>
+<li>在飞行记录器的基于文件的转储器中添加了文件刷新（#145458）</li>
+<li>在监控线程内捕获 c10 错误和日志消息 (#145413)</li>
+<li>添加了 API 以获取 PG 级别的状态/错误代码 (#144498)</li>
+<li>将 init 的记录参数移至正确的位置 (#148571)</li>
+<li>启用多个加速器设备的测试泛化（#139749）</li>
+</ul>
+<h4 id="张量并行-1">张量并行</h4>
+<ul>
+<li>添加模块分发两次时的警告 (#147006)</li>
+</ul>
+<h4 id="流水线-3">流水线</h4>
+<ul>
+<li>改进了形状推断调试日志记录 (#144929)</li>
+</ul>
+<h2 id="mps-4">MPS</h2>
+<ul>
+<li>支持包含在金属物体中（#145087）</li>
+<li>用于捕获 Metal 命令以进行调试/分析的上下文管理器 (#144561)</li>
+</ul>
+<h2 id="xpu-5">XPU</h2>
+<ul>
+<li>减少 XPU Windows 包的二进制大小 (#148313)</li>
+<li>添加 XPU 的 Python 3.13 构建 (#146614)</li>
+<li>使 XPU Triton 构建支持许多linux 2.28 (#148195)</li>
+<li>修复 venv 内的 XPU 构建 (#150300)</li>
+</ul>
+<h2 id="基准测试">基准测试</h2>
+<ul>
+<li>从运营商基准测试中删除旧的 ONNX 基准测试 (#146325)</li>
+<li>添加将操作员基准输出写入 JSON 的选项 (#142809)</li>
+<li>改进运营商基准测试结果解析（#144297）</li>
+<li>添加更多运营商{<code>add_</code>、<code>addcmul</code>、<code>arange</code>、<code>baddbmm</code>、<code>bmm</code>、<code>clamp</code>、<code>div</code>、<code>div_</code>、<code>gelu</code>、<code>index_add</code>、<code>logical_and</code>、<code>mul_</code>、 <code>sub_</code>、<code>topk</code>、<code>where</code>} 至操作员基准 (#145625)</li>
+<li>将缓存基准添加到 PT2 缓存的操作员基准中 (#147537)</li>
+</ul>
+<h2 id="火炬编译-5">火炬.编译</h2>
+<h4 id="发电机-5">发电机</h4>
+<ul>
+<li>新的内部图表中断 API 强制执行更好的错误消息 (#146525)</li>
+<li>用 <code>torch.compile()</code> 替换对 <code>torch._dynamo.optimize()</code> 的内部调用 (#142451)</li>
+</ul>
+<h4 id="电感器-5">电感器</h4>
+<ul>
+<li>支持导出到 unwrap/wrap 子类 AOT，解决了 torchao 中的 UX 问题，用户必须在调用导出之前手动解开其子类 (#141941)。</li>
+<li>自动调整日志现在将显示在 <code>TORCH_LOG</code> 中，名称为“自动调整”(#147222)。</li>
+<li>将 <code>set</code> 替换为 <code>OrderedSet</code>：仅在 Inductor 代码库中使用 OrderedSet (#138466)。</li>
+<li>现在 MPS 被认为是 <code>GPU_TYPE</code> (#143634)。</li>
+<li><code>qlinear</code> 的单独一元术后融合和降低（#143903）。</li>
+<li>新类有助于启发式内核内存分析 (#142026)。</li>
+<li>将 ir_pre_fusion.txt 和 ir_post_fusion.txt 从 <code>TORCH_COMPILE_DEBUG</code> 移至 TORCH_LOGS。例如，<code>TORCH_LOGS="+ir_pre_fusion"</code> (#147248)。</li>
+<li>为 AOTICompiledModel 实现 <code>deepcopy</code> (#145423)</li>
+</ul>
+<h2 id="火炬fx-4">火炬.fx</h2>
+<ul>
+<li>降级一些日志（#147538，#145075）</li>
+<li>重构不可变集合实现 (#144640)</li>
+<li>使 <code>fx.node.map_arg()</code> 和 <code>.map_aggregate()</code> 通用（#146248）</li>
+</ul>
+<hr></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/pytorch/pytorch_v2.7.1" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>v2.7.1</span> </a> <a href="/zh/release_note/pytorch/pytorch_v2.6.0" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>v2.6.0</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/pytorch/pytorch/releases/tag/v2.7.0" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>pytorch/pytorch</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold rail-toc" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>本页目录</summary> <nav data-astro-cid-leljebqj> <a href="#变更架构图" class data-astro-cid-leljebqj>变更架构图</a><a href="#发布工程" class data-astro-cid-leljebqj>发布工程</a><a href="#python-前端" class data-astro-cid-leljebqj>Python 前端</a><a href="#c-扩展" class data-astro-cid-leljebqj>C++ 扩展</a><a href="#分布式" class data-astro-cid-leljebqj>分布式</a><a href="#cuda" class data-astro-cid-leljebqj>CUDA</a><a href="#mps" class data-astro-cid-leljebqj>MPS</a><a href="#rocm" class data-astro-cid-leljebqj>ROCm</a><a href="#xpu" class data-astro-cid-leljebqj>XPU</a><a href="#火炬编译" class data-astro-cid-leljebqj>火炬.编译</a><a href="#分析器" class data-astro-cid-leljebqj>分析器</a><a href="#量化" class data-astro-cid-leljebqj>量化</a><a href="#onnx" class data-astro-cid-leljebqj>ONNX</a><a href="#发布工程-1" class data-astro-cid-leljebqj>发布工程</a><a href="#python-前端-1" class data-astro-cid-leljebqj>Python 前端</a><a href="#自动毕业" class data-astro-cid-leljebqj>自动毕业</a><a href="#数据加载器" class data-astro-cid-leljebqj>数据加载器</a><a href="#线性代数" class data-astro-cid-leljebqj>线性代数</a><a href="#嵌套张量-njt" class data-astro-cid-leljebqj>嵌套张量 (NJT)</a><a href="#火炬nn" class data-astro-cid-leljebqj>火炬.nn</a><a href="#火炬optim" class data-astro-cid-leljebqj>火炬.optim</a><a href="#构建前端" class data-astro-cid-leljebqj>构建前端</a><a href="#c-前端" class data-astro-cid-leljebqj>C++ 前端</a><a href="#分布式-1" class data-astro-cid-leljebqj>分布式</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/release_note/pytorch/pytorch_v2.15.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.15.0</span> <span class="d" data-astro-cid-leljebqj>26-10-28</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/pytorch/pytorch_v2.14.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.14.1</span> <span class="d" data-astro-cid-leljebqj>26-09-30</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/pytorch/pytorch_v2.14.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.14.0</span> <span class="d" data-astro-cid-leljebqj>26-09-02</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/pytorch/pytorch_v2.13.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.13.0</span> <span class="d" data-astro-cid-leljebqj>26-07-08</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/pytorch/pytorch_v2.12.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.12.1</span> <span class="d" data-astro-cid-leljebqj>26-06-18</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/pytorch/pytorch_v2.12.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.12.0</span> <span class="d" data-astro-cid-leljebqj>26-05-13</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/pytorch/pytorch_v2.11.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.11.0</span> <span class="d" data-astro-cid-leljebqj>26-03-23</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/pytorch/pytorch_v2.10.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.10.0</span> <span class="d" data-astro-cid-leljebqj>26-01-21</span> </a> </li> </ul> <a href="/zh/releases/pytorch" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 20 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Goose — STAGS NextStack</title><meta name="description" content="能在终端和桌面里调用模型、扩展与工作流的通用智能体。"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/analysis/goose/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/analysis/goose"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/analysis/goose/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/analysis/goose"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="Goose — STAGS NextStack"><meta property="og:description" content="能在终端和桌面里调用模型、扩展与工作流的通用智能体。"><meta property="og:url" content="https://www.stags.cn/zh/analysis/goose/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/analysis/goose/#article","headline":"Goose · 项目深度分析","description":"能在终端和桌面里调用模型、扩展与工作流的通用智能体。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"author":{"@type":"Organization","name":"STAGS"},"mainEntityOfPage":"https://www.stags.cn/zh/analysis/goose/","about":{"@type":"SoftwareApplication","name":"goose","applicationCategory":"DeveloperApplication","url":"https://github.com/aaif-goose/goose"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.analysis-hd[data-astro-cid-kodwvzan]{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:var(--s4);margin-top:var(--s4);padding-bottom:var(--s5);border-bottom:1px solid var(--ink)}.analysis-hd[data-astro-cid-kodwvzan] h1[data-astro-cid-kodwvzan]{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.04em}.analysis-notice[data-astro-cid-kodwvzan]{margin-top:var(--s6);padding:var(--s4) var(--s5);border-left:3px solid var(--accent);background:var(--surface-recessed);font-size:13px;line-height:1.7;color:var(--ink-2)}.analysis-body[data-astro-cid-kodwvzan]{margin-top:var(--s8)}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects" aria-current="page">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item" aria-current="page">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/analysis/goose/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" style="padding-top:var(--s10)" data-astro-cid-kodwvzan> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-kodwvzan> <a href="/zh/" data-astro-cid-kodwvzan>首页</a> <span class="sep" data-astro-cid-kodwvzan>/</span> <a href="/zh/projects" data-astro-cid-kodwvzan>项目</a> <span class="sep" data-astro-cid-kodwvzan>/</span> <span data-astro-cid-kodwvzan>Goose</span> </nav> <header class="analysis-hd" data-astro-cid-kodwvzan> <p class="eyebrow" data-astro-cid-kodwvzan>项目深度分析</p> <h1 data-astro-cid-kodwvzan>Goose</h1> <a href="/zh/releases/goose/" class="btn btn--ghost btn--sm" data-astro-cid-kodwvzan> goose · 版本历史 →
+</a> </header> <p class="analysis-notice" role="note" data-astro-cid-kodwvzan>这是 STAGS 基于上游公开发布记录做的原创分析，不是官方 changelog 的翻译。判断分三类：[事实] 有公开记录可核对，[推断] 根据记录做的判断，[待验证] 还需要上游或实测确认。</p> <article class="prose analysis-body" data-astro-cid-kodwvzan> <h1 id="goose">Goose</h1>
+<blockquote>
+<p><strong>一句话</strong>：能在终端和桌面里调用模型、扩展与工作流的通用智能体。</p>
+</blockquote>
+<p><strong>本文结论基于</strong>：英文镜像 <code>docs/release_note/goose/</code> 全部 77 篇、中文 80 篇；重点引用 <a href="https://github.com/block/goose/releases/tag/v1.2.0">v1.2.0</a>、<a href="https://github.com/block/goose/releases/tag/v1.8.0">v1.8.0</a>、<a href="https://github.com/block/goose/releases/tag/v1.19.0">v1.19.0</a>、<a href="https://github.com/block/goose/releases/tag/v1.27.0">v1.27.0</a>、<a href="https://github.com/block/goose/releases/tag/v1.44.0">v1.44.0</a>、<a href="https://github.com/block/goose/releases/tag/v1.56.0">v1.56.0</a>、<a href="https://github.com/block/goose/releases/tag/v1.60.0">v1.60.0</a>。
+<strong>含多少版本</strong>：v1.2.0–v1.60.2，英文 77 篇，2025-08-06 至 2026-11-20；中文 80 篇；英文中 56 个 minor、21 个 patch。</p>
+<p><strong>最该记住的三件事</strong></p>
+<ul>
+<li>[事实] minor 版本里反复出现破坏项：JetBrains 扩展、Autopilot、SSE 传输、旧 shell 输出契约、旧扩展名、旧代码模式、旧 CLI 命令和旧 agent 接口都被移除或替换。[推断] 这里的小版本不是兼容性承诺，升级成本主要来自扩展与自动化脚本。</li>
+<li>[事实] 安全主线很密集：扩展恶意扫描、提示注入与命令注入检测、SSRF 收紧、密钥脱敏、HTTPS 允许列表、更新来源校验，以及 GHSA/RUSTSEC 编号。[推断] 让它处理不可信仓库、网页或第三方扩展时，安全修复比新模型更值得跟。</li>
+<li>[事实] 项目同时服务 CLI、桌面、ACP/MCP 客户端、recipes 和扩展作者，多个版本改“官方文档路径、配置目录、协议字段”。[推断] 同一个人群里的终端用户和扩展作者，升级判断完全不同。</li>
+</ul>
+<h2 id="给产品决策者看">给产品/决策者看</h2>
+<p>[事实] Goose 从本地桌面助手扩展到终端工具、后台服务、ACP/MCP 集成和多智能体编排。[推断] 适合愿意投入扩展治理的研发团队；不适合把 CLI 参数和扩展接口长期冻结的平台团队。</p>
+<p>[事实] v1.44.0 修复 <code>goose review</code> 在不可信仓库上的任意命令执行问题；v1.57.0 要求扩展允许列表全链路 HTTPS 且失败即拒绝；v1.60.0 又提高 macOS 与 Rust 基线并移除若干入口。[推断] 这是快速演进工具，采用前应明确谁负责升级扩展和回归脚本。</p>
+<table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>该不该升</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在不可信仓库或网页上跑代理</td>
+<td>优先升级</td>
+<td>多个版本修注入、SSRF 与命令执行 [事实]</td>
+</tr>
+<tr>
+<td>重度使用 recipes / 扩展 / ACP</td>
+<td>逐版读迁移项</td>
+<td>配置目录、协议与工具名多次变更 [事实]</td>
+</tr>
+<tr>
+<td>只做稳定模型问答</td>
+<td>可按节奏延后</td>
+<td>多数破坏项在扩展和自动化面 [事实][推断]</td>
+</tr>
+<tr>
+<td>自托管或暴露服务端口</td>
+<td>升后重审认证默认值</td>
+<td>v1.21.0 起非回环地址要求认证 [事实]</td>
+</tr>
+<tr>
+<td>源码构建或固定 Rust/Node 工具链</td>
+<td>先对齐基线</td>
+<td>v1.20.0、v1.32.0、v1.60.0 都抬高运行时要求 [事实]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="给研发看">给研发看</h2>
+<p>[事实] 关键断点：</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>时间</th>
+<th>发生了什么</th>
+<th>谁受影响</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.2.0</td>
+<td>2025-08-06</td>
+<td>MCP 内部层迁移、recipe 路由改名、JetBrains 扩展弃用</td>
+<td>扩展作者/API 用户</td>
+<td>v1.2.0 兼容与清理段 [事实]</td>
+</tr>
+<tr>
+<td>v1.8.0</td>
+<td>2025-09-11</td>
+<td>接入 ACP，旧 Claude 3.5 模型与浏览器本地配置回退被移除</td>
+<td>集成/配置</td>
+<td>v1.8.0 “Breaking” [事实]</td>
+</tr>
+<tr>
+<td>v1.19.0–v1.20.0</td>
+<td>2026-01</td>
+<td>MCP SSE 传输移除，Node/Rust 基线抬高，技能路径迁移</td>
+<td>MCP/CLI/构建</td>
+<td>两版本迁移段 [事实]</td>
+</tr>
+<tr>
+<td>v1.24.0–v1.27.0</td>
+<td>2026-02/03</td>
+<td>扩展合并为 summon，shell 输出改结构化，权限文件损坏改为拒绝启动</td>
+<td>自动化/权限</td>
+<td>三个版本正文 [事实]</td>
+</tr>
+<tr>
+<td>v1.44.0–v1.57.0</td>
+<td>2026-07/10</td>
+<td>修命令执行漏洞，移除旧代码模式/共享/Nostr，允许列表改 HTTPS 且 fail-closed</td>
+<td>全部/运维</td>
+<td>各版本安全段 [事实]</td>
+</tr>
+<tr>
+<td>v1.60.0</td>
+<td>2026-11-17</td>
+<td>移除 chat mode、review 子命令与旧 hook API，抬高 macOS/Rust 基线</td>
+<td>CLI/集成/构建</td>
+<td>v1.60.0 “Breaking” [事实]</td>
+</tr>
+</tbody>
+</table>
+<p>[事实] v1.27.0 的 shell 工具从单一字符串改为结构化输出；v1.34.0 重写 ACP 并移除逐扩展开关；v1.56.0 用新运行时替换旧代码模式；v1.58.0 替换内部 Agent 服务。[推断] 这些变化不会体现在“新增了多少功能”里，却是自定义脚本失败的主要来源。</p>
+<p>[事实] v1.29.0 升级工具会覆盖旧 googledrive 配置；v1.30.0 把技能路径标准化；v1.52.0 把多个默认行为改成显式同意；v1.53.0 要求特定模型 ID 改名。[推断] 升级前备份配置目录和 recipes，比读新增功能清单更重要。</p>
+<p>[事实] v1.5.0 暂存 OAuth 凭据到系统密钥环，v1.25.0 桌面进入沙箱，v1.28.0 去掉外部后端默认密钥，v1.48.0 与 v1.49.0 收紧可见性、来源绑定和权限失败处理。[推断] 安全边界逐版收紧，旧配置里“能跑通”的宽松权限应视为技术债。</p>
+<h2 id="给新人看">给新人看</h2>
+<p>[事实] Goose 里的 recipe 是预置工作流，extension/MCP 是外部工具入口，ACP 是让别的编辑器或客户端驱动 Goose 的协议。[推断] 先只用一种模型和官方扩展跑通任务，再逐步加 recipe；不要一开始同时改模型、扩展和协议配置。</p>
+<p>[事实] 发布说明经常写“某命令、某扩展、某默认行为已移除”。[推断] 老教程里的参数和配置路径很可能已经失效，遇到报错先查对应版本的迁移说明。</p>
+<h2 id="待验证">待验证</h2>
+<ul>
+<li>[待验证] 中文目录比英文多 3 篇，未逐篇确认是否为重复镜像或额外元数据页。</li>
+<li>[待验证] v1.38.0、v1.48.0 的发布说明在本地摘取中截断，尾部修复项未纳入判断。</li>
+<li>[待验证] 扩展允许列表改为 HTTPS 后，内部私有 CA 或离线部署是否支持，本地没有配置文档。</li>
+<li>[待验证] 多个安全修复未给复现步骤或影响矩阵，无法判断自建扩展的暴露面。</li>
+</ul> </article> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> 

@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>mempalace v3.6.0 — STAGS NextStack</title><meta name="description" content="This release makes MemPalace substantially easier to operate beyond a single local process while tightening the guarantees that protect long-lived palaces."><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/mempalace/mempalace_v3.6.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/mempalace/3.6.0"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/mempalace/mempalace_v3.6.0/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/mempalace/3.6.0"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="mempalace v3.6.0 — STAGS NextStack"><meta property="og:description" content="This release makes MemPalace substantially easier to operate beyond a single local process while tightening the guarantees that protect long-lived palaces."><meta property="og:url" content="https://www.stags.cn/zh/release_note/mempalace/mempalace_v3.6.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/mempalace/mempalace_v3.6.0/#article","headline":"mempalace v3.6.0 release notes","datePublished":"2026-07-17","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/MemPalace/mempalace"},"opinion":"远程团队运维可升并补鉴权；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/mempalace/3.6.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/mempalace/mempalace_v3.6.0/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/mempalace/3.6.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/mempalace/3.6.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/mempalace/3.6.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/mempalace/3.6.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/mempalace/3.6.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/mempalace/3.6.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/mempalace/3.6.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/mempalace/3.6.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/mempalace/3.6.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/mempalace/3.6.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/mempalace/3.6.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/mempalace/3.6.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/mempalace/3.6.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/mempalace/3.6.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/mempalace/3.6.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/mempalace/3.6.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/mempalace/3.6.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/mempalace/3.6.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/mempalace/3.6.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/mempalace/3.6.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/mempalace/3.6.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/mempalace/3.6.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/mempalace/3.6.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/mempalace/3.6.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/mempalace/3.6.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/mempalace/3.6.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/mempalace/3.6.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/mempalace/3.6.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/mempalace/3.6.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/mempalace/3.6.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/mempalace/3.6.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/mempalace/3.6.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/mempalace/3.6.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/mempalace" data-astro-cid-leljebqj>mempalace</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>mempalace</span> v3.6.0 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj>  <span class="by-author" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>STAGS 研究组</span> </span> <span class="by-role" data-astro-cid-leljebqj>编辑解读</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>7159 字 · 18 分钟阅读</span>  <span class="by-mode mode-analysis" data-astro-cid-leljebqj>原创解读</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--minor" data-astro-cid-leljebqj>小版本</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2026年7月17日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/mempalace/mempalace_v3.6.0/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>   <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised" data-astro-cid-leljebqj> <p class="verdict-eyebrow" data-astro-cid-leljebqj>STAGS 解读</p> <div class="verdict-hd" data-astro-cid-leljebqj> <h2 id="verdict-h" data-astro-cid-leljebqj>升级判断</h2> <span class="verdict-level level-upgrade" data-astro-cid-leljebqj>建议升级</span> </div> <p class="verdict-text" data-astro-cid-leljebqj>远程团队运维可升并补鉴权；其余可等</p> <div class="verdict-row" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>适用对象</span> <span class="verdict-tags" data-astro-cid-leljebqj> <span class="tag" data-astro-cid-leljebqj>远程服务</span><span class="tag" data-astro-cid-leljebqj>团队</span><span class="tag" data-astro-cid-leljebqj>KG</span><span class="tag" data-astro-cid-leljebqj>bearer token</span> </span> </div> <div class="verdict-row verdict-risk" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>风险提醒</span> <span data-astro-cid-leljebqj>非回环部署须补鉴权</span> </div> <div class="verdict-row verdict-evidence" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>证据链接</span> <span class="verdict-links" data-astro-cid-leljebqj> <a href="https://github.com/MemPalace/mempalace/pull/1864" target="_blank" rel="noopener" data-astro-cid-leljebqj>证据链接 1 ↗</a> </span> </div>  </section>  <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)"> · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">远程服务命令与本地使用</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="455.0" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">mempalace se</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无远程 HTTP 服务</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">通过 HTTP 暴露完整 3</text>
+<text x="621.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1877</text>
+<rect x="649.0" y="54" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">单进程本地用户</text>
+<text x="663.0" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">远程安全与部署模板</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="202" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">安全远程服务默认值</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">非回环绑定无鉴权</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">非回环需 bearer to</text>
+<text x="465.3" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1897</text>
+<rect x="493.3" y="186" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">非回环需令牌</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">远程部署无鉴权</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">非回环 HTTP 需令牌（须</text>
+<text x="776.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1859</text>
+<rect x="804.7" y="186" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="202" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Docker Compo</text>
+<text x="818.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无部署模板</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">附带模板与环境模板</text>
+<text x="1088.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1900</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">存储后端与时间事实</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">milvus 存储后端</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">仅嵌入式后端</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增可选 milvus（Li</text>
+<text x="465.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1899</text>
+<rect x="493.3" y="318" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="334" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">supersede 时间</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无事实替代</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">同刻关闭开放事实并开启后继者</text>
+<text x="776.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1913</text>
+<rect x="804.7" y="318" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">时间查询半开区间</text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">闭区间语义</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">时间戳精度上半开区间，仅日期</text>
+<text x="1088.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1914</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">启动、元数据与恢复</text>
+<rect x="182.0" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">stdio 立即应</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">预检阻塞启动</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">立即应答，预检后台并发共享结</text>
+<text x="387.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1987</text>
+<rect x="415.5" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Qdrant fa</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">元数据全表扫描</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">使用服务端 facets</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1868</text>
+<rect x="649.0" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="466" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">FTS5 损坏自愈</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">需手动修复</text>
+<text x="854.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">自动修复孤立 FTS5 损坏</text>
+<text x="854.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1930</text>
+<rect x="882.5" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">repair qu</text>
+<text x="896.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无最终校验</text>
+<text x="1088.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="896.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">要求 PRAGMA quic</text>
+<text x="1088.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2017</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">远程/团队运维者、大型宫殿用户与事实会变化的 KG 消费者应升级；非回环部署须补鉴权。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="mempalace-v360">mempalace v3.6.0</h1>
+<blockquote>
+<p><strong>这个项目是干啥的</strong>：一个给AI代理用的长期记忆系统，能存能查记忆、协调代理日志还支持团队共享，给做AI应用的开发者用。</p>
+</blockquote>
+
+<h2 id="亮点">亮点</h2>
+<ul>
+<li><strong>安全的远程/团队服务成为一等公民</strong> — <code>mempalace serve</code> 通过 HTTP 暴露完整的 36 个工具的 MCP 接口，并带有安全默认值：非回环绑定需要 bearer token，生成的令牌以严格权限存储并通过子进程环境传递而非命令行参数，支持原生 TLS 1.2+，<code>--read-only</code> 既隐藏也拒绝变更类工具；还附带 Docker Compose、systemd 和环境模板（#1877、#1897、#1900）。**迁移：**非回环 HTTP 现在需要令牌，除非显式覆盖（#1859），因此现有远程部署必须添加鉴权或有意选择退出。</li>
+<li><strong>新增可选 <code>milvus</code> 存储后端</strong> — 支持 Milvus Lite、自托管 Milvus 和 Zilliz Cloud，具备 COSINE 向量搜索、新集合的原生 BM25 词法搜索、命名空间隔离和目标不匹配保护，位于可选依赖扩展之后（#1899）。这是一个新选项，而非强制迁移——如果你想要从嵌入式到托管存储的演进路径，它就相关，否则可跳过。</li>
+<li><strong>时间事实与对话时间线改变查询语义</strong> — <code>supersede()</code> / <code>mempalace_kg_supersede</code> 会在同一时刻关闭一个开放事实并开启其后继者；时间查询现在在时间戳精度上使用半开区间，同时为仅日期的事实保留整天语义（#1913、#1914），因此带有 as-of 范围逻辑的 KG 消费者应验证边界行为。<code>authored_at</code> 在搜索结果中保留记录时间并按新近度打破平局；迁移是幂等、先空跑的回填，无需重新嵌入即可更新现有宫殿（#1890、#1891），<code>mempalace_list_drawers</code> 新增 <code>since</code> / <code>before</code> 边界。</li>
+<li><strong>大型宫殿启动、元数据与恢复显著更安全</strong> — stdio 会立即应答 <code>initialize</code>，同时启动预检在后台运行、并发工具共享同一个判定结果（#1987、#1911）；Qdrant 元数据统计使用服务端 facets（#1868、#1898），pgvector 仅元数据抓取省略文档负载（#1892）。恢复功能可从完整内容自动修复孤立的 FTS5 损坏、限制原子 SQLite 检查、自愈写入者租约而非让服务器锁死为只读（#1930、#1960），<code>repair --mode from-sqlite</code> 现在要求最终 <code>PRAGMA quick_check</code> 干净通过（#2017）。即使是本地用户，FTS5 修复和租约修复也是强烈的升级理由。</li>
+<li><strong>远程/团队运维者、大型宫殿用户，以及事实会变化的 KG 消费者值得升级</strong> — 摄取能力也得到增强：<code>mempalace.yaml</code> 中的 <code>exclude_patterns</code>（同时修正了 <code>--limit</code> 语义）（#1953）、<code>.tex</code> / <code>.bib</code> LaTeX 覆盖（#1901），以及通过 <code>mempalace hallways</code> 暴露的挖掘会话走廊推导（#1894、#1895）。事实稳定、无远程需求的单进程本地用户可以合理跳过，不过这些加固和恢复修复是低风险的收益。这是一个实质性版本，不是空操作、重新打标签或纯元数据变更。</li>
+</ul></section>  <section aria-labelledby="cl-h" data-strength="weak" class="weak-section" data-astro-cid-leljebqj> <h2 id="cl-h" data-astro-cid-leljebqj>变更清单</h2> <details class="weak-fold" data-astro-cid-leljebqj> <summary data-astro-cid-leljebqj>展开变更清单（90 条）</summary> <div class="prose" data-astro-cid-leljebqj><h2 id="v360--安全远程服务临时事实和弹性恢复">v3.6.0 — 安全远程服务、临时事实和弹性恢复</h2>
+<p>此版本使 MemPalace 的操作变得更加容易，超越单一本地流程，同时加强了保护长期宫殿的保证。新的默认安全 <code>mempalace serve</code> 路径支持通过 TLS 和只读强制进行经过身份验证的远程和团队部署；选择加入 Milvus 后端添加了嵌入式、自托管和托管存储选择；原子知识图谱的取代为不断变化的事实提供了精确的时间边界。对话年表、挖掘会话图推导、项目排除和 LaTeX 覆盖加深了摄取，而启动、元数据和恢复工作使大型宫殿更快、更安全。 MCP 表面现在包含 <strong>36 个工具</strong>。</p>
+<h3 id="特点">特点</h3>
+<ul>
+<li><strong>交钥匙安全远程/团队服务器。</strong> <code>mempalace serve</code> 通过 HTTP 公开完整的 MCP 表面，并具有安全默认值：非环回绑定需要持有者令牌，生成的令牌以限制性权限存储并通过子环境而不是 argv 传递，支持本机 TLS 1.2+，并且 <code>--read-only</code> 隐藏并拒绝变异工具。包括 Docker Compose、systemd 和环境模板。 （＃1877，＃1897，＃1900）</li>
+<li><strong>Milvus 存储后端。</strong> 新的选择加入 <code>milvus</code> 后端支持 Milvus Lite、自托管 Milvus 和 Zilliz Cloud，具有 COSINE 向量搜索、新集合的本机 BM25 词法搜索、命名空间隔离、目标不匹配保护和可选的依赖项额外功能。 (#1899)</li>
+<li><strong>原子知识图事实替换。</strong> <code>supersede()</code> / <code>mempalace_kg_supersede</code> 关闭一个开放事实并在一个共享时刻打开其后继事实。时态查询使用时间戳精度的半开间隔，同时保留仅日期事实的全天语义。 (#1913)</li>
+<li>**保留对话年表。**抽屉将转录时间保留为 <code>authored_at</code>，搜索结果将其公开，精确的混合分数关系更喜欢最近创作的内容，并且幂等的空运行优先回填更新现有宫殿而无需重新嵌入。 <code>mempalace_list_drawers</code> 还获得 <code>since</code> / <code>before</code> 界限。 （＃1890，＃1891）</li>
+<li><strong>挖掘的会话填充关联图。</strong> 精确偏向的结构提取器将代码符号、URL、路径和合格标识符记录为抽屉实体；对话挖掘从中派生出走廊，由新的 <code>mempalace hallways</code> CLI 命令公开。 （＃1894，＃1895）</li>
+<li>通过 <code>mempalace.yaml</code> 中的 <code>exclude_patterns</code> <strong>按项目挖掘排除</strong>，无需更改更正的 <code>--limit</code> 语义。 （＃1213，＃1953）</li>
+<li><strong>LaTeX 项目覆盖</strong> <code>.tex</code> 和 <code>.bib</code> 散文源。 （＃1901）</li>
+<li><strong>共享守护进程写入路由策略</strong> 提供了一个一致的策略接缝，用于将可写入的 clients 路由到本地守护进程。 (#2027)</li>
+<li><strong>检查点作者归属</strong>现在保留归档代理，而不是将每个检查点抽屉硬编码为 <code>checkpoint</code>。 （＃2023，＃2034）</li>
+</ul>
+<h3 id="性能">性能</h3>
+<ul>
+<li><strong>MCP 初始化不再等待宫殿范围内的完整性工作。</strong> stdio 立即回答 <code>initialize</code>，同时启动预检在后台运行；并发工具加入相同的判决而不是重复工作。大型宫殿启动 SQLite 探针受到限制，而修复预检仍然严格。 （＃1911，＃1987）</li>
+<li><strong>Qdrant 元数据计数使用服务器端方面</strong>，而不是获取和统计每条记录；嵌入包装器正确转发分面和批量元数据功能。 （＃1868，＃1898）</li>
+<li><strong>pgvector 仅元数据获取省略文档有效负载</strong>，减少传输和解码工作。 (#1892)</li>
+</ul>
+<h3 id="错误修复">错误修复</h3>
+<ul>
+<li><strong>色度恢复区分派生索引损坏和数据丢失。</strong> 有效的全层 0 HNSW 段不再重复隔离；隔离的 FTS5 损坏是在修复期间和挖掘后从完整内容重建的；嵌入的 NUL 字节在到达 ChromaDB 之前会被清理。 （#1716、#1872、#1878、#1927、#1928）</li>
+<li><strong>SQLite 恢复是有界的、原子的和诚实的。</strong> 完整性检查会等待暂时的写入器争用；恢复档案使用原子重命名； <code>repair --mode from-sqlite</code> 重建 FTS5，吸尘，并需要干净的最终 <code>PRAGMA quick_check</code>；清理失败返回非零，而不是打印错误的成功。 （#1945、#2015、#2017）</li>
+<li><strong>CLI 搜索在打开 ChromaDB 之前检查 HNSW 分歧</strong>，将损坏的宫殿直接路由到 SQLite BM25，同时将健康和非 Chroma 后端保留在正常路径上。 (#2016)</li>
+<li><strong>写入者租约恢复，而不是搁浅服务器只读。</strong> 拒绝写入者在对等体退出后重试并升级；状态无法获得作家租约；可重入持有者在中断期间被释放； <code>checkpoint</code> 和 <code>delete_by_source</code> 被正确分类为突变。 （#1923、#1930、#1934、#1960、#1970、#1971）</li>
+<li><strong>状态报告仅检查实际运行的情况。</strong> 非 Chroma 后端将 Chroma SQLite 完整性标记为不适用。 （＃1931，＃1946）</li>
+<li><strong>对话记录被视为可变的。</strong> 附加或重写的会话将在修改时间之前被清除并重新归档，而 Claude Code <code>tool-results/</code> sidecar 则被排除在扫描之外。 （#1957，#2010）</li>
+<li><strong>显式宫殿选择范围派生图形状态</strong>，因此采矿走廊和隧道保留在选定的 <code>--palace</code> 旁边。 (#2018)</li>
+<li><strong>远程和本地服务器强化。</strong> 非环回 HTTP 需要令牌，除非显式覆盖；提供者探针在选择之前不能重复使用环境外部密钥；挂钩脚本和文件复制/修复路径接受更严格的验证；导入 MCP 不再破坏 root 日志记录； HTTP写入安全重入宫锁；例程断开连接不再发出回溯。 （#1859、#1860、#1864、#1885、#2003、#2004）</li>
+<li><strong>挖掘和配置正确性。</strong> 超大文件会发出明显警告，配置的 <code>~</code> 路径一致扩展，wing slugs 处理特殊字符，Windows 后台进程避免控制台闪烁。 （＃923，＃1852，＃1857，＃1863，＃1865）</li>
+<li><strong>Windows <code>.gitignore</code> 处理显式使用 UTF-8</strong>，避免与区域设置相关的故障。 (#1648)</li>
+<li><strong>当重要性相关时，L1 唤醒更喜欢最新时刻</strong>。 （＃1630）</li>
+<li><strong>后端检测需要一个SQLite magic header</strong>，防止不相关的文件被误认为是宫殿。 （＃1893，＃1896）</li>
+</ul>
+<h3 id="文档">文档</h3>
+<ul>
+<li>添加了存储后端配置参考、远程/团队服务器部署指南、<code>authored_at</code> 迁移指南，并更新了完整 36 工具 MCP 表面的 OpenClaw 集成。 （#1719、#1877、#1890、#1904、#1905）</li>
+</ul>
+<h3 id="内部">内部</h3>
+<ul>
+<li>扩展了 WAL 崩溃安全性、幂等性和编辑路径覆盖范围；更新了 GitHub 动作和 Ruff；修复了 Ruff 0.15.20 和 Python 3.9 依赖标记的 <code>uv.lock</code> 漂移。 （#1869）
+非常感谢所有为此版本做出贡献的人。贡献者和首次贡献者的名单如下。</li>
+</ul>
+<h2 id="发生了什么变化">发生了什么变化</h2>
+<ul>
+<li>修复：<a href="https://github.com/MemPalace/mempalace/pull/1864">#1864</a> 中 @igorls 加强本地防护和文件处理</li>
+<li>测试（wal）：涵盖 WAL 碰撞安全、幂等设置和 @arnoldwender 在 <a href="https://github.com/MemPalace/mempalace/pull/1869">#1869</a> 中编辑的边缘路径</li>
+<li>修复：使用 CREATE_NO_WINDOW 生成守护进程，以匹配 @eldar702 在 <a href="https://github.com/MemPalace/mempalace/pull/1857">#1857</a> 中的钩子矿工 (#1783)
+*修复（cli）：在<a href="https://github.com/MemPalace/mempalace/pull/1670">#1670</a>中添加@jsiu93修复重建索引别名</li>
+<li>修复 <a href="https://github.com/MemPalace/mempalace/pull/1852">#1852</a> 中 @tp9imka 的翼蛞蝓特殊字符</li>
+<li>修复（hooks）：通过<a href="https://github.com/MemPalace/mempalace/pull/1863">#1863</a>中的@davidfi01在_mine_sync非守护进程路径中隐藏Windows上的conhost窗口
+*修复：当<a href="https://github.com/MemPalace/mempalace/pull/1865">#1865</a>中的@joesebastian6079从配置文件读取时，在palace_path中展开波形符</li>
+<li>修复(chroma): 停止隔离有效的全层 0 HNSW 段 (#1716) by @igorls in <a href="https://github.com/MemPalace/mempalace/pull/1872">#1872</a></li>
+<li>修复（修复）：自动修复 <a href="https://github.com/MemPalace/mempalace/pull/1878">#1878</a> 中的 @igorls 隔离的 FTS5 倒排索引损坏（#1596）</li>
+<li>修复（mcp）：在 <a href="https://github.com/MemPalace/mempalace/pull/1885">#1885</a> 中 @mvalentsev 停止在导入时破坏主机应用程序根记录器（#1860）</li>
+<li>修复（层）：按新近度 (filed_at) 排序 L1 唤醒，以便它在 <a href="https://github.com/MemPalace/mempalace/pull/1630">#1630</a> 中显示 @davidglidden 的最新时刻</li>
+<li>修复（cli）：在 @ALaDingAhmad 在 <a href="https://github.com/MemPalace/mempalace/pull/1648">#1648</a> 中读取/写入 init 中的 .gitignore 时强制使用 UTF-8</li>
+<li>杂务（部门）：<a href="https://github.com/MemPalace/mempalace/pull/1882">#1882</a> 中的 @dependabot[bot] 将操作/结账从 6 点调整到 7 点</li>
+<li>杂务（deps）：<a href="https://github.com/MemPalace/mempalace/pull/1880">#1880</a> 中的 @dependabot[bot] 将 docker/setup-qemu-action 从 3 提升到 4</li>
+<li>杂务（deps）：<a href="https://github.com/MemPalace/mempalace/pull/1881">#1881</a> 中的 @dependabot[bot] 将 docker/setup-buildx-action 从 3 提升到 4</li>
+<li>杂务(deps-dev)：<a href="https://github.com/MemPalace/mempalace/pull/1883">#1883</a>中@dependabot[bot]将ruff从0.15.18撞到0.15.20</li>
+<li>修复（后端）：需要 SQLite magic header 来实现色度 + sqlite_exact detector() (#1893) by @messelink in <a href="https://github.com/MemPalace/mempalace/pull/1896">#1896</a></li>
+<li>修复（pgvector）：跳过文档列以仅获取元数据（#1840 后续），由 @messelink 在 <a href="https://github.com/MemPalace/mempalace/pull/1892">#1892</a> 中</li>
+<li>feat(convo)：保留 @JosefAschauer 在 <a href="https://github.com/MemPalace/mempalace/pull/1890">#1890</a> 中的记录中创作的时间戳
+*修复（palace）：进程范围的mine_palace_lock重入，以便HTTP传输可以由@trongnguyenbinh在<a href="https://github.com/MemPalace/mempalace/pull/1859">#1859</a>中写入</li>
+<li>feat(mcp)：在 <a href="https://github.com/MemPalace/mempalace/pull/1891">#1891</a> 中通过 @mvalentsev 将自/之前日期过滤器添加到 list_drawers (#1128)</li>
+<li>壮举：通过 @Prayaksh 在 <a href="https://github.com/MemPalace/mempalace/pull/1868">#1868</a> 中使用 Qdrant 服务器端方面优化元数据计数</li>
+<li>feat(graph)：自动填充@JosefAschauer在<a href="https://github.com/MemPalace/mempalace/pull/1895">#1895</a>中挖掘的会话中的关联图</li>
+<li>文档（指南）：<a href="https://github.com/MemPalace/mempalace/pull/1897">#1897</a> 中的 @igorls 的远程/团队服务器部署指南 (#1877)
+*壮举（服务）：交钥匙安全远程MCP服务器（＃1877）由<a href="https://github.com/MemPalace/mempalace/pull/1900">#1900</a>中的@igorls</li>
+<li>文档（配置）：在 <a href="https://github.com/MemPalace/mempalace/pull/1904">#1904</a> 中添加 @igorls 的存储后端配置参考</li>
+<li>修复（文档）：宽表布局 — 停止 clipping，通过@igorls 在 <a href="https://github.com/MemPalace/mempalace/pull/1905">#1905</a> 中调整后端表</li>
+<li>壮举：通过 @messelink 在 <a href="https://github.com/MemPalace/mempalace/pull/1901">#1901</a> 中将 LaTeX（.tex、.bib）添加到可读和散文扩展中</li>
+<li>文档(openclaw)：通过 @raman325 在 <a href="https://github.com/MemPalace/mempalace/pull/1719">#1719</a> 中使用 8 个更新的 MCP 工具来了解 SKILL.md</li>
+<li>修复：只读模式会错过 <a href="https://github.com/MemPalace/mempalace/pull/1930">#1930</a> 中 @yusefhaddad 中的 _MUTATING_TOOLS 中的检查点和 delete_by_source</li>
+<li>修复（我的）：当文件超过 <a href="https://github.com/MemPalace/mempalace/pull/924">#924</a> 中的 @mvalentsev 的 MAX_FILE_SIZE 时记录警告（#923）</li>
+<li>修复（后端）：<a href="https://github.com/MemPalace/mempalace/pull/1898">#1898</a> 中@messelink 在 EmbeddingCollection 中转发facet_counts + get_all_metadata</li>
+<li>修复：在<a href="https://github.com/MemPalace/mempalace/pull/1911">#1911</a>中跳过@trek-e对超大宫殿的启动SQLite完整性检查（解锁MCP握手）</li>
+<li>修复：在 <a href="https://github.com/MemPalace/mempalace/pull/1929">#1929</a> 中的 @jrzmurray 到达 ChromaDB 之前清理嵌入的 NUL 字节</li>
+<li>修复：半开 as-of 间隔 + supersede() 以结束 <a href="https://github.com/MemPalace/mempalace/pull/1914">#1914</a> 中 @ggettert 的 KG 边界双重计数</li>
+<li>[codex] 修复 @igorls 在 <a href="https://github.com/MemPalace/mempalace/pull/1934">#1934</a> 中的状态写入器租赁分类</li>
+<li>修复（mcp）：在 <a href="https://github.com/MemPalace/mempalace/pull/1946">#1946</a> 中由 @mvalentsev 标记 sqlite_integrity 不适用于非色度后端（#1931）</li>
+<li>修复（convo_miner）：在<a href="https://github.com/MemPalace/mempalace/pull/1957">#1957</a>中@jrzmurray将转录本视为可变的，而不是不可变的</li>
+<li>修复（mcp）：<a href="https://github.com/MemPalace/mempalace/pull/1960">#1960</a> 中的@Evgen197310 自我修复写入器租用而不是终身锁定只读</li>
+<li>修复（修复）：使用 os.rename 进行就地存档，而不是 @KeilerHirsch 在 <a href="https://github.com/MemPalace/mempalace/pull/1945">#1945</a> 中使用 Shutil.move</li>
+<li>在<a href="https://github.com/MemPalace/mempalace/pull/1899">#1899</a>中通过@zc277584121添加Milvus存储后端</li>
+<li>样式（测试）：修复 ruff 格式检查左红色 #1960 by @Evgen197310 <a href="https://github.com/MemPalace/mempalace/pull/1965">#1965</a></li>
+<li>壮举：通过 @jrzmurray 在 <a href="https://github.com/MemPalace/mempalace/pull/1953">#1953</a> 中将 except_patterns 配置密钥添加到 mempalace.yaml （#1213 的变基）</li>
+<li>修复（palace）：将mine_palace_lock持有者集更新与@mvalentsev在<a href="https://github.com/MemPalace/mempalace/pull/1971">#1971</a>中的发布（＃1970）配对
+*修复（convo_miner）：不要挖掘克劳德代码工具结果/目录 - 原始工具转储淹没了<a href="https://github.com/MemPalace/mempalace/pull/2010">#2010</a>中@KeilerHirsch的宫殿</li>
+<li>修复（mcp）：回答立即初始化 - 由 <a href="https://github.com/MemPalace/mempalace/pull/1987">#1987</a> 中的 @KeilerHirsch 在后台线程中运行启动预检</li>
+<li>我的：自动修复孤立的 FTS5 损坏，而不是强制 @jrzmurray 在 <a href="https://github.com/MemPalace/mempalace/pull/1928">#1928</a> 中进行手动修复</li>
+<li>修复（mcp）：当 HTTP client 在 <a href="https://github.com/MemPalace/mempalace/pull/2004">#2004</a> 中的 @mvalentsev 断开中间响应时，不记录回溯（#2003）
+*修复（修复）：等待<a href="https://github.com/MemPalace/mempalace/pull/2015">#2015</a>中@igorls的瞬时SQLite争用
+*修复（搜索者）：在<a href="https://github.com/MemPalace/mempalace/pull/2016">#2016</a>中@igorls打开Chroma之前保护CLI发散</li>
+<li>修复（修复）：需要 @igorls 在 <a href="https://github.com/MemPalace/mempalace/pull/2017">#2017</a> 中完成干净的 SQLite 恢复完成</li>
+<li>修复：<a href="https://github.com/MemPalace/mempalace/pull/2018">#2018</a> 中 @igorls 将派生图形状态范围扩展到显式宫殿</li>
+<li>杂务（发布）：3.6.0 by @igorls in <a href="https://github.com/MemPalace/mempalace/pull/2019">#2019</a></li>
+<li>杂务：将主要修补程序同步到<a href="https://github.com/MemPalace/mempalace/pull/2022">#2022</a>中@igorls在3.6.0之前的开发中</li>
+<li>修复（mcp）：在 <a href="https://github.com/MemPalace/mempalace/pull/2034">#2034</a> 中的 @mvalentsev 中保留 mempalace_checkpoint 中的代理属性（#2023）</li>
+<li>壮举（路由）：通过 @fatkobra 在 <a href="https://github.com/MemPalace/mempalace/pull/2027">#2027</a> 中添加共享守护进程写路由策略</li>
+<li>发布 v3.6.0 — 由 @igorls 在 <a href="https://github.com/MemPalace/mempalace/pull/2020">#2020</a> 中将开发提升为 main</li>
+</ul>
+<h2 id="新贡献者">新贡献者</h2>
+<ul>
+<li>@tp9imka 在 <a href="https://github.com/MemPalace/mempalace/pull/1852">#1852</a> 中做出了第一个贡献</li>
+<li>@davidfi01 在 <a href="https://github.com/MemPalace/mempalace/pull/1863">#1863</a> 中做出了第一个贡献</li>
+<li>@joesebastian6079 在 <a href="https://github.com/MemPalace/mempalace/pull/1865">#1865</a> 中做出了第一个贡献</li>
+<li>@davidglidden 在 <a href="https://github.com/MemPalace/mempalace/pull/1630">#1630</a> 中做出了第一个贡献</li>
+<li>@ALaDingAhmad 在 <a href="https://github.com/MemPalace/mempalace/pull/1648">#1648</a> 中做出了第一个贡献</li>
+<li>@JosefAschauer 在 <a href="https://github.com/MemPalace/mempalace/pull/1890">#1890</a> 中做出了第一个贡献</li>
+<li>@trongnguyenbinh 在 <a href="https://github.com/MemPalace/mempalace/pull/1859">#1859</a> 中做出了第一个贡献</li>
+<li>@Prayaksh 在 <a href="https://github.com/MemPalace/mempalace/pull/1868">#1868</a> 中做出了第一个贡献</li>
+<li>@raman325 在 <a href="https://github.com/MemPalace/mempalace/pull/1719">#1719</a> 中做出了第一个贡献</li>
+<li>@yusefhaddad 在 <a href="https://github.com/MemPalace/mempalace/pull/1930">#1930</a> 中做出了第一个贡献</li>
+<li>@jrzmurray 在 <a href="https://github.com/MemPalace/mempalace/pull/1929">#1929</a> 中做出了第一个贡献</li>
+<li>@Evgen197310 在 <a href="https://github.com/MemPalace/mempalace/pull/1960">#1960</a> 中做出了第一个贡献</li>
+<li>@KeilerHirsch 在 <a href="https://github.com/MemPalace/mempalace/pull/1945">#1945</a> 中做出了第一个贡献</li>
+<li>@zc277584121 在 <a href="https://github.com/MemPalace/mempalace/pull/1899">#1899</a> 中做出了第一个贡献
+<strong>完整 Changelog</strong>：<a href="https://github.com/MemPalace/mempalace/compare/v3.5.0...v3.6.0">变更对比链接</a></li>
+</ul>
+<hr></div> </details> </section>   </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/mempalace/mempalace_v3.7.0" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>v3.7.0</span> </a> <a href="/zh/release_note/mempalace/mempalace_v3.5.0" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>v3.5.0</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/MemPalace/mempalace/releases/tag/v3.6.0" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/MemPalace/mempalace" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>MemPalace/mempalace</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold rail-toc" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>本页目录</summary> <nav data-astro-cid-leljebqj> <a href="#变更架构图" class data-astro-cid-leljebqj>变更架构图</a><a href="#亮点" class data-astro-cid-leljebqj>亮点</a><a href="#v360--安全远程服务临时事实和弹性恢复" class data-astro-cid-leljebqj>v3.6.0 — 安全远程服务、临时事实和弹性恢复</a><a href="#特点" class="lv3" data-astro-cid-leljebqj>特点</a><a href="#性能" class="lv3" data-astro-cid-leljebqj>性能</a><a href="#错误修复" class="lv3" data-astro-cid-leljebqj>错误修复</a><a href="#文档" class="lv3" data-astro-cid-leljebqj>文档</a><a href="#内部" class="lv3" data-astro-cid-leljebqj>内部</a><a href="#发生了什么变化" class data-astro-cid-leljebqj>发生了什么变化</a><a href="#新贡献者" class data-astro-cid-leljebqj>新贡献者</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/release_note/mempalace/mempalace_3.12.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v3.12.0</span> <span class="d" data-astro-cid-leljebqj>26-11-12</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/mempalace/mempalace_3.11.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v3.11.0</span> <span class="d" data-astro-cid-leljebqj>26-10-14</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/mempalace/mempalace_3.10.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v3.10.0</span> <span class="d" data-astro-cid-leljebqj>26-09-16</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/mempalace/mempalace_v3.9.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v3.9.0</span> <span class="d" data-astro-cid-leljebqj>26-08-31</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/mempalace/mempalace_v3.8.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v3.8.0</span> <span class="d" data-astro-cid-leljebqj>26-08-23</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/mempalace/mempalace_v3.7.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v3.7.1</span> <span class="d" data-astro-cid-leljebqj>26-08-14</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/mempalace/mempalace_v3.7.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v3.7.0</span> <span class="d" data-astro-cid-leljebqj>26-08-11</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/mempalace/mempalace_v3.6.0" aria-current="true" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v3.6.0</span> <span class="d" data-astro-cid-leljebqj>26-07-17</span> </a> </li> </ul> <a href="/zh/releases/mempalace" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 20 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

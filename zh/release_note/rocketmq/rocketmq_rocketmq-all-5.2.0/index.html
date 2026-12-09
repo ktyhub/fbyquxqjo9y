@@ -1,0 +1,463 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>rocketmq rocketmq-all-5.2.0 — STAGS NextStack</title><meta name="description" content="[ISSUE #7545] [RIP-65] Support efficient random index for massive messages · [ISSUE #7064] [RIP-66] Support KV(RocksDB) Storage for ConsumeQueue · [ISSUE #7300] [RIP-67] jRaft-Controller Implementation"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.2.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/rocketmq/rocketmq-all-5.2.0"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.2.0/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/rocketmq/rocketmq-all-5.2.0"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="rocketmq rocketmq-all-5.2.0 — STAGS NextStack"><meta property="og:description" content="[ISSUE #7545] [RIP-65] Support efficient random index for massive messages · [ISSUE #7064] [RIP-66] Support KV(RocksDB) Storage for ConsumeQueue · [ISSUE #7300] [RIP-67] jRaft-Controller Implementation"><meta property="og:url" content="https://www.stags.cn/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.2.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.2.0/#article","headline":"rocketmq rocketmq-all-5.2.0 release notes","datePublished":"2024-02-11","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/rocketmq"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.2.0/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/rocketmq/rocketmq-all-5.2.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/rocketmq" data-astro-cid-leljebqj>rocketmq</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>rocketmq</span> rocketmq-all-5.2.0 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj> <span class="by-origin" data-astro-cid-leljebqj> 内容来自上游发布说明，未经人工改写 </span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span class="k" data-astro-cid-leljebqj>上游仓库</span> <a href="https://github.com/apache/rocketmq" target="_blank" rel="noopener" data-astro-cid-leljebqj>apache/rocketmq ↗</a>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>6615 字 · 17 分钟阅读</span>  <span class="by-mode mode-mirror" data-astro-cid-leljebqj>发布记录</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--release" data-astro-cid-leljebqj>发布</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2024年2月11日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.2.0/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>     <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：rocketmq rocketmq-all-5.2.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">rocketmq rocketmq-all-5.2.0 · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">用户可见的文档、配置项与</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="121.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="285.4" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">README文档</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">版本为旧版本号</text>
+<text x="287.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">更新为 5.1.4</text>
+<text x="287.4" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7434</text>
+<rect x="315.4" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="418.9" cy="70" r="5" fill="var(--live)"></circle>
+<text x="329.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">broker/na</text>
+<text x="329.4" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">更新命令无验证</text>
+<text x="420.9" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="329.4" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">添加配置验证</text>
+<text x="420.9" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7584</text>
+<rect x="448.9" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="552.3" cy="70" r="5" fill="var(--live)"></circle>
+<text x="462.9" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">broker 容器</text>
+<text x="462.9" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无验证</text>
+<text x="554.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="462.9" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">添加验证</text>
+<text x="554.3" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7587</text>
+<rect x="582.3" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="685.7" cy="70" r="5" fill="var(--live)"></circle>
+<text x="596.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">配置黑名单设置</text>
+<text x="596.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无</text>
+<text x="687.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="596.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">broker/namesrv</text>
+<text x="687.7" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7586</text>
+<rect x="715.7" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="819.1" cy="70" r="5" fill="var(--live)"></circle>
+<text x="729.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">grpc 服务器超</text>
+<text x="729.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无超时配置</text>
+<text x="821.1" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="729.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持配置超时</text>
+<text x="821.1" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7394</text>
+<rect x="849.1" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="952.6" cy="70" r="5" fill="var(--live)"></circle>
+<text x="863.1" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Idea 调试文档</text>
+<text x="863.1" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无</text>
+<text x="954.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="863.1" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增如何在 Idea 中调试</text>
+<text x="954.6" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7266</text>
+<rect x="982.6" y="54" width="121.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="996.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">示例代码注释</text>
+<text x="996.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">注释不完善</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="996.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">代码注释增强</text>
+<text x="1088.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7490</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">业务流程、控制器、代理与</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="268.8" cy="202" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">jRaft-Con</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无 jRaft 实现</text>
+<text x="270.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增基于 jRaft 的 C</text>
+<text x="270.8" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7301</text>
+<rect x="298.8" y="186" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="312.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AddBroker</text>
+<text x="312.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">从正文中解析配置</text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="312.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">删除正文中的解析配置</text>
+<text x="387.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7472</text>
+<rect x="415.5" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="502.2" cy="202" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">代理频道清理</text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">CLIENT_UNREGIS</text>
+<text x="504.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">代理 CLIENT_UNRE</text>
+<text x="504.2" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7426</text>
+<rect x="532.2" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"></circle>
+<text x="546.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">代理创建主题</text>
+<text x="546.2" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不支持幂等</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持创建主题的幂等性</text>
+<text x="621.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7502</text>
+<rect x="649.0" y="186" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="735.8" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Transacti</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">发送消息前不获取主题路由</text>
+<text x="737.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">发送消息之前获取主题路由</text>
+<text x="737.8" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7569</text>
+<rect x="765.8" y="186" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="779.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">消费者队列分配感知</text>
+<text x="779.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">消费者不知道分配变化</text>
+<text x="854.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="779.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">让消费者知道消息队列分配更改</text>
+<text x="854.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7548</text>
+<rect x="882.5" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="969.2" cy="202" r="5" fill="var(--live)"></circle>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">BrokerCon</text>
+<text x="896.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">doResterBroker</text>
+<text x="971.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复错误单词</text>
+<text x="971.2" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7397</text>
+<rect x="999.2" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="202" r="5" fill="var(--live)"></circle>
+<text x="1013.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">RocketmqC</text>
+<text x="1013.2" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">配置不打印到控制台</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1013.2" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">添加日志将配置打印到控制台</text>
+<text x="1088.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7458</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">核心存储引擎、网络通信、</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="54.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="218.7" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">海量消息随机索引</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不支持</text>
+<text x="220.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持海量消息高效随机索引</text>
+<text x="220.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7546</text>
+<rect x="248.7" y="318" width="54.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="285.4" cy="334" r="5" fill="var(--live)"></circle>
+<text x="262.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ConsumeQu</text>
+<text x="262.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无 KV 存储</text>
+<text x="287.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="262.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持 ConsumeQueu</text>
+<text x="287.4" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7120</text>
+<rect x="315.4" y="318" width="54.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="352.1" cy="334" r="5" fill="var(--live)"></circle>
+<text x="329.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">分层存储消息过滤</text>
+<text x="329.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不支持</text>
+<text x="354.1" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="329.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">rocketmq 分层存储支</text>
+<text x="354.1" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7594</text>
+<rect x="382.1" y="318" width="54.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="418.9" cy="334" r="5" fill="var(--live)"></circle>
+<text x="396.1" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">提交日志 CRC </text>
+<text x="396.1" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无 CRC 检查</text>
+<text x="420.9" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="396.1" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">添加对提交日志的 CRC 检</text>
+<text x="420.9" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7468</text>
+<rect x="448.9" y="318" width="54.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="485.6" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="462.9" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">NettyRemo</text>
+<text x="462.9" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Future 实现不统一</text>
+<text x="487.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="462.9" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">重构并统一 Future 实</text>
+<text x="487.6" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7322</text>
+<rect x="515.6" y="318" width="54.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="552.3" cy="334" r="5" fill="var(--live)"></circle>
+<text x="529.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MQClientA</text>
+<text x="529.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无 ChannelEvent</text>
+<text x="554.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="529.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">添加 ChannelEven</text>
+<text x="554.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7324</text>
+<rect x="582.3" y="318" width="54.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="596.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">pop 重试主题</text>
+<text x="596.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">重试主题逻辑分散</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="596.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">使用 "+" 作为重试主题新</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7655</text>
+<rect x="649.0" y="318" width="54.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="685.7" cy="334" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ACL 校验</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不检查输入</text>
+<text x="687.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">检查输入 yaml 和 AC</text>
+<text x="687.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7475</text>
+<rect x="715.7" y="318" width="54.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="752.4" cy="334" r="5" fill="var(--live)"></circle>
+<text x="729.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">计时器消息指标</text>
+<text x="729.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">指标不准确</text>
+<text x="754.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="729.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复指标不准确问题</text>
+<text x="754.4" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7382</text>
+<rect x="782.4" y="318" width="54.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="819.1" cy="334" r="5" fill="var(--live)"></circle>
+<text x="796.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">getLastMa</text>
+<text x="796.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">影响性能</text>
+<text x="821.1" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="796.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复性能问题</text>
+<text x="821.1" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7390</text>
+<rect x="849.1" y="318" width="54.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="885.9" cy="334" r="5" fill="var(--live)"></circle>
+<text x="863.1" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">goaway 通道</text>
+<text x="863.1" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">存在连接问题</text>
+<text x="887.9" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="863.1" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复 goaway 通道连接</text>
+<text x="887.9" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7467</text>
+<rect x="915.9" y="318" width="54.7" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"></rect>
+<circle cx="952.6" cy="334" r="5" fill="var(--amber)"></circle>
+<text x="929.9" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">LocalTran</text>
+<text x="929.9" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">已弃用接口存在</text>
+<text x="954.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="929.9" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">删除已弃用的 LocalTr</text>
+<text x="954.6" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7463</text>
+<rect x="982.6" y="318" width="54.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="996.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Netty 网络模</text>
+<text x="996.6" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="1049.3" y="318" width="54.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="1063.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">消息发送链路</text>
+<text x="1063.3" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">存储介质、依赖库、缓存与</text>
+<rect x="182.0" y="450" width="91.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="255.8" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">依赖升级</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">okio-jvm 3.0.0</text>
+<text x="257.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">okio-jvm 3.4.0</text>
+<text x="257.8" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7638</text>
+<rect x="285.8" y="450" width="91.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="359.6" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="299.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">配置解析缓存</text>
+<text x="299.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">重复解析</text>
+<text x="361.6" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="299.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">利用缓存避免重复解析</text>
+<text x="361.6" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7455</text>
+<rect x="389.6" y="450" width="91.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="403.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">并发集合</text>
+<text x="403.6" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">使用 copyonwrite</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="403.6" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">替换为高性能并发集</text>
+<text x="465.3" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7583</text>
+<rect x="493.3" y="450" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="567.1" cy="466" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">controlla</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">OFFSET_ILLEGAL</text>
+<text x="569.1" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">引入 controllabl</text>
+<text x="569.1" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7635</text>
+<rect x="597.1" y="450" width="91.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="670.9" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="611.1" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">updateNam</text>
+<text x="611.1" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">硬编码</text>
+<text x="672.9" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="611.1" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">提取到配置中</text>
+<text x="672.9" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7498</text>
+<rect x="700.9" y="450" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="466" r="5" fill="var(--live)"></circle>
+<text x="714.9" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">lastPopTi</text>
+<text x="714.9" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无默认值</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="714.9" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">添加默认值</text>
+<text x="776.7" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7571</text>
+<rect x="804.7" y="450" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="878.4" cy="466" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">RocksDB 存</text>
+<text x="818.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">RocksDBMessage</text>
+<text x="880.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复不稳定测试</text>
+<text x="880.4" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7625</text>
+<rect x="908.4" y="450" width="91.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="922.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CommitLog</text>
+<text x="922.4" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="1012.2" y="450" width="91.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="1026.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">索引文件</text>
+<text x="1026.2" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">值得升级：本次包含 RIP-65/66/67 三大特性（海量消息随机索引、RocksDB KV 队列、jRaft-Controller）及多项存储与网络稳定性修复，但涉及依赖大版本升级（snakeyaml 2.0），升级前需做兼容性验证。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="rocketmq-rocketmq-all-520">rocketmq rocketmq-all-5.2.0</h1>
+
+<h2 id="特点">特点</h2>
+<ul>
+<li>[ISSUE #7545] [RIP-65] 支持 @lizhimins 在 <a href="https://github.com/apache/rocketmq/pull/7546">#7546</a> 中对海量消息进行高效随机索引</li>
+<li>[ISSUE #7064] [RIP-66] 支持 <a href="https://github.com/apache/rocketmq/pull/7120">#7120</a> 中 @fujian-zfj 的 ConsumeQueue KV(RocksDB) 存储</li>
+<li>[ISSUE #7300] [RIP-67] @yulangz 在 <a href="https://github.com/apache/rocketmq/pull/7301">#7301</a> 中的 jRaft-Controller 实现</li>
+</ul>
+<h2 id="改进">改进</h2>
+<ul>
+<li>[ISSUE #7381] 修复 <a href="https://github.com/apache/rocketmq/pull/7382">#7382</a> 中 @GenerousMan 计时器消息指标不准确的问题</li>
+<li>[ISSUE #7389] 修复 @guyinyou 在 <a href="https://github.com/apache/rocketmq/pull/7390">#7390</a> 中 getLastMappedFile 函数影响性能的问题</li>
+<li>[问题 #7393] 通过 @drpmma 在 <a href="https://github.com/apache/rocketmq/pull/7394">#7394</a> 中为 grpc 服务器添加超时配置</li>
+<li>[问题 #7396] 修复 <a href="https://github.com/apache/rocketmq/pull/7397">#7397</a> 中 @francisoliverlee 中的 BrokerController#doResterBrokerAll 中的错误单词</li>
+<li>[ISSUE #7313] <a href="https://github.com/apache/rocketmq/pull/7420">#7420</a> 中 @shriVATSA54 的增强优化方法名称</li>
+<li>[问题 #7321] 重构 NettyRemotingAbstract，并由 @drpmma 在 <a href="https://github.com/apache/rocketmq/pull/7322">#7322</a> 中统一未来的实现</li>
+<li>[问题 #7296] 通过 @drpmma 在 <a href="https://github.com/apache/rocketmq/pull/7324">#7324</a> 中为 MQClientAPIImpl 添加 ChannelEventListener</li>
+<li>[问题 #7429] 当 <a href="https://github.com/apache/rocketmq/pull/7426">#7426</a> 中的 @xdkxlk 代理 CLIENT_UNREGISTER 时，清理频道地图</li>
+<li>[问题 #7431] 修复 @RongtongJin 在 <a href="https://github.com/apache/rocketmq/pull/7432">#7432</a> 中对 DLedgerControllerTest#testBrokerLifecycleListener 的不稳定测试</li>
+<li>[ISSUE #7433] 通过 <a href="https://github.com/apache/rocketmq/pull/7434">#7434</a> 中的 @mxsm 将 README.md 文档中的版本更新为 5.1.4</li>
+<li>[ISSUE #7441] 修复 <a href="https://github.com/apache/rocketmq/pull/7442">#7442</a> 中@fujian-zfj 在控制器模式下日志“Init the verifyOffset”保持打印错误</li>
+<li>[ISSUE #7444] 修复 testCalculateFileSizeInPath 测试无法在 <a href="https://github.com/apache/rocketmq/pull/7445">#7445</a> 中的@RongtongJin 在同一环境中重新运行的问题</li>
+<li>[问题 #7425] 添加 RocketmqControllerConsole 日志以通过 @ingdex 在 <a href="https://github.com/apache/rocketmq/pull/7458">#7458</a> 中将配置打印到控制台</li>
+<li>[问题 #7451] 在 <a href="https://github.com/apache/rocketmq/pull/7452">#7452</a> 中通过 @LetLetMe 覆盖 TopicConfigAndQueueMapping 的 toString</li>
+<li>[ISSUE #7265] 添加如何在 <a href="https://github.com/apache/rocketmq/pull/7266">#7266</a> 中 @joeCarf 在 Idea 文档中进行调试</li>
+<li>[ISSUE #7464] 完善 @joeCarf 在 <a href="https://github.com/apache/rocketmq/pull/7465">#7465</a> 中的流行记录器格式</li>
+<li>[问题 #7330] 修复 <a href="https://github.com/apache/rocketmq/pull/7467">#7467</a> 中@drpmma 的 goaway 通道连接问题</li>
+<li>[ISSUE #7472] AddBroker 从 <a href="https://github.com/apache/rocketmq/pull/7472">#7472</a> 中的 @RongtongJin 中删除正文中的解析配置</li>
+<li>[ISSUE #7454] 利用缓存避免 <a href="https://github.com/apache/rocketmq/pull/7455">#7455</a> 中 @guyinyou 的重复解析</li>
+<li>[ISSUE #7475] 检查 <a href="https://github.com/apache/rocketmq/pull/7475">#7475</a> 中的输入 yaml 和 @GenerousMan 在 ACL 中的路径</li>
+<li>[ISSUE #7231] 修复 <a href="https://github.com/apache/rocketmq/pull/7200">#7200</a> 中 @weihubeats 的代理 client 语言错误</li>
+<li>[问题 #7489] <a href="https://github.com/apache/rocketmq/pull/7490">#7490</a> 中@joeCarf 示例中的代码注释增强</li>
+<li>[问题 #7493] 在 <a href="https://github.com/apache/rocketmq/pull/7494">#7494</a> 中引入 @drpmma 的新事件 NettyEventType.ACTIVE</li>
+<li>[问题 #7486] 由 @RongtongJin 在 <a href="https://github.com/apache/rocketmq/pull/7486">#7486</a> 中从管理和服务器中删除 getBrokerClusterAclConfig</li>
+<li>[ISSUE #7497] 将 <a href="https://github.com/apache/rocketmq/pull/7498">#7498</a> 中 @xdkxlk 调用 updateNamesrvAddr 的频率提取到配置中</li>
+<li>[ISSUE #7437] 在 <a href="https://github.com/apache/rocketmq/pull/7468">#7468</a> 中添加 @guyinyou 对提交日志的 CRC 检查</li>
+<li>[ISSUE #7505] @RongtongJin 在 <a href="https://github.com/apache/rocketmq/pull/7506">#7506</a> 中删除主题时不验证长度</li>
+<li>[ISSUE #7501] 代理支持 @fuyou001 在 <a href="https://github.com/apache/rocketmq/pull/7502">#7502</a> 中创建主题的幂等性</li>
+<li>[问题 #7523] 当 @fujian-zfj 在 <a href="https://github.com/apache/rocketmq/pull/7524">#7524</a> 中transientStorePoolEnable=true 且flushDiskType=SYNC_FLUSH 时，消息将刷新超时</li>
+<li>[ISSUE #7531] 在 <a href="https://github.com/apache/rocketmq/pull/7532">#7532</a> 中通过 @xdkxlk 发送消息时清除 POP_CK</li>
+<li>[问题 #7419] 通过 <a href="https://github.com/apache/rocketmq/pull/7419">#7419</a> 中的 @mureinik 修复 Windows 上不稳定的 UtilAllTest#testCalculateFileSizeInPath</li>
+<li>[ISSUE #7547] 让消费者知道 @lizhanhui 在 <a href="https://github.com/apache/rocketmq/pull/7548">#7548</a> 中的消息队列分配更改</li>
+<li>[问题 #7551] 在 <a href="https://github.com/apache/rocketmq/pull/7550">#7550</a> 中重用 Netty 中的辅助方法以释放直接字节缓冲区（@lizhanhui）</li>
+<li>[ISSUE #7570] 在 <a href="https://github.com/apache/rocketmq/pull/7571">#7571</a> 中添加 @HScarb 的 lastPopTimestamp 默认值</li>
+<li>[问题 #7462] 在 <a href="https://github.com/apache/rocketmq/pull/7463">#7463</a> 中删除 @985492783 已弃用的 LocalTransactionExecuter</li>
+<li>[ISSUE #7567] TransactionProducer 在<a href="https://github.com/apache/rocketmq/pull/7569">#7569</a> 中@panzhi33 发送消息之前获取主题路由</li>
+<li>[问题 #7543] 在 <a href="https://github.com/apache/rocketmq/pull/7544">#7544</a> 中重试 @drpmma 的 pop 主题 v2</li>
+<li>[ISSUE #7577] SlaveActingMaster 定时器消息重试，不带转义逻辑，由 @AYue-94 在 <a href="https://github.com/apache/rocketmq/pull/7578">#7578</a> 中编写</li>
+<li>[问题#7584] 在broker/namesrv 配置更新命令中添加验证。作者：@ShannonDing，<a href="https://github.com/apache/rocketmq/pull/7584">#7584</a></li>
+<li>[问题 #7587] 在 <a href="https://github.com/apache/rocketmq/pull/7587">#7587</a> 中的@RongtongJin 在代理容器配置更新命令中添加验证</li>
+<li>[问题#7586] 在broker/namesrv/controller 配置中添加配置黑名单的设置方法。作者：@ShannonDing，<a href="https://github.com/apache/rocketmq/pull/7586">#7586</a></li>
+<li>[ISSUE #7592] testCleanBuffer 单元测试修改，非直接更改…由 <a href="https://github.com/apache/rocketmq/pull/7593">#7593</a> 中的 @yp969803</li>
+<li>[ISSUE #7534] 在 <a href="https://github.com/apache/rocketmq/pull/7583">#7583</a> 中使用高性能并发集替换 @keranbingaa 的 copyonwriteset</li>
+<li>[ISSUE #7585] 支持<a href="https://github.com/apache/rocketmq/pull/7594">#7594</a>中的@lizhimins在rocketmq分层存储中进行消息过滤</li>
+<li>[ISSUE #7614] 修复 @lizhanhui 在 <a href="https://github.com/apache/rocketmq/pull/7625">#7625</a> 中的不稳定测试 RocksDBMessageStoreTest</li>
+<li>[问题 #7638] 由 <a href="https://github.com/apache/rocketmq/pull/7638">#7638</a> 中的 @dependabot 将 com.squareup.okio:okio-jvm 从 3.0.0 转换为 3.4.0</li>
+<li>[ISSUE #7627] 修复 @RongtongJin 在 <a href="https://github.com/apache/rocketmq/pull/7631">#7631</a> 中的片状测试 testSemiSyncReplicaWhenAdaptiveDegradation</li>
+<li>[问题#7636] 将snakeyaml从1.32撞到2.0，作者：<a href="https://github.com/apache/rocketmq/pull/7632">#7632</a>中的@RongtongJin</li>
+<li>[问题#7637] <a href="https://github.com/apache/rocketmq/pull/7633">#7633</a> 中的 @RongtongJin 将 grpc 从 1.50.0 提升到 1.53.0</li>
+<li>[问题 #7634] 引入 controllableOffset 以防止 <a href="https://github.com/apache/rocketmq/pull/7635">#7635</a> 中 @drpmma 的 OFFSET_ILLEGAL 时不必要的暂停</li>
+<li>[ISSUE #7585] 在 <a href="https://github.com/apache/rocketmq/pull/7654">#7654</a> 中通过 @lizhimins 过滤消息并修复日志格式时始终返回重复的缓冲区</li>
+<li>[ISSUE #7543] 使用“+”作为 <a href="https://github.com/apache/rocketmq/pull/7655">#7655</a> 中 @drpmma 重试主题的新分隔符</li>
+<li>[ISSUE #7543] 仅在 <a href="https://github.com/apache/rocketmq/pull/7665">#7665</a> 中通过 @drpmma 在 pop 中调用单一类型的重试主题</li>
+<li>[问题 #7646] 优化 @drpmma 在 <a href="https://github.com/apache/rocketmq/pull/7647">#7647</a> 中的 pull onException 日志记录</li>
+<li>[问题#7659] 修剪 <a href="https://github.com/apache/rocketmq/pull/7660">#7660</a> 中的属性，作者：@DongyuanPan</li>
+<li>[ISSUE #7656] 当 <a href="https://github.com/apache/rocketmq/pull/7657">#7657</a> 中 @RongtongJin 的 allAckInSyncStateSet 为 false 时，ConfirmOffset 直接取最大偏移量</li>
+<li>[问题#7669]映射变量delayLevelTable更改为ConcurrentSkipL…由<a href="https://github.com/apache/rocketmq/pull/7675">#7675</a>中的@yp969803</li>
+<li>[ISSUE #7679] 通过 @mxsm 在 <a href="https://github.com/apache/rocketmq/pull/7683">#7683</a> 中优化 RemotingCommand processTimer 属性的序列化</li>
+<li>[ISSUE #7676] 使用 clientDecode 直接通过 @cserwen 在 <a href="https://github.com/apache/rocketmq/pull/7677">#7677</a> 中消费消息</li>
+<li>[ISSUE #7680] <a href="https://github.com/apache/rocketmq/pull/7681">#7681</a> 中的 @RongtongJin 将番石榴版本从 31.1-jre 升级到 32.0.1-jre</li>
+<li>[ISSUE #7330] 在 <a href="https://github.com/apache/rocketmq/pull/7331">#7331</a> 中添加@drpmma 的失效和重连机制</li>
+<li>[问题 #7686] 在集群模式下使用 popMessage API 时，未设置 BornTime。作者：@dingshuangxi888 在 <a href="https://github.com/apache/rocketmq/pull/7687">#7687</a></li>
+<li>[ISSUE #7642] 在<a href="https://github.com/apache/rocketmq/pull/7643">#7643</a>中通过@drpmma为sendHeartbeat相关方法添加返回值</li>
+<li>[问题 #7644] 通过 @drpmma 在 <a href="https://github.com/apache/rocketmq/pull/7645">#7645</a> 中优化 client 重新平衡</li>
+<li>[ISSUE #7710] 为 UtilAll#split 处理空白字符串以修复 @Qinglong-Lee 在 <a href="https://github.com/apache/rocketmq/pull/7712">#7712</a> 中的 ACL 错误</li>
+<li>[问题#7719]在自动ba时添加更多属性检查dealy消息…作者：<a href="https://github.com/apache/rocketmq/pull/7720">#7720</a>中的@zhiliatom</li>
+<li>[问题 #7543] 在 <a href="https://github.com/apache/rocketmq/pull/7734">#7734</a> 中添加 @drpmma 的enableRetryTopicV2 BrokerConfig</li>
+<li>[问题 #7699] 在 <a href="https://github.com/apache/rocketmq/pull/7700">#7700</a> 中添加 @drpmma 在 client 中的命名空间 v2</li>
+<li>[ISSUE #7747] 通过 <a href="https://github.com/apache/rocketmq/pull/7748">#7748</a> 中的 @mxsm 使用 ClientRequestProcessor#getRouteInfoByTopic 方法中的Optional 来简化代码检查</li>
+<li>[问题 #7495] 在 <a href="https://github.com/apache/rocketmq/pull/7507">#7507</a> 中支持 @joeCarf 在 Windows 中支持更高的 Java 版本</li>
+<li>[ISSUE #7757] 使用 <code>CompositeByteBuf</code> 防止内存复制。作者：@dao-jun 在 <a href="https://github.com/apache/rocketmq/pull/7694">#7694</a></li>
+<li>[ISSUE #7760] 使timerSkipUnknownError可以通过@leizhiyuan在<a href="https://github.com/apache/rocketmq/pull/7763">#7763</a>中的配置文件设置</li>
+<li>[问题 #7500] @GenerousMan 在 <a href="https://github.com/apache/rocketmq/pull/7500">#7500</a> 中增强了计时和事务消息的指标</li>
+<li>[问题 #7699] 由 @drpmma 在 <a href="https://github.com/apache/rocketmq/pull/7769">#7769</a> 中重构 NamespaceRpcHook</li>
+<li>[ISSUE #7774] 通过<a href="https://github.com/apache/rocketmq/pull/7775">#7775</a>中的@dingshuangxi888使ppv2 tlv的句柄更加可扩展</li>
+<li>[问题 #7781] 通过 <a href="https://github.com/apache/rocketmq/pull/7782">#7782</a> 中的 @drpmma 从 gRPC 标头获取命名空间</li>
+<li>[问题 #7772] 在 <a href="https://github.com/apache/rocketmq/pull/7773">#7773</a> 中@GenerousMan 在 POP 未返回 ACK 时确保代理保护功能</li>
+<li>[ISSUE #7785] 删除<a href="https://github.com/apache/rocketmq/pull/7784">#7784</a>中@wyyl1的冗余代码</li>
+<li>[ISSUE #7777] 优化 DefaultRequestProcessor#getTopicsByCluster 的逻辑，以避免 <a href="https://github.com/apache/rocketmq/pull/7778">#7778</a> 中 @mxsm 进行不必要的反序列化</li>
+<li>[ISSUE #7786] <a href="https://github.com/apache/rocketmq/pull/7787">#7787</a>中@sevenleave优化JRE环境下tool.sh的执行逻辑</li>
+<li>[问题 #7446] 在 <a href="https://github.com/apache/rocketmq/pull/7447">#7447</a> 中添加 @SchopenhauerZhang 的 maxFilterMessageSize 配置</li>
+<li>[问题 #5613] 通过 @yp969803 在 <a href="https://github.com/apache/rocketmq/pull/7581">#7581</a> 中更改代理默认值配置</li>
+<li>[问题 #7765] 修复 <a href="https://github.com/apache/rocketmq/pull/7805">#7805</a> 中 @landonchan90 的单元测试 testEstimateLag</li>
+<li>[问题 #7797] 将 <a href="https://github.com/apache/rocketmq/pull/7797">#7797</a> 中的@RongtongJin 的版权年份更新为 2024 年</li>
+<li>[问题 #7715] 更新 Bazel 工具链以使 CI 在 <a href="https://github.com/apache/rocketmq/pull/7714">#7714</a> 中由 @bazelisky 运行</li>
+<li>[ISSUE #7791] 由 @RongtongJin 在 <a href="https://github.com/apache/rocketmq/pull/7792">#7792</a> 中完善 jraft 控制器的代码</li>
+<li>[问题 #7538] 如果 @yuz10 在 <a href="https://github.com/apache/rocketmq/pull/7807">#7807</a> 中的消费者回调中更改了消息正文，则修复错误的 cachedMsgSize</li>
+<li>[ISSUE #7622] 修改 <a href="https://github.com/apache/rocketmq/pull/7808">#7808</a> 中 @RongtongJin 的 GROUP_GET_LATENCY 测量方法以揭示其预期语义</li>
+<li>[问题 #7803] 在 <a href="https://github.com/apache/rocketmq/pull/7804">#7804</a> 中添加 @drpmma 的用于锁定和解锁的 try catch</li>
+<li>[问题 #7740] 通过 @redlsz 在 <a href="https://github.com/apache/rocketmq/pull/7819">#7819</a> 中优化 LocalFileOffsetStore</li>
+<li>[问题 #7822] 修复 NettyRemotingClient 无法连接到 IPv6 地址。作者：@kingkh1995 在 <a href="https://github.com/apache/rocketmq/pull/7823">#7823</a></li>
+</ul>
+<h2 id="错误">错误</h2>
+<ul>
+<li>[问题 #7398] 修复 <a href="https://github.com/apache/rocketmq/pull/7399">#7399</a> 中 @shireenchuang 的 ExportConfigsCommand NPE</li>
+<li>[问题 #7400] 修复 <a href="https://github.com/apache/rocketmq/pull/7401">#7401</a> 中 @shirenchuang 的 getBrokerEpochSubCommand NPE</li>
+<li>[问题 #7410] 处理代理请求 client 失败时的异常。作者：@dingshuangxi888 in <a href="https://github.com/apache/rocketmq/pull/7411">#7411</a></li>
+<li>[ISSUE #7412] 修复当检查点是 @redlsz 在 <a href="https://github.com/apache/rocketmq/pull/7413">#7413</a> 中的信誉时弹出恢复消息错误</li>
+<li>[ISSUE #7439] 为 Message 类添加 getter 以修复 <a href="https://github.com/apache/rocketmq/pull/7439">#7439</a> 中@LetLetMe 的 json 序列化错误</li>
+<li>[ISSUE #7453] 修复 @guyinyou 在 <a href="https://github.com/apache/rocketmq/pull/7456">#7456</a> 中构造 GetMessageResult 的问题</li>
+<li>[ISSUE #7511] 锁定粒度问题导致 @DongyuanPan 在 <a href="https://github.com/apache/rocketmq/pull/7525">#7525</a> 中导致 LMQ 消息丢失</li>
+<li>[ISSUE #7562] 修复了 @lollipopjin 在 <a href="https://github.com/apache/rocketmq/pull/7563">#7563</a> 中正确估计消息累积的错误</li>
+<li>[问题 #7574] 修复 @guyinyou 在 <a href="https://github.com/apache/rocketmq/pull/7575">#7575</a> 中的 RunningFlags 冲突</li>
+<li>[问题 #7545] 修复将映射文件设置为 null 导致 <a href="https://github.com/apache/rocketmq/pull/7612">#7612</a> 中的 @lizhimins 无法销毁文件的问题</li>
+<li>[ISSUE #7601] 修复 <a href="https://github.com/apache/rocketmq/pull/7603">#7603</a> 中 @gaoyf 的从代理主错误</li>
+<li>[问题 #7626] <a href="https://github.com/apache/rocketmq/pull/7661">#7661</a> 中的 @LittleBoy18 在 dledger 模式下将主题 perm 错误地更改为 4</li>
+<li>[问题 #7684] 修复 @EvanMi 在 <a href="https://github.com/apache/rocketmq/pull/7682">#7682</a> 中的 iterator.remove() 错误</li>
+<li>[问题 #7702] 修复 ppv2 tls 的 ascii 检查。作者：@dingshuangxi888 在 <a href="https://github.com/apache/rocketmq/pull/7703">#7703</a></li>
+<li>[问题 #7697] 修复了无法打开控制器指标导出器的问题。作者：@baijun44 在 <a href="https://github.com/apache/rocketmq/pull/7705">#7705</a></li>
+<li>[问题 #7689] 在控制器模式下，由于 <a href="https://github.com/apache/rocketmq/pull/7690">#7690</a> 中的 @GenerousMan 共享相同的 cq 偏移量，消息可能会丢失</li>
+<li>[ISSUE #7658] 通过 @leizhiyuan 在 <a href="https://github.com/apache/rocketmq/pull/7743">#7743</a> 中使用 setDelayTimeMs 修复定时器消息指标的错误</li>
+<li>[ISSUE #7753] 修复 <a href="https://github.com/apache/rocketmq/pull/7753">#7753</a> 中@dingshuangxi888 的 ppv2 tls ascii 以 (byte)2 开头的问题</li>
+<li>[ISSUE #7599] 修复 Dledger 恢复异常可能会丢失 <a href="https://github.com/apache/rocketmq/pull/7599">#7599</a> 中 @bxfjb 的 tail 消费队列</li>
+<li>[问题 #7812] 删除经纪商可用判断中的可达标志。作者：<a href="https://github.com/apache/rocketmq/pull/7814">#7814</a> 的@GenerousMan</li>
+<li>[ISSUE #7813] @leizhiyuan 在 <a href="https://github.com/apache/rocketmq/pull/7825">#7825</a> 中 SetStartDetectorEnable 无效</li>
+</ul>
+<h2 id="新贡献者">新贡献者</h2>
+<ul>
+<li>@shriVATSA54 在 <a href="https://github.com/apache/rocketmq/pull/7420">#7420</a> 中做出了第一个贡献</li>
+<li>@LetLetMe 在 <a href="https://github.com/apache/rocketmq/pull/7439">#7439</a> 中做出了第一个贡献</li>
+<li>@golden-yang 在 <a href="https://github.com/apache/rocketmq/pull/7436">#7436</a> 中做出了第一个贡献</li>
+<li>@mureinik 在 <a href="https://github.com/apache/rocketmq/pull/7419">#7419</a> 中做出了第一个贡献</li>
+<li>@985492783 在 <a href="https://github.com/apache/rocketmq/pull/7463">#7463</a> 中做出了第一个贡献</li>
+<li>@AYue-94 在 <a href="https://github.com/apache/rocketmq/pull/7578">#7578</a> 中做出了他们的第一个贡献</li>
+<li>@yp969803 在 <a href="https://github.com/apache/rocketmq/pull/7593">#7593</a> 中做出了第一个贡献</li>
+<li>@LittleBoy18 在 <a href="https://github.com/apache/rocketmq/pull/7661">#7661</a> 中做出了第一个贡献</li>
+<li>@EvanMi 在 <a href="https://github.com/apache/rocketmq/pull/7682">#7682</a> 中做出了第一个贡献</li>
+<li>@baijun44 在 <a href="https://github.com/apache/rocketmq/pull/7705">#7705</a> 中做出了第一个贡献</li>
+<li>@Qinglong-Lee 在 <a href="https://github.com/apache/rocketmq/pull/7712">#7712</a> 中做出了第一个贡献</li>
+<li>@dao-jun 在 <a href="https://github.com/apache/rocketmq/pull/7694">#7694</a> 中做出了第一个贡献</li>
+<li>@bxfjb 在 <a href="https://github.com/apache/rocketmq/pull/7599">#7599</a> 中做出了第一个贡献</li>
+<li>@wyyl1 在 <a href="https://github.com/apache/rocketmq/pull/7784">#7784</a> 中做出了第一个贡献</li>
+<li>@sevenleave 在 <a href="https://github.com/apache/rocketmq/pull/7787">#7787</a> 中做出了第一个贡献</li>
+<li>@yulangz 在 <a href="https://github.com/apache/rocketmq/pull/7301">#7301</a> 中做出了第一个贡献</li>
+<li>@landonchan90 在 <a href="https://github.com/apache/rocketmq/pull/7805">#7805</a> 中做出了第一个贡献</li>
+<li>@bazelisky 在 <a href="https://github.com/apache/rocketmq/pull/7714">#7714</a> 中做出了第一个贡献</li>
+<li>@kingkh1995 在 <a href="https://github.com/apache/rocketmq/pull/7823">#7823</a> 中做出了第一个贡献</li>
+</ul>
+<p><strong>完整 Changelog</strong>：<a href="https://github.com/apache/rocketmq/compare/rocketmq-all-5.1.4...rocketmq-all-5.2.0">变更对比链接</a></p>
+<hr></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/rocketmq/rocketmq_rocketmq-all-4.9.8" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>rocketmq-all-4.9.8</span> </a> <a href="/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.1.4" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>rocketmq-all-5.1.4</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/apache/rocketmq/releases/tag/rocketmq-all-5.2.0" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/apache/rocketmq" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>apache/rocketmq</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold rail-toc" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>本页目录</summary> <nav data-astro-cid-leljebqj> <a href="#变更架构图" class data-astro-cid-leljebqj>变更架构图</a><a href="#特点" class data-astro-cid-leljebqj>特点</a><a href="#改进" class data-astro-cid-leljebqj>改进</a><a href="#错误" class data-astro-cid-leljebqj>错误</a><a href="#新贡献者" class data-astro-cid-leljebqj>新贡献者</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.5.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>rocketmq-all-5.5.1</span> <span class="d" data-astro-cid-leljebqj>26-08-20</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.5.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>rocketmq-all-5.5.0</span> <span class="d" data-astro-cid-leljebqj>26-04-10</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.4.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>rocketmq-all-5.4.0</span> <span class="d" data-astro-cid-leljebqj>25-12-24</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.3.4" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>rocketmq-all-5.3.4</span> <span class="d" data-astro-cid-leljebqj>25-11-27</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.3.3" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>rocketmq-all-5.3.3</span> <span class="d" data-astro-cid-leljebqj>25-05-07</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.3.2" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>rocketmq-all-5.3.2</span> <span class="d" data-astro-cid-leljebqj>25-03-08</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.3.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>rocketmq-all-5.3.1</span> <span class="d" data-astro-cid-leljebqj>24-09-25</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.3.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>rocketmq-all-5.3.0</span> <span class="d" data-astro-cid-leljebqj>24-07-17</span> </a> </li> </ul> <a href="/zh/releases/rocketmq" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 23 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

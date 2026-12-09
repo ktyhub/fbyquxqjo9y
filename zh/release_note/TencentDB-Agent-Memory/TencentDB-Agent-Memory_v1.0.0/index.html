@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TencentDB-Agent-Memory v1.0.0 — STAGS NextStack</title><meta name="description" content="客户端/服务端架构拆分：记忆引擎从 OpenClaw 嵌入式插件拆分为独立 Gateway 服务进程，部署方式与接入方式发生变化。；配置结构变更：插件配置结构扁平化重构，原 gateway 字段迁移为 server 嵌套。；插件入口模式变更：支持 local（进程内本地运行，默认）和 client（连接外部 Memory Gateway）两种接入模式。"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/TencentDB-Agent-Memory/TencentDB-Agent-Memory_v1.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/tencentdb-agent-memory/1.0.0"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/TencentDB-Agent-Memory/TencentDB-Agent-Memory_v1.0.0/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/tencentdb-agent-memory/1.0.0"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="TencentDB-Agent-Memory v1.0.0 — STAGS NextStack"><meta property="og:description" content="客户端/服务端架构拆分：记忆引擎从 OpenClaw 嵌入式插件拆分为独立 Gateway 服务进程，部署方式与接入方式发生变化。；配置结构变更：插件配置结构扁平化重构，原 gateway 字段迁移为 server 嵌套。；插件入口模式变更：支持 local（进程内本地运行，默认）和 client（连接外部 Memory Gateway）两种接入模式。"><meta property="og:url" content="https://www.stags.cn/zh/release_note/TencentDB-Agent-Memory/TencentDB-Agent-Memory_v1.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/TencentDB-Agent-Memory/TencentDB-Agent-Memory_v1.0.0/#article","headline":"TencentDB-Agent-Memory v1.0.0 release notes","datePublished":"2026-06-11","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/TencentCloud/TencentDB-Agent-Memory"},"opinion":"要把记忆服务独立部署的按配置迁移升；0.x嵌入式用户可留在main先不升"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/tencentdb-agent-memory/1.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/TencentDB-Agent-Memory/TencentDB-Agent-Memory_v1.0.0/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/tencentdb-agent-memory/1.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/tencentdb-agent-memory/1.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/tencentdb-agent-memory/1.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/tencentdb-agent-memory/1.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/tencentdb-agent-memory/1.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/tencentdb-agent-memory/1.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/tencentdb-agent-memory/1.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/tencentdb-agent-memory/1.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/tencentdb-agent-memory/1.0.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/tencentdb-agent-memory/1.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/tencentdb-agent-memory/1.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/tencentdb-agent-memory/1.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/tencentdb-agent-memory/1.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/tencentdb-agent-memory/1.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/tencentdb-agent-memory/1.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/tencentdb-agent-memory/1.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/tencentdb-agent-memory/1.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/tencentdb-agent-memory/1.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/tencentdb-agent-memory/1.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/tencentdb-agent-memory/1.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/tencentdb-agent-memory/1.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/tencentdb-agent-memory/1.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/tencentdb-agent-memory/1.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/tencentdb-agent-memory/1.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/tencentdb-agent-memory/1.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/tencentdb-agent-memory/1.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/tencentdb-agent-memory/1.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/tencentdb-agent-memory/1.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/tencentdb-agent-memory/1.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/tencentdb-agent-memory/1.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/tencentdb-agent-memory/1.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/tencentdb-agent-memory/1.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/tencentdb-agent-memory/1.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/tencentdb-agent-memory" data-astro-cid-leljebqj>TencentDB-Agent-Memory</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>TencentDB-Agent-Memory</span> v1.0.0 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj>  <span class="by-author" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>STAGS 研究组</span> </span> <span class="by-role" data-astro-cid-leljebqj>编辑解读</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>2738 字 · 7 分钟阅读</span>  <span class="by-mode mode-analysis" data-astro-cid-leljebqj>原创解读</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--major" data-astro-cid-leljebqj>大版本</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2026年6月11日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/TencentDB-Agent-Memory/TencentDB-Agent-Memory_v1.0.0/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>   <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised" data-astro-cid-leljebqj> <p class="verdict-eyebrow" data-astro-cid-leljebqj>STAGS 解读</p> <div class="verdict-hd" data-astro-cid-leljebqj> <h2 id="verdict-h" data-astro-cid-leljebqj>升级判断</h2> <span class="verdict-level level-upgrade" data-astro-cid-leljebqj>建议升级</span> </div> <p class="verdict-text" data-astro-cid-leljebqj>要把记忆服务独立部署的按配置迁移升；0.x嵌入式用户可留在main先不升</p> <div class="verdict-row" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>适用对象</span> <span class="verdict-tags" data-astro-cid-leljebqj> <span class="tag" data-astro-cid-leljebqj>服务化部署</span><span class="tag" data-astro-cid-leljebqj>HTTP集成</span><span class="tag" data-astro-cid-leljebqj>SDK用户</span> </span> </div> <div class="verdict-row verdict-risk" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>风险提醒</span> <span data-astro-cid-leljebqj>必须把扁平的gateway配置改成嵌套server并选local或client模式，1.x线在feat/server分支</span> </div>   </section>  <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)"> · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">集成入口与 SDK</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="70" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">HTTP 集成入口</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">依赖 OpenClaw 嵌入</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">独立 Gateway 服务暴</text>
+<rect x="493.3" y="54" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="70" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">官方 SDK</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">需手工维护 HTTP 客户端</text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增 TypeScript </text>
+<rect x="804.7" y="54" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="70" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">多模态 offload</text>
+<text x="818.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">仅纯文本对话</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">通过 /v2/offload</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">架构迁移与路由</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">部署架构</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">嵌入式插件</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">客户端/服务端架构，提供 l</text>
+<rect x="493.3" y="186" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Gateway 路由</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无独立 API 面</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">覆盖 CRUD、原子更新、场</text>
+<rect x="804.7" y="186" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Offload 执行器</text>
+<text x="818.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">同步处理</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="818.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">异步 L1/L1.5/L2 </text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">压缩与可观测性</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">L3 压缩</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">常规压缩</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">结合 Mermaid 符号化</text>
+<rect x="415.5" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">OpenTelem</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">记忆行为是黑盒</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">OTLP 导出 trace </text>
+<rect x="649.0" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="334" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Langfuse </text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无质量评估通道</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">只接收 LLM 相关 spa</text>
+<rect x="882.5" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">流水线指标</text>
+<text x="896.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无指标</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">提供 L1 提取率、去重决策</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">配置与边界</text>
+<rect x="182.0" y="450" width="299.3" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="466" r="5" fill="var(--amber)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">gateway 配置键</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">扁平 gateway</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">改为嵌套 server</text>
+<rect x="493.3" y="450" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="466" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">运行模式</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">仅进程内</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增 local（默认）与 </text>
+<rect x="804.7" y="450" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="466" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">公网部署防护</text>
+<text x="818.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无鉴权限制</text>
+<text x="1088.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Bearer 鉴权、CORS</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">架构重构的大版本；0.x 配置须从 gateway 迁到 server 并选择模式，1.x 服务线在 feat/server 分支。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="tencentdb-agent-memory-v100">TencentDB-Agent-Memory v1.0.0</h1>
+<blockquote>
+<p><strong>这个项目是干啥的</strong>：一个给AI智能体当长期记忆的组件，能存住聊天和历史信息、本地优先还能上云，给做AI助手的开发者用。</p>
+</blockquote>
+
+<h2 id="亮点">亮点</h2>
+<ul>
+<li><strong>Gateway + v2 API 移除 OpenClaw 依赖</strong> — Memory 现在作为独立服务运行，暴露 14 条路由，覆盖 CRUD、原子更新、场景索引、流水线状态和实例生命周期。任何支持 HTTP 的 agent 都可以集成；Bearer 鉴权、CORS 白名单和 1 MiB 请求限制为对外部署提供了更安全的保障。</li>
+<li><strong>部署与配置有破坏性变化，需要明确的迁移路径</strong> — 嵌入式插件变成客户端/服务端架构：要把扁平的 <code>gateway</code> 配置改名为嵌套的 <code>server</code>，然后选择 <code>local</code> 模式（默认，进程内）或 <code>client</code> 模式（外部 Gateway）。现有的 0.x 安装可以留在 <code>main</code>；面向服务的 1.x 线在 <code>feat/server</code> 上，内存引擎和数据格式保持兼容。</li>
+<li><strong>官方 SDK 覆盖完整 API</strong> — TypeScript SDK（<code>@tencentdb-agent-memory/memory-sdk-ts</code>）提供类型化访问，Python 包（<code>tencentdb-agent-memory-sdk-python</code>）同时支持同步和异步工作流。在集成 LangChain、AutoGPT、Hermes 或自定义框架时，不必再手工维护 HTTP 客户端。</li>
+<li><strong>Offload 处理重新设计，面向并发与上下文控制</strong> — 异步的 L1/L1.5/L2 执行器处理大规模会话量，L3 则把 Mermaid 符号化与上下文预算强制结合用于压缩。多模态数据可以通过 <code>/v2/offload/*</code> 进入流水线，让记忆基础设施不再局限于纯文本对话。</li>
+<li><strong>生产可观测性内置</strong> — OpenTelemetry trace 通过 OTLP 导出到 Jaeger 或 Grafana Tempo 等后端；Langfuse 只接收与 LLM 相关的 span，用于提取质量评估。流水线指标 —— 包括 L1 提取率、去重决策、token 用量和召回延迟 —— 帮助诊断记忆行为，而不是把它当黑盒。</li>
+</ul></section>  <section aria-labelledby="cl-h" data-strength="weak" class="weak-section" data-astro-cid-leljebqj> <h2 id="cl-h" data-astro-cid-leljebqj>变更清单</h2> <details class="weak-fold" data-astro-cid-leljebqj> <summary data-astro-cid-leljebqj>展开变更清单（30 条）</summary> <div class="prose" data-astro-cid-leljebqj><h2 id="100---2026-06-11">[1.0.0] - 2026-06-11</h2>
+<blockquote>
+<p><strong>正式版本发布</strong>：从OpenClaw专用插件演进为<strong>面向所有代理的通用记忆服务</strong>。完整的网关独立服务+ v2 HTTP API +官方TypeScript / Python SDK，任何代理框架都需要接入完整的楼梯记忆与高层记忆。</p>
+</blockquote>
+<h3 id="️-重大变更">⚠️ 重大变更</h3>
+<ul>
+<li><strong>客户端/服务端架构拆分</strong>：记忆引擎从 OpenClaw 嵌入式插件拆分为独立网关服务进度，部署方式与接入方式发生变化。</li>
+<li><strong>配置结构变更</strong>：插件配置结构重构，原<code>gateway</code>字段迁移为<code>server</code>。</li>
+<li><strong>插件入口模式变更</strong>：支持<code>local</code>（进程内本地运行，默认）和<code>client</code>（连接外部内存网关）两种接入模式。</li>
+</ul>
+<h3 id="-独立网关服务v2-api">🚀 独立网关服务（v2 API）</h3>
+<p>记忆能力不再绑定OpenClaw，以独立服务形式运行，通过v2 HTTP API为任何Agent提供记忆读写与表格管理：</p>
+<ul>
+<li><strong>完整v2 API</strong>：14条标准路由覆盖记忆CRUD、原子更新、场景索引、表格状态查询等全部操作。</li>
+<li><strong>楼梯状态查询（<code>/v2/pipeline/status</code>）</strong>：实时获取L1/L2/L3各阶段运行状态与进展。</li>
+<li><strong>实例生命周期管理（<code>/v2/instance/destroy</code>）</strong>：支持外部系统主动创建/回顾记忆实例。</li>
+<li><strong>任选承载鉴权+CORS白名单</strong>：保护对外暴露的API安全。</li>
+<li><strong>请求体校验</strong>：强制1 MiB上限，防止异常请求。</li>
+</ul>
+<h3 id="-官方-sdk">🚀 官方 SDK</h3>
+<ul>
+<li><strong>TypeScript SDK 1.0.0</strong>（<code>@tencentdb-agent-memory/memory-sdk-ts</code>）：类型安全，覆盖全部v2 API，npm安装即用。</li>
+<li><strong>Python SDK</strong>（<code>tencentdb-agent-memory-sdk-python</code>）：点轮安装，同步/异步双模式，覆盖全部v2 API。</li>
+</ul>
+<h3 id="-通用代理框架装备">🚀 通用代理框架装备</h3>
+<ul>
+<li><strong>OpenClaw 插件装备</strong>：支持 <code>local</code>（进程内部本地运行，默认）和 <code>client</code>（连接外部内存网关）两种接入模式。<code>local</code> 模式保持原有体验。</li>
+<li><strong>Hermes Agent 车辆</strong>：<code>memory_tencentdb_v2</code> 适配器，支持 Hermes 框架多车站场景。</li>
+<li><strong>通用接入</strong>：任何能发HTTP请求的Agent（LangChain、AutoGPT、自研框架等）通过SDK或裸API接入。</li>
+</ul>
+<h3 id="-可启动性">🚀 可启动性</h3>
+<ul>
+<li><strong>OpenTelemetry全仓库Trace</strong>：支持OTLP协议上报，可对接Jaeger / Grafana Tempo等耳机。</li>
+<li><strong>Langfuse集成</strong>：仅转发LLM相关跨度，适合评估记忆质量。</li>
+<li><strong>抑制排气指标</strong>：L1提取率、去重决策分布、各阶段令牌消耗、召回延迟等。</li>
+</ul>
+<h3 id="-卸载服务器-v2">🚀 卸载服务器 V2</h3>
+<ul>
+<li><strong>L1 / L1.5 / L2 异步执行器</strong>：独立的Offload处理平台，支持大规模会话并发。</li>
+<li><strong>L3压缩处理器</strong>：Mermaid符号化 + 上下文预算控制，智能上下文压缩。</li>
+<li><strong>MMD注入</strong>：支持多模态数据注入Offload流程。</li>
+<li><strong>网关集成<code>/v2/offload/*</code>路由</strong>：统一卸载API入口。</li>
+</ul>
+<h3 id="部署方式">📦部署方式</h3>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker 容器</td>
+<td><code>docker pull agentmemory/hermes-memory:1.0.0</code></td>
+</tr>
+<tr>
+<td>直接运行源码<code>node --import tsx/esm src/gateway/server.ts</code></td>
+<td></td>
+</tr>
+<tr>
+<td>OpenClaw 插件</td>
+<td>通过 <code>install-openclaw-plugin-v2.sh</code> 安装</td>
+</tr>
+<tr>
+<td>爱马仕 (Hermes) 插件 内置 <code>memory_tencentdb_v2</code> Python 插件</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="️-从-0x-升级说明">⬆️ 从 0.x 升级说明</h3>
+<p>v1.0.0 与 0.x 是<strong>家具维护</strong>的消耗版本线：</p>
+<ul>
+<li><strong>0.x</strong>（<code>main</code>分支）：OpenClaw 嵌入式插件，适合轻量单机场景</li>
+<li><strong>1.x</strong>（<code>feat/server</code>分支）：独立内存服务，适合多Agent / 多框架 / 服务化部署</li>
+</ul>
+<p>二者核心记忆引擎相同（L0→L3分层+BM25/提供混合搜索+Mermaid符号化短期记忆），数据格式兼容。</p>
+<h3 id="-修复v100-beta2--v100">🐛 修复（v1.0.0-beta.2 → v1.0.0）</h3>
+<ul>
+<li>Hermes 插件 <code>install_hermes_tdai_gateway.sh</code> 完善：支持root自动切换用户、旧路径自动迁移、幂等检测以跳过重复安装</li>
+<li>网关配置优化：默认端口8420，同步写入<code>/etc/profile.d/</code> 和 <code>~/.hermes/.env</code> 两份环境变量</li>
+<li>SDK 文档补全：TypeScript / Python SDK README 和接入示例</li>
+<li>OpenClaw 插件.json 配置调整：删除已弃用的字段，车辆 OpenClaw 最新版本</li>
+</ul>
+<h3 id="-文档">📖 文档</h3>
+<ul>
+<li>SDK 接入指南（TypeScript / Python 示例）。</li>
+<li>网关独立部署文档。</li>
+<li>OpenClaw / Hermes 插件安装说明。</li>
+<li>Docker 部署与配置参考。</li>
+</ul>
+<hr>
+<p><strong>完整 Changelog</strong>：<a href="https://github.com/Tencent/TencentDB-Agent-Memory/commits/feat/server">github.com/Tencent/TencentDB-Agent-Memory/commits/feat/server</a></p>
+<hr></div> </details> </section>   </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/TencentDB-Agent-Memory/TencentDB-Agent-Memory_v1.0.1" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>v1.0.1</span> </a> <a href="/zh/release_note/TencentDB-Agent-Memory/TencentDB-Agent-Memory_v0.3.6" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>v0.3.6</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/TencentCloud/TencentDB-Agent-Memory/releases/tag/v1.0.0" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/TencentCloud/TencentDB-Agent-Memory" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>TencentCloud/TencentDB-Agent-Memory</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold rail-toc" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>本页目录</summary> <nav data-astro-cid-leljebqj> <a href="#变更架构图" class data-astro-cid-leljebqj>变更架构图</a><a href="#亮点" class data-astro-cid-leljebqj>亮点</a><a href="#100---2026-06-11" class data-astro-cid-leljebqj>[1.0.0] - 2026-06-11</a><a href="#️-重大变更" class="lv3" data-astro-cid-leljebqj>⚠️ 重大变更</a><a href="#-独立网关服务v2-api" class="lv3" data-astro-cid-leljebqj>🚀 独立网关服务（v2 API）</a><a href="#-官方-sdk" class="lv3" data-astro-cid-leljebqj>🚀 官方 SDK</a><a href="#-通用代理框架装备" class="lv3" data-astro-cid-leljebqj>🚀 通用代理框架装备</a><a href="#-可启动性" class="lv3" data-astro-cid-leljebqj>🚀 可启动性</a><a href="#-卸载服务器-v2" class="lv3" data-astro-cid-leljebqj>🚀 卸载服务器 V2</a><a href="#部署方式" class="lv3" data-astro-cid-leljebqj>📦部署方式</a><a href="#️-从-0x-升级说明" class="lv3" data-astro-cid-leljebqj>⬆️ 从 0.x 升级说明</a><a href="#-修复v100-beta2--v100" class="lv3" data-astro-cid-leljebqj>🐛 修复（v1.0.0-beta.2 → v1.0.0）</a><a href="#-文档" class="lv3" data-astro-cid-leljebqj>📖 文档</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/release_note/TencentDB-Agent-Memory/TencentDB-Agent-Memory_v2.0.4" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.0.4</span> <span class="d" data-astro-cid-leljebqj>26-11-19</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/TencentDB-Agent-Memory/TencentDB-Agent-Memory_v2.0.3" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.0.3</span> <span class="d" data-astro-cid-leljebqj>26-10-26</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/TencentDB-Agent-Memory/TencentDB-Agent-Memory_v2.0.3-beta.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.0.3-beta.1</span> <span class="d" data-astro-cid-leljebqj>26-10-13</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/TencentDB-Agent-Memory/TencentDB-Agent-Memory_v2.0.2" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.0.2</span> <span class="d" data-astro-cid-leljebqj>26-10-09</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/TencentDB-Agent-Memory/TencentDB-Agent-Memory_v2.0.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.0.1</span> <span class="d" data-astro-cid-leljebqj>26-08-25</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/TencentDB-Agent-Memory/TencentDB-Agent-Memory_v2.0.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.0.0</span> <span class="d" data-astro-cid-leljebqj>26-08-03</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/TencentDB-Agent-Memory/TencentDB-Agent-Memory_v1.0.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.0.1</span> <span class="d" data-astro-cid-leljebqj>26-07-14</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/TencentDB-Agent-Memory/TencentDB-Agent-Memory_v1.0.0" aria-current="true" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.0.0</span> <span class="d" data-astro-cid-leljebqj>26-06-11</span> </a> </li> </ul> <a href="/zh/releases/tencentdb-agent-memory" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 14 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

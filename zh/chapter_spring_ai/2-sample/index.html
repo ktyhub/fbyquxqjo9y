@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>深入Spring AI：Java开发者构建智能应用的全栈指南 — STAGS NextStack</title><meta name="description" content="STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/chapter_spring_ai/2-sample/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/chapter_spring_ai/2-sample"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/chapter_spring_ai/2-sample/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/chapter_spring_ai/2-sample"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="website"><meta property="og:title" content="深入Spring AI：Java开发者构建智能应用的全栈指南 — STAGS NextStack"><meta property="og:description" content="STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。"><meta property="og:url" content="https://www.stags.cn/zh/chapter_spring_ai/2-sample/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/chapter_spring_ai/2-sample/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div> <div class="wrap doc-shell"> <details class="doc-side rail-fold" data-rail-fold> <summary class="rail-title">spring_ai</summary> <details class="rail-toc rail-fold" data-rail-fold> <summary class="rail-title">本页目录</summary> <nav> <a href="#一spring-ai核心架构解析" class>一、Spring AI核心架构解析</a><a href="#1-多模型标准化接口设计" class="lv3">1. 多模型标准化接口设计</a><a href="#2-高级提示词工程" class="lv3">2. 高级提示词工程</a><a href="#3-向量数据库集成" class="lv3">3. 向量数据库集成</a><a href="#二全栈ai应用开发实战" class>二、全栈AI应用开发实战</a><a href="#1-多模态交互系统" class="lv3">1. 多模态交互系统</a><a href="#2-rag知识增强系统" class="lv3">2. RAG知识增强系统</a><a href="#3-函数调用实战" class="lv3">3. 函数调用实战</a><a href="#三高级特性与优化策略" class>三、高级特性与优化策略</a><a href="#1-性能优化技巧" class="lv3">1. 性能优化技巧</a><a href="#2-可观测性增强" class="lv3">2. 可观测性增强</a><a href="#四spring-ai架构全景" class>四、Spring AI架构全景</a><a href="#五未来演进方向" class>五、未来演进方向</a><a href="#1-agent工作流引擎" class="lv3">1. Agent工作流引擎</a><a href="#2-多agent协同系统" class="lv3">2. 多Agent协同系统</a><a href="#六最佳实践指南" class>六、最佳实践指南</a><a href="#结语" class>结语</a> </nav> </details> <h3>spring_ai</h3> <ul> <li> <a href="/zh/chapter_spring_ai/1-official-website" class="lv0" title="概述"> 概述 </a> </li><li> <a href="/zh/chapter_spring_ai/2-sample" class="lv0" aria-current="page" title="深入Spring AI：Java开发者构建智能应用的全栈指南"> 深入Spring AI：Java开发者构建智能应用的全栈指南 </a> </li><li> <a href="/zh/chapter_spring_ai/3-sample2" class="lv0" title="3-sample2"> 3-sample2 </a> </li><li> <a href="/zh/chapter_spring_ai/4-sample" class="lv0" title="Spring AI全面指南：从入门到精通"> Spring AI全面指南：从入门到精通 </a> </li><li> <a href="/zh/chapter_spring_ai/5-advisor" class="lv0" title="Spring AI Advisor：智能决策辅助引擎全面指南"> Spring AI Advisor：智能决策辅助引擎全面指南 </a> </li><li> <a href="/zh/chapter_spring_ai/6-tool" class="lv0" title="Tool Calling函数注册与动态执行原理详解"> Tool Calling函数注册与动态执行原理详解 </a> </li><li> <a href="/zh/chapter_spring_ai/7-mcp" class="lv0" title="Spring AI MCP深度解析及MCP Server本地协同方案"> Spring AI MCP深度解析及MCP Server本地协同方案 </a> </li><li> <a href="/zh/chapter_spring_ai/8-mcp-local" class="lv0" title="8-mcp-local"> 8-mcp-local </a> </li><li> <a href="/zh/chapter_spring_ai/9-rag" class="lv0" title="9-rag"> 9-rag </a> </li><li> <a href="/zh/chapter_spring_ai/10-rag-advisor" class="lv0" title="10-rag-advisor"> 10-rag-advisor </a> </li> </ul> <h3>导航</h3> <ul> <li><a href="/zh/chapters/">全部章节</a></li> <li><a href="/zh/releases/">版本发布</a></li> <li><a href="/">英文站</a></li> </ul> </details> <article> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/">首页</a><span class="sep">/</span><a href="/zh/chapter_spring_ai">spring_ai</a><span class="sep">/</span><span>深入Spring AI：Java开发者构建智能应用的全栈指南</span> </nav> <div class="prose">  <h1 id="深入spring-aijava开发者构建智能应用的全栈指南">深入Spring AI：Java开发者构建智能应用的全栈指南</h1>
+<blockquote>
+<p>Spring AI为Java生态带来的AI革命，让开发者无需切换技术栈即可构建企业级智能应用</p>
+</blockquote>
+<h2 id="一spring-ai核心架构解析">一、Spring AI核心架构解析</h2>
+<h3 id="1-多模型标准化接口设计">1. 多模型标准化接口设计</h3>
+<p>Spring AI通过抽象层统一对接主流AI服务，<strong>屏蔽底层差异</strong> ，实现 <strong>无缝切换</strong> 不同AI提供商：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#0E1116">classDiagram</span></span>
+<span class="line"><span style="color:#0E1116">    direction BT</span></span>
+<span class="line"><span style="color:#0E1116">    class ChatClient {</span></span>
+<span class="line"><span style="color:#0E1116">        +prompt() PromptSpec</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">    class ImageModel {</span></span>
+<span class="line"><span style="color:#0E1116">        +call(ImagePrompt) ImageResponse</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">    class EmbeddingModel {</span></span>
+<span class="line"><span style="color:#0E1116">        +embed(String) Embedding</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#0E1116">    ChatClient --> OpenAI</span></span>
+<span class="line"><span style="color:#0E1116">    ChatClient --> AzureAI</span></span>
+<span class="line"><span style="color:#0E1116">    ChatClient --> HuggingFace</span></span>
+<span class="line"><span style="color:#0E1116">    ImageModel --> StableDiffusion</span></span>
+<span class="line"><span style="color:#0E1116">    ImageModel --> DallE</span></span>
+<span class="line"><span style="color:#0E1116">    EmbeddingModel --> TextEmbedding</span></span></code></pre>
+<p><strong>多模型配置示例</strong>：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#0E1116">@</span><span style="color:#A0111F">Configuration</span></span>
+<span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> class</span><span style="color:#702C00"> AIConfig</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#0E1116">    @</span><span style="color:#A0111F">Bean</span></span>
+<span class="line"><span style="color:#A0111F">    public</span><span style="color:#0E1116"> ChatClient </span><span style="color:#622CBC">chatClient</span><span style="color:#0E1116">(</span></span>
+<span class="line"><span style="color:#0E1116">        @</span><span style="color:#A0111F">Value</span><span style="color:#0E1116">(</span><span style="color:#032563">"${ai.openai.key}"</span><span style="color:#0E1116">) String </span><span style="color:#702C00">openAiKey</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#0E1116">        @</span><span style="color:#A0111F">Value</span><span style="color:#0E1116">(</span><span style="color:#032563">"${ai.azure.key}"</span><span style="color:#0E1116">) String </span><span style="color:#702C00">azureKey</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#0E1116">        </span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#0E1116"> ChatClient.</span><span style="color:#622CBC">builder</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">withOpenAi</span><span style="color:#0E1116">(openAiKey)</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">withAzure</span><span style="color:#0E1116">(azureKey)</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">build</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#0E1116">    @</span><span style="color:#A0111F">Bean</span></span>
+<span class="line"><span style="color:#A0111F">    public</span><span style="color:#0E1116"> ImageModel </span><span style="color:#622CBC">imageModel</span><span style="color:#0E1116">() {</span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> OpenAiImageModel</span><span style="color:#0E1116">(apiKey);</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<h3 id="2-高级提示词工程">2. 高级提示词工程</h3>
+<p><strong>动态模板系统</strong> 支持 <strong>多角色对话</strong> 和 <strong>上下文感知</strong> ：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#0E1116">String</span><span style="color:#0E1116"> medicalTemplate</span><span style="color:#A0111F"> =</span><span style="color:#032563"> """</span></span>
+<span class="line"><span style="color:#032563">    [系统角色]</span></span>
+<span class="line"><span style="color:#032563">    你是一位{{specialty}}专家，正在分析患者病历</span></span>
+<span class="line"><span style="color:#032563">    </span></span>
+<span class="line"><span style="color:#032563">    [病历摘要]</span></span>
+<span class="line"><span style="color:#032563">    {{medicalRecord}}</span></span>
+<span class="line"><span style="color:#032563">    </span></span>
+<span class="line"><span style="color:#032563">    [用户问题]</span></span>
+<span class="line"><span style="color:#032563">    {{question}}</span></span>
+<span class="line"><span style="color:#032563">    </span></span>
+<span class="line"><span style="color:#032563">    [输出要求]</span></span>
+<span class="line"><span style="color:#032563">    格式：{{format}}</span></span>
+<span class="line"><span style="color:#032563">    语言：{{language}}</span></span>
+<span class="line"><span style="color:#032563">    """</span><span style="color:#0E1116">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">PromptTemplate</span><span style="color:#0E1116"> template</span><span style="color:#A0111F"> =</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> PromptTemplate</span><span style="color:#0E1116">(medicalTemplate);</span></span>
+<span class="line"><span style="color:#0E1116">Prompt</span><span style="color:#0E1116"> prompt</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> template.</span><span style="color:#622CBC">create</span><span style="color:#0E1116">(Map.</span><span style="color:#622CBC">of</span><span style="color:#0E1116">(</span></span>
+<span class="line"><span style="color:#032563">    "specialty"</span><span style="color:#0E1116">, </span><span style="color:#032563">"神经内科"</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#032563">    "medicalRecord"</span><span style="color:#0E1116">, </span><span style="color:#032563">"患者男性，58岁，主诉头痛..."</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#032563">    "question"</span><span style="color:#0E1116">, </span><span style="color:#032563">"可能的诊断是什么？"</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#032563">    "format"</span><span style="color:#0E1116">, </span><span style="color:#032563">"JSON"</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#032563">    "language"</span><span style="color:#0E1116">, </span><span style="color:#032563">"中文"</span></span>
+<span class="line"><span style="color:#0E1116">));</span></span></code></pre>
+<h3 id="3-向量数据库集成">3. 向量数据库集成</h3>
+<p><strong>RAG（检索增强生成）实现流程</strong>：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#0E1116">flowchart TD</span></span>
+<span class="line"><span style="color:#0E1116">    A[原始文档] --> B(文档分块)</span></span>
+<span class="line"><span style="color:#0E1116">    B --> C{向量嵌入}</span></span>
+<span class="line"><span style="color:#0E1116">    C --> D[(向量数据库)]</span></span>
+<span class="line"><span style="color:#0E1116">    D --> E[相似度查询]</span></span>
+<span class="line"><span style="color:#0E1116">    E --> F[RAG增强回答]</span></span>
+<span class="line"><span style="color:#0E1116">    F --> G[最终输出]</span></span></code></pre>
+<p><svg class="t-loading__gradient t-icon-loading" viewBox="0 0 12 12" version="1.1" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg"><foreignObject x="0" y="0" width="12" height="12"><div class="t-loading__gradient-conic"></div></foreignObject></svg></p>
+<p><strong>向量存储实现代码</strong>：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#66707B">// 文档处理流水线</span></span>
+<span class="line"><span style="color:#0E1116">TextSplitter</span><span style="color:#0E1116"> splitter</span><span style="color:#A0111F"> =</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> TokenTextSplitter</span><span style="color:#0E1116">(</span><span style="color:#023B95">1000</span><span style="color:#0E1116">, </span><span style="color:#023B95">200</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">List</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">Document</span><span style="color:#702C00">> </span><span style="color:#0E1116">chunks</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> splitter.</span><span style="color:#622CBC">split</span><span style="color:#0E1116">(pdfLoader.</span><span style="color:#622CBC">load</span><span style="color:#0E1116">(</span><span style="color:#032563">"medical-data.pdf"</span><span style="color:#0E1116">));</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 生成嵌入向量</span></span>
+<span class="line"><span style="color:#0E1116">EmbeddingModel</span><span style="color:#0E1116"> embeddingModel</span><span style="color:#A0111F"> =</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> OpenAiEmbeddingModel</span><span style="color:#0E1116">(apiKey);</span></span>
+<span class="line"><span style="color:#0E1116">List</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">Embedding</span><span style="color:#702C00">> </span><span style="color:#0E1116">vectors</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> embeddingModel.</span><span style="color:#622CBC">embed</span><span style="color:#0E1116">(chunks);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 存储到Milvus向量库</span></span>
+<span class="line"><span style="color:#0E1116">VectorStore</span><span style="color:#0E1116"> vectorStore</span><span style="color:#A0111F"> =</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> MilvusVectorStore</span><span style="color:#0E1116">(</span></span>
+<span class="line"><span style="color:#032563">    "jdbc:milvus://localhost:19530"</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#032563">    "medical_vectors"</span></span>
+<span class="line"><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">vectorStore.</span><span style="color:#622CBC">add</span><span style="color:#0E1116">(vectors, chunks);</span></span></code></pre>
+<h2 id="二全栈ai应用开发实战">二、全栈AI应用开发实战</h2>
+<h3 id="1-多模态交互系统">1. 多模态交互系统</h3>
+<p><strong>支持文本、图像、语音的融合处理</strong> ：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#0E1116">@</span><span style="color:#A0111F">RestController</span></span>
+<span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> class</span><span style="color:#702C00"> MultiModalController</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#66707B">    // 初始化多模型客户端</span></span>
+<span class="line"><span style="color:#A0111F">    private</span><span style="color:#A0111F"> final</span><span style="color:#0E1116"> ChatClient</span><span style="color:#0E1116"> chatClient;</span></span>
+<span class="line"><span style="color:#A0111F">    private</span><span style="color:#A0111F"> final</span><span style="color:#0E1116"> ImageModel</span><span style="color:#0E1116"> imageModel;</span></span>
+<span class="line"><span style="color:#A0111F">    private</span><span style="color:#A0111F"> final</span><span style="color:#0E1116"> TranscriptionModel</span><span style="color:#0E1116"> transcriptionModel;</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#A0111F">    public</span><span style="color:#622CBC"> MultiModalController</span><span style="color:#0E1116">(ChatClient.Builder </span><span style="color:#702C00">builder</span><span style="color:#0E1116">, </span></span>
+<span class="line"><span style="color:#0E1116">                               ImageModel </span><span style="color:#702C00">imageModel</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#0E1116">                               TranscriptionModel </span><span style="color:#702C00">transcriptionModel</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#023B95">        this</span><span style="color:#0E1116">.chatClient </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> builder</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">defaultSystem</span><span style="color:#0E1116">(</span><span style="color:#032563">"多模态AI助手"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">defaultAdvisors</span><span style="color:#0E1116">(</span><span style="color:#A0111F">new</span><span style="color:#622CBC"> ContextMemoryAdvisor</span><span style="color:#0E1116">())</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">build</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#66707B">        // 其他模型初始化</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#66707B">    // 增强型对话接口</span></span>
+<span class="line"><span style="color:#0E1116">    @</span><span style="color:#A0111F">PostMapping</span><span style="color:#0E1116">(</span><span style="color:#032563">"/chat"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#A0111F">    public</span><span style="color:#0E1116"> String </span><span style="color:#622CBC">enhancedChat</span><span style="color:#0E1116">(@</span><span style="color:#A0111F">RequestBody</span><span style="color:#0E1116"> ChatRequest </span><span style="color:#702C00">request</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#0E1116"> chatClient.</span><span style="color:#622CBC">prompt</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">user</span><span style="color:#0E1116">(request.</span><span style="color:#622CBC">getQuestion</span><span style="color:#0E1116">())</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">system</span><span style="color:#0E1116">(request.</span><span style="color:#622CBC">getContext</span><span style="color:#0E1116">())</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">call</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">content</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#66707B">    // 文生图服务</span></span>
+<span class="line"><span style="color:#0E1116">    @</span><span style="color:#A0111F">PostMapping</span><span style="color:#0E1116">(</span><span style="color:#032563">"/generate-image"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#A0111F">    public</span><span style="color:#0E1116"> ResponseEntity&#x3C;</span><span style="color:#A0111F">byte</span><span style="color:#0E1116">[]> </span><span style="color:#622CBC">generateImage</span><span style="color:#0E1116">(@</span><span style="color:#A0111F">RequestBody</span><span style="color:#0E1116"> ImageRequest </span><span style="color:#702C00">request</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#0E1116">        ImageOptions</span><span style="color:#0E1116"> options</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> ImageOptions.</span><span style="color:#622CBC">builder</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">width</span><span style="color:#0E1116">(request.</span><span style="color:#622CBC">getWidth</span><span style="color:#0E1116">())</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">height</span><span style="color:#0E1116">(request.</span><span style="color:#622CBC">getHeight</span><span style="color:#0E1116">())</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">style</span><span style="color:#0E1116">(request.</span><span style="color:#622CBC">getStyle</span><span style="color:#0E1116">())</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">build</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">        </span></span>
+<span class="line"><span style="color:#0E1116">        ImageResponse</span><span style="color:#0E1116"> response</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> imageModel.</span><span style="color:#622CBC">call</span><span style="color:#0E1116">(</span></span>
+<span class="line"><span style="color:#A0111F">            new</span><span style="color:#622CBC"> ImagePrompt</span><span style="color:#0E1116">(request.</span><span style="color:#622CBC">getPrompt</span><span style="color:#0E1116">(), options));</span></span>
+<span class="line"><span style="color:#0E1116">        </span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#0E1116"> ResponseEntity.</span><span style="color:#622CBC">ok</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">contentType</span><span style="color:#0E1116">(MediaType.IMAGE_PNG)</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">body</span><span style="color:#0E1116">(</span><span style="color:#622CBC">downloadImage</span><span style="color:#0E1116">(response.</span><span style="color:#622CBC">getImageUrl</span><span style="color:#0E1116">()));</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<h3 id="2-rag知识增强系统">2. RAG知识增强系统</h3>
+<p><strong>实现企业知识库智能问答</strong>：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#0E1116">@</span><span style="color:#A0111F">Service</span></span>
+<span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> class</span><span style="color:#702C00"> KnowledgeService</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#0E1116">    @</span><span style="color:#A0111F">Autowired</span></span>
+<span class="line"><span style="color:#A0111F">    private</span><span style="color:#0E1116"> VectorStore</span><span style="color:#0E1116"> vectorStore;</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#0E1116">    @</span><span style="color:#A0111F">Autowired</span></span>
+<span class="line"><span style="color:#A0111F">    private</span><span style="color:#0E1116"> EmbeddingModel</span><span style="color:#0E1116"> embeddingModel;</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#0E1116">    @</span><span style="color:#A0111F">Retryable</span><span style="color:#0E1116">(</span><span style="color:#023B95">maxAttempts</span><span style="color:#A0111F"> =</span><span style="color:#023B95"> 3</span><span style="color:#0E1116">, </span><span style="color:#023B95">backoff</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> @</span><span style="color:#A0111F">Backoff</span><span style="color:#0E1116">(</span><span style="color:#023B95">delay</span><span style="color:#A0111F"> =</span><span style="color:#023B95"> 1000</span><span style="color:#0E1116">))</span></span>
+<span class="line"><span style="color:#A0111F">    public</span><span style="color:#0E1116"> String </span><span style="color:#622CBC">queryWithContext</span><span style="color:#0E1116">(String </span><span style="color:#702C00">question</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#66707B">        // 1. 生成问题向量</span></span>
+<span class="line"><span style="color:#0E1116">        Embedding</span><span style="color:#0E1116"> queryEmbedding</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> embeddingModel.</span><span style="color:#622CBC">embed</span><span style="color:#0E1116">(question);</span></span>
+<span class="line"><span style="color:#0E1116">        </span></span>
+<span class="line"><span style="color:#66707B">        // 2. 相似度检索</span></span>
+<span class="line"><span style="color:#0E1116">        List</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">Document</span><span style="color:#702C00">> </span><span style="color:#0E1116">docs</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> vectorStore.</span><span style="color:#622CBC">similaritySearch</span><span style="color:#0E1116">(</span></span>
+<span class="line"><span style="color:#0E1116">            SearchRequest.</span><span style="color:#622CBC">query</span><span style="color:#0E1116">(queryEmbedding)</span></span>
+<span class="line"><span style="color:#0E1116">                .</span><span style="color:#622CBC">withTopK</span><span style="color:#0E1116">(</span><span style="color:#023B95">3</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">                .</span><span style="color:#622CBC">withScoreThreshold</span><span style="color:#0E1116">(</span><span style="color:#023B95">0.75</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">        );</span></span>
+<span class="line"><span style="color:#0E1116">        </span></span>
+<span class="line"><span style="color:#66707B">        // 3. 构建增强提示</span></span>
+<span class="line"><span style="color:#0E1116">        String</span><span style="color:#0E1116"> context</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> docs.</span><span style="color:#622CBC">stream</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">map</span><span style="color:#0E1116">(Document</span><span style="color:#A0111F">::</span><span style="color:#0E1116">getContent)</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">collect</span><span style="color:#0E1116">(Collectors.</span><span style="color:#622CBC">joining</span><span style="color:#0E1116">(</span><span style="color:#032563">"</span><span style="color:#A0111F">\n</span><span style="color:#032563">---</span><span style="color:#A0111F">\n</span><span style="color:#032563">"</span><span style="color:#0E1116">));</span></span>
+<span class="line"><span style="color:#0E1116">        </span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#0E1116"> chatClient.</span><span style="color:#622CBC">prompt</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">system</span><span style="color:#0E1116">(</span><span style="color:#032563">"基于以下上下文回答问题：</span><span style="color:#A0111F">\n</span><span style="color:#032563">"</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> context)</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">user</span><span style="color:#0E1116">(question)</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">call</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">content</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<h3 id="3-函数调用实战">3. 函数调用实战</h3>
+<p><strong>扩展AI能力边界</strong>：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#66707B">// 定义股票查询工具</span></span>
+<span class="line"><span style="color:#0E1116">@</span><span style="color:#A0111F">FunctionDescription</span><span style="color:#0E1116">(</span></span>
+<span class="line"><span style="color:#023B95">    name</span><span style="color:#A0111F"> =</span><span style="color:#032563"> "getStockPrice"</span><span style="color:#0E1116">, </span></span>
+<span class="line"><span style="color:#023B95">    description</span><span style="color:#A0111F"> =</span><span style="color:#032563"> "获取指定股票实时价格"</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#023B95">    parameters</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> @</span><span style="color:#A0111F">Parameters</span><span style="color:#0E1116">({</span></span>
+<span class="line"><span style="color:#0E1116">        @</span><span style="color:#A0111F">Parameter</span><span style="color:#0E1116">(</span><span style="color:#023B95">name</span><span style="color:#A0111F"> =</span><span style="color:#032563"> "symbol"</span><span style="color:#0E1116">, </span><span style="color:#023B95">description</span><span style="color:#A0111F"> =</span><span style="color:#032563"> "股票代码"</span><span style="color:#0E1116">, </span><span style="color:#023B95">required</span><span style="color:#A0111F"> =</span><span style="color:#023B95"> true</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">    })</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#A0111F">public</span><span style="color:#0E1116"> String </span><span style="color:#622CBC">getStockPrice</span><span style="color:#0E1116">(String symbol) {</span></span>
+<span class="line"><span style="color:#A0111F">    return</span><span style="color:#0E1116"> stockService.</span><span style="color:#622CBC">getRealTimePrice</span><span style="color:#0E1116">(symbol);</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 函数调用处理</span></span>
+<span class="line"><span style="color:#0E1116">@</span><span style="color:#A0111F">Bean</span></span>
+<span class="line"><span style="color:#A0111F">public</span><span style="color:#0E1116"> FunctionCallingCallback </span><span style="color:#622CBC">functionCallback</span><span style="color:#0E1116">() {</span></span>
+<span class="line"><span style="color:#A0111F">    return</span><span style="color:#0E1116"> FunctionCallingCallback.</span><span style="color:#622CBC">builder</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">withFunction</span><span style="color:#0E1116">(</span><span style="color:#032563">"getStockPrice"</span><span style="color:#0E1116">, </span><span style="color:#023B95">this</span><span style="color:#A0111F">::</span><span style="color:#0E1116">getStockPrice)</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">build</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 启用函数调用的金融问答</span></span>
+<span class="line"><span style="color:#A0111F">public</span><span style="color:#0E1116"> String </span><span style="color:#622CBC">handleFinanceQuery</span><span style="color:#0E1116">(String question) {</span></span>
+<span class="line"><span style="color:#A0111F">    return</span><span style="color:#0E1116"> chatClient.</span><span style="color:#622CBC">prompt</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">user</span><span style="color:#0E1116">(question)</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">options</span><span style="color:#0E1116">(ChatOptions.</span><span style="color:#622CBC">builder</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">withFunctionCallbacks</span><span style="color:#0E1116">(List.</span><span style="color:#622CBC">of</span><span style="color:#0E1116">(</span><span style="color:#622CBC">functionCallback</span><span style="color:#0E1116">()))</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">withTemperature</span><span style="color:#0E1116">(</span><span style="color:#023B95">0.2</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">build</span><span style="color:#0E1116">())</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">call</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">content</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<h2 id="三高级特性与优化策略">三、高级特性与优化策略</h2>
+<h3 id="1-性能优化技巧">1. 性能优化技巧</h3>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#0E1116">graph LR</span></span>
+<span class="line"><span style="color:#0E1116">    A[用户请求] --> B{请求类型}</span></span>
+<span class="line"><span style="color:#0E1116">    B -->|简单查询| C[缓存响应]</span></span>
+<span class="line"><span style="color:#0E1116">    B -->|复杂操作| D[异步处理]</span></span>
+<span class="line"><span style="color:#0E1116">    C --> E[返回结果]</span></span>
+<span class="line"><span style="color:#0E1116">    D --> F[WebSocket推送]</span></span></code></pre>
+<p><svg class="t-loading__gradient t-icon-loading" viewBox="0 0 12 12" version="1.1" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg"><foreignObject x="0" y="0" width="12" height="12"><div class="t-loading__gradient-conic"></div></foreignObject></svg></p>
+<p><strong>具体实现</strong>：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#66707B">// 嵌入向量缓存</span></span>
+<span class="line"><span style="color:#0E1116">@</span><span style="color:#A0111F">Cacheable</span><span style="color:#0E1116">(</span><span style="color:#023B95">value</span><span style="color:#A0111F"> =</span><span style="color:#032563"> "embeddings"</span><span style="color:#0E1116">, </span><span style="color:#023B95">key</span><span style="color:#A0111F"> =</span><span style="color:#032563"> "#text"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#A0111F">public</span><span style="color:#0E1116"> Embedding </span><span style="color:#622CBC">getCachedEmbedding</span><span style="color:#0E1116">(String text) {</span></span>
+<span class="line"><span style="color:#A0111F">    return</span><span style="color:#0E1116"> embeddingModel.</span><span style="color:#622CBC">embed</span><span style="color:#0E1116">(text);</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 异步批处理</span></span>
+<span class="line"><span style="color:#0E1116">@</span><span style="color:#A0111F">Async</span></span>
+<span class="line"><span style="color:#A0111F">public</span><span style="color:#0E1116"> CompletableFuture</span><span style="color:#A0111F">&#x3C;</span><span style="color:#0E1116">List</span><span style="color:#A0111F">&#x3C;</span><span style="color:#0E1116">Embedding</span><span style="color:#A0111F">>></span><span style="color:#622CBC"> batchEmbed</span><span style="color:#0E1116">(List</span><span style="color:#A0111F">&#x3C;</span><span style="color:#0E1116">String</span><span style="color:#A0111F">></span><span style="color:#0E1116"> texts) {</span></span>
+<span class="line"><span style="color:#A0111F">    return</span><span style="color:#0E1116"> CompletableFuture.</span><span style="color:#622CBC">supplyAsync</span><span style="color:#0E1116">(() </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> </span></span>
+<span class="line"><span style="color:#0E1116">        embeddingModel.</span><span style="color:#622CBC">embed</span><span style="color:#0E1116">(texts)</span></span>
+<span class="line"><span style="color:#0E1116">    );</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<h3 id="2-可观测性增强">2. 可观测性增强</h3>
+<p>java</p>
+<p>复制</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#66707B">// 监控AI调用指标</span></span>
+<span class="line"><span style="color:#0E1116">@</span><span style="color:#A0111F">Bean</span></span>
+<span class="line"><span style="color:#A0111F">public</span><span style="color:#0E1116"> MeterRegistryCustomizer</span><span style="color:#A0111F">&#x3C;</span><span style="color:#0E1116">MeterRegistry</span><span style="color:#A0111F">></span><span style="color:#622CBC"> aiMetrics</span><span style="color:#0E1116">() {</span></span>
+<span class="line"><span style="color:#A0111F">    return</span><span style="color:#0E1116"> registry </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#0E1116">        Timer.</span><span style="color:#622CBC">builder</span><span style="color:#0E1116">(</span><span style="color:#032563">"ai.api.calls"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">description</span><span style="color:#0E1116">(</span><span style="color:#032563">"AI API调用耗时"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">register</span><span style="color:#0E1116">(registry);</span></span>
+<span class="line"><span style="color:#0E1116">        </span></span>
+<span class="line"><span style="color:#0E1116">        Counter.</span><span style="color:#622CBC">builder</span><span style="color:#0E1116">(</span><span style="color:#032563">"ai.errors"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">description</span><span style="color:#0E1116">(</span><span style="color:#032563">"AI调用错误计数"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">register</span><span style="color:#0E1116">(registry);</span></span>
+<span class="line"><span style="color:#0E1116">    };</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 异常处理切面</span></span>
+<span class="line"><span style="color:#0E1116">@</span><span style="color:#A0111F">Aspect</span></span>
+<span class="line"><span style="color:#0E1116">@</span><span style="color:#A0111F">Component</span></span>
+<span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> class</span><span style="color:#702C00"> AIExceptionAspect</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#0E1116">    @</span><span style="color:#A0111F">Around</span><span style="color:#0E1116">(</span><span style="color:#032563">"execution(* com.example.ai..*.*(..))"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#A0111F">    public</span><span style="color:#0E1116"> Object </span><span style="color:#622CBC">logAIExceptions</span><span style="color:#0E1116">(ProceedingJoinPoint </span><span style="color:#702C00">pjp</span><span style="color:#0E1116">) </span><span style="color:#A0111F">throws</span><span style="color:#0E1116"> Throwable {</span></span>
+<span class="line"><span style="color:#A0111F">        try</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#A0111F">            return</span><span style="color:#0E1116"> pjp.</span><span style="color:#622CBC">proceed</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">        } </span><span style="color:#A0111F">catch</span><span style="color:#0E1116"> (AIServiceException </span><span style="color:#702C00">e</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#0E1116">            metrics.</span><span style="color:#622CBC">counter</span><span style="color:#0E1116">(</span><span style="color:#032563">"ai.errors"</span><span style="color:#0E1116">).</span><span style="color:#622CBC">increment</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#66707B">            // 重试或降级逻辑</span></span>
+<span class="line"><span style="color:#0E1116">        }</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<h2 id="四spring-ai架构全景">四、Spring AI架构全景</h2>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#0E1116">graph TD</span></span>
+<span class="line"><span style="color:#0E1116">    A[应用层] --> B[核心接口]</span></span>
+<span class="line"><span style="color:#0E1116">    B --> C(ChatClient)</span></span>
+<span class="line"><span style="color:#0E1116">    B --> D(EmbeddingClient)</span></span>
+<span class="line"><span style="color:#0E1116">    B --> E(ImageClient)</span></span>
+<span class="line"><span style="color:#0E1116">    C --> F[OpenAI]</span></span>
+<span class="line"><span style="color:#0E1116">    C --> G[Azure AI]</span></span>
+<span class="line"><span style="color:#0E1116">    D --> H[向量数据库]</span></span>
+<span class="line"><span style="color:#0E1116">    E --> I[图像生成服务]</span></span>
+<span class="line"><span style="color:#0E1116">    H --> J[Milvus]</span></span>
+<span class="line"><span style="color:#0E1116">    H --> K[Redis]</span></span>
+<span class="line"><span style="color:#0E1116">    H --> L[PgVector]</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#0E1116">    style A fill:#e6f7ff,stroke:#3399ff</span></span>
+<span class="line"><span style="color:#0E1116">    style B fill:#f0f7ff,stroke:#3366cc</span></span>
+<span class="line"><span style="color:#0E1116">    style C fill:#fff2e6,stroke:#ff9900</span></span>
+<span class="line"><span style="color:#0E1116">    style D fill:#fff2e6,stroke:#ff9900</span></span>
+<span class="line"><span style="color:#0E1116">    style E fill:#fff2e6,stroke:#ff9900</span></span></code></pre>
+<p><svg class="t-loading__gradient t-icon-loading" viewBox="0 0 12 12" version="1.1" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg"><foreignObject x="0" y="0" width="12" height="12"><div class="t-loading__gradient-conic"></div></foreignObject></svg></p>
+<h2 id="五未来演进方向">五、未来演进方向</h2>
+<h3 id="1-agent工作流引擎">1. Agent工作流引擎</h3>
+<p>java</p>
+<p>复制</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#0E1116">Agent</span><span style="color:#0E1116"> agent</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Agent.</span><span style="color:#622CBC">builder</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">    .</span><span style="color:#622CBC">withName</span><span style="color:#0E1116">(</span><span style="color:#032563">"技术支持Agent"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">    .</span><span style="color:#622CBC">withGoal</span><span style="color:#0E1116">(</span><span style="color:#032563">"解决用户技术问题"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">    .</span><span style="color:#622CBC">withTools</span><span style="color:#0E1116">(</span></span>
+<span class="line"><span style="color:#A0111F">        new</span><span style="color:#622CBC"> APITool</span><span style="color:#0E1116">(), </span></span>
+<span class="line"><span style="color:#A0111F">        new</span><span style="color:#622CBC"> DatabaseTool</span><span style="color:#0E1116">(), </span></span>
+<span class="line"><span style="color:#A0111F">        new</span><span style="color:#622CBC"> DocumentationTool</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">    )</span></span>
+<span class="line"><span style="color:#0E1116">    .</span><span style="color:#622CBC">withMemory</span><span style="color:#0E1116">(</span><span style="color:#A0111F">new</span><span style="color:#622CBC"> RedisChatMemory</span><span style="color:#0E1116">())</span></span>
+<span class="line"><span style="color:#0E1116">    .</span><span style="color:#622CBC">withPlanningStrategy</span><span style="color:#0E1116">(</span><span style="color:#A0111F">new</span><span style="color:#622CBC"> ChainOfThought</span><span style="color:#0E1116">())</span></span>
+<span class="line"><span style="color:#0E1116">    .</span><span style="color:#622CBC">build</span><span style="color:#0E1116">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">agent.</span><span style="color:#622CBC">execute</span><span style="color:#0E1116">(</span><span style="color:#032563">"如何优化Spring Boot启动时间？"</span><span style="color:#0E1116">);</span></span></code></pre>
+<h3 id="2-多agent协同系统">2. 多Agent协同系统</h3>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#0E1116">sequenceDiagram</span></span>
+<span class="line"><span style="color:#0E1116">    autonumber</span></span>
+<span class="line"><span style="color:#0E1116">    User->>+ManagerAgent: API设计需求</span></span>
+<span class="line"><span style="color:#0E1116">    ManagerAgent->>+DesignAgent: 创建API规范</span></span>
+<span class="line"><span style="color:#0E1116">    ManagerAgent->>+CodeAgent: 实现业务逻辑</span></span>
+<span class="line"><span style="color:#0E1116">    DesignAgent-->>-ManagerAgent: OpenAPI文档</span></span>
+<span class="line"><span style="color:#0E1116">    CodeAgent-->>-ManagerAgent: 代码实现</span></span>
+<span class="line"><span style="color:#0E1116">    ManagerAgent->>+TestAgent: 执行自动化测试</span></span>
+<span class="line"><span style="color:#0E1116">    TestAgent-->>-ManagerAgent: 测试报告</span></span>
+<span class="line"><span style="color:#0E1116">    ManagerAgent->>-User: 完整解决方案</span></span></code></pre>
+<p><svg class="t-loading__gradient t-icon-loading" viewBox="0 0 12 12" version="1.1" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg"><foreignObject x="0" y="0" width="12" height="12"><div class="t-loading__gradient-conic"></div></foreignObject></svg></p>
+<h2 id="六最佳实践指南">六、最佳实践指南</h2>
+<ol>
+<li>
+<p><strong>安全防护</strong></p>
+<ul>
+<li>使用<code>@PreAuthorize</code>控制AI接口访问</li>
+<li>敏感数据脱敏处理</li>
+</ul>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#0E1116">@</span><span style="color:#A0111F">PreAuthorize</span><span style="color:#0E1116">(</span><span style="color:#032563">"hasRole('AI_USER')"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">@</span><span style="color:#A0111F">PostMapping</span><span style="color:#0E1116">(</span><span style="color:#032563">"/ask"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#A0111F">public</span><span style="color:#0E1116"> Response </span><span style="color:#622CBC">askQuestion</span><span style="color:#0E1116">(@</span><span style="color:#A0111F">RequestBody</span><span style="color:#0E1116"> QuestionDTO dto) {</span></span>
+<span class="line"><span style="color:#66707B">    // 数据脱敏</span></span>
+<span class="line"><span style="color:#0E1116">    String</span><span style="color:#0E1116"> safeInput</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> sanitizer.</span><span style="color:#622CBC">sanitize</span><span style="color:#0E1116">(dto.</span><span style="color:#622CBC">getQuestion</span><span style="color:#0E1116">());</span></span>
+<span class="line"><span style="color:#A0111F">    return</span><span style="color:#0E1116"> aiService.</span><span style="color:#622CBC">ask</span><span style="color:#0E1116">(safeInput);</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+</li>
+<li>
+<p><strong>成本控制</strong></p>
+<ul>
+<li>启用API调用配额管理</li>
+<li>大模型与小模型混合使用</li>
+</ul>
+</li>
+<li>
+<p><strong>持续集成</strong></p>
+<ul>
+<li>AI测试用例验证关键路径</li>
+<li>提示词版本化管理</li>
+</ul>
+</li>
+</ol>
+<h2 id="结语">结语</h2>
+<p>Spring AI正在重塑Java开发者的生产力边界。通过本文介绍的核心架构模式和实践方案，开发者可以：</p>
+<ol>
+<li>快速集成多模态AI能力</li>
+<li>构建企业级知识增强系统</li>
+<li>实现复杂业务流程自动化</li>
+<li>创建智能Agent工作流</li>
+</ol>
+<p>随着Spring AI 1.0正式版的发布，Java生态系统迎来了AI原生应用开发的新时代。现在正是探索Spring AI无限可能的最佳时机！</p>  </div> <div class="pager"> <a href="/zh/chapter_spring_ai/1-official-website"> <span class="k">← 上一篇</span> <span class="t">概述</span> </a> <a href="/zh/chapter_spring_ai/3-sample2"> <span class="k">下一篇 →</span> <span class="t">3-sample2</span> </a> </div> </article> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function d(){const e=window.matchMedia("(min-width: 901px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(n=>{n.open=e.matches})};t(),e.addEventListener?.("change",t)}d();const o=document.querySelector("[data-reading-progress]");if(o){const e=()=>{const t=document.documentElement,n=t.scrollHeight-window.innerHeight;o.style.width=`${n>0?Math.min(100,Math.max(0,t.scrollTop/n*100)):0}%`};window.addEventListener("scroll",e,{passive:!0}),window.addEventListener("resize",e),e()}</script>

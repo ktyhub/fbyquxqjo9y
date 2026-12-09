@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>**法定人对象QuorumPeer启动之加载磁盘快照与事务日志** — STAGS NextStack</title><meta name="description" content="STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/chapter_zookeeper/13-loaddatabase/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/chapter_zookeeper/13-loaddatabase"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/chapter_zookeeper/13-loaddatabase/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/chapter_zookeeper/13-loaddatabase"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="website"><meta property="og:title" content="**法定人对象QuorumPeer启动之加载磁盘快照与事务日志** — STAGS NextStack"><meta property="og:description" content="STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。"><meta property="og:url" content="https://www.stags.cn/zh/chapter_zookeeper/13-loaddatabase/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/chapter_zookeeper/13-loaddatabase/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div> <div class="wrap doc-shell"> <details class="doc-side rail-fold" data-rail-fold> <summary class="rail-title">zookeeper</summary> <details class="rail-toc rail-fold" data-rail-fold> <summary class="rail-title">本页目录</summary> <nav> <a href="#简介" class>简介</a><a href="#quorumpeerstart" class="lv3">quorumPeer.start()</a><a href="#恢复本地数据到内存的模板方法" class>恢复本地数据到内存的模板方法</a><a href="#loaddatabase" class="lv3">loadDataBase</a><a href="#zookeeper数据库管理加载磁盘快照的核心方法" class>Zookeeper数据库管理加载磁盘快照的核心方法</a><a href="#事务快照日志的恢复过程" class="lv3">事务快照日志的恢复过程</a><a href="#反序列化事务快照日志的过程" class="lv3">反序列化事务快照日志的过程</a><a href="#事务增量日志加载" class>事务增量日志加载</a> </nav> </details> <h3>zookeeper</h3> <ul> <li> <a href="/zh/chapter_zookeeper/1-introduce" class="lv0" title="**Zookeeper的设计**"> **Zookeeper的设计** </a> </li><li> <a href="/zh/chapter_zookeeper/2-implement" class="lv0" title="**Zookeeper的实现**"> **Zookeeper的实现** </a> </li><li> <a href="/zh/chapter_zookeeper/3-install" class="lv0" title="**Zookeeper安装配置**"> **Zookeeper安装配置** </a> </li><li> <a href="/zh/chapter_zookeeper/4-client" class="lv0" title="客户端的入门使用"> 客户端的入门使用 </a> </li><li> <a href="/zh/chapter_zookeeper/5-produce-and-consumer" class="lv0" title="**教你如何用Zookeeper开发锁与生产者消费者?**"> **教你如何用Zookeeper开发锁与生产者消费者?** </a> </li><li> <a href="/zh/chapter_zookeeper/6-watch" class="lv0" title="**Watch监听通知机制简介**"> **Watch监听通知机制简介** </a> </li><li> <a href="/zh/chapter_zookeeper/7-start-source" class="lv0" title="**服务器启动流程入个门**"> **服务器启动流程入个门** </a> </li><li> <a href="/zh/chapter_zookeeper/8-config" class="lv0" title="**配置信息是如何加载到内存空间的**"> **配置信息是如何加载到内存空间的** </a> </li><li> <a href="/zh/chapter_zookeeper/9-clear-log-start" class="lv0" title="**日志清理定时任务的启动**"> **日志清理定时任务的启动** </a> </li><li> <a href="/zh/chapter_zookeeper/10-init-main" class="lv0" title="**使用配置信息启动运行入口**"> **使用配置信息启动运行入口** </a> </li><li> <a href="/zh/chapter_zookeeper/11-reactor" class="lv0" title="**ServerCnxnFactory 服务器连接工厂对象的创建与属性初始化**"> **ServerCnxnFactory 服务器连接工厂对象的创建与属性初始化** </a> </li><li> <a href="/zh/chapter_zookeeper/12-quorumpeer-init" class="lv0" title="**管理协议的法定人对象QuorumPeer创建与初始化**"> **管理协议的法定人对象QuorumPeer创建与初始化** </a> </li><li> <a href="/zh/chapter_zookeeper/13-loaddatabase" class="lv0" aria-current="page" title="**法定人对象QuorumPeer启动之加载磁盘快照与事务日志**"> **法定人对象QuorumPeer启动之加载磁盘快照与事务日志** </a> </li><li> <a href="/zh/chapter_zookeeper/14-reactor-io" class="lv0" title="**启服务端网络监听连接NIOServerCnxnFactory**"> **启服务端网络监听连接NIOServerCnxnFactory** </a> </li><li> <a href="/zh/chapter_zookeeper/15-election" class="lv0" title="**选举算法的准备等待选举**"> **选举算法的准备等待选举** </a> </li><li> <a href="/zh/chapter_zookeeper/16-lookforleader" class="lv0" title="**QuorumPeer主循环**"> **QuorumPeer主循环** </a> </li> </ul> <h3>导航</h3> <ul> <li><a href="/zh/chapters/">全部章节</a></li> <li><a href="/zh/releases/">版本发布</a></li> <li><a href="/">英文站</a></li> </ul> </details> <article> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/">首页</a><span class="sep">/</span><a href="/zh/chapter_zookeeper">zookeeper</a><span class="sep">/</span><span>**法定人对象QuorumPeer启动之加载磁盘快照与事务日志**</span> </nav> <div class="prose">  <h1 id="法定人对象quorumpeer启动之加载磁盘快照与事务日志"><strong>法定人对象QuorumPeer启动之加载磁盘快照与事务日志</strong></h1>
+<h2 id="简介"><strong>简介</strong></h2>
+<p>前面我们了解了管理协议的法定人对象QuorumPeer的启动方法如下</p>
+<h3 id="quorumpeerstart"><strong>quorumPeer.start()</strong></h3>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#66707B">//重写了线程的start方法 start为代理方法在启动之前做一些逻辑处理</span></span>
+<span class="line"><span style="color:#0E1116">quorumPeer.</span><span style="color:#622CBC">start</span><span style="color:#0E1116">();</span></span></code></pre>
+<p>在QuorumPeer类型中
+重写了start方法，启动线程的调用被放在了start方法的最后,启动之前,
+这种 <strong>代理方法策略</strong> 一般用于我们对某些操作逻辑的增强逻辑类似AOP机制 ,
+start操作如下代码：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"></span>
+<span class="line"><span style="color:#0E1116">@</span><span style="color:#A0111F">Override</span></span>
+<span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> synchronized</span><span style="color:#A0111F"> void</span><span style="color:#622CBC"> start</span><span style="color:#0E1116">() {</span></span>
+<span class="line"><span style="color:#66707B">    //getView是当前初始化的法定人对象 列表</span></span>
+<span class="line"><span style="color:#A0111F">    if</span><span style="color:#0E1116"> (</span><span style="color:#A0111F">!</span><span style="color:#622CBC">getView</span><span style="color:#0E1116">().</span><span style="color:#622CBC">containsKey</span><span style="color:#0E1116">(myid)) {</span></span>
+<span class="line"><span style="color:#A0111F">        throw</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> RuntimeException</span><span style="color:#0E1116">(</span><span style="color:#032563">"My id "</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> myid </span><span style="color:#A0111F">+</span><span style="color:#032563"> " not in the peer list"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">//将数据从磁盘加载到内存中，并将事务添加到内存中的committedlog中。 读取快照和事物文件</span></span>
+<span class="line"><span style="color:#622CBC">    loadDataBase</span><span style="color:#0E1116">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">//服务端开启连接线程</span></span>
+<span class="line"><span style="color:#622CBC">    startServerCnxnFactory</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#A0111F">    try</span><span style="color:#0E1116"> {</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">//开启管理端</span></span>
+<span class="line"><span style="color:#0E1116">        adminServer.</span><span style="color:#622CBC">start</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">    } </span><span style="color:#A0111F">catch</span><span style="color:#0E1116"> (AdminServerException </span><span style="color:#702C00">e</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#0E1116">        LOG.</span><span style="color:#622CBC">warn</span><span style="color:#0E1116">(</span><span style="color:#032563">"Problem starting AdminServer"</span><span style="color:#0E1116">, e);</span></span>
+<span class="line"><span style="color:#0E1116">        System.out.</span><span style="color:#622CBC">println</span><span style="color:#0E1116">(e);</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">//开启选举功能</span></span>
+<span class="line"><span style="color:#622CBC">    startLeaderElection</span><span style="color:#0E1116">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">//开启JVM监控</span></span>
+<span class="line"><span style="color:#622CBC">    startJvmPauseMonitor</span><span style="color:#0E1116">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">//线程启动QuorumPeer开始运行</span></span>
+<span class="line"><span style="color:#023B95">    super</span><span style="color:#0E1116">.</span><span style="color:#622CBC">start</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<p>关于事务日志的加载 其实包含了两部分，</p>
+<ul>
+<li>一部分是Zookeper定期将事务日志压缩的快照</li>
+<li>一部分是还未压缩的事务增量数据</li>
+<li></li>
+</ul>
+<p>Zookeeper通过这样的机制保证数据空间的压缩与可靠性保证</p>
+<h2 id="恢复本地数据到内存的模板方法"><strong>恢复本地数据到内存的模板方法</strong></h2>
+<p>在法定人线程启动之前先执行了 恢复本地数据到内存</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#622CBC">loadDataBase</span><span style="color:#0E1116">();</span></span></code></pre>
+<p>这个方法是将数据库从磁盘加载到内存中，并将事务添加到内存中的committedlog中。最后返回磁盘上最后一个有效的zxid
+ZKDatabase功能：ZKDatabase负责管理会话、DataTree和事务日志，向上层提供统一的数据操作接口，其基本结构如下图所示</p>
+<p><img src="/img/chapter_zookeeper/13-zookeeper-snap.png" alt="13-zookeeper-snap.png">
+也就是说Zookeeper在处理事务的时候会将事务持久化到磁盘里面等到，关闭进程重启的时候会加载这些事务信息可以保证数据不丢失。</p>
+<p>接下来让我们学习下zookeeper是如何将磁盘中的数据库快照同步到内存的：</p>
+<h3 id="loaddatabase"><strong>loadDataBase</strong></h3>
+<p>QuorumPeer类型中</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F">private</span><span style="color:#A0111F"> void</span><span style="color:#622CBC"> loadDataBase</span><span style="color:#0E1116">() {</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">    try</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#66707B">        //加载数据库到内存核心代码，这个zkDb是ZKDatabase对象 ZKDatabase是quorumpeer的顶级成员，将在稍后实例化的所有Zookeeperserver中使用。此外，它在引导时创建一次，只有在引导者发出截断消息时才会丢弃</span></span>
+<span class="line"><span style="color:#0E1116">        zkDb.</span><span style="color:#622CBC">loadDataBase</span><span style="color:#0E1116">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">        // load the epochs</span></span>
+<span class="line"><span style="color:#66707B">        //最新的处理事物id，在处理事物的时候处理完成的事物会将最新事物id更新到lastProcessedZxid，在处理事物时候有个zxid这里是不能直接用的会读取到脏数据</span></span>
+<span class="line"><span style="color:#66707B">//当我们修改数据树时，快照可能正在进行中。如果我们在对树进行相应更改之前设置lastProcessedZxid，那么与快照文件关联的zxid将位于其内容之前。因此，在从快照进行恢复时，恢复方法将不会应用事务</span></span>
+<span class="line"><span style="color:#66707B">        //对于与快照文件关联的zxid，因为恢复方法假定快照中存在该事务。为了避免这种情况，我们首先应用事务，然后修改lastProcessedZxid。在恢复期间，我们正确地处理了快照包含zxid之前的数据的情况</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">        与文件</span></span>
+<span class="line"><span style="color:#A0111F">        long</span><span style="color:#0E1116"> lastProcessedZxid</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> zkDb.</span><span style="color:#622CBC">getDataTree</span><span style="color:#0E1116">().lastProcessedZxid;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">//为了保证事务的顺序一致性，zookeeper采用了递增的事务id号（zxid）来标识事务。所有的提议（proposal）都在被提出的时候加上了zxid。实现中zxid是一个64位的数字，它高32位是epoch用来标识 leader关系是否改变，每次一个leader被选出来，它都会有一个新的epoch，标识当前属于那个leader的统治时期。低32位用于递增计数。</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">//epoch：可以理解为当前集群所处的年代或者周期，每个leader就像皇帝，都有自己的年号，所以每次改朝换代，leader变更之后，都会在前一个年代的基础上加1。这样就算旧的leader崩溃恢复之后，也没有人听他的了，因为follower只听从当前年代的leader的命令</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">//在这里呢就是获取高32位用来标示leader关系是否改变的值 ZxidUtils zxid工具类</span></span>
+<span class="line"><span style="color:#A0111F">        long</span><span style="color:#0E1116"> epochOfZxid</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> ZxidUtils.</span><span style="color:#622CBC">getEpochFromZxid</span><span style="color:#0E1116">(lastProcessedZxid);</span></span>
+<span class="line"><span style="color:#A0111F">        try</span><span style="color:#0E1116"> {</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">//接下来就是读取数据文件目录中的currentEpoch文件，文件中显示的是当前的epoch。 只有一个数字</span></span>
+<span class="line"><span style="color:#66707B">//其实程序中还有个epoch文件</span></span>
+<span class="line"><span style="color:#66707B">//acceptedEpoch：没有确认的epoch，LEADERINFO阶段</span></span>
+<span class="line"><span style="color:#66707B">//currentEpoch：确认的epoch，接收到UPTODATE后</span></span>
+<span class="line"><span style="color:#0E1116">            currentEpoch </span><span style="color:#A0111F">=</span><span style="color:#622CBC"> readLongFromFile</span><span style="color:#0E1116">(CURRENT_EPOCH_FILENAME);</span></span>
+<span class="line"><span style="color:#66707B">//如果从快照文件中读取的epoch id大于currentEpoch文件中的id号则将快照中读取的最新的epoch号更新到文件currentEpoch文件中</span></span>
+<span class="line"><span style="color:#A0111F">            if</span><span style="color:#0E1116"> (epochOfZxid </span><span style="color:#A0111F">></span><span style="color:#0E1116"> currentEpoch </span><span style="color:#A0111F">&#x26;&#x26;</span><span style="color:#0E1116"> updating.</span><span style="color:#622CBC">exists</span><span style="color:#0E1116">()) {</span></span>
+<span class="line"><span style="color:#0E1116">                LOG.</span><span style="color:#622CBC">info</span><span style="color:#0E1116">(</span><span style="color:#032563">"{} found. The server was terminated after "</span><span style="color:#A0111F"> +</span></span>
+<span class="line"><span style="color:#032563">                                "taking a snapshot but before updating current "</span><span style="color:#A0111F"> +</span></span>
+<span class="line"><span style="color:#032563">                                "epoch. Setting current epoch to {}."</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#0E1116">                        UPDATING_EPOCH_FILENAME, epochOfZxid);</span></span>
+<span class="line"><span style="color:#622CBC">                setCurrentEpoch</span><span style="color:#0E1116">(epochOfZxid);</span></span>
+<span class="line"><span style="color:#A0111F">                if</span><span style="color:#0E1116"> (</span><span style="color:#A0111F">!</span><span style="color:#0E1116">updating.</span><span style="color:#622CBC">delete</span><span style="color:#0E1116">()) {</span></span>
+<span class="line"><span style="color:#A0111F">                    throw</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> IOException</span><span style="color:#0E1116">(</span><span style="color:#032563">"Failed to delete "</span><span style="color:#A0111F"> +</span></span>
+<span class="line"><span style="color:#0E1116">                            updating.</span><span style="color:#622CBC">toString</span><span style="color:#0E1116">());</span></span>
+<span class="line"><span style="color:#0E1116">                }</span></span>
+<span class="line"><span style="color:#0E1116">            }</span></span>
+<span class="line"><span style="color:#0E1116">        } </span><span style="color:#A0111F">catch</span><span style="color:#0E1116"> (FileNotFoundException </span><span style="color:#702C00">e</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#66707B">            //...</span></span>
+<span class="line"><span style="color:#0E1116">        } </span><span style="color:#A0111F">catch</span><span style="color:#0E1116"> (IOException </span><span style="color:#702C00">ie</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#66707B">            //...</span></span>
+<span class="line"><span style="color:#0E1116">        }</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span></code></pre>
+<p>这个模板方法我们总结一下：</p>
+<ul>
+<li>使用ZKDatabase <strong>加载事务快照日志</strong> 和 <strong>事务增量日志</strong></li>
+<li>数据恢复完成后从ZKDatabase查询最新的最新的处理事物id <strong>lastProcessedZxid</strong></li>
+<li>获取 <strong>高32位</strong> 用来标示leader关系是否改变的值epochOfZxid</li>
+<li>读取数据文件目录中的 <strong>currentEpoch</strong> 文件，文件中显示的是当前的epoch</li>
+<li>刷新内存中的epoch值，<strong>继续上个纪元开始</strong> ，不能从0开始</li>
+</ul>
+<h2 id="zookeeper数据库管理加载磁盘快照的核心方法"><strong>Zookeeper数据库管理加载磁盘快照的核心方法</strong></h2>
+<p>接下来我们就重点看下Zookeeper如何 <strong>把磁盘中的数据加载到内存中</strong>
+ZKDatabase类型中的加载方法：
+这个zkDb是ZKDatabase对象 ZKDatabase是quorumpeer的顶级成员，将在稍后实例化的所有Zookeeperserver中使用。
+此外，它在引导时创建一次，只有在引导者发出截断消息时才会丢弃</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> long</span><span style="color:#622CBC"> loadDataBase</span><span style="color:#0E1116">() throws IOException {</span></span>
+<span class="line"><span style="color:#A0111F">    long</span><span style="color:#0E1116"> startTime</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Time.</span><span style="color:#622CBC">currentElapsedTime</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#A0111F">    long</span><span style="color:#0E1116"> zxid</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> snapLog.</span><span style="color:#622CBC">restore</span><span style="color:#0E1116">(dataTree, sessionsWithTimeouts, commitProposalPlaybackListener);</span></span>
+<span class="line"><span style="color:#0E1116">    initialized </span><span style="color:#A0111F">=</span><span style="color:#023B95"> true</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#A0111F">    long</span><span style="color:#0E1116"> loadTime</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Time.</span><span style="color:#622CBC">currentElapsedTime</span><span style="color:#0E1116">() </span><span style="color:#A0111F">-</span><span style="color:#0E1116"> startTime;</span></span>
+<span class="line"><span style="color:#0E1116">    ServerMetrics.</span><span style="color:#622CBC">getMetrics</span><span style="color:#0E1116">().DB_INIT_TIME.</span><span style="color:#622CBC">add</span><span style="color:#0E1116">(loadTime);</span></span>
+<span class="line"><span style="color:#0E1116">    LOG.</span><span style="color:#622CBC">info</span><span style="color:#0E1116">(</span><span style="color:#032563">"Snapshot loaded in {} ms, highest zxid is 0x{}, digest is {}"</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#0E1116">            loadTime, Long.</span><span style="color:#622CBC">toHexString</span><span style="color:#0E1116">(zxid), dataTree.</span><span style="color:#622CBC">getTreeDigest</span><span style="color:#0E1116">());</span></span>
+<span class="line"><span style="color:#A0111F">    return</span><span style="color:#0E1116"> zxid;</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<p>这里比简单 这个方法其实是个代理方法 本来执行 <strong>snapLog.restore</strong>
+增加一个loadDataBase()在事务日志执行前后加了埋点这样就可以看到数据库文件初始化加载的耗时</p>
+<h3 id="事务快照日志的恢复过程"><strong>事务快照日志的恢复过程</strong></h3>
+<p>再来看FileTxnSnapLog中的restore方法：
+下面只有两个位置需要看 用！！！ 提示了</p>
+<ul>
+<li>反序列化过程 ！！！ 第一个要看的位置</li>
+</ul>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F">   long</span><span style="color:#0E1116"> deserializeResult</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> snapLog.</span><span style="color:#622CBC">deserialize</span><span style="color:#0E1116">(dt, sessions);</span></span></code></pre>
+<ul>
+<li>恢复事物日志 ！！！ 第二个要看的位置 fastForwardFromEdits</li>
+</ul>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F">long</span><span style="color:#0E1116"> highestZxid</span><span style="color:#A0111F"> =</span><span style="color:#622CBC"> fastForwardFromEdits</span><span style="color:#0E1116">(dt, sessions, listener);</span></span></code></pre>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> long</span><span style="color:#622CBC"> restore</span><span style="color:#0E1116">(DataTree dt, Map</span><span style="color:#A0111F">&#x3C;</span><span style="color:#0E1116">Long, Integer</span><span style="color:#A0111F">></span><span style="color:#0E1116"> sessions, PlayBackListener listener) throws IOException {</span></span>
+<span class="line"><span style="color:#A0111F">    long</span><span style="color:#0E1116"> snapLoadingStartTime</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Time.</span><span style="color:#622CBC">currentElapsedTime</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#66707B">    //反序列化过程 ！！！ 第一个要看的位置</span></span>
+<span class="line"><span style="color:#A0111F">    long</span><span style="color:#0E1116"> deserializeResult</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> snapLog.</span><span style="color:#622CBC">deserialize</span><span style="color:#0E1116">(dt, sessions);</span></span>
+<span class="line"><span style="color:#0E1116">    ServerMetrics.</span><span style="color:#622CBC">getMetrics</span><span style="color:#0E1116">().STARTUP_SNAP_LOAD_TIME.</span><span style="color:#622CBC">add</span><span style="color:#0E1116">(Time.</span><span style="color:#622CBC">currentElapsedTime</span><span style="color:#0E1116">() </span><span style="color:#A0111F">-</span><span style="color:#0E1116"> snapLoadingStartTime);</span></span>
+<span class="line"><span style="color:#0E1116">    FileTxnLog</span><span style="color:#0E1116"> txnLog</span><span style="color:#A0111F"> =</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> FileTxnLog</span><span style="color:#0E1116">(dataDir);</span></span>
+<span class="line"><span style="color:#A0111F">    boolean</span><span style="color:#0E1116"> trustEmptyDB;</span></span>
+<span class="line"><span style="color:#0E1116">    File</span><span style="color:#0E1116"> initFile</span><span style="color:#A0111F"> =</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> File</span><span style="color:#0E1116">(dataDir.</span><span style="color:#622CBC">getParent</span><span style="color:#0E1116">(), </span><span style="color:#032563">"initialize"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#A0111F">    if</span><span style="color:#0E1116"> (Files.</span><span style="color:#622CBC">deleteIfExists</span><span style="color:#0E1116">(initFile.</span><span style="color:#622CBC">toPath</span><span style="color:#0E1116">())) {</span></span>
+<span class="line"><span style="color:#0E1116">        LOG.</span><span style="color:#622CBC">info</span><span style="color:#0E1116">(</span><span style="color:#032563">"Initialize file found, an empty database will not block voting participation"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">        trustEmptyDB </span><span style="color:#A0111F">=</span><span style="color:#023B95"> true</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#0E1116">    } </span><span style="color:#A0111F">else</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#0E1116">        trustEmptyDB </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> autoCreateDB;</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#66707B">    //恢复事物日志 ！！！ 第二个要看的位置  fastForwardFromEdits</span></span>
+<span class="line"><span style="color:#0E1116">    RestoreFinalizer</span><span style="color:#0E1116"> finalizer</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> () </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#A0111F">        long</span><span style="color:#0E1116"> highestZxid</span><span style="color:#A0111F"> =</span><span style="color:#622CBC"> fastForwardFromEdits</span><span style="color:#0E1116">(dt, sessions, listener);</span></span>
+<span class="line"><span style="color:#66707B">        // The snapshotZxidDigest will reset after replaying the txn of the</span></span>
+<span class="line"><span style="color:#66707B">        // zxid in the snapshotZxidDigest, if it's not reset to null after</span></span>
+<span class="line"><span style="color:#66707B">        // restoring, it means either there are not enough txns to cover that</span></span>
+<span class="line"><span style="color:#66707B">        // zxid or that txn is missing</span></span>
+<span class="line"><span style="color:#0E1116">        DataTree</span><span style="color:#702C00">.</span><span style="color:#0E1116">ZxidDigest</span><span style="color:#0E1116"> snapshotZxidDigest</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> dt.</span><span style="color:#622CBC">getDigestFromLoadedSnapshot</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#A0111F">        if</span><span style="color:#0E1116"> (snapshotZxidDigest </span><span style="color:#A0111F">!=</span><span style="color:#023B95"> null</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#0E1116">            LOG.</span><span style="color:#622CBC">warn</span><span style="color:#0E1116">(</span></span>
+<span class="line"><span style="color:#032563">                    "Highest txn zxid 0x{} is not covering the snapshot digest zxid 0x{}, "</span></span>
+<span class="line"><span style="color:#A0111F">                            +</span><span style="color:#032563"> "which might lead to inconsistent state"</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#0E1116">                    Long.</span><span style="color:#622CBC">toHexString</span><span style="color:#0E1116">(highestZxid),</span></span>
+<span class="line"><span style="color:#0E1116">                    Long.</span><span style="color:#622CBC">toHexString</span><span style="color:#0E1116">(snapshotZxidDigest.</span><span style="color:#622CBC">getZxid</span><span style="color:#0E1116">()));</span></span>
+<span class="line"><span style="color:#0E1116">        }</span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#0E1116"> highestZxid;</span></span>
+<span class="line"><span style="color:#0E1116">    };</span></span>
+<span class="line"><span style="color:#66707B">//这里是快照日志为空</span></span>
+<span class="line"><span style="color:#A0111F">    if</span><span style="color:#0E1116"> (</span><span style="color:#A0111F">-</span><span style="color:#023B95">1L</span><span style="color:#A0111F"> ==</span><span style="color:#0E1116"> deserializeResult) {</span></span>
+<span class="line"><span style="color:#66707B">        /* this means that we couldn't find any snapshot, so we need to</span></span>
+<span class="line"><span style="color:#66707B">         * initialize an empty database (reported in ZOOKEEPER-2325) */</span></span>
+<span class="line"><span style="color:#66707B">//这里判断事物日志不为空</span></span>
+<span class="line"><span style="color:#A0111F">        if</span><span style="color:#0E1116"> (txnLog.</span><span style="color:#622CBC">getLastLoggedZxid</span><span style="color:#0E1116">() </span><span style="color:#A0111F">!=</span><span style="color:#A0111F"> -</span><span style="color:#023B95">1</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#66707B">            // ZOOKEEPER-3056: provides an escape hatch for users upgrading</span></span>
+<span class="line"><span style="color:#66707B">            // from old versions of zookeeper (3.4.x, pre 3.5.3).</span></span>
+<span class="line"><span style="color:#A0111F">            if</span><span style="color:#0E1116"> (</span><span style="color:#A0111F">!</span><span style="color:#0E1116">trustEmptySnapshot) {</span></span>
+<span class="line"><span style="color:#A0111F">                throw</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> IOException</span><span style="color:#0E1116">(EMPTY_SNAPSHOT_WARNING </span><span style="color:#A0111F">+</span><span style="color:#032563"> "Something is broken!"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">            } </span><span style="color:#A0111F">else</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#0E1116">                LOG.</span><span style="color:#622CBC">warn</span><span style="color:#0E1116">(</span><span style="color:#032563">"{}This should only be allowed during upgrading."</span><span style="color:#0E1116">, EMPTY_SNAPSHOT_WARNING);</span></span>
+<span class="line"><span style="color:#A0111F">                return</span><span style="color:#0E1116"> finalizer.</span><span style="color:#622CBC">run</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">            }</span></span>
+<span class="line"><span style="color:#0E1116">        }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">        if</span><span style="color:#0E1116"> (trustEmptyDB) {</span></span>
+<span class="line"><span style="color:#66707B">            /* TODO: (br33d) we should either put a ConcurrentHashMap on restore()</span></span>
+<span class="line"><span style="color:#66707B">             *       or use Map on save() */</span></span>
+<span class="line"><span style="color:#622CBC">            save</span><span style="color:#0E1116">(dt, (ConcurrentHashMap</span><span style="color:#A0111F">&#x3C;</span><span style="color:#0E1116">Long, Integer</span><span style="color:#A0111F">></span><span style="color:#0E1116">) sessions, </span><span style="color:#023B95">false</span><span style="color:#0E1116">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">            /* return a zxid of 0, since we know the database is empty */</span></span>
+<span class="line"><span style="color:#A0111F">            return</span><span style="color:#023B95"> 0L</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#0E1116">        } </span><span style="color:#A0111F">else</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#66707B">            /* return a zxid of -1, since we are possibly missing data */</span></span>
+<span class="line"><span style="color:#0E1116">            LOG.</span><span style="color:#622CBC">warn</span><span style="color:#0E1116">(</span><span style="color:#032563">"Unexpected empty data tree, setting zxid to -1"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">            dt.lastProcessedZxid </span><span style="color:#A0111F">=</span><span style="color:#A0111F"> -</span><span style="color:#023B95">1L</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#A0111F">            return</span><span style="color:#A0111F"> -</span><span style="color:#023B95">1L</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#0E1116">        }</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#66707B">//执行事物日志恢复</span></span>
+<span class="line"><span style="color:#A0111F">    return</span><span style="color:#0E1116"> finalizer.</span><span style="color:#622CBC">run</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<p>上面我们主要看两个点就行了</p>
+<ul>
+<li>反序列化过程 ！！！ 第一个要看的位置</li>
+</ul>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F">   long</span><span style="color:#0E1116"> deserializeResult</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> snapLog.</span><span style="color:#622CBC">deserialize</span><span style="color:#0E1116">(dt, sessions);</span></span></code></pre>
+<ul>
+<li>恢复事物日志 ！！！ 第二个要看的位置 fastForwardFromEdits</li>
+</ul>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F">long</span><span style="color:#0E1116"> highestZxid</span><span style="color:#A0111F"> =</span><span style="color:#622CBC"> fastForwardFromEdits</span><span style="color:#0E1116">(dt, sessions, listener);</span></span></code></pre>
+<h3 id="反序列化事务快照日志的过程"><strong>反序列化事务快照日志的过程</strong></h3>
+<p>再来看FileSnap中的序列化事物方法 降序查询最新的100个快照依次遍历找到第一个合法的快照文件并将其恢复，
+最后返回当前恢复的最新的快照对应的事物id：
+下面主要看两个位置：</p>
+<ul>
+<li>查询最近的具有snapshot前缀的100个快照文件，</li>
+</ul>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#0E1116"> List</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">File</span><span style="color:#702C00">> </span><span style="color:#0E1116">snapList</span><span style="color:#A0111F"> =</span><span style="color:#622CBC"> findNValidSnapshots</span><span style="color:#0E1116">(</span><span style="color:#023B95">100</span><span style="color:#0E1116">);</span></span></code></pre>
+<ul>
+<li>反序列化文件到内存</li>
+</ul>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#622CBC">deserialize</span><span style="color:#0E1116">(dt, sessions, ia);</span></span></code></pre>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> long</span><span style="color:#622CBC"> deserialize</span><span style="color:#0E1116">(DataTree dt, Map</span><span style="color:#A0111F">&#x3C;</span><span style="color:#0E1116">Long, Integer</span><span style="color:#A0111F">></span><span style="color:#0E1116"> sessions) throws IOException {</span></span>
+<span class="line"><span style="color:#66707B">    // we run through 100 snapshots (not all of them)</span></span>
+<span class="line"><span style="color:#66707B">    // if we cannot get it running within 100 snapshots</span></span>
+<span class="line"><span style="color:#66707B">    // we should  give up</span></span>
+<span class="line"><span style="color:#66707B">//查询最近的具有snapshot前缀的100个快照文件，</span></span>
+<span class="line"><span style="color:#0E1116">    List</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">File</span><span style="color:#702C00">> </span><span style="color:#0E1116">snapList</span><span style="color:#A0111F"> =</span><span style="color:#622CBC"> findNValidSnapshots</span><span style="color:#0E1116">(</span><span style="color:#023B95">100</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#A0111F">    if</span><span style="color:#0E1116"> (snapList.</span><span style="color:#622CBC">size</span><span style="color:#0E1116">() </span><span style="color:#A0111F">==</span><span style="color:#023B95"> 0</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#A0111F"> -</span><span style="color:#023B95">1L</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">    File</span><span style="color:#0E1116"> snap</span><span style="color:#A0111F"> =</span><span style="color:#023B95"> null</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#A0111F">    long</span><span style="color:#0E1116"> snapZxid</span><span style="color:#A0111F"> =</span><span style="color:#A0111F"> -</span><span style="color:#023B95">1</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#A0111F">    boolean</span><span style="color:#0E1116"> foundValid</span><span style="color:#A0111F"> =</span><span style="color:#023B95"> false</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#66707B">//遍历这些文件 对数据流进行Adler-32数据校验</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">    for</span><span style="color:#0E1116"> (</span><span style="color:#A0111F">int</span><span style="color:#0E1116"> i</span><span style="color:#A0111F"> =</span><span style="color:#023B95"> 0</span><span style="color:#0E1116">, snapListSize </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> snapList.</span><span style="color:#622CBC">size</span><span style="color:#0E1116">(); i </span><span style="color:#A0111F">&#x3C;</span><span style="color:#0E1116"> snapListSize; i</span><span style="color:#A0111F">++</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#0E1116">        snap </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> snapList.</span><span style="color:#622CBC">get</span><span style="color:#0E1116">(i);</span></span>
+<span class="line"><span style="color:#0E1116">        LOG.</span><span style="color:#622CBC">info</span><span style="color:#0E1116">(</span><span style="color:#032563">"Reading snapshot {}"</span><span style="color:#0E1116">, snap);</span></span>
+<span class="line"><span style="color:#0E1116">        snapZxid </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Util.</span><span style="color:#622CBC">getZxidFromName</span><span style="color:#0E1116">(snap.</span><span style="color:#622CBC">getName</span><span style="color:#0E1116">(), SNAPSHOT_FILE_PREFIX);</span></span>
+<span class="line"><span style="color:#A0111F">        try</span><span style="color:#0E1116"> (CheckedInputStream</span><span style="color:#0E1116"> snapIS</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> SnapStream.</span><span style="color:#622CBC">getInputStream</span><span style="color:#0E1116">(snap)) {</span></span>
+<span class="line"><span style="color:#0E1116">            InputArchive</span><span style="color:#0E1116"> ia</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> BinaryInputArchive.</span><span style="color:#622CBC">getArchive</span><span style="color:#0E1116">(snapIS);</span></span>
+<span class="line"><span style="color:#66707B">//反序列化的过程就是把磁盘快照中的数据这些快照数据使用了数据流来操作DataInputStream，反序列化的时候调用DataTree类型的deserialize方法来将数据流读取出来读入DataTree对象中，所以说DataTree是相当于快照数据的内存映射</span></span>
+<span class="line"><span style="color:#622CBC">            deserialize</span><span style="color:#0E1116">(dt, sessions, ia);</span></span>
+<span class="line"><span style="color:#0E1116">            SnapStream.</span><span style="color:#622CBC">checkSealIntegrity</span><span style="color:#0E1116">(snapIS, ia);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">            // Digest feature was added after the CRC to make it backward</span></span>
+<span class="line"><span style="color:#66707B">            // compatible, the older code can still read snapshots which</span></span>
+<span class="line"><span style="color:#66707B">            // includes digest.</span></span>
+<span class="line"><span style="color:#66707B">            //</span></span>
+<span class="line"><span style="color:#66707B">            // To check the intact, after adding digest we added another</span></span>
+<span class="line"><span style="color:#66707B">            // CRC check.</span></span>
+<span class="line"><span style="color:#A0111F">            if</span><span style="color:#0E1116"> (dt.</span><span style="color:#622CBC">deserializeZxidDigest</span><span style="color:#0E1116">(ia, snapZxid)) {</span></span>
+<span class="line"><span style="color:#0E1116">                SnapStream.</span><span style="color:#622CBC">checkSealIntegrity</span><span style="color:#0E1116">(snapIS, ia);</span></span>
+<span class="line"><span style="color:#0E1116">            }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">            foundValid </span><span style="color:#A0111F">=</span><span style="color:#023B95"> true</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#A0111F">            break</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#0E1116">        } </span><span style="color:#A0111F">catch</span><span style="color:#0E1116"> (IOException </span><span style="color:#702C00">e</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#0E1116">            LOG.</span><span style="color:#622CBC">warn</span><span style="color:#0E1116">(</span><span style="color:#032563">"problem reading snap file {}"</span><span style="color:#0E1116">, snap, e);</span></span>
+<span class="line"><span style="color:#0E1116">        }</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#A0111F">    if</span><span style="color:#0E1116"> (</span><span style="color:#A0111F">!</span><span style="color:#0E1116">foundValid) {</span></span>
+<span class="line"><span style="color:#A0111F">        throw</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> IOException</span><span style="color:#0E1116">(</span><span style="color:#032563">"Not able to find valid snapshots in "</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> snapDir);</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">    dt.lastProcessedZxid </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> snapZxid;</span></span>
+<span class="line"><span style="color:#0E1116">    lastSnapshotInfo </span><span style="color:#A0111F">=</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> SnapshotInfo</span><span style="color:#0E1116">(dt.lastProcessedZxid, snap.</span><span style="color:#622CBC">lastModified</span><span style="color:#0E1116">() </span><span style="color:#A0111F">/</span><span style="color:#023B95"> 1000</span><span style="color:#0E1116">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">    // compare the digest if this is not a fuzzy snapshot, we want to compare</span></span>
+<span class="line"><span style="color:#66707B">    // and find inconsistent asap.</span></span>
+<span class="line"><span style="color:#A0111F">    if</span><span style="color:#0E1116"> (dt.</span><span style="color:#622CBC">getDigestFromLoadedSnapshot</span><span style="color:#0E1116">() </span><span style="color:#A0111F">!=</span><span style="color:#023B95"> null</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#0E1116">        dt.</span><span style="color:#622CBC">compareSnapshotDigests</span><span style="color:#0E1116">(dt.lastProcessedZxid);</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#A0111F">    return</span><span style="color:#0E1116"> dt.lastProcessedZxid;</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">//反序列化模板方法</span></span>
+<span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> void</span><span style="color:#622CBC"> deserialize</span><span style="color:#0E1116">(DataTree dt, Map</span><span style="color:#A0111F">&#x3C;</span><span style="color:#0E1116">Long, Integer</span><span style="color:#A0111F">></span><span style="color:#0E1116"> sessions, InputArchive ia) throws IOException {</span></span>
+<span class="line"><span style="color:#66707B">//使用jute读取文件头，进行校验</span></span>
+<span class="line"><span style="color:#0E1116">    FileHeader</span><span style="color:#0E1116"> header</span><span style="color:#A0111F"> =</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> FileHeader</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">    header.</span><span style="color:#622CBC">deserialize</span><span style="color:#0E1116">(ia, </span><span style="color:#032563">"fileheader"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#A0111F">    if</span><span style="color:#0E1116"> (header.</span><span style="color:#622CBC">getMagic</span><span style="color:#0E1116">() </span><span style="color:#A0111F">!=</span><span style="color:#0E1116"> SNAP_MAGIC) {</span></span>
+<span class="line"><span style="color:#A0111F">        throw</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> IOException</span><span style="color:#0E1116">(</span><span style="color:#032563">"mismatching magic headers "</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> header.</span><span style="color:#622CBC">getMagic</span><span style="color:#0E1116">() </span><span style="color:#A0111F">+</span><span style="color:#032563"> " !=  "</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> FileSnap.SNAP_MAGIC);</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#66707B">//反序列化快照文件</span></span>
+<span class="line"><span style="color:#0E1116">    SerializeUtils.</span><span style="color:#622CBC">deserializeSnapshot</span><span style="color:#0E1116">(dt, ia, sessions);</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<p>这个FileHeader是zookeeper下jute模块的序列化组建
+这里主要看下SerializeUtils.deserializeSnapshot(dt, ia, sessions);</p>
+<p>SerializeUtils类型下的快照序列化方法：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> static</span><span style="color:#A0111F"> void</span><span style="color:#622CBC"> deserializeSnapshot</span><span style="color:#0E1116">(DataTree dt, InputArchive ia, Map</span><span style="color:#A0111F">&#x3C;</span><span style="color:#0E1116">Long, Integer</span><span style="color:#A0111F">></span><span style="color:#0E1116"> sessions) throws IOException {</span></span>
+<span class="line"><span style="color:#A0111F">    int</span><span style="color:#0E1116"> count</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> ia.</span><span style="color:#622CBC">readInt</span><span style="color:#0E1116">(</span><span style="color:#032563">"count"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#A0111F">    while</span><span style="color:#0E1116"> (count </span><span style="color:#A0111F">></span><span style="color:#023B95"> 0</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#A0111F">        long</span><span style="color:#0E1116"> id</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> ia.</span><span style="color:#622CBC">readLong</span><span style="color:#0E1116">(</span><span style="color:#032563">"id"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#A0111F">        int</span><span style="color:#0E1116"> to</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> ia.</span><span style="color:#622CBC">readInt</span><span style="color:#0E1116">(</span><span style="color:#032563">"timeout"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">        sessions.</span><span style="color:#622CBC">put</span><span style="color:#0E1116">(id, to);</span></span>
+<span class="line"><span style="color:#A0111F">        if</span><span style="color:#0E1116"> (LOG.</span><span style="color:#622CBC">isTraceEnabled</span><span style="color:#0E1116">()) {</span></span>
+<span class="line"><span style="color:#0E1116">            ZooTrace.</span><span style="color:#622CBC">logTraceMessage</span><span style="color:#0E1116">(</span></span>
+<span class="line"><span style="color:#0E1116">                    LOG,</span></span>
+<span class="line"><span style="color:#0E1116">                    ZooTrace.SESSION_TRACE_MASK,</span></span>
+<span class="line"><span style="color:#032563">                    "loadData --- session in archive: "</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> id </span><span style="color:#A0111F">+</span><span style="color:#032563"> " with timeout: "</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> to);</span></span>
+<span class="line"><span style="color:#0E1116">        }</span></span>
+<span class="line"><span style="color:#0E1116">        count</span><span style="color:#A0111F">--</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#66707B">//反序列化DataTree</span></span>
+<span class="line"><span style="color:#0E1116">    dt.</span><span style="color:#622CBC">deserialize</span><span style="color:#0E1116">(ia, </span><span style="color:#032563">"tree"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<p>最后调用DataTree的反序列化方法deserialize：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> void</span><span style="color:#622CBC"> deserialize</span><span style="color:#0E1116">(InputArchive ia, String tag) throws IOException {</span></span>
+<span class="line"><span style="color:#66707B">//反序列化acl数据</span></span>
+<span class="line"><span style="color:#0E1116">    aclCache.</span><span style="color:#622CBC">deserialize</span><span style="color:#0E1116">(ia);</span></span>
+<span class="line"><span style="color:#0E1116">    nodes.</span><span style="color:#622CBC">clear</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">    pTrie.</span><span style="color:#622CBC">clear</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">    nodeDataSize.</span><span style="color:#622CBC">set</span><span style="color:#0E1116">(</span><span style="color:#023B95">0</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">    String</span><span style="color:#0E1116"> path</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> ia.</span><span style="color:#622CBC">readString</span><span style="color:#0E1116">(</span><span style="color:#032563">"path"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#66707B">//下面是反序列化节点数据</span></span>
+<span class="line"><span style="color:#A0111F">    while</span><span style="color:#0E1116"> (</span><span style="color:#A0111F">!</span><span style="color:#032563">"/"</span><span style="color:#0E1116">.</span><span style="color:#622CBC">equals</span><span style="color:#0E1116">(path)) {</span></span>
+<span class="line"><span style="color:#0E1116">        DataNode</span><span style="color:#0E1116"> node</span><span style="color:#A0111F"> =</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> DataNode</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">        ia.</span><span style="color:#622CBC">readRecord</span><span style="color:#0E1116">(node, </span><span style="color:#032563">"node"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">        nodes.</span><span style="color:#622CBC">put</span><span style="color:#0E1116">(path, node);</span></span>
+<span class="line"><span style="color:#A0111F">        synchronized</span><span style="color:#0E1116"> (node) {</span></span>
+<span class="line"><span style="color:#0E1116">            aclCache.</span><span style="color:#622CBC">addUsage</span><span style="color:#0E1116">(node.acl);</span></span>
+<span class="line"><span style="color:#0E1116">        }</span></span>
+<span class="line"><span style="color:#A0111F">        int</span><span style="color:#0E1116"> lastSlash</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> path.</span><span style="color:#622CBC">lastIndexOf</span><span style="color:#0E1116">(</span><span style="color:#032563">'/'</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#A0111F">        if</span><span style="color:#0E1116"> (lastSlash </span><span style="color:#A0111F">==</span><span style="color:#A0111F"> -</span><span style="color:#023B95">1</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#0E1116">            root </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> node;</span></span>
+<span class="line"><span style="color:#0E1116">        } </span><span style="color:#A0111F">else</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#0E1116">            String</span><span style="color:#0E1116"> parentPath</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> path.</span><span style="color:#622CBC">substring</span><span style="color:#0E1116">(</span><span style="color:#023B95">0</span><span style="color:#0E1116">, lastSlash);</span></span>
+<span class="line"><span style="color:#0E1116">            DataNode</span><span style="color:#0E1116"> parent</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> nodes.</span><span style="color:#622CBC">get</span><span style="color:#0E1116">(parentPath);</span></span>
+<span class="line"><span style="color:#A0111F">            if</span><span style="color:#0E1116"> (parent </span><span style="color:#A0111F">==</span><span style="color:#023B95"> null</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#A0111F">                throw</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> IOException</span><span style="color:#0E1116">(</span><span style="color:#032563">"Invalid Datatree, unable to find "</span></span>
+<span class="line"><span style="color:#A0111F">                        +</span><span style="color:#032563"> "parent "</span></span>
+<span class="line"><span style="color:#A0111F">                        +</span><span style="color:#0E1116"> parentPath</span></span>
+<span class="line"><span style="color:#A0111F">                        +</span><span style="color:#032563"> " of path "</span></span>
+<span class="line"><span style="color:#A0111F">                        +</span><span style="color:#0E1116"> path);</span></span>
+<span class="line"><span style="color:#0E1116">            }</span></span>
+<span class="line"><span style="color:#0E1116">            parent.</span><span style="color:#622CBC">addChild</span><span style="color:#0E1116">(path.</span><span style="color:#622CBC">substring</span><span style="color:#0E1116">(lastSlash </span><span style="color:#A0111F">+</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">));</span></span>
+<span class="line"><span style="color:#A0111F">            long</span><span style="color:#0E1116"> eowner</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> node.stat.</span><span style="color:#622CBC">getEphemeralOwner</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">            EphemeralType</span><span style="color:#0E1116"> ephemeralType</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> EphemeralType.</span><span style="color:#622CBC">get</span><span style="color:#0E1116">(eowner);</span></span>
+<span class="line"><span style="color:#A0111F">            if</span><span style="color:#0E1116"> (ephemeralType </span><span style="color:#A0111F">==</span><span style="color:#0E1116"> EphemeralType.CONTAINER) {</span></span>
+<span class="line"><span style="color:#0E1116">                containers.</span><span style="color:#622CBC">add</span><span style="color:#0E1116">(path);</span></span>
+<span class="line"><span style="color:#0E1116">            } </span><span style="color:#A0111F">else</span><span style="color:#A0111F"> if</span><span style="color:#0E1116"> (ephemeralType </span><span style="color:#A0111F">==</span><span style="color:#0E1116"> EphemeralType.TTL) {</span></span>
+<span class="line"><span style="color:#0E1116">                ttls.</span><span style="color:#622CBC">add</span><span style="color:#0E1116">(path);</span></span>
+<span class="line"><span style="color:#0E1116">            } </span><span style="color:#A0111F">else</span><span style="color:#A0111F"> if</span><span style="color:#0E1116"> (eowner </span><span style="color:#A0111F">!=</span><span style="color:#023B95"> 0</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#0E1116">                HashSet</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">String</span><span style="color:#702C00">> </span><span style="color:#0E1116">list</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> ephemerals.</span><span style="color:#622CBC">get</span><span style="color:#0E1116">(eowner);</span></span>
+<span class="line"><span style="color:#A0111F">                if</span><span style="color:#0E1116"> (list </span><span style="color:#A0111F">==</span><span style="color:#023B95"> null</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#0E1116">                    list </span><span style="color:#A0111F">=</span><span style="color:#A0111F"> new</span><span style="color:#0E1116"> HashSet&#x3C;</span><span style="color:#A0111F">String</span><span style="color:#0E1116">>();</span></span>
+<span class="line"><span style="color:#0E1116">                    ephemerals.</span><span style="color:#622CBC">put</span><span style="color:#0E1116">(eowner, list);</span></span>
+<span class="line"><span style="color:#0E1116">                }</span></span>
+<span class="line"><span style="color:#0E1116">                list.</span><span style="color:#622CBC">add</span><span style="color:#0E1116">(path);</span></span>
+<span class="line"><span style="color:#0E1116">            }</span></span>
+<span class="line"><span style="color:#0E1116">        }</span></span>
+<span class="line"><span style="color:#0E1116">        path </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> ia.</span><span style="color:#622CBC">readString</span><span style="color:#0E1116">(</span><span style="color:#032563">"path"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#66707B">    // have counted digest for root node with "", ignore here to avoid</span></span>
+<span class="line"><span style="color:#66707B">    // counting twice for root node</span></span>
+<span class="line"><span style="color:#0E1116">    nodes.</span><span style="color:#622CBC">putWithoutDigest</span><span style="color:#0E1116">(</span><span style="color:#032563">"/"</span><span style="color:#0E1116">, root);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">    nodeDataSize.</span><span style="color:#622CBC">set</span><span style="color:#0E1116">(</span><span style="color:#622CBC">approximateDataSize</span><span style="color:#0E1116">());</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">    // we are done with deserializing the</span></span>
+<span class="line"><span style="color:#66707B">    // the datatree</span></span>
+<span class="line"><span style="color:#66707B">    // update the quotas - create path trie</span></span>
+<span class="line"><span style="color:#66707B">    // and also update the stat nodes</span></span>
+<span class="line"><span style="color:#622CBC">    setupQuota</span><span style="color:#0E1116">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">    aclCache.</span><span style="color:#622CBC">purgeUnused</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<h2 id="事务增量日志加载"><strong>事务增量日志加载</strong></h2>
+<p>在前面 <em>13.3.1</em> 事务快照日志的恢复过程 小节中我们看到事务的快照日志已经加载完毕这是存量的数据，然后还有增量的数据需要加载那就是事务增量的数据我们继续看</p>
+<p>从事务日志中恢复数据的实现：fastForwardFromEdits(dt, sessions, listener)
+此函数将快速转发服务器数据库，使其具有最新的事务。 这与还原相同，但只从读取事务日志而不是从快照恢复,这个方法 <strong>主要去读取事物日志数据</strong></p>
+<ul>
+<li>先获取到 <strong>最大事物id</strong></li>
+<li>然后直接读取最大事物id对应的 <strong>事物日志文件</strong></li>
+<li>使用TxnIterator迭代器依次 <strong>遍历事物日志</strong></li>
+<li>遍历过程中调用processTransaction去 <strong>处理事物的session关系</strong></li>
+<li>然后调用DataTree类中的processTxn方法来根据具体事物信息来 <strong>执行对应的CRUD等操作</strong> 。</li>
+</ul>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> long</span><span style="color:#622CBC"> fastForwardFromEdits</span><span style="color:#0E1116">(</span></span>
+<span class="line"><span style="color:#0E1116">        DataTree dt,</span></span>
+<span class="line"><span style="color:#0E1116">        Map</span><span style="color:#A0111F">&#x3C;</span><span style="color:#0E1116">Long, Integer</span><span style="color:#A0111F">></span><span style="color:#0E1116"> sessions,</span></span>
+<span class="line"><span style="color:#0E1116">        PlayBackListener listener) throws IOException {</span></span>
+<span class="line"><span style="color:#66707B">//获取比当前快照恢复的最大的事物id更大的那个</span></span>
+<span class="line"><span style="color:#0E1116">    TxnIterator</span><span style="color:#0E1116"> itr</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> txnLog.</span><span style="color:#622CBC">read</span><span style="color:#0E1116">(dt.lastProcessedZxid </span><span style="color:#A0111F">+</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#A0111F">    long</span><span style="color:#0E1116"> highestZxid</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> dt.lastProcessedZxid;</span></span>
+<span class="line"><span style="color:#0E1116">    TxnHeader</span><span style="color:#0E1116"> hdr;</span></span>
+<span class="line"><span style="color:#A0111F">    int</span><span style="color:#0E1116"> txnLoaded</span><span style="color:#A0111F"> =</span><span style="color:#023B95"> 0</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#A0111F">    long</span><span style="color:#0E1116"> startTime</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Time.</span><span style="color:#622CBC">currentElapsedTime</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#A0111F">    try</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#A0111F">        while</span><span style="color:#0E1116"> (</span><span style="color:#023B95">true</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#66707B">            // iterator points to</span></span>
+<span class="line"><span style="color:#66707B">            // the first valid txn when initialized</span></span>
+<span class="line"><span style="color:#0E1116">            hdr </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> itr.</span><span style="color:#622CBC">getHeader</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#A0111F">            if</span><span style="color:#0E1116"> (hdr </span><span style="color:#A0111F">==</span><span style="color:#023B95"> null</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#66707B">                //empty logs</span></span>
+<span class="line"><span style="color:#A0111F">                return</span><span style="color:#0E1116"> dt.lastProcessedZxid;</span></span>
+<span class="line"><span style="color:#0E1116">            }</span></span>
+<span class="line"><span style="color:#66707B">//获取当前最大的zxid</span></span>
+<span class="line"><span style="color:#A0111F">            if</span><span style="color:#0E1116"> (hdr.</span><span style="color:#622CBC">getZxid</span><span style="color:#0E1116">() </span><span style="color:#A0111F">&#x3C;</span><span style="color:#0E1116"> highestZxid </span><span style="color:#A0111F">&#x26;&#x26;</span><span style="color:#0E1116"> highestZxid </span><span style="color:#A0111F">!=</span><span style="color:#023B95"> 0</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#0E1116">                LOG.</span><span style="color:#622CBC">error</span><span style="color:#0E1116">(</span><span style="color:#032563">"{}(highestZxid) > {}(next log) for type {}"</span><span style="color:#0E1116">, highestZxid, hdr.</span><span style="color:#622CBC">getZxid</span><span style="color:#0E1116">(), hdr.</span><span style="color:#622CBC">getType</span><span style="color:#0E1116">());</span></span>
+<span class="line"><span style="color:#0E1116">            } </span><span style="color:#A0111F">else</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#0E1116">                highestZxid </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> hdr.</span><span style="color:#622CBC">getZxid</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">            }</span></span>
+<span class="line"><span style="color:#A0111F">            try</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#66707B">//处理事物日志，进行数据恢复，这个处理方法内容就是根据日志内容进行恢复 后续会详细看</span></span>
+<span class="line"><span style="color:#622CBC">                processTransaction</span><span style="color:#0E1116">(hdr, dt, sessions, itr.</span><span style="color:#622CBC">getTxn</span><span style="color:#0E1116">());</span></span>
+<span class="line"><span style="color:#0E1116">                dt.</span><span style="color:#622CBC">compareDigest</span><span style="color:#0E1116">(hdr, itr.</span><span style="color:#622CBC">getTxn</span><span style="color:#0E1116">(), itr.</span><span style="color:#622CBC">getDigest</span><span style="color:#0E1116">());</span></span>
+<span class="line"><span style="color:#0E1116">                txnLoaded</span><span style="color:#A0111F">++</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#0E1116">            } </span><span style="color:#A0111F">catch</span><span style="color:#0E1116"> (KeeperException.NoNodeException </span><span style="color:#702C00">e</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#A0111F">                throw</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> IOException</span><span style="color:#0E1116">(</span><span style="color:#032563">"Failed to process transaction type: "</span></span>
+<span class="line"><span style="color:#A0111F">                        +</span><span style="color:#0E1116"> hdr.</span><span style="color:#622CBC">getType</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#A0111F">                        +</span><span style="color:#032563"> " error: "</span></span>
+<span class="line"><span style="color:#A0111F">                        +</span><span style="color:#0E1116"> e.</span><span style="color:#622CBC">getMessage</span><span style="color:#0E1116">(),</span></span>
+<span class="line"><span style="color:#0E1116">                        e);</span></span>
+<span class="line"><span style="color:#0E1116">            }</span></span>
+<span class="line"><span style="color:#66707B">//事物日志处理完毕的回调方法</span></span>
+<span class="line"><span style="color:#0E1116">            listener.</span><span style="color:#622CBC">onTxnLoaded</span><span style="color:#0E1116">(hdr, itr.</span><span style="color:#622CBC">getTxn</span><span style="color:#0E1116">(), itr.</span><span style="color:#622CBC">getDigest</span><span style="color:#0E1116">());</span></span>
+<span class="line"><span style="color:#A0111F">            if</span><span style="color:#0E1116"> (</span><span style="color:#A0111F">!</span><span style="color:#0E1116">itr.</span><span style="color:#622CBC">next</span><span style="color:#0E1116">()) {</span></span>
+<span class="line"><span style="color:#A0111F">                break</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#0E1116">            }</span></span>
+<span class="line"><span style="color:#0E1116">        }</span></span>
+<span class="line"><span style="color:#0E1116">    } </span><span style="color:#A0111F">finally</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#A0111F">        if</span><span style="color:#0E1116"> (itr </span><span style="color:#A0111F">!=</span><span style="color:#023B95"> null</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#0E1116">            itr.</span><span style="color:#622CBC">close</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">        }</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">    long</span><span style="color:#0E1116"> loadTime</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Time.</span><span style="color:#622CBC">currentElapsedTime</span><span style="color:#0E1116">() </span><span style="color:#A0111F">-</span><span style="color:#0E1116"> startTime;</span></span>
+<span class="line"><span style="color:#0E1116">    LOG.</span><span style="color:#622CBC">info</span><span style="color:#0E1116">(</span><span style="color:#032563">"{} txns loaded in {} ms"</span><span style="color:#0E1116">, txnLoaded, loadTime);</span></span>
+<span class="line"><span style="color:#66707B">//监控指标数据收集</span></span>
+<span class="line"><span style="color:#0E1116">    ServerMetrics.</span><span style="color:#622CBC">getMetrics</span><span style="color:#0E1116">().STARTUP_TXNS_LOADED.</span><span style="color:#622CBC">add</span><span style="color:#0E1116">(txnLoaded);</span></span>
+<span class="line"><span style="color:#0E1116">    ServerMetrics.</span><span style="color:#622CBC">getMetrics</span><span style="color:#0E1116">().STARTUP_TXNS_LOAD_TIME.</span><span style="color:#622CBC">add</span><span style="color:#0E1116">(loadTime);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">    return</span><span style="color:#0E1116"> highestZxid;</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<p>事务日志主要看下</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#66707B">//txnLog是FileTxnLog类型的</span></span>
+<span class="line"><span style="color:#0E1116">TxnIterator</span><span style="color:#0E1116"> itr</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> txnLog.</span><span style="color:#622CBC">read</span><span style="color:#0E1116">(dt.lastProcessedZxid </span><span style="color:#A0111F">+</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">);</span></span>
+<span class="line"></span></code></pre>
+<p>这个FileTxnLog的read方法就不展开了其实就是读取文件的一个方法</p>
+<p>以上就是zookeeper中loadDataBase恢复数据的过程，恢复过程采用了快照数据+增量事物日志数据恢复的思想来完整恢复关闭之前的全量数据。</p>  </div> <div class="pager"> <a href="/zh/chapter_zookeeper/12-quorumpeer-init"> <span class="k">← 上一篇</span> <span class="t">**管理协议的法定人对象QuorumPeer创建与初始化**</span> </a> <a href="/zh/chapter_zookeeper/14-reactor-io"> <span class="k">下一篇 →</span> <span class="t">**启服务端网络监听连接NIOServerCnxnFactory**</span> </a> </div> </article> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function d(){const e=window.matchMedia("(min-width: 901px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(n=>{n.open=e.matches})};t(),e.addEventListener?.("change",t)}d();const o=document.querySelector("[data-reading-progress]");if(o){const e=()=>{const t=document.documentElement,n=t.scrollHeight-window.innerHeight;o.style.width=`${n>0?Math.min(100,Math.max(0,t.scrollTop/n*100)):0}%`};window.addEventListener("scroll",e,{passive:!0}),window.addEventListener("resize",e),e()}</script>

@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pulsar v2.7.0 — STAGS NextStack</title><meta name="description" content="The following lists fixes and enhancements in the 2.7.0 release."><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/pulsar/pulsar_v2.7.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/pulsar/2.7.0"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/pulsar/pulsar_v2.7.0/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/pulsar/2.7.0"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pulsar v2.7.0 — STAGS NextStack"><meta property="og:description" content="The following lists fixes and enhancements in the 2.7.0 release."><meta property="og:url" content="https://www.stags.cn/zh/release_note/pulsar/pulsar_v2.7.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/pulsar/pulsar_v2.7.0/#article","headline":"pulsar v2.7.0 release notes","datePublished":"2020-12-03","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/pulsar"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/pulsar/2.7.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pulsar/pulsar_v2.7.0/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pulsar/2.7.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pulsar/2.7.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pulsar/2.7.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pulsar/2.7.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pulsar/2.7.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pulsar/2.7.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pulsar/2.7.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pulsar/2.7.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pulsar/2.7.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pulsar/2.7.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pulsar/2.7.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pulsar/2.7.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pulsar/2.7.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pulsar/2.7.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pulsar/2.7.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pulsar/2.7.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pulsar/2.7.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pulsar/2.7.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pulsar/2.7.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pulsar/2.7.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pulsar/2.7.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pulsar/2.7.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pulsar/2.7.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pulsar/2.7.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pulsar/2.7.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pulsar/2.7.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pulsar/2.7.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pulsar/2.7.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pulsar/2.7.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pulsar/2.7.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pulsar/2.7.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pulsar/2.7.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pulsar/2.7.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/pulsar" data-astro-cid-leljebqj>pulsar</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>pulsar</span> v2.7.0 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj> <span class="by-origin" data-astro-cid-leljebqj> 内容来自上游发布说明，未经人工改写 </span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span class="k" data-astro-cid-leljebqj>上游仓库</span> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener" data-astro-cid-leljebqj>apache/pulsar ↗</a>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>3705 字 · 10 分钟阅读</span>  <span class="by-mode mode-mirror" data-astro-cid-leljebqj>发布记录</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--minor" data-astro-cid-leljebqj>小版本</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2020年12月3日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/pulsar/pulsar_v2.7.0/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>     <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：pulsar v2.7.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">pulsar v2.7.0 · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">用户可见的配置项、接口与</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="70" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">主题级策略配置</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">策略只能在命名空间/集群级别</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持在主题级别设置 TTL、</text>
+<text x="387.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7738 #7747 #7784 #7802 #7817 #7818 #7821 #7863 #7881 #7883 #7914 #7968 #7948 #7986 #7991 #8003 #8087 #8552</text>
+<rect x="415.5" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">代理配置项</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">部分线程数、节流阀、HTTP</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增可配置项：Ordered</text>
+<text x="621.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7250 #7765 #7858 #7901 #8055 #8210 #8409</text>
+<rect x="649.0" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="70" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">REST 接口</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无就绪探针与函数工作者初始化</text>
+<text x="854.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增代理就绪探针 REST </text>
+<text x="854.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#8303 #7350 #7601</text>
+<rect x="882.5" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="70" r="5" fill="var(--live)"></circle>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">监控统计</text>
+<text x="896.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">内部统计信息有限</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">报告压缩主题分类账信息、主题</text>
+<text x="1088.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7988 #8272 #7641 #7474</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">消息收发、订阅、事务流程</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="202" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">事务流程</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无完整事务支持</text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">实现事务缓冲区 Client</text>
+<text x="387.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6544 #7552 #7781 #7833 #7856 #8007 #7953 #7979 #8037 #8426 #8161 #8415 #8493 #8505 #8563 #8659</text>
+<rect x="415.5" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">函数调度与再平衡</text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无再平衡机制，领导者初始化慢</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">实施再平衡机制、允许定期重新</text>
+<text x="621.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7388 #7449 #7237 #7611 #7520 #7255</text>
+<rect x="649.0" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="202" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">主题与命名空间管理</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">删除集群后残留主题、被屏蔽主</text>
+<text x="854.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">删除集群时清理已删除命名空间</text>
+<text x="854.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7473 #8561 #7387 #7605 #7518</text>
+<rect x="882.5" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="202" r="5" fill="var(--live)"></circle>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">资源配额管理</text>
+<text x="896.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无租户/命名空间/订阅数量限</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持限制集群最大租户数、每租</text>
+<text x="1088.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#8261 #8267 #8289 #8235</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">核心引擎、协议处理与工具</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">事务缓冲区引擎</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">初始事务缓冲区实现</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">重构事务缓冲区实现、实现事务</text>
+<text x="387.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#8291 #8347 #8658 #8318</text>
+<rect x="415.5" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">KeyShared</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">哈希冲突处理缺失、标记删除位</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">处理 KeyShared 订</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#8396 #8545 #7647</text>
+<rect x="649.0" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="334" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">数据源/读取能力</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不支持读取压缩主题、无批量推</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">添加读取压缩主题支持、添加 </text>
+<text x="854.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7193 #7493 #7573</text>
+<rect x="882.5" y="318" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">函数元数据与安全</text>
+<text x="896.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">FunctionMetada</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="896.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">分离 FunctionMet</text>
+<text x="1088.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7146 #7377 #7424</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">存储引擎、依赖库与去重快</text>
+<rect x="182.0" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">BookKeepe</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">BookKeeper 4.1</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">升级到 BookKeeper</text>
+<text x="387.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#8447</text>
+<rect x="415.5" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="466" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">去重快照</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不支持按时间拍摄快照、无复制</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持根据时间拍摄去重快照、支</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#8474 #8506 #8552</text>
+<rect x="649.0" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="466" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">托管账本</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无添加条目延迟捕获、恢复游标</text>
+<text x="854.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">捕获托管账本的添加条目延迟、</text>
+<text x="854.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#4419 #7858</text>
+<rect x="882.5" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">函数元数据存储</text>
+<text x="896.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">所有工作者均可写元数据</text>
+<text x="1088.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="896.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">重新设计 MetaDataM</text>
+<text x="1088.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7255</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">值得升级：2.7.0 引入完整事务能力、主题级策略和函数再平衡等大量增强，功能收益显著。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="pulsar-v270">pulsar v2.7.0</h1>
+<p>以下列出了 2.7.0 版本中的修复和增强功能。</p>
+<h4 id="交易">交易</h4>
+<ul>
+<li>实现事务缓冲区 Client <a href="https://github.com/apache/pulsar/pull/6544">#6544</a></li>
+<li>支持使用事务生成消息和提交事务 <a href="https://github.com/apache/pulsar/pull/7552">#7552</a></li>
+<li>支持消费交易消息 <a href="https://github.com/apache/pulsar/pull/7781">#7781</a> <a href="https://github.com/apache/pulsar/pull/7833">#7833</a></li>
+<li>事务消息确认 <a href="https://github.com/apache/pulsar/pull/7856">#7856</a> <a href="https://github.com/apache/pulsar/pull/8007">#8007</a></li>
+<li>支持分区上的事务中止<a href="https://github.com/apache/pulsar/pull/7953">#7953</a></li>
+<li>支持订阅时事务中止<a href="https://github.com/apache/pulsar/pull/7979">#7979</a></li>
+<li>处理 client 端的待处理确认 <a href="https://github.com/apache/pulsar/pull/8037">#8037</a></li>
+<li>等待确认状态实现 <a href="https://github.com/apache/pulsar/pull/8426">#8426</a></li>
+<li>支持获取消息确认响应 <a href="https://github.com/apache/pulsar/pull/8161">#8161</a></li>
+<li>重构事务缓冲区实现 <a href="https://github.com/apache/pulsar/pull/8291">#8291</a> <a href="https://github.com/apache/pulsar/pull/8347">#8347</a></li>
+<li>交易标记删除<a href="https://github.com/apache/pulsar/pull/8318">#8318</a></li>
+<li>支持批量生成交易消息 <a href="https://github.com/apache/pulsar/pull/8415">#8415</a></li>
+<li>在发送或确认消息之前注册事务元数据 <a href="https://github.com/apache/pulsar/pull/8493">#8493</a></li>
+<li>公开交易接口 <a href="https://github.com/apache/pulsar/pull/8505">#8505</a></li>
+<li>保证交易元数据处理程序已连接<a href="https://github.com/apache/pulsar/pull/8563">#8563</a></li>
+<li>在事务确认命令中添加批量大小 <a href="https://github.com/apache/pulsar/pull/8659">#8659</a></li>
+<li>实现事务日志 <a href="https://github.com/apache/pulsar/pull/8658">#8658</a></li>
+</ul>
+<h4 id="主题政策">主题政策</h4>
+<ul>
+<li>支持在主题级别设置消息 TTL <a href="https://github.com/apache/pulsar/pull/7738">#7738</a></li>
+<li>支持设置主题级别的保留 <a href="https://github.com/apache/pulsar/pull/7747">#7747</a></li>
+<li>支持在主题级别设置延迟发送策略 <a href="https://github.com/apache/pulsar/pull/7784">#7784</a></li>
+<li>支持在主题级别设置每个订阅的最大未确认消息数 <a href="https://github.com/apache/pulsar/pull/7802">#7802</a></li>
+<li>支持在主题级别设置持久化策略 <a href="https://github.com/apache/pulsar/pull/7817">#7817</a></li>
+<li>支持在主题级别设置每个消费者的最大未确认消息数 <a href="https://github.com/apache/pulsar/pull/7818">#7818</a></li>
+<li>支持在主题级别设置重复数据删除策略 <a href="https://github.com/apache/pulsar/pull/7821">#7821</a></li>
+<li>支持在主题级别设置消息发送速率 <a href="https://github.com/apache/pulsar/pull/7863">#7863</a>)</li>
+<li>支持在主题级别设置压缩阈值 <a href="https://github.com/apache/pulsar/pull/7881">#7881</a></li>
+<li>支持在主题级别设置卸载策略 <a href="https://github.com/apache/pulsar/pull/7883">#7883</a></li>
+<li>支持为主题设置最大生产者 <a href="https://github.com/apache/pulsar/pull/7914">#7914</a></li>
+<li>支持设置主题的最大消费者数量 <a href="https://github.com/apache/pulsar/pull/7968">#7968</a></li>
+<li>支持设置主题的发布速率限制 <a href="https://github.com/apache/pulsar/pull/7948">#7948</a></li>
+<li>支持在主题级别设置非活动主题策略 <a href="https://github.com/apache/pulsar/pull/7986">#7986</a></li>
+<li>支持设置主题订阅率 <a href="https://github.com/apache/pulsar/pull/7991">#7991</a></li>
+<li>支持在主题级别设置每个订阅的最大消费者 <a href="https://github.com/apache/pulsar/pull/8003">#8003</a></li>
+<li>支持在主题级别设置订阅调度率 <a href="https://github.com/apache/pulsar/pull/8087">#8087</a></li>
+<li>支持在主题级别设置重复数据删除快照间隔 <a href="https://github.com/apache/pulsar/pull/8552">#8552</a></li>
+</ul>
+<h4 id="经纪人">经纪人</h4>
+<ul>
+<li>将 BookKeeper 版本升级到 4.12.0 <a href="https://github.com/apache/pulsar/pull/8447">#8447</a></li>
+<li>捕获托管账本的添加条目延迟 <a href="https://github.com/apache/pulsar/pull/4419">#4419</a></li>
+<li>保持最大并发 http web 请求可配置 <a href="https://github.com/apache/pulsar/pull/7250">#7250</a></li>
+<li>捆绑包分割后在后台执行卸载 <a href="https://github.com/apache/pulsar/pull/7387">#7387</a></li>
+<li>删除集群时清理已删除的命名空间主题 <a href="https://github.com/apache/pulsar/pull/7473">#7473</a></li>
+<li>支持阅读器中的分区主题 <a href="https://github.com/apache/pulsar/pull/7518">#7518</a></li>
+<li>支持分区主题查找 <a href="https://github.com/apache/pulsar/pull/7605">#7605</a></li>
+<li>使 OrderedExecutor 线程数可配置 <a href="https://github.com/apache/pulsar/pull/7765">#7765</a></li>
+<li>添加配置以在恢复托管账本时延迟恢复游标 <a href="https://github.com/apache/pulsar/pull/7858">#7858</a></li>
+<li>使 BookKeeper 节流阀可配置 <a href="https://github.com/apache/pulsar/pull/7901">#7901</a></li>
+<li>调用获取内部统计信息时报告压缩的主题分类帐信息 <a href="https://github.com/apache/pulsar/pull/7988">#7988</a></li>
+<li>添加代理配置以强制生产者发布加密消息 <a href="https://github.com/apache/pulsar/pull/8055">#8055</a></li>
+<li>在 bookkeeper.conf 中公开集成放置策略 <a href="https://github.com/apache/pulsar/pull/8210">#8210</a></li>
+<li>支持在代理级别限制主题发布速率 <a href="https://github.com/apache/pulsar/pull/8235">#8235</a></li>
+<li>支持限制 Pulsar 集群的最大租户数 <a href="https://github.com/apache/pulsar/pull/8261">#8261</a></li>
+<li>支持限制每个租户的最大命名空间 <a href="https://github.com/apache/pulsar/pull/8267">#8267</a></li>
+<li>支持限制每个主题的最大订阅数 <a href="https://github.com/apache/pulsar/pull/8289">#8289</a></li>
+<li>添加了主题查找操作的指标 <a href="https://github.com/apache/pulsar/pull/8272">#8272</a></li>
+<li>为代理就绪探针添加了 REST 处理程序 <a href="https://github.com/apache/pulsar/pull/8303">#8303</a></li>
+<li>在本地策略中配置命名空间反关联性 <a href="https://github.com/apache/pulsar/pull/8349">#8349</a></li>
+<li>处理 KeyShared 订阅模式下的哈希冲突 <a href="https://github.com/apache/pulsar/pull/8396">#8396</a></li>
+<li>为每个 repl 集群配置 maxMsgReplDelayInSeconds <a href="https://github.com/apache/pulsar/pull/8409">#8409</a></li>
+<li>支持根据时间拍摄去重快照 <a href="https://github.com/apache/pulsar/pull/8474">#8474</a></li>
+<li>支持命名空间级别的复制快照 <a href="https://github.com/apache/pulsar/pull/8506">#8506</a></li>
+<li>在 Key_Shared 订阅的标记删除位置后公开消费者名称 <a href="https://github.com/apache/pulsar/pull/8545">#8545</a></li>
+<li>关闭仍然被强力屏蔽的主题 <a href="https://github.com/apache/pulsar/pull/8561">#8561</a></li>
+</ul>
+<h4 id="函数">函数</h4>
+<ul>
+<li>分离出与 FunctionMetadata 相关的辅助函数 <a href="https://github.com/apache/pulsar/pull/7146">#7146</a></li>
+<li>附加工作者服务中所有生产者/读者的名称 <a href="https://github.com/apache/pulsar/pull/7165">#7165</a></li>
+<li>添加对读取压缩主题的支持 <a href="https://github.com/apache/pulsar/pull/7193">#7193</a></li>
+<li>重新设计 MetaDataManager 函数，使所有元数据仅由领导者写入 <a href="https://github.com/apache/pulsar/pull/7255">#7255</a></li>
+<li>修复领导/调度程序分配处理滞后问题 <a href="https://github.com/apache/pulsar/pull/7237">#7237</a></li>
+<li>设置源规范的 negativeacktimeout 以及超时 <a href="https://github.com/apache/pulsar/pull/7337">#7337</a></li>
+<li>添加端点以检查功能工作者服务是否已初始化 <a href="https://github.com/apache/pulsar/pull/7350">#7350</a></li>
+<li>元数据压缩功能 <a href="https://github.com/apache/pulsar/pull/7377">#7377</a></li>
+<li>实施再平衡机制<a href="https://github.com/apache/pulsar/pull/7388">#7388</a></li>
+<li>改进安全设置<a href="https://github.com/apache/pulsar/pull/7424">#7424</a></li>
+<li>允许定期运行函数重新平衡 <a href="https://github.com/apache/pulsar/pull/7449">#7449</a></li>
+<li>Pulsar Functions 的日志调度程序统计信息 <a href="https://github.com/apache/pulsar/pull/7474">#7474</a></li>
+<li>添加 BatchPushSource 接口 <a href="https://github.com/apache/pulsar/pull/7493">#7493</a></li>
+<li>重新调整 LeaderService 和其余组件之间的合同 <a href="https://github.com/apache/pulsar/pull/7520">#7520</a></li>
+<li>允许在 BatchPushSource 中使用 null <a href="https://github.com/apache/pulsar/pull/7573">#7573</a></li>
+<li>为工人领袖添加准备状态 api <a href="https://github.com/apache/pulsar/pull/7601">#7601</a></li>
+<li>减少 Pulsar Functions 中的 Leader 初始化时间 <a href="https://github.com/apache/pulsar/pull/7611">#7611</a></li>
+<li>通过 Prometheus 导出功能工作者内部统计数据 <a href="https://github.com/apache/pulsar/pull/7641">#7641</a></li>
+<li>允许在函数中指定保留键顺序 <a href="https://github.com/apache/pulsar/pull/7647">#7647</a></li>
+<li>添加了为 localrunner 指定运行时的功能 <a href="https://github.com/apache/pulsar/pull/7681">#7681</a></li>
+<li>为 Pulsar Function Worker 添加额外指标 <a href="https://github.com/apache/pulsar/pull/7685">#7685</a></li>
+<li>使用可用内核进行 io 线程处理 <a href="https://github.com/apache/pulsar/pull/7689">#7689</a></li>
+<li>添加了为函数和源指定生产者配置的功能 <a href="https://github.com/apache/pulsar/pull/7721">#7721</a></li>
+<li>允许选择使生产者线程本地化 <a href="https://github.com/apache/pulsar/pull/7764">#7764</a></li>
+<li>添加 BatchPushSource 异步通知错误的功能 <a href="https://github.com/apache/pulsar/pull/7865">#7865</a></li>
+<li>允许在函数中指定子位置 <a href="https://github.com/apache/pulsar/pull/7891">#7891</a></li>
+<li>将主机名添加到 Pulsar Functions 中的消费者/生产者属性中 <a href="https://github.com/apache/pulsar/pull/7897">#7897</a></li>
+<li>允许为 Source/Sink localrun 指定状态存储 url <a href="https://github.com/apache/pulsar/pull/7930">#7930</a></li>
+<li>启用通过 Prometheus 报告功能工作者 JVM 指标 <a href="https://github.com/apache/pulsar/pull/8097">#8097</a></li>
+<li>添加在 LocalRunner 中指定 EnvironmentBasedSecretsProvider 的功能 <a href="https://github.com/apache/pulsar/pull/8098">#8098</a></li>
+<li>添加了在 localrunner 构建器中指定秘密类的功能 <a href="https://github.com/apache/pulsar/pull/8127">#8127</a></li>
+<li>添加从函数上下文访问当前消息的权限 <a href="https://github.com/apache/pulsar/pull/8290">#8290</a></li>
+<li>为 Pulsar 功能启用 e2e 加密 <a href="https://github.com/apache/pulsar/pull/8432">#8432</a></li>
+<li>支持函数和源的基于 key_based 的批处理构建器 <a href="https://github.com/apache/pulsar/pull/8523">#8523</a></li>
+<li>重构上下文和状态 API 以允许插入不同的状态存储实现 <a href="https://github.com/apache/pulsar/pull/8537">#8537</a></li>
+</ul>
+<h4 id="io-连接器">IO 连接器</h4>
+<ul>
+<li>[HDFS] 添加配置以从当前时间创建子目录 <a href="https://github.com/apache/pulsar/pull/7771">#7771</a></li>
+<li>[NSQ] 添加 NSQ 源 <a href="https://github.com/apache/pulsar/pull/8372">#8372</a></li>
+</ul>
+<h4 id="架构">架构</h4>
+<ul>
+<li>将 java8 日期和时间类型添加到原始模式 <a href="https://github.com/apache/pulsar/pull/7874">#7874</a></li>
+<li>本机 protobuf 模式支持 <a href="https://github.com/apache/pulsar/pull/7874">#7874</a></li>
+<li>重构多版本模式阅读器 <a href="https://github.com/apache/pulsar/pull/8464">#8464</a></li>
+</ul>
+<h4 id="分层存储">分层存储</h4>
+<ul>
+<li>支持 Azure BlobStore 卸载 <a href="https://github.com/apache/pulsar/pull/8436">#8436</a></li>
+</ul>
+<h4 id="clients">Clients</h4>
+<ul>
+<li>[Java] 支持确认消息列表 <a href="https://github.com/apache/pulsar/pull/7688">#7688</a></li>
+<li>[Java] 删除发送消息时生成 UUID <a href="https://github.com/apache/pulsar/pull/7705">#7705</a></li>
+<li>[Java] 从 IO 线程执行生产者压缩 <a href="https://github.com/apache/pulsar/pull/7733">#7733</a></li>
+<li>[C++] 允许配置 KeyShared 且无序交付 <a href="https://github.com/apache/pulsar/pull/7842">#7842</a></li>
+<li>[Java] 关闭 Pulsar client 时等待线程池终止 <a href="https://github.com/apache/pulsar/pull/7962">#7962</a></li>
+<li>[Java] 支持 pulsar-client cli 的非持久订阅 <a href="https://github.com/apache/pulsar/pull/8100">#8100</a></li>
+<li>[Java] 创建失败后取消生产者 sendtimeout 任务 <a href="https://github.com/apache/pulsar/pull/8497">#8497</a></li>
+<li>[cgo] 从仓库中删除 CGO client <a href="https://github.com/apache/pulsar/pull/8514">#8514</a></li>
+</ul>
+<h4 id="管理员">管理员</h4>
+<ul>
+<li>[Pulsar Admin] 支持配置请求超时 <a href="https://github.com/apache/pulsar/pull/7698">#7698</a></li>
+<li>[Pulsar Admin] 确保删除不存在的命名空间上的分区主题会返回 404 <a href="https://github.com/apache/pulsar/pull/7777">#7777</a></li>
+<li>[Pulsar Admin] 添加了对强制删除命名空间的支持 <a href="https://github.com/apache/pulsar/pull/7993">#7993</a></li>
+<li>[Pulsar Admin] 允许获取账本元数据以及主题内部统计信息 <a href="https://github.com/apache/pulsar/pull/8180">#8180</a></li>
+<li>[Pulsar Admin] 支持删除命名空间级别卸载策略 <a href="https://github.com/apache/pulsar/pull/8446">#8446</a></li>
+<li>[Pulsar Admin] 支持获取命名空间下的包列表 <a href="https://github.com/apache/pulsar/pull/8450">#8450</a></li>
+<li>[Pulsar Admin] 添加按相对于最早或最新消息的位置检查特定消息的功能 <a href="https://github.com/apache/pulsar/pull/8494">#8494</a></li>
+<li>[Pulsar Admin] 将密钥共享消费者范围添加到内部主题统计信息 <a href="https://github.com/apache/pulsar/pull/8567">#8567</a></li>
+</ul>
+<h4 id="修复">修复</h4>
+<ul>
+<li>[Java Client] 修复连接泄漏 <a href="https://github.com/apache/pulsar/pull/6524">#6524</a></li>
+<li>[Broker] 防止查找请求重定向循环 <a href="https://github.com/apache/pulsar/pull/7200">#7200</a></li>
+<li>[Broker] 确保管理操作由超级用户检查控制 <a href="https://github.com/apache/pulsar/pull/7226">#7226</a></li>
+<li>[Broker] 修复强制删除主题时的竞争条件 <a href="https://github.com/apache/pulsar/pull/7356">#7356</a></li>
+<li>[分层存储] 修复将数据卸载到 GCS 时的 NPE <a href="https://github.com/apache/pulsar/pull/7400">#7400</a></li>
+<li>[Function]修复了竞争条件，即使tailer线程已经退出，FunctionAssignmentTailer中的exitFuture也永远不会完成<a href="https://github.com/apache/pulsar/pull/7351">#7351</a></li>
+<li>[功能] 功能工作者中处理分配的各种修复和优化 <a href="https://github.com/apache/pulsar/pull/7338">#7338</a></li>
+<li>[功能] 修复create函数和leader初始化之间的死锁<a href="https://github.com/apache/pulsar/pull/7508">#7508</a></li>
+<li>[Pulsar Admin] 修复 PulsarAdmin 中被忽略的异常 <a href="https://github.com/apache/pulsar/pull/7510">#7510</a></li>
+<li>[Broker] 修复非持久消费者无法指定初始位置的问题 <a href="https://github.com/apache/pulsar/pull/7702">#7702</a></li>
+<li>[Broker] 修复了删除活跃读者主题时的竞争条件 <a href="https://github.com/apache/pulsar/pull/7715">#7715</a></li>
+<li>[Broker] 避免 LocalBrokerData 的 ConcurrentModificationException <a href="https://github.com/apache/pulsar/pull/7729">#7729</a></li>
+<li>[C++ Client] 修复消费者查找和关闭引起的竞争条件 <a href="https://github.com/apache/pulsar/pull/7819">#7819</a></li>
+<li>[Pulsar Proxy] 使用调试日志级别修复内存泄漏 <a href="https://github.com/apache/pulsar/pull/7963">#7963</a></li>
+<li>[Broker] 从 zookeeper 仔细检查发现服务的 availableBrokers 是否为空 <a href="https://github.com/apache/pulsar/pull/7975">#7975</a></li>
+<li>[Broker] 修复broker-ml存储桶统计数据显示高指标率<a href="https://github.com/apache/pulsar/pull/8218">#8218</a></li>
+<li>[Broker] 修复 zk-cache 过期时间的错误配置 <a href="https://github.com/apache/pulsar/pull/8302">#8302</a></li>
+<li>[功能] 修复当状态不存在时 get 函数状态返回的状态码 <a href="https://github.com/apache/pulsar/pull/8437">#8437</a></li>
+<li>[Broker] 修复非活动分区主题清理的残留问题 <a href="https://github.com/apache/pulsar/pull/8442">#8442</a></li>
+<li>[Pulsar Proxy] 修复 request.getContentLength() 如果小于 0，则返回 0 <a href="https://github.com/apache/pulsar/pull/8448">#8448</a></li>
+<li>[Broker] 修复调用 recognizeWasProcessed() 时的竞争条件 <a href="https://github.com/apache/pulsar/pull/8499">#8499</a></li>
+<li>[Java Client] 修复 client 请求的处理错误 <a href="https://github.com/apache/pulsar/pull/8518">#8518</a></li>
+<li>[C++ Client] 修复 AckGroupTracker 计时器引起的潜在崩溃 <a href="https://github.com/apache/pulsar/pull/8519">#8519</a></li>
+</ul>
+<hr></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/pulsar/pulsar_v2.7.1" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>v2.7.1</span> </a> <a href="/zh/release_note/pulsar/pulsar_v2.6.2" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>v2.6.2</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/apache/pulsar/releases/tag/v2.7.0" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>apache/pulsar</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>项目深度分析</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/analysis/pulsar/" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>看整体判断 →</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/release_note/pulsar/pulsar_v5.0.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v5.0.1</span> <span class="d" data-astro-cid-leljebqj>26-10-26</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/pulsar/pulsar_v5.0.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v5.0.0</span> <span class="d" data-astro-cid-leljebqj>26-10-05</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/pulsar/pulsar_v4.2.5" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v4.2.5</span> <span class="d" data-astro-cid-leljebqj>26-10-05</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/pulsar/pulsar_4.0.14" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v4.0.14</span> <span class="d" data-astro-cid-leljebqj>26-10-05</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/pulsar/pulsar_5.0.0-m2" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v5.0.0-M2</span> <span class="d" data-astro-cid-leljebqj>26-09-16</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/pulsar/pulsar_4.2.4" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v4.2.4</span> <span class="d" data-astro-cid-leljebqj>26-08-03</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/pulsar/pulsar_4.0.13" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v4.0.13</span> <span class="d" data-astro-cid-leljebqj>26-08-03</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/pulsar/pulsar_v4.2.3" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v4.2.3</span> <span class="d" data-astro-cid-leljebqj>26-07-06</span> </a> </li> </ul> <a href="/zh/releases/pulsar" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 100 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

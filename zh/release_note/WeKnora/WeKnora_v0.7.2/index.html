@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WeKnora v0.7.2 — STAGS NextStack</title><meta name="description" content="refactor(agent): consolidate model-handle codecs into internal/modelcontext · refactor(auth,router): unify auth session context and split router by domain · fix(knowledge): clean bound vector stores in batch delete"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/WeKnora/WeKnora_v0.7.2/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/weknora/0.7.2"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/WeKnora/WeKnora_v0.7.2/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/weknora/0.7.2"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="WeKnora v0.7.2 — STAGS NextStack"><meta property="og:description" content="refactor(agent): consolidate model-handle codecs into internal/modelcontext · refactor(auth,router): unify auth session context and split router by domain · fix(knowledge): clean bound vector stores in batch delete"><meta property="og:url" content="https://www.stags.cn/zh/release_note/WeKnora/WeKnora_v0.7.2/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/WeKnora/WeKnora_v0.7.2/#article","headline":"WeKnora v0.7.2 release notes","datePublished":"2026-08-07","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/Tencent/WeKnora"},"opinion":"用 MCP 的得升并确认版本线、拉新镜像；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/weknora/0.7.2/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/WeKnora/WeKnora_v0.7.2/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/weknora/0.7.2/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/weknora/0.7.2/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/weknora/0.7.2/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/weknora/0.7.2/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/weknora/0.7.2/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/weknora/0.7.2/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/weknora/0.7.2/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/weknora/0.7.2/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/weknora/0.7.2/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/weknora/0.7.2/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/weknora/0.7.2/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/weknora/0.7.2/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/weknora/0.7.2/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/weknora/0.7.2/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/weknora/0.7.2/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/weknora/0.7.2/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/weknora/0.7.2/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/weknora/0.7.2/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/weknora/0.7.2/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/weknora/0.7.2/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/weknora/0.7.2/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/weknora/0.7.2/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/weknora/0.7.2/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/weknora/0.7.2/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/weknora/0.7.2/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/weknora/0.7.2/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/weknora/0.7.2/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/weknora/0.7.2/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/weknora/0.7.2/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/weknora/0.7.2/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/weknora/0.7.2/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/weknora/0.7.2/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/weknora/0.7.2/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/weknora" data-astro-cid-leljebqj>WeKnora</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>WeKnora</span> v0.7.2 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj>  <span class="by-author" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>STAGS 研究组</span> </span> <span class="by-role" data-astro-cid-leljebqj>编辑解读</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>6728 字 · 17 分钟阅读</span>  <span class="by-mode mode-analysis" data-astro-cid-leljebqj>原创解读</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--patch" data-astro-cid-leljebqj>修订</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2026年8月7日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/WeKnora/WeKnora_v0.7.2/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>   <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised" data-astro-cid-leljebqj> <p class="verdict-eyebrow" data-astro-cid-leljebqj>STAGS 解读</p> <div class="verdict-hd" data-astro-cid-leljebqj> <h2 id="verdict-h" data-astro-cid-leljebqj>升级判断</h2> <span class="verdict-level level-upgrade" data-astro-cid-leljebqj>建议升级</span> </div> <p class="verdict-text" data-astro-cid-leljebqj>用 MCP 的得升并确认版本线、拉新镜像；其余可等</p> <div class="verdict-row" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>适用对象</span> <span class="verdict-tags" data-astro-cid-leljebqj> <span class="tag" data-astro-cid-leljebqj>MCP版本</span><span class="tag" data-astro-cid-leljebqj>Wiki版本化</span><span class="tag" data-astro-cid-leljebqj>Docker</span> </span> </div> <div class="verdict-row verdict-risk" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>风险提醒</span> <span data-astro-cid-leljebqj>确认 MCP 2.x 高层 API vs 1.x SDK，docker compose pull 避免旧 schema</span> </div> <div class="verdict-row verdict-evidence" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>证据链接</span> <span class="verdict-links" data-astro-cid-leljebqj> <a href="https://github.com/Tencent/WeKnora/pull/2330" target="_blank" rel="noopener" data-astro-cid-leljebqj>证据链接 1 ↗</a> </span> </div>  </section>  <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)"> · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Wiki可编辑与文件UR</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Wiki可编辑</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">只追加笔记</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">页面修订历史、差异对比、回滚</text>
+<text x="465.3" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2336</text>
+<rect x="493.3" y="54" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">resource_url</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不可直接加载</text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">返回可直接加载的文件URL，</text>
+<text x="776.7" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2531</text>
+<rect x="804.7" y="54" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">聊天界面</text>
+<text x="818.7" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">MCP重搭与多副本IM</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MCP高层API</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">低层server接线</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">迁到MCP高层MCPServ</text>
+<text x="465.3" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2420</text>
+<rect x="493.3" y="186" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">多副本IM</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">leader lock丢失后</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">恢复并限定关闭到所属代次</text>
+<text x="776.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2349</text>
+<rect x="804.7" y="186" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">密码哈希</text>
+<text x="818.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">注册密码哈希前被净化</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="818.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">不再净化，特殊字符按输入哈希</text>
+<text x="1088.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2568</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">SSE路由与分块正确性</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SSE消息路由</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">初始化失败</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修正</text>
+<text x="465.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2375</text>
+<rect x="493.3" y="318" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">分块正确性</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">合并顺序不确定、重叠裁剪错位</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">确定性合并、按改写后位置裁剪</text>
+<text x="776.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2319</text>
+<rect x="804.7" y="318" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SQLite top-k</text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">先top-k后过滤向量候选</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">先过滤向量候选</text>
+<text x="1088.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2440</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">向量库清理与迁移编号</text>
+<rect x="182.0" y="450" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="466" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">批量删除清理</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不清理绑定向量库</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">清理</text>
+<text x="465.3" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2329</text>
+<rect x="493.3" y="450" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">迁移000076重编号</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">旧编号</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">重编号，升级需docker </text>
+<text x="776.7" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2340</text>
+<rect x="804.7" y="450" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="466" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">S3 NoAk凭据</text>
+<text x="818.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">需显式凭据</text>
+<text x="1088.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持AWS NoAk默认凭据</text>
+<text x="1088.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2008</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">MCP API重搭与Wiki可版本化带来新审计面；升级前须确认MCP版本线（2.x高层API vs 1.x SDK），并docker compose pull新镜像避免旧schema。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="weknora-v072">WeKnora v0.7.2</h1>
+<blockquote>
+<p><strong>这个项目是干啥的</strong>：一个能基于你自己的文档资料回答问题的知识库系统，支持多个知识库和翻译，给想搭智能客服的公司用。</p>
+</blockquote>
+
+<h2 id="亮点">亮点</h2>
+<ul>
+<li><strong>MCP server 基于 2.x 高层 API 重建</strong> — #2420 将 server 迁移到 MCP 高层 <code>MCPServer</code> API（v1.1.0），而 #2395 单独把 Python SDK 固定到 1.x——两条不同的版本线，升级前请确认是哪一条在管控你的客户端。真正阻碍采用的是协议级修复：#2375 修正导致初始化失败的 SSE 消息路由，#2371 将诊断信息移到 stderr 使 stdio 传输不再崩溃，#2422 接受非 UUID 的 Agent ID。新增工具：<code>list_shared_knowledge_bases</code>（#2497）和 <code>create_knowledge_from_text</code>（#2532）。如果你依赖旧的低层 server 接线，请留意启动回归。</li>
+<li><strong>Wiki 变得可编辑、可版本化</strong> — #2336 新增页面修订历史，支持差异对比、回滚和手动编辑，#2338/#2547 完善了修订抽屉与阅读器布局。归档页面现从 lint 游标和统计中排除（#2503、#2549），创建页面时文件夹路径得以保留（#2429）。重要性：wiki 从只追加的笔记变为可治理的内容——但回滚会重写内容，因此请把修订历史当作新的审计面。</li>
+<li><strong>分块与检索正确性全面梳理</strong> — 一批改动改变了检索器实际看到的内容：确定性合并顺序（#2319）、尊重流水线改写后位置的重叠裁剪（#2555、#2556、#2558）、带检索元数据的可编辑分块（#2370），以及预览/切分器对齐（含规范化行尾）（#2539、#2541、#2546）。存储卫生同样重要：批量删除现清理绑定的向量库（#2329），缺失的向量引擎按需重建（#2357），SQLite 在 top-k 前先过滤向量候选（#2440）——如果 SQLite 结果发生变化，原因就在这里。另修复：异步段落索引导致评估指标恒为零的问题（#2359）。</li>
+<li><strong>多副本部署的 IM 稳定性</strong> — #2349 和 #2365 加固连接生命周期，并在 leader lock 丢失后恢复渠道；#2551 和 #2557 修复 WeCom 长连接死锁，并将连接关闭限定在所属代次。如果你运行多个副本，这些就是止住渠道抖动的关键修复。集成扩展包括：通过 blocks API 同步飞书 docx 及按类型下钻（#2334）、飞书云盘数据源（#2466），以及 QQBot markdown 回复（#2483）。</li>
+<li><strong>认证与权限行为变化</strong> — #2568 不再在哈希前净化注册密码，因此含特殊字符的新账号会严格按输入内容哈希（现有哈希不受影响）；如果你的注册流程会剥离或转换输入，这点值得注意。内部重组为按领域拆分的路由与统一的认证会话上下文（#2331），共享代理的源权限得到加固（#2417），#2421 让 embedding 运行时读取自己的会话——修复了 500 错误和刷新后丢失会话的问题。</li>
+<li><strong>存储、API 与升级提示</strong> — S3 用户可以依赖 AWS “NoAk” 默认凭据，如 IRSA/实例角色（#2008），<code>resource_urls=public</code> 返回可直接加载的文件 URL（#2531）——对嵌入场景很方便，但要检查暴露风险。迁移 <code>000076</code> 被重新编号（#2340），部署文档在早期文档补充被回退（#2571、#2572）后统一到 <code>docker compose pull</code> 指引（#2574、#2576）：升级时请拉取新镜像，而不是复用缓存标签，否则可能运行旧 schema。</li>
+</ul></section>  <section aria-labelledby="cl-h" data-strength="weak" class="weak-section" data-astro-cid-leljebqj> <h2 id="cl-h" data-astro-cid-leljebqj>变更清单</h2> <details class="weak-fold" data-astro-cid-leljebqj> <summary data-astro-cid-leljebqj>展开变更清单（116 条）</summary> <div class="prose" data-astro-cid-leljebqj><h2 id="发生了什么变化">发生了什么变化</h2>
+<ul>
+<li>重构（代理）：通过<a href="https://github.com/Tencent/WeKnora/pull/2330">#2330</a>中的@lyingbug将模型句柄编解码器合并到内部/模型上下文中</li>
+<li>重构（auth，router）：统一auth会话上下文并通过<a href="https://github.com/Tencent/WeKnora/pull/2331">#2331</a>中的@lyingbug按域分割路由器
+*修复（知识）：在<a href="https://github.com/Tencent/WeKnora/pull/2329">#2329</a>中通过@BigFishDreamWater批量删除清理绑定向量存储</li>
+<li>修复：支持@koishi514-Z在<a href="https://github.com/Tencent/WeKnora/pull/2318">#2318</a>中执行技能脚本的字符串参数</li>
+<li>修复（代理）：通过 <a href="https://github.com/Tencent/WeKnora/pull/2333">#2333</a> 中的 @lyingbug 将批处理的 wiki_read_page 结果保持在输出预算内</li>
+<li>修复(pipeline): 修复合并阶段作业顺序的不确定性 by @mdrkrg in <a href="https://github.com/Tencent/WeKnora/pull/2319">#2319</a></li>
+<li>修复（知识）：在 <a href="https://github.com/Tencent/WeKnora/pull/2335">#2335</a> 中 @lyingbug 跨 KB 移动文档时协调 wiki 状态</li>
+<li>feat(wiki)：页面修订历史记录，包括 <a href="https://github.com/Tencent/WeKnora/pull/2336">#2336</a> 中 @lyingbug 的差异、恢复和手动编辑</li>
+<li>样式（wiki）：通过 <a href="https://github.com/Tencent/WeKnora/pull/2338">#2338</a> 中的 @lyingbug 完善修订抽屉和侧边栏以匹配会话列表 UX</li>
+<li>feat(feishu)：通过 API 块同步 docx，并通过 @voidkey 在 <a href="https://github.com/Tencent/WeKnora/pull/2334">#2334</a> 中按类型进行向下钻取</li>
+<li>修复（i18n）：通过 @hiasky 在 <a href="https://github.com/Tencent/WeKnora/pull/2305">#2305</a> 中删除组织语言环境对象中重复的“members”键</li>
+<li>修复（迁移）：<a href="https://github.com/Tencent/WeKnora/pull/2340">#2340</a> 中的 @lyingbug 将知识元数据索引迁移重新编号为 000076</li>
+<li>修复（im）：通过 <a href="https://github.com/Tencent/WeKnora/pull/2349">#2349</a> 中的 @lyingbug 强化跨副本的连接生命周期</li>
+<li>在<a href="https://github.com/Tencent/WeKnora/pull/2368">#2368</a>中通过@lyingbug完善用户设置菜单和访问快捷方式</li>
+<li>删除 <a href="https://github.com/Tencent/WeKnora/pull/2367">#2367</a> 中 @lyingbug 多余的 Wiki 操作日志</li>
+<li>壮举（知识）：通过@lyingbug在<a href="https://github.com/Tencent/WeKnora/pull/2369">#2369</a>中配置上传标签和处理选项</li>
+<li>修复：从 <a href="https://github.com/Tencent/WeKnora/pull/2323">#2323</a> 中 @mdrkrg 的块处理程序响应中删除 SanitizeForDisplay</li>
+<li>壮举（知识）：支持<a href="https://github.com/Tencent/WeKnora/pull/2370">#2370</a>中@lyingbug的可编辑块和检索元数据</li>
+<li>修复（mcp-server）：正确的 SSE 消息路由以防止初始化……作者：<a href="https://github.com/Tencent/WeKnora/pull/2375">#2375</a> 中的@FincherYuan</li>
+<li>修复（im）：在 <a href="https://github.com/Tencent/WeKnora/pull/2365">#2365</a> 中@March-77 丢失领导者锁后恢复通道
+*修复（知识）：在<a href="https://github.com/Tencent/WeKnora/pull/2363">#2363</a>中@March-77开始重新解析时清除过时的错误</li>
+<li>文档：通过 @March-77 在 <a href="https://github.com/Tencent/WeKnora/pull/2366">#2366</a> 中澄清范围感知贡献者验证</li>
+<li>修复（前端）：通过 @March-77 在 <a href="https://github.com/Tencent/WeKnora/pull/2364">#2364</a> 中区分主要阶段和后处理任务
+*修复（wiki）：防止<a href="https://github.com/Tencent/WeKnora/pull/2362">#2362</a>中的@BigFishDreamWater在入队失败时完成停顿
+*修复（docparser）：解析<a href="https://github.com/Tencent/WeKnora/pull/2355">#2355</a>中@ochanism的HTML img标签引用的远程图像</li>
+<li>修复（mcp-server）：将诊断路由到 stderr 以修复 <a href="https://github.com/Tencent/WeKnora/pull/2371">#2371</a> 中 @annopick 的 stdio 协议崩溃问题</li>
+<li>修复（im）：通过<a href="https://github.com/Tencent/WeKnora/pull/2352">#2352</a>中的@voidkey渲染资源：// IM通道中的图像（nginx / r / +配置保护）</li>
+<li>修复（聊天）：防止 <a href="https://github.com/Tencent/WeKnora/pull/2353">#2353</a> 中 @koishi514-Z 重复的终端应答事件</li>
+<li>修复（docreader）：通过 @WHUTcjh-2024 在 <a href="https://github.com/Tencent/WeKnora/pull/2314">#2314</a> 中恢复可选的 XLSX 标头上下文
+*修复：在块重叠中保留更细的轮廓边界 by @ttommybot in <a href="https://github.com/Tencent/WeKnora/pull/2342">#2342</a></li>
+<li>[Bug] 在 <a href="https://github.com/Tencent/WeKnora/pull/2309">#2309</a> 中 @langcaiye 获取页面失败时保留网络证据</li>
+<li>修复（知识）：<a href="https://github.com/Tencent/WeKnora/pull/2379">#2379</a> 中 @lyingbug 创建时的默认自定义元数据</li>
+<li>修复（知识）：<a href="https://github.com/Tencent/WeKnora/pull/2384">#2384</a>中@koishi514-Z按类型区分重复文件</li>
+<li>修复（存储）：<a href="https://github.com/Tencent/WeKnora/pull/2389">#2389</a> 中的 @lyingbug 允许图像上传使用文件服务回退</li>
+<li>修复（检索器）：根据 @ochanism 在 <a href="https://github.com/Tencent/WeKnora/pull/2357">#2357</a> 中的需求重建缺失的向量存储引擎</li>
+<li>修复（代理）：排除 <a href="https://github.com/Tencent/WeKnora/pull/2392">#2392</a> 中 @lyingbug 禁用的常见问题解答条目</li>
+<li>修复（mcp-server）：通过<a href="https://github.com/Tencent/WeKnora/pull/2395">#2395</a>中的@lyingbug将MCP Python SDK固定到v1.x</li>
+<li>@lyingbug 在 <a href="https://github.com/Tencent/WeKnora/pull/2397">#2397</a> 中重新设计上传确认对话框</li>
+<li>ci(mcp-server)：删除<a href="https://github.com/Tencent/WeKnora/pull/2398">#2398</a>中@annopick重复的workflow.yml（由mcp-server.yml取代）</li>
+<li>修复(知识): 支持<a href="https://github.com/Tencent/WeKnora/pull/2393">#2393</a>中@BigFishDreamWater上传本地HTML文件</li>
+<li>修复（会话）：通过 <a href="https://github.com/Tencent/WeKnora/pull/2405">#2405</a> 中的 @lyingbug 将外部用户包含在 API 会话组中</li>
+<li>修复（组织）：@hiasky 在 <a href="https://github.com/Tencent/WeKnora/pull/2408">#2408</a> 创建共享空间时传递头像</li>
+<li>壮举（知识）：为 <a href="https://github.com/Tencent/WeKnora/pull/2406">#2406</a> 中@hiasky 选定的文档添加批处理标签对话框</li>
+<li>修复：通过 <a href="https://github.com/Tencent/WeKnora/pull/2417">#2417</a> 中的 @lyingbug 强化共享代理源权限</li>
+<li>ci：通过 @lyingbug 在 <a href="https://github.com/Tencent/WeKnora/pull/2416">#2416</a> 中添加对应用程序、前端和 DocReader 的 PR 检查</li>
+<li>修复（mcp-server）：通过<a href="https://github.com/Tencent/WeKnora/pull/2420">#2420</a>中的@annopick迁移到MCPServer高级API（mcp 2.x）[v1.1.0]</li>
+<li>修复（docparser）：通过 @zldkr 在 <a href="https://github.com/Tencent/WeKnora/pull/2419">#2419</a> 中标准化 PaddleOCR-VL Cloud HTML 表</li>
+<li>test(ci)：稳定 MCP 会话测试并通过 <a href="https://github.com/Tencent/WeKnora/pull/2424">#2424</a> 中的 @lyingbug 解耦前端检查</li>
+<li>修复(mcp): 修复非 UUID Agent ID 无法解析的问题 by @ZhuangShiHao1207 in <a href="https://github.com/Tencent/WeKnora/pull/2422">#2422</a></li>
+<li>修复(sessions): 放行嵌入运行时读取自身会话，修复追问建议 500 与刷新丢对话 by @asmh1989 in <a href="https://github.com/Tencent/WeKnora/pull/2421">#2421</a></li>
+<li>修复（前端）：解决 <a href="https://github.com/Tencent/WeKnora/pull/2426">#2426</a> 中 @lyingbug 的 i18n @ 语法错误和 TDesign 抽屉警告</li>
+<li>修复：在 <a href="https://github.com/Tencent/WeKnora/pull/2429">#2429</a> 中由 @ttommybot 创建后保留 wiki 文件夹路径
+*修复（sqlite）：在<a href="https://github.com/Tencent/WeKnora/pull/2440">#2440</a>中通过@BigFishDreamWater过滤top-k之前的向量候选</li>
+<li>修复：@yuefanxiao 在 <a href="https://github.com/Tencent/WeKnora/pull/2435">#2435</a> 修复 SQLite 下删除数据源失败</li>
+<li>修复（评估）：使用同步通道索引来修复<a href="https://github.com/Tencent/WeKnora/pull/2359">#2359</a>中@lazyayuan的始终为零的检索指标</li>
+<li>fix(frontend): 编辑保存后自动关闭配置编辑器，创建后引导继续 by @lyingbug in <a href="https://github.com/Tencent/WeKnora/pull/2448">#2448</a></li>
+<li>修复（前端）：在 <a href="https://github.com/Tencent/WeKnora/pull/2449">#2449</a> 中通过 @lyingbug 进行语言环境修剪后恢复审核和 KB 活动 i18n</li>
+<li>修复（前端）：通过 @lyingbug 在 <a href="https://github.com/Tencent/WeKnora/pull/2454">#2454</a> 中的通道文件代理路由嵌入受保护的图像</li>
+<li>修复（知识）：<a href="https://github.com/Tencent/WeKnora/pull/2452">#2452</a> 中的 @lyingbug 允许在 URL 导入中使用 xlsx (#2447)</li>
+<li>修复（聊天）：在 <a href="https://github.com/Tencent/WeKnora/pull/2463">#2463</a> 中使用 @BigFishDreamWater 的 jieba 分段中文查询扩展</li>
+<li>修复（知识）：<a href="https://github.com/Tencent/WeKnora/pull/2453">#2453</a> 中 @Myang-print 的表面批量重新解析失败
+*修复（重新排名）：在<a href="https://github.com/Tencent/WeKnora/pull/2501">#2501</a>中通过@BigFishDreamWater在API限制内批量处理LKEAP请求</li>
+<li>修复（聊天）：在 <a href="https://github.com/Tencent/WeKnora/pull/2498">#2498</a> 中保持 @jacentsao 的附件上传状态反应</li>
+<li>修复（重新排名）：通过 @BigFishDreamWater 在 <a href="https://github.com/Tencent/WeKnora/pull/2496">#2496</a> 中标准化 NVIDIA logit 分数
+*修复（重新排序）：在<a href="https://github.com/Tencent/WeKnora/pull/2495">#2495</a>中保留@BigFishDreamWater的代码和数学段落</li>
+<li>修复：计算 <a href="https://github.com/Tencent/WeKnora/pull/2500">#2500</a> 中 @ttommybot 解析进度中跳过的阶段
+*修复（docparser）：在<a href="https://github.com/Tencent/WeKnora/pull/2493">#2493</a>中保留@oscarlius的MinerU自动PDF解析</li>
+<li>feat(mcp-server): 在<a href="https://github.com/Tencent/WeKnora/pull/2497">#2497</a>中添加@FincherYuan的list_shared_knowledge_bases工具</li>
+<li>修复：<a href="https://github.com/Tencent/WeKnora/pull/2503">#2503</a> 中的 @quan020406 从 lint 光标中排除存档的 wiki 页面</li>
+<li>修复（知识）：清除陈旧的 error_message 重新处理并由 @oscarlius 在 <a href="https://github.com/Tencent/WeKnora/pull/2488">#2488</a> 中完成</li>
+<li>修复（知识）：通过 <a href="https://github.com/Tencent/WeKnora/pull/2506">#2506</a> 中的 @lyingbug 清除剩余重新处理路径上的陈旧 error_message</li>
+<li>修复：在 <a href="https://github.com/Tencent/WeKnora/pull/2508">#2508</a> 中通过 @ttommybot 统一组织设置模态滚动</li>
+<li>修复：@ttommybot 在 <a href="https://github.com/Tencent/WeKnora/pull/2514">#2514</a> 中检索后显示答案生成状态</li>
+<li>修复（嵌入）：防止蚂蚁工作者在 <a href="https://github.com/Tencent/WeKnora/pull/2520">#2520</a> 中@qfzc 在空/不匹配结果上出现恐慌和互斥死锁</li>
+<li>壮举（知识）：<a href="https://github.com/Tencent/WeKnora/pull/2528">#2528</a> 中的文件夹树侧边栏、文件夹路径存储以及@lyingbug 的文档重新归档</li>
+<li>修复（前端）：恢复运行时队列 i18n 并防止 <a href="https://github.com/Tencent/WeKnora/pull/2529">#2529</a> 中 @lyingbug 的修剪</li>
+<li>修复（聊天）：在 <a href="https://github.com/Tencent/WeKnora/pull/2525">#2525</a> 中 @KKtwo 嵌入失败期间保留检索结果</li>
+<li>perf(container): 在启动时通过 @lyingbug 在 <a href="https://github.com/Tencent/WeKnora/pull/2530">#2530</a> 中批量查找遗留存储别名</li>
+<li>功能（存储）：支持 <a href="https://github.com/Tencent/WeKnora/pull/2008">#2008</a> 中 @qilifan 的 AWS S3 NoAk 默认凭证</li>
+<li>修复（摘要）：通过 @BigFishDreamWater 在 <a href="https://github.com/Tencent/WeKnora/pull/2538">#2538</a> 中保留跨表块的行</li>
+<li>feat(api)：resource_urls=public 用于 <a href="https://github.com/Tencent/WeKnora/pull/2531">#2531</a> 中 @lyingbug 直接加载的文件 URL</li>
+<li>修复（分块）：在 <a href="https://github.com/Tencent/WeKnora/pull/2539">#2539</a> 中将预览与 @BigFishDreamWater 的父子分割对齐
+*修复（wiki）：确保提示语言始终由<a href="https://github.com/Tencent/WeKnora/pull/2543">#2543</a>中的@lyingbug解决</li>
+<li>修复（分块）：同步预览 swagger 并通过 <a href="https://github.com/Tencent/WeKnora/pull/2541">#2541</a> 中的 @lyingbug 标准化分离器配置</li>
+<li>修复（常见问题解答）：当 @lyingbug 在 <a href="https://github.com/Tencent/WeKnora/pull/2544">#2544</a> 中重试创建时，防止重复条目</li>
+<li>通过 <a href="https://github.com/Tencent/WeKnora/pull/2547">#2547</a> 中的 @lyingbug 改进 Wiki 阅读器布局和修订历史 UX</li>
+<li>修复（分块）：在 <a href="https://github.com/Tencent/WeKnora/pull/2546">#2546</a> 中通过 @BigFishDreamWater 分割之前标准化行结尾</li>
+<li>feat(mcp-server): 在<a href="https://github.com/Tencent/WeKnora/pull/2532">#2532</a>中添加@01luyi Cheng的create_knowledge_from_text工具</li>
+<li>修复：<a href="https://github.com/Tencent/WeKnora/pull/2505">#2505</a> 中 @ttommybot 在回退之前重试文档摘要
+*修复：用<a href="https://github.com/Tencent/WeKnora/pull/2516">#2516</a>中的@quan020406替换所有精确的wiki文本匹配</li>
+<li>feat(im): 在 <a href="https://github.com/Tencent/WeKnora/pull/2483">#2483</a> 中为 @YS-zdck 添加 QQBot #2461 的 Markdown 回复</li>
+<li>杂务（deps）：通过 @dependabot[bot] 在 <a href="https://github.com/Tencent/WeKnora/pull/2481">#2481</a> 中对 /cli 中的 cli-deps 组进行 3 次更新</li>
+<li>feat(feishu-driver): 新增飞书云盘数据源 by @Greenplumwine in <a href="https://github.com/Tencent/WeKnora/pull/2466">#2466</a></li>
+<li>修复（wiki）：从<a href="https://github.com/Tencent/WeKnora/pull/2549">#2549</a>中@pengpengyi92的统计查询中排除存档页面</li>
+<li>修复(im/wecom): 通过 <a href="https://github.com/Tencent/WeKnora/pull/2551">#2551</a> 中的 @yangcongcong-coding 解决 closeConn 和 heartbeatLoop 之间的 longconn 死锁</li>
+<li>修复(块): 恢复未编辑分块的按位置合并 by @mdrkrg in <a href="https://github.com/Tencent/WeKnora/pull/2555">#2555</a></li>
+<li>修复（im/wecom）：<a href="https://github.com/Tencent/WeKnora/pull/2557">#2557</a> 中 @lyingbug 接近其自己生成的范围连接</li>
+<li>修复（块）：受信任分块按精确位置间隙重叠 by @lyingbug in <a href="https://github.com/Tencent/WeKnora/pull/2556">#2556</a></li>
+<li>修复（文档）：通过 <a href="https://github.com/Tencent/WeKnora/pull/2561">#2561</a> 中的 @qfzc 更正代理聊天和知识聊天的 @Router 路径注释</li>
+<li>fix(chunks): 替代重写后的检索结果不用位置匹配 by @mdrkrg in <a href="https://github.com/Tencent/WeKnora/pull/2558">#2558</a></li>
+<li>文档：通过 @lyingbug 在 <a href="https://github.com/Tencent/WeKnora/pull/2350">#2350</a> 中添加全面的 WeKnora 文档</li>
+<li>docs: 部署步骤增加 docker compose pull，防止在 <a href="https://github.com/Tencent/WeKnora/pull/2567">#2567</a> 中恢复使用@WHUTcjh-2024 中的服务器的旧镜像</li>
+<li>文档：补全 docker compose pull 部署与升级说明 by @lyingbug in <a href="https://github.com/Tencent/WeKnora/pull/2570">#2570</a></li>
+<li>恢复 <a href="https://github.com/Tencent/WeKnora/pull/2571">#2571</a> 中 @lyingbug 的“docs: 补全 docker compose pull 部署与升级说明”</li>
+<li>恢复 <a href="https://github.com/Tencent/WeKnora/pull/2572">#2572</a> 中 @lyingbug 的“文档：添加全面的 WeKnora 文档”</li>
+<li>通过 <a href="https://github.com/Tencent/WeKnora/pull/2573">#2573</a> 中的 @lyingbug 更新网站文档</li>
+<li>文档：完整的 docker 在 <a href="https://github.com/Tencent/WeKnora/pull/2574">#2574</a> 中由 @lyingbug 撰写跨部署文档的拉取指南</li>
+<li>文档（网站）：添加官方网站链接并在构建时通过 @lyingbug 在 <a href="https://github.com/Tencent/WeKnora/pull/2576">#2576</a> 中注入版本</li>
+<li>修复(auth): 在 <a href="https://github.com/Tencent/WeKnora/pull/2568">#2568</a> 中 @jiahao6635 进行哈希处理之前不要清理注册密码</li>
+<li>文档（发布）：在 <a href="https://github.com/Tencent/WeKnora/pull/2585">#2585</a> 中由 @lyingbug 准备 v0.7.2 release note 和版本提升</li>
+</ul>
+<h2 id="新贡献者">新贡献者</h2>
+<ul>
+<li>@BigFishDreamWater 在 <a href="https://github.com/Tencent/WeKnora/pull/2329">#2329</a> 中做出了第一个贡献</li>
+<li>@koishi514-Z 在 <a href="https://github.com/Tencent/WeKnora/pull/2318">#2318</a> 中做出了第一个贡献</li>
+<li>@mdrkrg 在 <a href="https://github.com/Tencent/WeKnora/pull/2319">#2319</a> 中做出了第一个贡献</li>
+<li>@FincherYuan 在 <a href="https://github.com/Tencent/WeKnora/pull/2375">#2375</a> 中做出了第一个贡献</li>
+<li>@annopick 在 <a href="https://github.com/Tencent/WeKnora/pull/2371">#2371</a> 中做出了第一个贡献</li>
+<li>@WHUTcjh-2024 在 <a href="https://github.com/Tencent/WeKnora/pull/2314">#2314</a> 中做出了第一个贡献</li>
+<li>@zldkr 在 <a href="https://github.com/Tencent/WeKnora/pull/2419">#2419</a> 中做出了第一个贡献</li>
+<li>@ZhuangShiHao1207 在 <a href="https://github.com/Tencent/WeKnora/pull/2422">#2422</a> 中做出了第一个贡献</li>
+<li>@asmh1989 在 <a href="https://github.com/Tencent/WeKnora/pull/2421">#2421</a> 中做出了第一个贡献</li>
+<li>@lazyayuan 在 <a href="https://github.com/Tencent/WeKnora/pull/2359">#2359</a> 中做出了第一个贡献</li>
+<li>@Myang-print 在 <a href="https://github.com/Tencent/WeKnora/pull/2453">#2453</a> 中做出了他们的第一个贡献</li>
+<li>@oscarlius 在 <a href="https://github.com/Tencent/WeKnora/pull/2493">#2493</a> 中做出了第一个贡献</li>
+<li>@quan020406 在 <a href="https://github.com/Tencent/WeKnora/pull/2503">#2503</a> 中做出了第一个贡献</li>
+<li>@qfzc 在 <a href="https://github.com/Tencent/WeKnora/pull/2520">#2520</a> 中做出了第一个贡献</li>
+<li>@01luyi Cheng 在 <a href="https://github.com/Tencent/WeKnora/pull/2532">#2532</a> 中做出了第一个贡献</li>
+<li>@pengpengyi92 在 <a href="https://github.com/Tencent/WeKnora/pull/2549">#2549</a> 中做出了第一个贡献</li>
+<li>@jiahao6635 在 <a href="https://github.com/Tencent/WeKnora/pull/2568">#2568</a> 中做出了第一个贡献</li>
+</ul>
+<p><strong>完整 Changelog</strong>：<a href="https://github.com/Tencent/WeKnora/compare/v0.7.1...v0.7.2">变更对比链接</a></p>
+<hr></div> </details> </section>   </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/WeKnora/WeKnora_v0.8.0" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>v0.8.0</span> </a> <a href="/zh/release_note/WeKnora/WeKnora_v0.7.1" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>v0.7.1</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/Tencent/WeKnora/releases/tag/v0.7.2" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/Tencent/WeKnora" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>Tencent/WeKnora</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold rail-toc" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>本页目录</summary> <nav data-astro-cid-leljebqj> <a href="#变更架构图" class data-astro-cid-leljebqj>变更架构图</a><a href="#亮点" class data-astro-cid-leljebqj>亮点</a><a href="#发生了什么变化" class data-astro-cid-leljebqj>发生了什么变化</a><a href="#新贡献者" class data-astro-cid-leljebqj>新贡献者</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/releases/weknora/0.9.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.9.1</span> <span class="d" data-astro-cid-leljebqj>26-11-24</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/WeKnora/weknora_0.9.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.9.0</span> <span class="d" data-astro-cid-leljebqj>26-10-29</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/WeKnora/weknora_0.8.3" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.8.3</span> <span class="d" data-astro-cid-leljebqj>26-10-14</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/WeKnora/weknora_0.8.2" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.8.2</span> <span class="d" data-astro-cid-leljebqj>26-09-24</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/WeKnora/WeKnora_v0.8.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.8.0</span> <span class="d" data-astro-cid-leljebqj>26-09-03</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/WeKnora/WeKnora_v0.7.2" aria-current="true" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.7.2</span> <span class="d" data-astro-cid-leljebqj>26-08-07</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/WeKnora/WeKnora_v0.7.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.7.1</span> <span class="d" data-astro-cid-leljebqj>26-07-24</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/WeKnora/WeKnora_v0.7.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v0.7.0</span> <span class="d" data-astro-cid-leljebqj>26-07-17</span> </a> </li> </ul> <a href="/zh/releases/weknora" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 43 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

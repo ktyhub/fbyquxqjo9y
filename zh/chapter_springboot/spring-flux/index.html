@@ -1,0 +1,610 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spring WebFlux中的Flux全面解析 — STAGS NextStack</title><meta name="description" content="STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/chapter_springboot/spring-flux/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/chapter_springboot/spring-flux"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/chapter_springboot/spring-flux/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/chapter_springboot/spring-flux"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="website"><meta property="og:title" content="Spring WebFlux中的Flux全面解析 — STAGS NextStack"><meta property="og:description" content="STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。"><meta property="og:url" content="https://www.stags.cn/zh/chapter_springboot/spring-flux/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/chapter_springboot/spring-flux/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div> <div class="wrap doc-shell"> <details class="doc-side rail-fold" data-rail-fold> <summary class="rail-title">springboot</summary> <details class="rail-toc rail-fold" data-rail-fold> <summary class="rail-title">本页目录</summary> <nav> <a href="#一响应式编程基础" class>一、响应式编程基础</a><a href="#11-什么是flux" class="lv3">1.1 什么是Flux</a><a href="#12-响应式流规范" class="lv3">1.2 响应式流规范</a><a href="#二flux使用方式详解" class>二、Flux使用方式详解</a><a href="#21-创建flux流" class="lv3">2.1 创建Flux流</a><a href="#22-flux操作符分类" class="lv3">2.2 Flux操作符分类</a><a href="#23-defercontextual详解" class="lv3">2.3 deferContextual详解</a><a href="#三flux原理设计" class>三、Flux原理设计</a><a href="#31-背压机制" class="lv3">3.1 背压机制</a><a href="#32-操作符组合原理" class="lv3">3.2 操作符组合原理</a><a href="#33-订阅处理流程" class="lv3">3.3 订阅处理流程</a><a href="#四flux源码分析" class>四、Flux源码分析</a><a href="#41-flux核心结构" class="lv3">4.1 Flux核心结构</a><a href="#42-操作符实现原理" class="lv3">4.2 操作符实现原理</a><a href="#43-装配阶段与订阅阶段" class="lv3">4.3 装配阶段与订阅阶段</a><a href="#44-调度器与线程模型" class="lv3">4.4 调度器与线程模型</a><a href="#五高级flux应用" class>五、高级Flux应用</a><a href="#51-错误处理" class="lv3">5.1 错误处理</a><a href="#52-热流与冷流" class="lv3">5.2 热流与冷流</a><a href="#53-性能优化与调试" class="lv3">5.3 性能优化与调试</a><a href="#54-hooks全局钩子" class="lv3">5.4 Hooks全局钩子</a><a href="#六实战应用案例" class>六、实战应用案例</a><a href="#61-webflux响应式rest-api" class="lv3">6.1 WebFlux响应式REST API</a><a href="#62-数据库异步访问" class="lv3">6.2 数据库异步访问</a> </nav> </details> <h3>springboot</h3> <ul> <li> <a href="/zh/chapter_springboot/1-sample" class="lv0" title="**从一个Demo入手**"> **从一个Demo入手** </a> </li><li> <a href="/zh/chapter_springboot/2-spi" class="lv0" title="**SpringApplication的run方法启动应用程序源码初探**"> **SpringApplication的run方法启动应用程序源码初探** </a> </li><li> <a href="/zh/chapter_springboot/3-run" class="lv0" title="**SpringApplication的run启动方法的全生命周期函数源码**"> **SpringApplication的run启动方法的全生命周期函数源码** </a> </li><li> <a href="/zh/chapter_springboot/4-environment" class="lv0" title="**配置信息加载全解析-(开发自己的配置中心必备功能)**"> **配置信息加载全解析-(开发自己的配置中心必备功能)** </a> </li><li> <a href="/zh/chapter_springboot/5-application-context-init" class="lv0" title="**SpringBoot容器的创建**"> **SpringBoot容器的创建** </a> </li><li> <a href="/zh/chapter_springboot/6-reader-scanner" class="lv0" title="6-reader-scanner"> 6-reader-scanner </a> </li><li> <a href="/zh/chapter_springboot/spring-flux" class="lv0" aria-current="page" title="Spring WebFlux中的Flux全面解析"> Spring WebFlux中的Flux全面解析 </a> </li> </ul> <h3>导航</h3> <ul> <li><a href="/zh/chapters/">全部章节</a></li> <li><a href="/zh/releases/">版本发布</a></li> <li><a href="/">英文站</a></li> </ul> </details> <article> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/">首页</a><span class="sep">/</span><a href="/zh/chapter_springboot">springboot</a><span class="sep">/</span><span>Spring WebFlux中的Flux全面解析</span> </nav> <div class="prose">  <h1 id="spring-webflux中的flux全面解析">Spring WebFlux中的Flux全面解析</h1>
+<p>Flux是Spring响应式编程的核心组件，本文将从使用、原理及源码三个层面全面解析Flux。</p>
+<h2 id="一响应式编程基础">一、响应式编程基础</h2>
+<h3 id="11-什么是flux">1.1 什么是Flux</h3>
+<p>Flux是Reactor库中表示0到N个异步数据序列的发布者(Publisher)：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#0E1116">graph LR</span></span>
+<span class="line"><span style="color:#0E1116">    A["Flux&#x3C;T>"] --> B["onNext(T)"]</span></span>
+<span class="line"><span style="color:#0E1116">    B --> B</span></span>
+<span class="line"><span style="color:#0E1116">    B --> C["onComplete()"]</span></span>
+<span class="line"><span style="color:#0E1116">    B --> D["onError(throwable)"]</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#0E1116">    style A fill:#d0e0ff,stroke:#333</span></span>
+<span class="line"><span style="color:#0E1116">    style B fill:#fff,stroke:#333</span></span>
+<span class="line"><span style="color:#0E1116">    style C fill:#d0ffd0,stroke:#333</span></span>
+<span class="line"><span style="color:#0E1116">    style D fill:#ffd0d0,stroke:#333</span></span></code></pre>
+<h3 id="12-响应式流规范">1.2 响应式流规范</h3>
+<p>Flux遵循响应式流规范(Reactive Streams Specification)，主要接口包括：</p>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>职责</th>
+<th>核心方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Publisher</td>
+<td>数据发布者</td>
+<td>subscribe()</td>
+</tr>
+<tr>
+<td>Subscriber</td>
+<td>数据订阅者</td>
+<td>onSubscribe(), onNext(), onError(), onComplete()</td>
+</tr>
+<tr>
+<td>Subscription</td>
+<td>订阅关系</td>
+<td>request(), cancel()</td>
+</tr>
+<tr>
+<td>Processor</td>
+<td>处理器(同时是发布者和订阅者)</td>
+<td>继承Publisher和Subscriber</td>
+</tr>
+</tbody>
+</table>
+<h2 id="二flux使用方式详解">二、Flux使用方式详解</h2>
+<h3 id="21-创建flux流">2.1 创建Flux流</h3>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#66707B">// 从固定值创建</span></span>
+<span class="line"><span style="color:#0E1116">Flux</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">String</span><span style="color:#702C00">> </span><span style="color:#0E1116">flux1</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Flux.</span><span style="color:#622CBC">just</span><span style="color:#0E1116">(</span><span style="color:#032563">"A"</span><span style="color:#0E1116">, </span><span style="color:#032563">"B"</span><span style="color:#0E1116">, </span><span style="color:#032563">"C"</span><span style="color:#0E1116">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 从集合创建</span></span>
+<span class="line"><span style="color:#0E1116">List</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">String</span><span style="color:#702C00">> </span><span style="color:#0E1116">list</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Arrays.</span><span style="color:#622CBC">asList</span><span style="color:#0E1116">(</span><span style="color:#032563">"X"</span><span style="color:#0E1116">, </span><span style="color:#032563">"Y"</span><span style="color:#0E1116">, </span><span style="color:#032563">"Z"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">Flux</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">String</span><span style="color:#702C00">> </span><span style="color:#0E1116">flux2</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Flux.</span><span style="color:#622CBC">fromIterable</span><span style="color:#0E1116">(list);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 使用区间</span></span>
+<span class="line"><span style="color:#0E1116">Flux</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">Integer</span><span style="color:#702C00">> </span><span style="color:#0E1116">flux3</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Flux.</span><span style="color:#622CBC">range</span><span style="color:#0E1116">(</span><span style="color:#023B95">1</span><span style="color:#0E1116">, </span><span style="color:#023B95">5</span><span style="color:#0E1116">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 空Flux</span></span>
+<span class="line"><span style="color:#0E1116">Flux</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">String</span><span style="color:#702C00">> </span><span style="color:#0E1116">empty</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Flux.</span><span style="color:#622CBC">empty</span><span style="color:#0E1116">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 错误Flux</span></span>
+<span class="line"><span style="color:#0E1116">Flux</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">String</span><span style="color:#702C00">> </span><span style="color:#0E1116">error</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Flux.</span><span style="color:#622CBC">error</span><span style="color:#0E1116">(</span><span style="color:#A0111F">new</span><span style="color:#622CBC"> RuntimeException</span><span style="color:#0E1116">(</span><span style="color:#032563">"发生错误"</span><span style="color:#0E1116">));</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 使用generate逐个生成</span></span>
+<span class="line"><span style="color:#0E1116">Flux</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">String</span><span style="color:#702C00">> </span><span style="color:#0E1116">generated</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Flux.</span><span style="color:#622CBC">generate</span><span style="color:#0E1116">(</span></span>
+<span class="line"><span style="color:#0E1116">        () </span><span style="color:#A0111F">-></span><span style="color:#023B95"> 0</span><span style="color:#0E1116">, </span><span style="color:#66707B">// 初始状态</span></span>
+<span class="line"><span style="color:#0E1116">        (state, sink) </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#0E1116">            sink.</span><span style="color:#622CBC">next</span><span style="color:#0E1116">(</span><span style="color:#032563">"值"</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> state);</span></span>
+<span class="line"><span style="color:#A0111F">            if</span><span style="color:#0E1116"> (state </span><span style="color:#A0111F">==</span><span style="color:#023B95"> 10</span><span style="color:#0E1116">) sink.</span><span style="color:#622CBC">complete</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#A0111F">            return</span><span style="color:#0E1116"> state </span><span style="color:#A0111F">+</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#0E1116">        }</span></span>
+<span class="line"><span style="color:#0E1116">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 使用create以编程方式发出</span></span>
+<span class="line"><span style="color:#0E1116">Flux</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">String</span><span style="color:#702C00">> </span><span style="color:#0E1116">created</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Flux.</span><span style="color:#622CBC">create</span><span style="color:#0E1116">(sink </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#0E1116">    sink.</span><span style="color:#622CBC">next</span><span style="color:#0E1116">(</span><span style="color:#032563">"消息1"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">    sink.</span><span style="color:#622CBC">next</span><span style="color:#0E1116">(</span><span style="color:#032563">"消息2"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">    sink.</span><span style="color:#622CBC">complete</span><span style="color:#0E1116">();</span></span>
+<span class="line"><span style="color:#0E1116">});</span></span></code></pre>
+<h3 id="22-flux操作符分类">2.2 Flux操作符分类</h3>
+<h4 id="转换操作符">转换操作符</h4>
+<table>
+<thead>
+<tr>
+<th>操作符</th>
+<th>功能</th>
+<th>使用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>map</td>
+<td>一对一转换</td>
+<td>对每个元素应用函数</td>
+</tr>
+<tr>
+<td>flatMap</td>
+<td>一对多异步转换</td>
+<td>一个元素映射到多个元素</td>
+</tr>
+<tr>
+<td>handle</td>
+<td>灵活处理元素</td>
+<td>需要根据条件过滤和转换时</td>
+</tr>
+</tbody>
+</table>
+<h4 id="过滤操作符">过滤操作符</h4>
+<table>
+<thead>
+<tr>
+<th>操作符</th>
+<th>功能</th>
+<th>使用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>filter</td>
+<td>条件过滤</td>
+<td>按条件选择元素</td>
+</tr>
+<tr>
+<td>take/skip</td>
+<td>获取/跳过特定数量</td>
+<td>分页或限制数量</td>
+</tr>
+<tr>
+<td>distinct</td>
+<td>去重</td>
+<td>排除重复元素</td>
+</tr>
+</tbody>
+</table>
+<h4 id="组合操作符">组合操作符</h4>
+<table>
+<thead>
+<tr>
+<th>操作符</th>
+<th>功能</th>
+<th>使用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mergeWith</td>
+<td>合并多个流(无序)</td>
+<td>并行处理多个流</td>
+</tr>
+<tr>
+<td>concatWith</td>
+<td>按顺序连接流</td>
+<td>保证流处理顺序</td>
+</tr>
+<tr>
+<td>zip</td>
+<td>组合多个流的元素</td>
+<td>需要配对处理元素</td>
+</tr>
+</tbody>
+</table>
+<h4 id="上下文操作符">上下文操作符</h4>
+<table>
+<thead>
+<tr>
+<th>操作符</th>
+<th>功能</th>
+<th>使用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>contextWrite</td>
+<td>添加上下文信息</td>
+<td>传递元数据如用户信息</td>
+</tr>
+<tr>
+<td>deferContextual</td>
+<td>基于上下文创建流</td>
+<td>根据上下文动态决定内容</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-defercontextual详解">2.3 deferContextual详解</h3>
+<p><code>deferContextual</code>是Flux的强大特性，允许基于上下文动态创建流：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> void</span><span style="color:#622CBC"> test</span><span style="color:#0E1116">() {</span></span>
+<span class="line"><span style="color:#0E1116">    Flux</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">String</span><span style="color:#702C00">> </span><span style="color:#0E1116">messages</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Flux.</span><span style="color:#622CBC">deferContextual</span><span style="color:#0E1116">(ctx </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#0E1116">        String</span><span style="color:#0E1116"> user</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> ctx.</span><span style="color:#622CBC">getOrDefault</span><span style="color:#0E1116">(</span><span style="color:#032563">"user"</span><span style="color:#0E1116">, </span><span style="color:#032563">"游客"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">        String</span><span style="color:#0E1116"> role</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> ctx.</span><span style="color:#622CBC">getOrDefault</span><span style="color:#0E1116">(</span><span style="color:#032563">"role"</span><span style="color:#0E1116">, </span><span style="color:#032563">"anonymous"</span><span style="color:#0E1116">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">        if</span><span style="color:#0E1116"> (</span><span style="color:#032563">"admin"</span><span style="color:#0E1116">.</span><span style="color:#622CBC">equals</span><span style="color:#0E1116">(role)) {</span></span>
+<span class="line"><span style="color:#A0111F">            return</span><span style="color:#0E1116"> Flux.</span><span style="color:#622CBC">just</span><span style="color:#0E1116">(</span><span style="color:#032563">"管理员"</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> user </span><span style="color:#A0111F">+</span><span style="color:#032563"> "，您好"</span><span style="color:#0E1116">, </span><span style="color:#032563">"您有全部权限"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">        } </span><span style="color:#A0111F">else</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#A0111F">            return</span><span style="color:#0E1116"> Flux.</span><span style="color:#622CBC">just</span><span style="color:#0E1116">(</span><span style="color:#032563">"用户"</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> user </span><span style="color:#A0111F">+</span><span style="color:#032563"> "，您好"</span><span style="color:#0E1116">, </span><span style="color:#032563">"您有有限权限"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">        }</span></span>
+<span class="line"><span style="color:#0E1116">    });</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 使用不同上下文订阅</span></span>
+<span class="line"><span style="color:#0E1116">    messages.</span><span style="color:#622CBC">contextWrite</span><span style="color:#0E1116">(Context.</span><span style="color:#622CBC">of</span><span style="color:#0E1116">(</span><span style="color:#032563">"user"</span><span style="color:#0E1116">, </span><span style="color:#032563">"张三"</span><span style="color:#0E1116">, </span><span style="color:#032563">"role"</span><span style="color:#0E1116">, </span><span style="color:#032563">"admin"</span><span style="color:#0E1116">))</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">subscribe</span><span style="color:#0E1116">(msg </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> System.out.</span><span style="color:#622CBC">println</span><span style="color:#0E1116">(</span><span style="color:#032563">"收到: "</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> msg));</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">    messages.</span><span style="color:#622CBC">contextWrite</span><span style="color:#0E1116">(Context.</span><span style="color:#622CBC">of</span><span style="color:#0E1116">(</span><span style="color:#032563">"user"</span><span style="color:#0E1116">, </span><span style="color:#032563">"李四"</span><span style="color:#0E1116">, </span><span style="color:#032563">"role"</span><span style="color:#0E1116">, </span><span style="color:#032563">"user"</span><span style="color:#0E1116">))</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">subscribe</span><span style="color:#0E1116">(msg </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> System.out.</span></span>
+<span class="line"><span style="color:#622CBC">                    println</span><span style="color:#0E1116">(</span><span style="color:#032563">"收到: "</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> msg));</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<h2 id="三flux原理设计">三、Flux原理设计</h2>
+<h3 id="31-背压机制">3.1 背压机制</h3>
+<p>背压是响应式流的核心机制，使下游能控制上游生产速率：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#0E1116">sequenceDiagram</span></span>
+<span class="line"><span style="color:#0E1116">    participant 订阅者</span></span>
+<span class="line"><span style="color:#0E1116">    participant Flux</span></span>
+<span class="line"><span style="color:#0E1116">    participant 上游源</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">    订阅者->>Flux: subscribe()</span></span>
+<span class="line"><span style="color:#0E1116">    Flux->>订阅者: onSubscribe(subscription)</span></span>
+<span class="line"><span style="color:#0E1116">    订阅者->>Flux: subscription.request(10)</span></span>
+<span class="line"><span style="color:#0E1116">    Flux->>上游源: request(10)</span></span>
+<span class="line"><span style="color:#0E1116">    上游源->>Flux: onNext(data1)</span></span>
+<span class="line"><span style="color:#0E1116">    Flux->>订阅者: onNext(data1)</span></span>
+<span class="line"><span style="color:#0E1116">    上游源->>Flux: onNext(data2)</span></span>
+<span class="line"><span style="color:#0E1116">    Flux->>订阅者: onNext(data2)</span></span>
+<span class="line"><span style="color:#0E1116">    订阅者->>Flux: subscription.request(5)</span></span>
+<span class="line"><span style="color:#0E1116">    Flux->>上游源: request(5)</span></span></code></pre>
+<p>背压策略：</p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>描述</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BUFFER</td>
+<td>缓存多余元素</td>
+<td>上游数据突发但总体可控</td>
+</tr>
+<tr>
+<td>DROP</td>
+<td>丢弃多余元素</td>
+<td>只关心最新数据</td>
+</tr>
+<tr>
+<td>ERROR</td>
+<td>发出错误信号</td>
+<td>拒绝超过容量的处理</td>
+</tr>
+<tr>
+<td>LATEST</td>
+<td>保留最新元素</td>
+<td>只需最新状态</td>
+</tr>
+<tr>
+<td>IGNORE</td>
+<td>忽略背压(危险)</td>
+<td>小数据量，内存充足</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-操作符组合原理">3.2 操作符组合原理</h3>
+<p>操作符组合采用装饰者模式，每个操作符返回一个新的Flux实例：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#0E1116">graph LR</span></span>
+<span class="line"><span style="color:#0E1116">    A[FluxJust] --> B[FluxMap]</span></span>
+<span class="line"><span style="color:#0E1116">    B --> C[FluxFilter]</span></span>
+<span class="line"><span style="color:#0E1116">    C --> D[FluxSubscriber]</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#0E1116">    style A fill:#ffd700</span></span>
+<span class="line"><span style="color:#0E1116">    style B fill:#87cefa</span></span>
+<span class="line"><span style="color:#0E1116">    style C fill:#90ee90</span></span>
+<span class="line"><span style="color:#0E1116">    style D fill:#ff6347</span></span></code></pre>
+<h3 id="33-订阅处理流程">3.3 订阅处理流程</h3>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#0E1116">graph TD</span></span>
+<span class="line"><span style="color:#0E1116">    A[订阅] --> B[subscribe方法]</span></span>
+<span class="line"><span style="color:#0E1116">    B --> C{是否有Subscriber?}</span></span>
+<span class="line"><span style="color:#0E1116">    C -->|是| D[调用实际Subscriber]</span></span>
+<span class="line"><span style="color:#0E1116">    C -->|否| E[创建LambdaSubscriber]</span></span>
+<span class="line"><span style="color:#0E1116">    D --> F[onSubscribe]</span></span>
+<span class="line"><span style="color:#0E1116">    E --> F</span></span>
+<span class="line"><span style="color:#0E1116">    F --> G[request信号]</span></span>
+<span class="line"><span style="color:#0E1116">    G --> H[Publisher发送数据]</span></span>
+<span class="line"><span style="color:#0E1116">    H --> I[onNext处理]</span></span>
+<span class="line"><span style="color:#0E1116">    I --> J{是否继续?}</span></span>
+<span class="line"><span style="color:#0E1116">    J -->|是| G</span></span>
+<span class="line"><span style="color:#0E1116">    J -->|否| K[onComplete/onError]</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#0E1116">    style A fill:#d0e0ff</span></span>
+<span class="line"><span style="color:#0E1116">    style K fill:#ffe0d0</span></span></code></pre>
+<h2 id="四flux源码分析">四、Flux源码分析</h2>
+<h3 id="41-flux核心结构">4.1 Flux核心结构</h3>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#0E1116">classDiagram</span></span>
+<span class="line"><span style="color:#0E1116">    class Publisher {</span></span>
+<span class="line"><span style="color:#0E1116">        +subscribe(Subscriber)</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">    class CorePublisher {</span></span>
+<span class="line"><span style="color:#0E1116">        +subscribe(CoreSubscriber)</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">    class Flux {</span></span>
+<span class="line"><span style="color:#0E1116">        +just()</span></span>
+<span class="line"><span style="color:#0E1116">        +map()</span></span>
+<span class="line"><span style="color:#0E1116">        +filter()</span></span>
+<span class="line"><span style="color:#0E1116">        +flatMap()</span></span>
+<span class="line"><span style="color:#0E1116">        +subscribe()</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">    class FluxOperator {</span></span>
+<span class="line"><span style="color:#0E1116">        -source</span></span>
+<span class="line"><span style="color:#0E1116">        +subscribe(CoreSubscriber)</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#0E1116">    Publisher &#x3C;|-- CorePublisher</span></span>
+<span class="line"><span style="color:#0E1116">    CorePublisher &#x3C;|-- Flux</span></span>
+<span class="line"><span style="color:#0E1116">    Flux &#x3C;|-- FluxOperator</span></span></code></pre>
+<h3 id="42-操作符实现原理">4.2 操作符实现原理</h3>
+<p>以<code>map</code>操作符为例分析：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> final</span><span style="color:#A0111F"> &#x3C;</span><span style="color:#0E1116">V</span><span style="color:#A0111F">></span><span style="color:#0E1116"> Flux</span><span style="color:#A0111F">&#x3C;</span><span style="color:#0E1116">V</span><span style="color:#A0111F">></span><span style="color:#622CBC"> map</span><span style="color:#0E1116">(Function</span><span style="color:#A0111F">&#x3C;?</span><span style="color:#023B95"> super</span><span style="color:#0E1116"> T, </span><span style="color:#A0111F">?</span><span style="color:#0E1116"> extends V</span><span style="color:#A0111F">></span><span style="color:#0E1116"> mapper) {</span></span>
+<span class="line"><span style="color:#A0111F">    if</span><span style="color:#0E1116"> (</span><span style="color:#023B95">this</span><span style="color:#A0111F"> instanceof</span><span style="color:#0E1116"> Fuseable) {</span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#622CBC"> onAssembly</span><span style="color:#0E1116">(</span><span style="color:#A0111F">new</span><span style="color:#0E1116"> FluxMapFuseable&#x3C;>(</span><span style="color:#023B95">this</span><span style="color:#0E1116">, mapper));</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#A0111F">    return</span><span style="color:#622CBC"> onAssembly</span><span style="color:#0E1116">(</span><span style="color:#A0111F">new</span><span style="color:#0E1116"> FluxMap&#x3C;>(</span><span style="color:#023B95">this</span><span style="color:#0E1116">, mapper));</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<p><code>FluxMap</code>是个包装器，持有源Flux并实现处理逻辑：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F">final</span><span style="color:#A0111F"> class</span><span style="color:#702C00"> FluxMap</span><span style="color:#0E1116">&#x3C;</span><span style="color:#A0111F">T</span><span style="color:#0E1116">, </span><span style="color:#A0111F">R</span><span style="color:#0E1116">> </span><span style="color:#A0111F">extends</span><span style="color:#023B95"> FluxOperator</span><span style="color:#0E1116">&#x3C;</span><span style="color:#A0111F">T</span><span style="color:#0E1116">, </span><span style="color:#A0111F">R</span><span style="color:#0E1116">> {</span></span>
+<span class="line"><span style="color:#A0111F">    final</span><span style="color:#0E1116"> Function</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">?</span><span style="color:#A0111F"> super</span><span style="color:#A0111F"> T</span><span style="color:#702C00">, </span><span style="color:#A0111F">?</span><span style="color:#A0111F"> extends</span><span style="color:#A0111F"> R</span><span style="color:#702C00">> </span><span style="color:#0E1116">mapper;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">    // 当有订阅发生时</span></span>
+<span class="line"><span style="color:#0E1116">    @</span><span style="color:#A0111F">Override</span></span>
+<span class="line"><span style="color:#A0111F">    public</span><span style="color:#A0111F"> void</span><span style="color:#622CBC"> subscribe</span><span style="color:#0E1116">(CoreSubscriber&#x3C;</span><span style="color:#A0111F">?</span><span style="color:#A0111F"> super</span><span style="color:#A0111F"> R</span><span style="color:#0E1116">> </span><span style="color:#702C00">actual</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#0E1116">        source.</span><span style="color:#622CBC">subscribe</span><span style="color:#0E1116">(</span><span style="color:#A0111F">new</span><span style="color:#0E1116"> MapSubscriber&#x3C;>(actual, mapper));</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">    // 内部订阅者实现</span></span>
+<span class="line"><span style="color:#A0111F">    static</span><span style="color:#A0111F"> final</span><span style="color:#A0111F"> class</span><span style="color:#702C00"> MapSubscriber</span><span style="color:#0E1116">&#x3C;</span><span style="color:#A0111F">T</span><span style="color:#0E1116">, </span><span style="color:#A0111F">R</span><span style="color:#0E1116">> </span><span style="color:#A0111F">implements</span><span style="color:#023B95"> InnerOperator</span><span style="color:#0E1116">&#x3C;</span><span style="color:#A0111F">T</span><span style="color:#0E1116">, </span><span style="color:#A0111F">R</span><span style="color:#0E1116">> {</span></span>
+<span class="line"><span style="color:#66707B">        // 实现onNext等方法，对每个元素应用mapper函数</span></span>
+<span class="line"><span style="color:#0E1116">        @</span><span style="color:#A0111F">Override</span></span>
+<span class="line"><span style="color:#A0111F">        public</span><span style="color:#A0111F"> void</span><span style="color:#622CBC"> onNext</span><span style="color:#0E1116">(T </span><span style="color:#702C00">t</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#0E1116">            R</span><span style="color:#0E1116"> mapped;</span></span>
+<span class="line"><span style="color:#A0111F">            try</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#0E1116">                mapped </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> mapper.</span><span style="color:#622CBC">apply</span><span style="color:#0E1116">(t);</span></span>
+<span class="line"><span style="color:#0E1116">            } </span><span style="color:#A0111F">catch</span><span style="color:#0E1116"> (Throwable </span><span style="color:#702C00">e</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#622CBC">                onError</span><span style="color:#0E1116">(e);</span></span>
+<span class="line"><span style="color:#A0111F">                return</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#0E1116">            }</span></span>
+<span class="line"><span style="color:#0E1116">            actual.</span><span style="color:#622CBC">onNext</span><span style="color:#0E1116">(mapped);</span></span>
+<span class="line"><span style="color:#0E1116">        }</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<h3 id="43-装配阶段与订阅阶段">4.3 装配阶段与订阅阶段</h3>
+<p>Flux操作遵循两阶段处理：</p>
+<ol>
+<li>
+<p><strong>装配阶段</strong>：构建操作符链</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#0E1116">Flux</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">Integer</span><span style="color:#702C00">> </span><span style="color:#0E1116">flux</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Flux.</span><span style="color:#622CBC">range</span><span style="color:#0E1116">(</span><span style="color:#023B95">1</span><span style="color:#0E1116">, </span><span style="color:#023B95">10</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">    .</span><span style="color:#622CBC">map</span><span style="color:#0E1116">(i </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> i </span><span style="color:#A0111F">*</span><span style="color:#023B95"> 2</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">    .</span><span style="color:#622CBC">filter</span><span style="color:#0E1116">(i </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> i </span><span style="color:#A0111F">></span><span style="color:#023B95"> 5</span><span style="color:#0E1116">);</span></span></code></pre>
+</li>
+<li>
+<p><strong>订阅阶段</strong>：触发实际数据流</p>
+</li>
+</ol>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F"> public</span><span style="color:#A0111F"> void</span><span style="color:#622CBC"> teset</span><span style="color:#0E1116">() {</span></span>
+<span class="line"><span style="color:#0E1116">    flux.</span><span style="color:#622CBC">subscribe</span><span style="color:#0E1116">(</span></span>
+<span class="line"><span style="color:#0E1116">            value </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> System.out.</span><span style="color:#622CBC">println</span><span style="color:#0E1116">(value),</span></span>
+<span class="line"><span style="color:#0E1116">            error </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> error.</span><span style="color:#622CBC">printStackTrace</span><span style="color:#0E1116">(),</span></span>
+<span class="line"><span style="color:#0E1116">            () </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> System.out.</span><span style="color:#622CBC">println</span><span style="color:#0E1116">(</span><span style="color:#032563">"完成"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">    );</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<h3 id="44-调度器与线程模型">4.4 调度器与线程模型</h3>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#0E1116">graph TD</span></span>
+<span class="line"><span style="color:#0E1116">    A[源Publisher] --> B{是否需要调度?}</span></span>
+<span class="line"><span style="color:#0E1116">    B -->|是| C[publishOn/subscribeOn]</span></span>
+<span class="line"><span style="color:#0E1116">    B -->|否| D[同一线程处理]</span></span>
+<span class="line"><span style="color:#0E1116">    C --> E[选择调度器]</span></span>
+<span class="line"><span style="color:#0E1116">    E --> F[Schedulers.immediate]</span></span>
+<span class="line"><span style="color:#0E1116">    E --> G[Schedulers.single]</span></span>
+<span class="line"><span style="color:#0E1116">    E --> H[Schedulers.parallel]</span></span>
+<span class="line"><span style="color:#0E1116">    E --> I[Schedulers.boundedElastic]</span></span>
+<span class="line"><span style="color:#0E1116">    </span></span>
+<span class="line"><span style="color:#0E1116">    style A fill:#d0e0ff</span></span>
+<span class="line"><span style="color:#0E1116">    style E fill:#ffe0d0</span></span></code></pre>
+<ul>
+<li><strong>publishOn</strong>: 影响后续操作符的执行线程</li>
+<li><strong>subscribeOn</strong>: 影响订阅信号的传递线程，通常影响源Publisher</li>
+</ul>
+<h2 id="五高级flux应用">五、高级Flux应用</h2>
+<h3 id="51-错误处理">5.1 错误处理</h3>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#0E1116">Flux</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">String</span><span style="color:#702C00">> </span><span style="color:#0E1116">flux</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Flux.</span><span style="color:#622CBC">just</span><span style="color:#0E1116">(</span><span style="color:#032563">"A"</span><span style="color:#0E1116">, </span><span style="color:#032563">"B"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">concatWith</span><span style="color:#0E1116">(Flux.</span><span style="color:#622CBC">error</span><span style="color:#0E1116">(</span><span style="color:#A0111F">new</span><span style="color:#622CBC"> RuntimeException</span><span style="color:#0E1116">(</span><span style="color:#032563">"发生错误"</span><span style="color:#0E1116">)))</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">concatWith</span><span style="color:#0E1116">(Flux.</span><span style="color:#622CBC">just</span><span style="color:#0E1116">(</span><span style="color:#032563">"C"</span><span style="color:#0E1116">, </span><span style="color:#032563">"D"</span><span style="color:#0E1116">))</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">onErrorResume</span><span style="color:#0E1116">(e </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#0E1116">            System.err.</span><span style="color:#622CBC">println</span><span style="color:#0E1116">(</span><span style="color:#032563">"处理错误: "</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> e.</span><span style="color:#622CBC">getMessage</span><span style="color:#0E1116">());</span></span>
+<span class="line"><span style="color:#A0111F">            return</span><span style="color:#0E1116"> Flux.</span><span style="color:#622CBC">just</span><span style="color:#0E1116">(</span><span style="color:#032563">"替代值"</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">        })</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">doOnError</span><span style="color:#0E1116">(e </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> System.err.</span><span style="color:#622CBC">println</span><span style="color:#0E1116">(</span><span style="color:#032563">"记录错误: "</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> e.</span><span style="color:#622CBC">getMessage</span><span style="color:#0E1116">()))</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">retry</span><span style="color:#0E1116">(</span><span style="color:#023B95">3</span><span style="color:#0E1116">);</span></span></code></pre>
+<p>错误处理策略对比：</p>
+<table>
+<thead>
+<tr>
+<th>操作符</th>
+<th>行为</th>
+<th>使用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>onErrorReturn</td>
+<td>提供默认值</td>
+<td>简单错误恢复</td>
+</tr>
+<tr>
+<td>onErrorResume</td>
+<td>提供备选Publisher</td>
+<td>复杂错误恢复</td>
+</tr>
+<tr>
+<td>onErrorContinue</td>
+<td>跳过错误元素继续</td>
+<td>部分数据异常但不影响整体</td>
+</tr>
+<tr>
+<td>retry</td>
+<td>重新订阅源</td>
+<td>临时错误可能自动恢复</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-热流与冷流">5.2 热流与冷流</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>特点</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冷流</td>
+<td>每个订阅者获取完整历史数据</td>
+<td>Flux.range()</td>
+</tr>
+<tr>
+<td>热流</td>
+<td>订阅者只获取订阅后的数据</td>
+<td>Flux.push()、ConnectableFlux</td>
+</tr>
+</tbody>
+</table>
+<p>转换冷流为热流：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> void</span><span style="color:#622CBC"> test</span><span style="color:#0E1116">() {</span></span>
+<span class="line"><span style="color:#66707B">// 创建共享的热流</span></span>
+<span class="line"><span style="color:#0E1116">    ConnectableFlux</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">Integer</span><span style="color:#702C00">> </span><span style="color:#0E1116">hotFlux</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Flux.</span><span style="color:#622CBC">range</span><span style="color:#0E1116">(</span><span style="color:#023B95">1</span><span style="color:#0E1116">, </span><span style="color:#023B95">10</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">delayElements</span><span style="color:#0E1116">(Duration.</span><span style="color:#622CBC">ofMillis</span><span style="color:#0E1116">(</span><span style="color:#023B95">100</span><span style="color:#0E1116">))</span></span>
+<span class="line"><span style="color:#0E1116">            .</span><span style="color:#622CBC">publish</span><span style="color:#0E1116">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 启动热流数据生成</span></span>
+<span class="line"><span style="color:#0E1116">    hotFlux.</span><span style="color:#622CBC">connect</span><span style="color:#0E1116">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 延迟订阅，只能收到订阅后的数据</span></span>
+<span class="line"><span style="color:#0E1116">    Thread.</span><span style="color:#622CBC">sleep</span><span style="color:#0E1116">(</span><span style="color:#023B95">500</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">    hotFlux.</span><span style="color:#622CBC">subscribe</span><span style="color:#0E1116">(i </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> System.out.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#622CBC">            println</span><span style="color:#0E1116">(</span><span style="color:#032563">"订阅者1: "</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> i));</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">    Thread.</span><span style="color:#622CBC">sleep</span><span style="color:#0E1116">(</span><span style="color:#023B95">200</span><span style="color:#0E1116">);</span></span>
+<span class="line"><span style="color:#0E1116">    hotFlux.</span><span style="color:#622CBC">subscribe</span><span style="color:#0E1116">(i </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> System.out.</span><span style="color:#622CBC">println</span><span style="color:#0E1116">(</span><span style="color:#032563">"订阅者2: "</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> i));</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<h3 id="53-性能优化与调试">5.3 性能优化与调试</h3>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#0E1116">Flux</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">Integer</span><span style="color:#702C00">> </span><span style="color:#0E1116">flux</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Flux.</span><span style="color:#622CBC">range</span><span style="color:#0E1116">(</span><span style="color:#023B95">1</span><span style="color:#0E1116">, </span><span style="color:#023B95">1000</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">checkpoint</span><span style="color:#0E1116">(</span><span style="color:#032563">"来源处"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">map</span><span style="color:#0E1116">(i </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> i </span><span style="color:#A0111F">*</span><span style="color:#023B95"> 2</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">checkpoint</span><span style="color:#0E1116">(</span><span style="color:#032563">"映射后"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">filter</span><span style="color:#0E1116">(i </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> i </span><span style="color:#A0111F">%</span><span style="color:#023B95"> 3</span><span style="color:#A0111F"> ==</span><span style="color:#023B95"> 0</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">checkpoint</span><span style="color:#0E1116">(</span><span style="color:#032563">"过滤后"</span><span style="color:#0E1116">, </span><span style="color:#023B95">true</span><span style="color:#0E1116">) </span><span style="color:#66707B">// 启用堆栈跟踪</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">doOnNext</span><span style="color:#0E1116">(i </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> System.out.</span><span style="color:#622CBC">println</span><span style="color:#0E1116">(</span><span style="color:#032563">"处理: "</span><span style="color:#A0111F"> +</span><span style="color:#0E1116"> i))</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">metrics</span><span style="color:#0E1116">() </span><span style="color:#66707B">// 添加指标监控</span></span>
+<span class="line"><span style="color:#0E1116">        .</span><span style="color:#622CBC">log</span><span style="color:#0E1116">();    </span><span style="color:#66707B">// 启用日志</span></span></code></pre>
+<h3 id="54-hooks全局钩子">5.4 Hooks全局钩子</h3>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#66707B">// 全局操作符错误处理</span></span>
+<span class="line"><span style="color:#0E1116">Hooks.</span><span style="color:#622CBC">onOperatorError</span><span style="color:#0E1116">((error, obj) </span><span style="color:#A0111F">-></span><span style="color:#0E1116">{</span></span>
+<span class="line"><span style="color:#0E1116">        log.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#622CBC">error</span><span style="color:#0E1116">(</span><span style="color:#032563">"操作符错误: {}, 值: {}"</span><span style="color:#0E1116">,error.</span><span style="color:#622CBC">getMessage</span><span style="color:#0E1116">(),obj);</span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#A0111F"> new</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#622CBC">CustomException</span><span style="color:#0E1116">(</span><span style="color:#032563">"自定义错误"</span><span style="color:#0E1116">,error);</span></span>
+<span class="line"><span style="color:#0E1116">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 每个操作符添加跟踪</span></span>
+<span class="line"><span style="color:#0E1116">        Hooks.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#622CBC">onOperatorDebug</span><span style="color:#0E1116">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B">// 清理钩子</span></span>
+<span class="line"><span style="color:#0E1116">Hooks.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#622CBC">resetOnOperatorError</span><span style="color:#0E1116">();</span></span></code></pre>
+<h2 id="六实战应用案例">六、实战应用案例</h2>
+<h3 id="61-webflux响应式rest-api">6.1 WebFlux响应式REST API</h3>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"></span>
+<span class="line"><span style="color:#0E1116">@</span><span style="color:#A0111F">RestController</span></span>
+<span class="line"><span style="color:#0E1116">@</span><span style="color:#A0111F">RequestMapping</span><span style="color:#0E1116">(</span><span style="color:#032563">"/api/products"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> class</span><span style="color:#702C00"> ProductController</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#A0111F">    private</span><span style="color:#A0111F"> final</span><span style="color:#0E1116"> ProductRepository</span><span style="color:#0E1116"> repository;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">    @</span><span style="color:#A0111F">GetMapping</span></span>
+<span class="line"><span style="color:#A0111F">    public</span><span style="color:#0E1116"> Flux&#x3C;</span><span style="color:#A0111F">Product</span><span style="color:#0E1116">> </span><span style="color:#622CBC">getAllProducts</span><span style="color:#0E1116">() {</span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#0E1116"> repository.</span><span style="color:#622CBC">findAll</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">                .</span><span style="color:#622CBC">delayElements</span><span style="color:#0E1116">(Duration.</span><span style="color:#622CBC">ofMillis</span><span style="color:#0E1116">(</span><span style="color:#023B95">50</span><span style="color:#0E1116">)) </span><span style="color:#66707B">// 模拟延迟</span></span>
+<span class="line"><span style="color:#0E1116">                .</span><span style="color:#622CBC">doOnNext</span><span style="color:#0E1116">(p </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> log.</span><span style="color:#622CBC">info</span><span style="color:#0E1116">(</span><span style="color:#032563">"获取产品: {}"</span><span style="color:#0E1116">, p.</span><span style="color:#622CBC">getName</span><span style="color:#0E1116">()));</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">    @</span><span style="color:#A0111F">GetMapping</span><span style="color:#0E1116">(</span><span style="color:#032563">"/search"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#A0111F">    public</span><span style="color:#0E1116"> Flux&#x3C;</span><span style="color:#A0111F">Product</span><span style="color:#0E1116">> </span><span style="color:#622CBC">search</span><span style="color:#0E1116">(@</span><span style="color:#A0111F">RequestParam</span><span style="color:#0E1116"> String </span><span style="color:#702C00">keyword</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#0E1116"> repository.</span><span style="color:#622CBC">findAll</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">                .</span><span style="color:#622CBC">filter</span><span style="color:#0E1116">(p </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> p.</span><span style="color:#622CBC">getName</span><span style="color:#0E1116">().</span><span style="color:#622CBC">contains</span><span style="color:#0E1116">(keyword))</span></span>
+<span class="line"><span style="color:#0E1116">                .</span><span style="color:#622CBC">sort</span><span style="color:#0E1116">(Comparator.</span><span style="color:#622CBC">comparing</span><span style="color:#0E1116">(Product</span><span style="color:#A0111F">::</span><span style="color:#0E1116">getPrice));</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">    @</span><span style="color:#A0111F">PostMapping</span></span>
+<span class="line"><span style="color:#A0111F">    public</span><span style="color:#0E1116"> Mono&#x3C;</span><span style="color:#A0111F">Product</span><span style="color:#0E1116">> </span><span style="color:#622CBC">createProduct</span><span style="color:#0E1116">(@</span><span style="color:#A0111F">RequestBody</span><span style="color:#0E1116"> Product </span><span style="color:#702C00">product</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#0E1116"> repository.</span><span style="color:#622CBC">save</span><span style="color:#0E1116">(product)</span></span>
+<span class="line"><span style="color:#0E1116">                .</span><span style="color:#622CBC">doOnSuccess</span><span style="color:#0E1116">(p </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> log.</span><span style="color:#622CBC">info</span><span style="color:#0E1116">(</span><span style="color:#032563">"创建产品成功: {}"</span><span style="color:#0E1116">, p.</span><span style="color:#622CBC">getId</span><span style="color:#0E1116">()));</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<h3 id="62-数据库异步访问">6.2 数据库异步访问</h3>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#A0111F">public</span><span style="color:#A0111F"> class</span><span style="color:#702C00"> ReactiveProductService</span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#A0111F">    private</span><span style="color:#A0111F"> final</span><span style="color:#0E1116"> ReactiveMongoRepository</span><span style="color:#702C00">&#x3C;</span><span style="color:#A0111F">Product</span><span style="color:#702C00">, </span><span style="color:#A0111F">String</span><span style="color:#702C00">> </span><span style="color:#0E1116">repository;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">    public</span><span style="color:#0E1116"> Flux&#x3C;</span><span style="color:#A0111F">ProductDto</span><span style="color:#0E1116">> </span><span style="color:#622CBC">getTopProducts</span><span style="color:#0E1116">() {</span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#0E1116"> repository.</span><span style="color:#622CBC">findAll</span><span style="color:#0E1116">()</span></span>
+<span class="line"><span style="color:#0E1116">                .</span><span style="color:#622CBC">filter</span><span style="color:#0E1116">(p </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> p.</span><span style="color:#622CBC">isActive</span><span style="color:#0E1116">())</span></span>
+<span class="line"><span style="color:#0E1116">                .</span><span style="color:#622CBC">sort</span><span style="color:#0E1116">(Comparator.</span><span style="color:#622CBC">comparing</span><span style="color:#0E1116">(Product</span><span style="color:#A0111F">::</span><span style="color:#0E1116">getSales).</span><span style="color:#622CBC">reversed</span><span style="color:#0E1116">())</span></span>
+<span class="line"><span style="color:#0E1116">                .</span><span style="color:#622CBC">take</span><span style="color:#0E1116">(</span><span style="color:#023B95">10</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">                .</span><span style="color:#622CBC">flatMap</span><span style="color:#0E1116">(</span><span style="color:#023B95">this</span><span style="color:#A0111F">::</span><span style="color:#0E1116">enrichProduct)</span></span>
+<span class="line"><span style="color:#0E1116">                .</span><span style="color:#622CBC">timeout</span><span style="color:#0E1116">(Duration.</span><span style="color:#622CBC">ofSeconds</span><span style="color:#0E1116">(</span><span style="color:#023B95">3</span><span style="color:#0E1116">));</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">    private</span><span style="color:#0E1116"> Mono&#x3C;</span><span style="color:#A0111F">ProductDto</span><span style="color:#0E1116">> </span><span style="color:#622CBC">enrichProduct</span><span style="color:#0E1116">(Product </span><span style="color:#702C00">product</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#0E1116"> Mono.</span><span style="color:#622CBC">zip</span><span style="color:#0E1116">(</span></span>
+<span class="line"><span style="color:#0E1116">                categoryService.</span><span style="color:#622CBC">getCategory</span><span style="color:#0E1116">(product.</span><span style="color:#622CBC">getCategoryId</span><span style="color:#0E1116">()),</span></span>
+<span class="line"><span style="color:#0E1116">                reviewService.</span><span style="color:#622CBC">getAverageRating</span><span style="color:#0E1116">(product.</span><span style="color:#622CBC">getId</span><span style="color:#0E1116">())</span></span>
+<span class="line"><span style="color:#0E1116">        ).</span><span style="color:#622CBC">map</span><span style="color:#0E1116">(tuple </span><span style="color:#A0111F">-></span><span style="color:#0E1116"> {</span></span>
+<span class="line"><span style="color:#0E1116">            ProductDto</span><span style="color:#0E1116"> dto</span><span style="color:#A0111F"> =</span><span style="color:#A0111F"> new</span><span style="color:#622CBC"> ProductDto</span><span style="color:#0E1116">(product);</span></span>
+<span class="line"><span style="color:#0E1116">            dto.</span><span style="color:#622CBC">setCategoryName</span><span style="color:#0E1116">(tuple.</span><span style="color:#622CBC">getT1</span><span style="color:#0E1116">().</span><span style="color:#622CBC">getName</span><span style="color:#0E1116">());</span></span>
+<span class="line"><span style="color:#0E1116">            dto.</span><span style="color:#622CBC">setRating</span><span style="color:#0E1116">(tuple.</span><span style="color:#622CBC">getT2</span><span style="color:#0E1116">());</span></span>
+<span class="line"><span style="color:#A0111F">            return</span><span style="color:#0E1116"> dto;</span></span>
+<span class="line"><span style="color:#0E1116">        });</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<h2 id="七总结与最佳实践">七、总结与最佳实践</h2>
+<h3 id="优势与限制">优势与限制</h3>
+<table>
+<thead>
+<tr>
+<th>优势</th>
+<th>限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高吞吐量</td>
+<td>学习曲线陡峭</td>
+</tr>
+<tr>
+<td>非阻塞式</td>
+<td>调试复杂性</td>
+</tr>
+<tr>
+<td>背压支持</td>
+<td>异常栈跟踪难度大</td>
+</tr>
+<tr>
+<td>功能丰富的操作符</td>
+<td>不适合CPU密集型计算</td>
+</tr>
+</tbody>
+</table>
+<h3 id="最佳实践">最佳实践</h3>
+<ol>
+<li><strong>合理使用调度器</strong>：针对I/O操作使用<code>boundedElastic</code>，计算操作使用<code>parallel</code></li>
+<li><strong>避免阻塞操作</strong>：永远不在响应式流中使用阻塞API，用响应式替代</li>
+<li><strong>错误处理</strong>：总是为流添加错误处理，避免未处理异常导致序列终止</li>
+<li><strong>避免过度使用操作符</strong>：链式调用虽然优雅，但过长的链条难以维护</li>
+<li><strong>命名装配点</strong>：使用<code>checkpoint</code>标记关键流处理节点，方便调试</li>
+<li><strong>热流注意事项</strong>：处理热流时要注意订阅时机和资源释放</li>
+</ol>
+<p>以上就是对Spring WebFlux中Flux的全面解析，从使用到原理再到源码，希望能帮助你更好地理解和应用响应式编程。</p>  </div> <div class="pager"> <a href="/zh/chapter_springboot/6-reader-scanner"> <span class="k">← 上一篇</span> <span class="t">6-reader-scanner</span> </a> <span></span> </div> </article> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function d(){const e=window.matchMedia("(min-width: 901px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(n=>{n.open=e.matches})};t(),e.addEventListener?.("change",t)}d();const o=document.querySelector("[data-reading-progress]");if(o){const e=()=>{const t=document.documentElement,n=t.scrollHeight-window.innerHeight;o.style.width=`${n>0?Math.min(100,Math.max(0,t.scrollTop/n*100)):0}%`};window.addEventListener("scroll",e,{passive:!0}),window.addEventListener("resize",e),e()}</script>

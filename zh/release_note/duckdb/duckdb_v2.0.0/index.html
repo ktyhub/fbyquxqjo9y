@@ -1,0 +1,981 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>duckdb v2.0.0 — STAGS NextStack</title><meta name="description" content="This release of DuckDB is named 'Cyanoptera' after Spatula Cyanoptera, a species of duck found in western North and South America."><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/duckdb/duckdb_v2.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/duckdb/2.0.0"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/duckdb/duckdb_v2.0.0/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/duckdb/2.0.0"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="duckdb v2.0.0 — STAGS NextStack"><meta property="og:description" content="This release of DuckDB is named 'Cyanoptera' after Spatula Cyanoptera, a species of duck found in western North and South America."><meta property="og:url" content="https://www.stags.cn/zh/release_note/duckdb/duckdb_v2.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/duckdb/duckdb_v2.0.0/#article","headline":"duckdb v2.0.0 release notes","datePublished":"2026-10-21","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/duckdb/duckdb"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/duckdb/2.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/duckdb/duckdb_v2.0.0/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/duckdb/2.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/duckdb/2.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/duckdb/2.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/duckdb/2.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/duckdb/2.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/duckdb/2.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/duckdb/2.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/duckdb/2.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/duckdb/2.0.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/duckdb/2.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/duckdb/2.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/duckdb/2.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/duckdb/2.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/duckdb/2.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/duckdb/2.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/duckdb/2.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/duckdb/2.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/duckdb/2.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/duckdb/2.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/duckdb/2.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/duckdb/2.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/duckdb/2.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/duckdb/2.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/duckdb/2.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/duckdb/2.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/duckdb/2.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/duckdb/2.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/duckdb/2.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/duckdb/2.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/duckdb/2.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/duckdb/2.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/duckdb/2.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/duckdb/2.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/duckdb" data-astro-cid-leljebqj>duckdb</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>duckdb</span> v2.0.0 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj> <span class="by-origin" data-astro-cid-leljebqj> 内容来自上游发布说明，未经人工改写 </span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span class="k" data-astro-cid-leljebqj>上游仓库</span> <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener" data-astro-cid-leljebqj>duckdb/duckdb ↗</a>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>33743 字 · 85 分钟阅读</span>  <span class="by-mode mode-mirror" data-astro-cid-leljebqj>发布记录</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--major" data-astro-cid-leljebqj>大版本</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2026年10月21日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/duckdb/duckdb_v2.0.0/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>     <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：duckdb v2.0.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">duckdb v2.0.0 · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">SQL 函数与接口</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Identifier 类</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">到处用字符串</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">改为 Identifier </text>
+<text x="465.3" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#23161</text>
+<rect x="493.3" y="54" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="70" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">新聚合函数</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无</text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">decimal_averag</text>
+<text x="776.7" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#23097</text>
+<rect x="804.7" y="54" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">文档与示例</text>
+<text x="818.7" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">优化器与 DDL</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CTE 重写</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">重复消除器/unnest 不</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">适配 CTE 计划（#231</text>
+<text x="465.3" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#23187</text>
+<rect x="493.3" y="186" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">触发器与 MERGE</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不支持</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">触发器中使用 MERGE I</text>
+<text x="776.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#23179</text>
+<rect x="804.7" y="186" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">服务编排</text>
+<text x="818.7" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">聚合状态与类型系统</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">聚合状态导出</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">有限</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">扩展到 list/排序键，支</text>
+<text x="387.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#23199</text>
+<rect x="415.5" y="318" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">分位数/排序聚合重</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">旧实现</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">使用 list 基础设施（#</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#23228</text>
+<rect x="649.0" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="334" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">可插入组合类型规则</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">添加（#23173）</text>
+<text x="854.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#23173</text>
+<rect x="882.5" y="318" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">核心引擎</text>
+<text x="896.5" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Parquet 与分析</text>
+<rect x="182.0" y="450" width="455.0" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="466" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">RETURN_STATS</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无行组计数</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">添加（#23218）</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#23218</text>
+<rect x="649.0" y="450" width="455.0" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">分析器格式</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">特殊外壳</text>
+<text x="1088.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">统一 ProfilerPri</text>
+<text x="1088.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#23222</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">2.0 大版本（代号 Cyanoptera）：Identifier 类型化、CTE 重写、聚合状态导出与 Parquet 统计增强；建议评估升级。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="duckdb-v200">duckdb v2.0.0</h1>
+<p>此版本的 DuckDB 被命名为“Cyanoptera”，以 Spatula Cyanoptera（一种在北美和南美西部发现的鸭子）命名。
+另请参阅公告博文：<a href="https://duckdb.org/2026/10/21/announcing-duckdb-200.html">https://duckdb.org/2026/10/21/announcing-duckdb-200.html</a></p>
+
+<h2 id="发生了什么变化">发生了什么变化</h2>
+<ul>
+<li>将<code>Identifier</code>作为一个类，而不是在<a href="https://github.com/duckdb/duckdb/pull/23161">#23161</a>中@Mytherin到处使用字符串</li>
+<li>由 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23196">#23196</a> 中再次移动到整洁检查差异</li>
+<li>步骤 3：使重复消除器优化器逻辑适用于 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/23187">#23187</a> 中的 CTE 重写</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23179">#23179</a> 中允许 @Dtenwolde 在触发器中使用 <code>MERGE INTO</code></li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23153">#23153</a> 中通过 @krleonid 返回对带有触发器的表的支持</li>
+<li>删除<a href="https://github.com/duckdb/duckdb/pull/23211">#23211</a>中@Mytherin对主CMakeLists.txt的特殊格式化代码</li>
+<li>扩展聚合状态导出以使用列表 (<code>StateListType</code>) 和排序键 (<code>StateSortKey</code>)，并通过 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23199">#23199</a> 中添加聚合状态导出到 <code>list</code>、<code>any_value/first/last</code>、<code>arg_min/arg_max</code></li>
+<li>@sebastiaan-dev 在 <a href="https://github.com/duckdb/duckdb/pull/23167">#23167</a> 中初步实现 <code>variant_array_length</code> 处理函数</li>
+<li>通过 @pdet 在 <a href="https://github.com/duckdb/duckdb/pull/23218">#23218</a> 中将行组计数添加到镶木地板 RETURN_STATS</li>
+<li>统一 <code>ProfilerPrintFormat</code> 和 <code>ExplainFormat</code> ，删除特殊外壳并转向 <a href="https://github.com/duckdb/duckdb/pull/23222">#23222</a> 中 @Mytherin 的可插入树渲染器</li>
+<li>重新设计 <code>quantile</code> 以在 <a href="https://github.com/duckdb/duckdb/pull/23228">#23228</a> 中使用 @Mytherin 的 <code>list</code> 基础设施</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/23097">#23097</a>中添加@Dtenwolde的<code>decimal_average</code>聚合函数</li>
+<li>步骤 4：使 unnest 重写器识别 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/23240">#23240</a> 中基于 CTE 的计划</li>
+<li>重新设计订购聚合以使用 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23231">#23231</a> 中的 <code>list</code> 基础设施</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/23173">#23173</a> 中 @yan-alex 的可插入组合类型规则</li>
+<li>@Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/23236">#23236</a> 中自动生成 <code>select.gram</code></li>
+<li>将分位数 <code>update/combine</code> 回调与 <a href="https://github.com/duckdb/duckdb/pull/23247">#23247</a> 中@Mytherin 的列表聚合统一起来</li>
+<li>将 <code>JSONBench</code> 添加到 @Mytherin 的 <a href="https://github.com/duckdb/duckdb/pull/23265">#23265</a> 基准测试套件中</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/22251">#22251</a>中添加@Maxxen对静态链接C-API扩展的支持</li>
+<li>添加 <code>vertex_extract</code> 函数，通过 <a href="https://github.com/duckdb/duckdb/pull/23252">#23252</a> 中的 @Maxxen 从点几何中获取坐标</li>
+<li>[Dev] 在 <a href="https://github.com/duckdb/duckdb/pull/23033">#23033</a> 中的 @Tishj 在绑定时而不是计划时解决 INSERT/UPDATE/MERGE_INTO 的 <code>DEFAULT</code></li>
+<li>@staticlibs 在 <a href="https://github.com/duckdb/duckdb/pull/23267">#23267</a> 中对 package_build 中的 gen 文件进行一致的排序</li>
+<li>通过<a href="https://github.com/duckdb/duckdb/pull/23237">#23237</a>中的@d-justen将类型文字转换为未绑定的逻辑类型</li>
+<li>删除 UnaryAggregateDestructor，并将其折叠到 <a href="https://github.com/duckdb/duckdb/pull/23268">#23268</a> 中 @Mytherin 的 UnaryAggregate 中</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/23272">#23272</a>中添加@Mytherin对机器人的评论政策</li>
+<li>通过 @evertlammerts 在 <a href="https://github.com/duckdb/duckdb/pull/22648">#22648</a> 中修复字典向量（箭头）中键的空哨兵</li>
+<li>Parquet：为<a href="https://github.com/duckdb/duckdb/pull/23264">#23264</a>中的@Damon07添加算术过滤器的表达式统计修剪</li>
+<li>将 <code>init_local_state_finalize</code> 回调添加到聚合函数，这允许它们创建在 <code>Finalize</code> 调用中持久存在的 <code>FunctionLocalState</code>，并使用它来加速 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23270">#23270</a> 中的有序聚合</li>
+<li>修复<a href="https://github.com/duckdb/duckdb/pull/23266">#23266</a>中@jmestwa-coder在严格时间解析中的越界读取</li>
+<li>添加对 <code>string_agg</code> 的支持，通过将分隔符作为 <a href="https://github.com/duckdb/duckdb/pull/23271">#23271</a> 中 @Mytherin 签名的一部分来导出其状态</li>
+<li>删除 <a href="https://github.com/duckdb/duckdb/pull/23250">#23250</a> 中 @d-justen 创建连接过滤器时的冗余</li>
+<li>添加设置 <code>force_update_to_del_and_insert </code>，强制更新始终转换为删除并由 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23281">#23281</a> 中插入</li>
+<li>[变体] 通过 @Tishj 在 <a href="https://github.com/duckdb/duckdb/pull/23280">#23280</a> 中为 <code>ShreddedVectorBuffer</code> 实现 <code>SetVectorType</code></li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23282">#23282</a> 中 @lnkuiper 的 PR #20859 之上提交</li>
+<li>@artjomPlaunov 在 <a href="https://github.com/duckdb/duckdb/pull/23289">#23289</a> 中修复了死节点计数问题</li>
+<li>添加对 <code>quantile</code>、<code>median</code>、<code>mad</code> 的支持，以聚合 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23285">#23285</a> 中的状态导出</li>
+<li>通过将汇总/多维数据集/分组集查询折叠到 CTE 中来优化它们，以允许 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23287">#23287</a> 中进行级联聚合</li>
+<li>异步 Parquet 由 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/23283">#23283</a> 中写入</li>
+<li>步骤 5：<a href="https://github.com/duckdb/duckdb/pull/23296">#23296</a> 中@kryonix 使 Mark 到 Semi join 转换更加稳定</li>
+<li>添加设置：SET dialect_compatibility_mode=‘spark’ by @yan-alex in <a href="https://github.com/duckdb/duckdb/pull/23251">#23251</a></li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23301">#23301</a> 中删除@DinosL 过时的公关工作流程</li>
+<li>修复 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/23300">#23300</a> 中进行的片状 <code>AsyncFileWriter</code> 测试</li>
+<li>[变体] 修复 <a href="https://github.com/duckdb/duckdb/pull/23303">#23303</a> 中@Tishj 在非对象粉碎列上的variant_extract 崩溃问题</li>
+<li>通过 @pdet 在 <a href="https://github.com/duckdb/duckdb/pull/23290">#23290</a> 中为本地文件添加 Parquet ASYNC I/O</li>
+<li>修复 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/23309">#23309</a> 中进行的片状 <code>AsyncFileWriter</code> 测试</li>
+<li>通过 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/23306">#23306</a> 中简化可证明单行子查询的子查询规划</li>
+<li>添加 <code>variant_comparator</code>，确保变体以与 <a href="https://github.com/duckdb/duckdb/pull/23307">#23307</a> 中 @Mytherin 的原生 DuckDB 值相同的方式排序/比较</li>
+<li>添加缺失的导入/修复 <a href="https://github.com/duckdb/duckdb/pull/23308">#23308</a> 中 @evertlammerts 的非统一构建</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23288">#23288</a> 中@nicholasjng 在默认宏生成中传递 <code>ParserOptions</code></li>
+<li>[Dev] @Tishj 在 <a href="https://github.com/duckdb/duckdb/pull/22928">#22928</a> 中重构 <code>MultiFileReader::GetVirtualColumnExpression</code> 和 <code>BaseFileReader::expression_map</code></li>
+<li>允许对切碎的向量进行切片，并修复 <a href="https://github.com/duckdb/duckdb/pull/23312">#23312</a> 中的 @Mytherin 将切碎的向量输入 <code>StructVector::GetEntries</code> 的问题</li>
+<li>由 @Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/23310">#23310</a> 中自动生成变换 <code>expression.gram</code>（第 8 部分）</li>
+<li>添加 <code>VariantIterator</code>，它允许在 <a href="https://github.com/duckdb/duckdb/pull/23317">#23317</a> 中通过@Mytherin 遍历变体值而无需分解</li>
+<li>删除<a href="https://github.com/duckdb/duckdb/pull/23319">#23319</a>中@Mytherin的专门变体比较代码</li>
+<li>内部 #9655：测试向量 DOUBLE[3] by @hawkfish in <a href="https://github.com/duckdb/duckdb/pull/23320">#23320</a></li>
+<li>添加非标准状态聚合的导出/导入回调，并在 <a href="https://github.com/duckdb/duckdb/pull/23304">#23304</a> 中支持 @Mytherin 的 <code>approx_top_k</code> / <code>approx_quantile</code></li>
+<li>避免<a href="https://github.com/duckdb/duckdb/pull/23324">#23324</a>中的@Mytherin在ColumnSegment过滤器中不必要地调用ToUnifiedFormat</li>
+<li>CMake：通过<a href="https://github.com/duckdb/duckdb/pull/23328">#23328</a>中的@nicholasjng将扩展基目录设置为duckdb模块目录</li>
+<li>处理 <a href="https://github.com/duckdb/duckdb/pull/23298">#23298</a> 中 @Huey97 从失败提交中恢复时抛出的异常</li>
+<li>使用 <a href="https://github.com/duckdb/duckdb/pull/23332">#23332</a> 中 @Dtenwolde 生成的转换器规则的可选语义值</li>
+<li>[Parquet] 修复 <a href="https://github.com/duckdb/duckdb/pull/23331">#23331</a> 中@Tishj 导致数据库失效的损坏文件</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/22975">#22975</a> 中通过 @fallintoplace 报告 check_peg_parser 中的 <eof> 解析错误</eof></li>
+<li>步骤 6：打开开关，默认情况下由 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/23333">#23333</a> 中将 delim 加入为 CTE</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/23185">#23185</a>中添加@feichai0017调用标量函数</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/23273">#23273</a> 中的 @Maxxen 允许空 STRUCT 类型</li>
+<li>通过 @evertlammerts 在 <a href="https://github.com/duckdb/duckdb/pull/23321">#23321</a> 中修复未初始化的 TransactionContext::invalidation_policy 和 auto_rollback 成员</li>
+<li>通过 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23336">#23336</a> 中的 <code>variant_comparator</code> 传播粉碎统计数据</li>
+<li>AGENTS.md：由 @szarnyasg 在 <a href="https://github.com/duckdb/duckdb/pull/23345">#23345</a> 中删除进程中</li>
+<li>清理 VariantIterator API 并将其与 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23346">#23346</a> 中的矢量迭代器基础设施统一起来</li>
+<li>支持 @EtgarDev 在 <a href="https://github.com/duckdb/duckdb/pull/23284">#23284</a> 中的 AFTER INSERT FOR EACH ROW 触发器</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/23343">#23343</a> 中的 @Mytherin 将 <code>shredded_vector</code> 选项添加到 <code>debug_verify_vector</code></li>
+<li>修复状态导出最终确定的非零偏移量，并更新 <a href="https://github.com/duckdb/duckdb/pull/23349">#23349</a> 中 @Mytherin 跳过的测试列表</li>
+<li>在 <code>structured type -> variant</code> 中传播由 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23347">#23347</a> 中投射的统计数据</li>
+<li>弃用 <a href="https://github.com/duckdb/duckdb/pull/23350">#23350</a> 中 @kryonix 的隐式表函数标识符字符串转换</li>
+<li>支持 <a href="https://github.com/duckdb/duckdb/pull/23191">#23191</a> 中 @staticlibs 的扩展修补过程中的子模块</li>
+<li>@Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/21194">#21194</a> 中提供更好的变量语法</li>
+<li>@Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/23355">#23355</a> 中删除 <code>TransformEnum</code></li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23206">#23206</a> 中引用 json_each/json_tree fullkey 中的特殊对象键和 @truffle-dev 的路径</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/23353">#23353</a> 中的 @lnkuiper 新的 <code>debug_local_file_system_delay_ms</code> 设置和异步文件初始化/终止</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23344">#23344</a> 中 @evertlammerts 关闭的待处理查询的泄漏</li>
+<li>允许表函数通过<a href="https://github.com/duckdb/duckdb/pull/23358">#23358</a>中的@Mytherin传播查询返回类型</li>
+<li><code>VARIANT</code> 的 <code>CompressedMaterialization</code> 和 <code>JoinFilterPushdown</code> 由 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/23356">#23356</a> 中</li>
+<li>使用新的 <code>VariantIterator</code> 进行分解，而不是首先分解为 <code>VariantValue</code>，然后由 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23359">#23359</a> 中重新构建变体</li>
+<li>在variant_extract中，<a href="https://github.com/duckdb/duckdb/pull/23361">#23361</a>中的@Mytherin在统计数据传播期间正确遍历子统计数据</li>
+<li>使列表聚合追加工作在批量行而不是每行上，并通过 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23380">#23380</a> 中实现集群更新功能</li>
+<li>[SqllogicTester] 添加 <code>--stdin</code> 选项以通过 <a href="https://github.com/duckdb/duckdb/pull/23381">#23381</a> 中的 @Tishj 从 stdin 读取语句</li>
+<li>添加对 <a href="https://github.com/duckdb/duckdb/pull/23376">#23376</a> 中 @Mytherin 的状态导出到有序聚合的支持</li>
+<li>清理 <a href="https://github.com/duckdb/duckdb/pull/23378">#23378</a> 中 @d-justen 的示例文件夹</li>
+<li>允许在<a href="https://github.com/duckdb/duckdb/pull/23339">#23339</a>中通过@hannes触发内部连接类型</li>
+<li>CLI：模式.trash不应强制<a href="https://github.com/duckdb/duckdb/pull/23377">#23377</a>中@Teggy的结果实现</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23395">#23395</a> 中修复睡眠溢出</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23397">#23397</a> 中添加 @Mytherin 的 JSONBench 的 Parquet 变体</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23392">#23392</a> 中 @wufengwind 的元数据读取器偏移进度</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/23393">#23393</a>中添加@Maxxen对几何点压缩物化的支持</li>
+<li>通过<a href="https://github.com/duckdb/duckdb/pull/23401">#23401</a>中的@smvv为musl主扩展启用解析器工具（bison）</li>
+<li>替换缓慢的“dd bs=1”调用并通过 <a href="https://github.com/duckdb/duckdb/pull/23402">#23402</a> 中的 @smvv 同时验证扩展</li>
+<li>添加对使用 <code>lambda_transform</code> 将排序规则推入列表的支持，并在 <a href="https://github.com/duckdb/duckdb/pull/23400">#23400</a> 中添加对 @Mytherin 对 <code>list_contains / list_position</code> 排序规则的支持</li>
+<li>通过 @Mytherin 将 <code>v1.5-variegata</code> 合并到 <a href="https://github.com/duckdb/duckdb/pull/23403">#23403</a> 的 main 中</li>
+<li>重新修改镶木地板变体读取以使用 <code>ParquetVariantIterator</code> 并删除 <a href="https://github.com/duckdb/duckdb/pull/23399">#23399</a> 中 @Mytherin 的 <code>VariantValue</code> 类</li>
+<li>通过 @ahmetkarapinar 在 <a href="https://github.com/duckdb/duckdb/pull/23360">#23360</a> 中添加字典幸存哈希连接</li>
+<li>根据 @Maxxen 在 <a href="https://github.com/duckdb/duckdb/pull/23394">#23394</a> 中的 WKB 字符串统计信息推断几何类型</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/23406">#23406</a> 中 @krleonid 的特征/类似恒定模式快速路径</li>
+<li>@lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/23418">#23418</a> 中的 <code>PhysicalCopyToFile</code> 异步修复和改进</li>
+<li>通过<a href="https://github.com/duckdb/duckdb/pull/21884">#21884</a>中的@rustyconover修复EndQueryInternal日志记录中的connection_id回归</li>
+<li>使用github脚本添加成员标签并将PR移动到<a href="https://github.com/duckdb/duckdb/pull/23417">#23417</a>中@smvv的草稿</li>
+<li>通过 @evertlammerts 在 <a href="https://github.com/duckdb/duckdb/pull/23372">#23372</a> 中修复 client ctx 参考周期</li>
+<li>通过 @guillesd 在 <a href="https://github.com/duckdb/duckdb/pull/23404">#23404</a> 中添加托管异步任务队列</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/23379">#23379</a> 中的 @evertlammerts 检查 ExecuteTaskInternal 中的中断状态</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23424">#23424</a> 中@DinosL 中 ProjectionPullup 中过时的投影图</li>
+<li>当 <a href="https://github.com/duckdb/duckdb/pull/23427">#23427</a> 中@dentiny 没有可用的版本元数据时跳过缓存</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/23410">#23410</a>中@dentiny安排后清理异步任务</li>
+<li>修复：在 <a href="https://github.com/duckdb/duckdb/pull/23413">#23413</a> 中通过 @Pratzz1202 跳过易失性聚合和窗口表达式的重复数据删除</li>
+<li>通过 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/23436">#23436</a> 中测试并修复单线程异步排空</li>
+<li>通过 @c-herrewijn 在 <a href="https://github.com/duckdb/duckdb/pull/23438">#23438</a> 中修复线程计数变量的类型不一致问题</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23429">#23429</a> 中 @jmestwa-coder 读取带有负偏移量的子字符串的越界问题</li>
+<li>内部#9375：TIME_BUCKET 对于@hawkfish 在<a href="https://github.com/duckdb/duckdb/pull/23411">#23411</a> 中的TIME</li>
+<li>通过 @ahmetkarapinar 在 <a href="https://github.com/duckdb/duckdb/pull/23447">#23447</a> 中添加字典感知缓存运算符</li>
+<li>支持 AFTER DELETE FOR EACH ROW 触发器，并在 <a href="https://github.com/duckdb/duckdb/pull/23452">#23452</a> 中使用 @krleonid 引用的 OLD.col</li>
+<li>碰撞 postgres_scanner，删除 <a href="https://github.com/duckdb/duckdb/pull/23451">#23451</a> 中 @carlopi 的补丁</li>
+<li>对无序删除返回ID进行排序以稳定@smvv在<a href="https://github.com/duckdb/duckdb/pull/23450">#23450</a>中的测试</li>
+<li>添加对 <a href="https://github.com/duckdb/duckdb/pull/23439">#23439</a> 中 @Mytherin 的 parquet 变体部分粉碎统计数据发射的支持</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23456">#23456</a> 中通过@kryonix 进行 CTE 重写后清除过时的投影图</li>
+<li>在函数/类型/窗口表达式中添加<code>QualifiedName</code>用法，并在<a href="https://github.com/duckdb/duckdb/pull/23455">#23455</a>中通过@Mytherin添加散列/相等</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23431">#23431</a> 中 @smvv 保留 TryProbeConstant 中的原始块基数</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23454">#23454</a> 中读取 @Mytherin 的变体列时，从 Parquet 发出切碎的向量</li>
+<li>使正则表达式运算符与 <a href="https://github.com/duckdb/duckdb/pull/23432">#23432</a> 中 @lnkuiper 的 PostgreSQL 行为相匹配</li>
+<li>通过 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/23461">#23461</a> 中实现 <code>EncryptionUtil</code> 中的加密哈希函数</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/23460">#23460</a> 中的 @Mytherin 将 <code>QualifiedName</code> 用法添加到 <code>DropInfo</code> / <code>AlterInfo</code> / <code>CopyInfo</code></li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23464">#23464</a> 中添加 @Mytherin 读取 Parquet 中所有 NULL 列的快速路径</li>
+<li>@pdet 在 <a href="https://github.com/duckdb/duckdb/pull/23419">#23419</a> 中重构异步 I/O 的多文件扫描</li>
+<li>修复：<a href="https://github.com/duckdb/duckdb/pull/23422">#23422</a> 中 @Vallabh-1504 对无效的 <code>regexp_replace</code> 替换字符串引发错误</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23467">#23467</a> 中通过 @Mytherin 将 <code>QualifiedName</code> 用法添加到 CreateInfo</li>
+<li>使分析打印机可通过 <code>ProfilerExtension</code> 进行插入，并在 CLI 中使用它来为 <a href="https://github.com/duckdb/duckdb/pull/23470">#23470</a> 中 @Mytherin 的 <code>EXPLAIN (ANALYZE)</code> 输出添加语法突出显示</li>
+<li>问题 #23441：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/23446">#23446</a> 中的独特自加入</li>
+<li>通过@lnkuiper在<a href="https://github.com/duckdb/duckdb/pull/23449">#23449</a>中优化单键哈希组分区性能</li>
+<li>通过 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23471">#23471</a> 中将 <code>BaseTableRef</code> 移动到 <code>QualifiedName</code></li>
+<li>添加 JSON API 并使用它，而不是通过 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23466">#23466</a> 中直接调用 <code>yyjson</code></li>
+<li>将 table_filters 复制到 <a href="https://github.com/duckdb/duckdb/pull/23453">#23453</a> 中 @baolinhuang 后期实现中的 LHS 扫描</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23420">#23420</a> 中 @jmestwa-coder 调整 DELTA_BYTE_ARRAY 长度缓冲区大小时的整数溢出</li>
+<li>更多<code>QualifiedName</code>，并尽可能保留限定名称，而不是回到<a href="https://github.com/duckdb/duckdb/pull/23474">#23474</a>中@Mytherin的catalog/schema/name</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23444">#23444</a> 中 @dentiny 禁用外部文件缓存时驱逐节点 memleak</li>
+<li>添加I/O指标测试工具，并修复<a href="https://github.com/duckdb/duckdb/pull/23477">#23477</a>中@Mytherin未正确传递<code>QueryContext</code>的许多地方</li>
+<li>[ASYNC I/O] 在 <a href="https://github.com/duckdb/duckdb/pull/23472">#23472</a> 中通过 @pdet 重构多文件扫描以实现预读</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/22788">#22788</a>中通过@myrrc将类型转换下推到文件读取器</li>
+<li>在 <code>PartitionedCopy</code> 中尽早由 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/23481">#23481</a> 中最终确定哈希组</li>
+<li>优化 <a href="https://github.com/duckdb/duckdb/pull/23485">#23485</a> 中 @lnkuiper 向 <code>ColumnDataCollection</code> 追加扁平连续字符串</li>
+<li>在目录查找中将<code>QualifiedName</code>推入<code>EntryLookupInfo</code>，并在<a href="https://github.com/duckdb/duckdb/pull/23478">#23478</a>中的@Mytherin在更多地方直接使用QualifiedName</li>
+<li>通过 @ted-wq-x 在 <a href="https://github.com/duckdb/duckdb/pull/23484">#23484</a> 中的投影修复部分连接过滤器下推</li>
+<li>@Dtenwolde 的 <a href="https://github.com/duckdb/duckdb/pull/23414">#23414</a> 变压器蹦床骨架</li>
+<li>更多 <code>QualifiedName</code> 清理工作，@Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23487">#23487</a> 中尽可能保留 <code>QualifiedName</code>
+*避免在 <code>QualifiedName</code> 中的标识符中使用 <code>INVALID_CATALOG</code> / <code>DEFAULT_SCHEMA</code> by @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23488">#23488</a> 中</li>
+<li>@artjomPlaunov 在 <a href="https://github.com/duckdb/duckdb/pull/23468">#23468</a> 中附加数据库失效范围</li>
+<li>重新设计 <code>query_tree</code> 分析器渲染器 - 并在 <a href="https://github.com/duckdb/duckdb/pull/23475">#23475</a> 中的 @Mytherin 在 CLI 中添加语法突出显示</li>
+<li>使 <code>QualifiedName</code> 不可变，并在 <a href="https://github.com/duckdb/duckdb/pull/23490">#23490</a> 中由 @Mytherin 修改时覆盖整个限定名称</li>
+<li>[WIP] 添加对 <a href="https://github.com/duckdb/duckdb/pull/23492">#23492</a> 中 @Mytherin 创建嵌套模式的支持</li>
+<li>生成WAL序列化代码，而不是在<a href="https://github.com/duckdb/duckdb/pull/23495">#23495</a>中通过@Mytherin手动编写</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23293">#23293</a> 中 @dentiny 的持续时间计算</li>
+<li>[WIP] 添加对<a href="https://github.com/duckdb/duckdb/pull/23497">#23497</a> 中@Mytherin 删除嵌套模式的支持</li>
+<li>查询分析器：将 <code>FORMAT HTML</code> 重新设计为交互式显示，并添加 <code>.web</code> 和 <code>FORMAT WEB</code> 以通过 <a href="https://github.com/duckdb/duckdb/pull/23494">#23494</a> 中的 @Mytherin 在 Web 浏览器中自动打开</li>
+<li>通过 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/23476">#23476</a> 中使 LogicalGet SupportSerialization 检查更加稳健</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23329">#23329</a> 中 @OlexG 嵌套值的 JSON COPY 日期/时间格式</li>
+<li>内部 #9813：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/23493">#23493</a> 中的 dtime_t 类型安全</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/23482">#23482</a> 中的 @dentiny 改进文件路径缓存对象的缓存内存估计</li>
+<li>允许 @regadas 在 <a href="https://github.com/duckdb/duckdb/pull/23437">#23437</a> 中的 remap_struct 中使用非“列表”LIST 子名称</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23491">#23491</a> 中 @mohsinsurani 的 DISTINCT 窗口聚合排序</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23502">#23502</a> 中绕过 @lnkuiper 排序时，确保块紧密排列</li>
+<li>修复测试运行器编码问题，并通过 <a href="https://github.com/duckdb/duckdb/pull/23505">#23505</a> 中的 @smvv 格式化 main 上的 julia 代码</li>
+<li>@ProjectMutilation 在 <a href="https://github.com/duckdb/duckdb/pull/23440">#23440</a> 中的 Httplib 向后移植安全问题</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/23465">#23465</a>中添加@Maxxen的<code>LogicalType::TUPLE</code></li>
+<li>通过 @smvv 在 <a href="https://github.com/duckdb/duckdb/pull/23486">#23486</a> 中收集基于源代码的代码覆盖率以进行快速测试</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23508">#23508</a> 中添加 @Dtenwolde 围绕 <code>export</code> 选项的错误处理</li>
+<li>@artjomPlaunov 在 <a href="https://github.com/duckdb/duckdb/pull/23510">#23510</a> 中的自动检查点错误传播</li>
+<li>@jmestwa-coder 在 <a href="https://github.com/duckdb/duckdb/pull/23459">#23459</a> 中以 UTF8ToCodepoint 绑定多字节读取</li>
+<li>将 codecov 上传为 <a href="https://github.com/duckdb/duckdb/pull/23509">#23509</a> 中@smvv 的 github 工件</li>
+<li>通过 @ywelsch 在 <a href="https://github.com/duckdb/duckdb/pull/23506">#23506</a> 中向 PartialAggregatePushdown 添加急切聚合</li>
+<li>改进 aws 扩展，删除 <a href="https://github.com/duckdb/duckdb/pull/23503">#23503</a> 中@yan-alex 已弃用的功能</li>
+<li>@Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/23511">#23511</a> 中使用 <code>ConstructConstantFromExpression</code> 的模糊器枢轴问题</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/23523">#23523</a> 中的@Dtenwolde 在 PositionExpression 中允许更多表达式</li>
+<li>通过 @benfleis 在 <a href="https://github.com/duckdb/duckdb/pull/23525">#23525</a> 中使单元测试 cli/config 解析宽松</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23524">#23524</a> 中 @mlafeldt 的新 PEG 解析器忽略强制安装的问题</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23302">#23302</a> 中添加 @jingdaws 对 TIMESTAMPTZ_NS 的 ICU date_diff 支持</li>
+<li>如果 <a href="https://github.com/duckdb/duckdb/pull/23535">#23535</a> 中存在 @myrrc 的 TRY_CAST，请勿按下 CAST
+*解决@dentiny在<a href="https://github.com/duckdb/duckdb/pull/23546">#23546</a>中的测试警告</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23291">#23291</a> 中 @carlopi 在 SQLStatements 周围添加辅助迭代器（来自解析器或后预处理）</li>
+<li>如果列在 <a href="https://github.com/duckdb/duckdb/pull/23548">#23548</a> 中被 @myrrc 别名，则在传递给读取器之前将列重命名为原始名称</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/23541">#23541</a> 中的 @staticlibs 将 windows_undefs 添加到多文件读取器标头</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/23533">#23533</a>中添加@Dtenwolde的<code>FETCH FIRST/NEXT</code>语法</li>
+<li>如果<a href="https://github.com/duckdb/duckdb/pull/23550">#23550</a>中的@lnkuiper在空扩展侧有<code>IS NULL</code>过滤器，则将<code>LEFT</code>重写为<code>ANTI</code></li>
+<li>不要对特殊情况的几何统计数据进行修剪，将子统计数据传递给<a href="https://github.com/duckdb/duckdb/pull/23540">#23540</a>中@Maxxen的过滤器回调</li>
+<li>问题 #18039：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/23539">#23539</a> 中的嵌套比较语义</li>
+<li>折叠空列表包含 <a href="https://github.com/duckdb/duckdb/pull/23543">#23543</a> 中 @dentiny 的 EMPTY_RESULT 过滤器</li>
+<li>波兰语，没有参考<clientcontext>，但 ClientContext&#x26; by @carlopi in <a href="https://github.com/duckdb/duckdb/pull/23554">#23554</a></clientcontext></li>
+<li>由 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/23558">#23558</a> 中将 aws 映射到 cloudformation_create_stack</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/23553">#23553</a> 中@Dtenwolde 不允许空标识符</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23538">#23538</a> 中 @tempewda 的 UNNEST 错误消息 (#23532)“至少”→“至少”中的拼写错误</li>
+<li>@carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/23056">#23056</a> 中的代号“Cyanoptera”</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23526">#23526</a> 中添加 @evertlammerts 的 ClientContext::BindStatement</li>
+<li>[MultiFileReader] 通过@Tishj在<a href="https://github.com/duckdb/duckdb/pull/23571">#23571</a>中添加虚拟<code>GetMetadata</code>功能</li>
+<li>由 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/23555">#23555</a> 中实现 <code>CONNECT '&#x3C;uri>' [(OPTS...)]</code> 作为临时附件</li>
+<li>优化器：<a href="https://github.com/duckdb/duckdb/pull/23559">#23559</a> 中 @wufengwind 使用 UTF-8 后继进行 LIKE 前缀下推</li>
+<li>通过 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/23576">#23576</a> 中改进连接集成</li>
+<li>传播 client 上下文，以通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23582">#23582</a> 中获取统计信息</li>
+<li>修复空表近距离扫描时 ART 迭代器崩溃的问题 (#23064)，作者：<a href="https://github.com/duckdb/duckdb/pull/23573">#23573</a> 中的 @preksha-kamalesh</li>
+<li>将 <code>JoinHashTable</code> 中的 <code>chains_longer_than_one</code> 制作为 <a href="https://github.com/duckdb/duckdb/pull/23597">#23597</a> 中的 @lnkuiper 的 <code>atomic</code></li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/23584">#23584</a>中添加@kalyanamdewri对外键违规消息的回归测试</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/23530">#23530</a> 中@jonaskr8 可配置的近似连接顺序阈值</li>
+<li>通过 @smvv 在 <a href="https://github.com/duckdb/duckdb/pull/23598">#23598</a> 中添加镶木地板作为 ducklake dep</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23600">#23600</a> 中禁用报告中的函数覆盖以删除 @smvv 的 5k HTML 页面</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23632">#23632</a> 中通过 @c-herrewijn 碰撞 sqlsmith</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23634">#23634</a> 中 @dentiny 字典编码的统计信息收集
+*unittest：通过@benfleis在<a href="https://github.com/duckdb/duckdb/pull/23572">#23572</a>中发出带有线束统计数据的事件（pytest）</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23628">#23628</a> 中 @dentiny 基于 rowid 过滤器的行组修剪</li>
+<li>通过 @staticlibs 在 <a href="https://github.com/duckdb/duckdb/pull/23621">#23621</a> 中对 Postgres、MySQL 和 SQLite 进行碰撞
+*解决@dentiny在<a href="https://github.com/duckdb/duckdb/pull/23620">#23620</a>中的测试警告</li>
+<li>通过 @smvv 在 <a href="https://github.com/duckdb/duckdb/pull/23638">#23638</a> 中使用更大的 TPC-H 和 TPC-DS 基准检测 PR 中的回归</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23644">#23644</a> 中允许 @lnkuiper 在 <code>GROUP BY</code> 中使用 <code>UNNEST</code></li>
+<li>通过 @Schwarf 在 <a href="https://github.com/duckdb/duckdb/pull/22450">#22450</a> 中将无效字符串的 TRY_CAST 修复为 BIGNUM</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23642">#23642</a> 中@lnkuiper 的表达式表过滤器返工导致的回归</li>
+<li>@Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/23578">#23578</a> 中基于堆的变压器（Trampoline）脚本</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23647">#23647</a> 中 @lnkuiper 对集群聚合的检查</li>
+<li>在 @smvv 在 <a href="https://github.com/duckdb/duckdb/pull/23643">#23643</a> 中进行基准测试期间使用所有硬件线程</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23649">#23649</a> 中 @smvv 运行的主 CI 上创建 alpha 版本</li>
+<li>由 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/23657">#23657</a> 中恢复 #23561</li>
+<li>问题#23640：<a href="https://github.com/duckdb/duckdb/pull/23650">#23650</a> 中@hawkfish 的窗口值排除</li>
+<li>Packrat 由 @Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/23646">#23646</a> 中解析</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23599">#23599</a> 中 @kryonix 的非内连接条件下（相关）子查询的缺失遍历</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/23473">#23473</a>中通过@dentiny引入调试文件系统</li>
+<li>通过 @DinosL 在 <a href="https://github.com/duckdb/duckdb/pull/23637">#23637</a> 中修复反向窗框的负计数</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23615">#23615</a> 中 @dentiny 的字符串长度统计传播</li>
+<li>@dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23604">#23604</a> 中的下推前缀查询</li>
+<li>修复命名窗口从 <a href="https://github.com/duckdb/duckdb/pull/23569">#23569</a> 中 @vismaytiwari 的同一 WINDOW 子句中的早期窗口继承的问题</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/23624">#23624</a>中通过@dentiny将左函数转换为前缀比较</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23618">#23618</a> 中传播最小/最大的统计数据</li>
+<li>@carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/23609">#23609</a> 中进行单调统计修剪</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23608">#23608</a> 中实现一元减规则</li>
+<li>@carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/23610">#23610</a> 中的单调原像</li>
+<li>在附加上预取 DuckDB 标头，以减少 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/23613">#23613</a> 中的冗余读取</li>
+<li>通过 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/23665">#23665</a> 中改进 TPC-H dbgen 进度报告、ETA 稳定性和生成性能</li>
+<li>单元测试：支持利用（单元）测试：通过 @benfleis 在 <a href="https://github.com/duckdb/duckdb/pull/23574">#23574</a> 中添加 TEMP_DIR （及相关）的控件</li>
+<li>通过 @vismaytiwari 在 <a href="https://github.com/duckdb/duckdb/pull/23667">#23667</a> 中修复 read_duckdb 返回文件本地行号的 ROW_NUMBER() OVER ()</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23673">#23673</a> 中 @benfleis 的悬挂测试运行器
+*添加<code>make parser-grammar</code>并检查<a href="https://github.com/duckdb/duckdb/pull/23666">#23666</a>中@Dtenwolde在CI中的差异</li>
+<li>修复<a href="https://github.com/duckdb/duckdb/pull/23682">#23682</a>中@dentiny对区间类型的TRY_CAST抛出异常</li>
+<li>修复<a href="https://github.com/duckdb/duckdb/pull/23684">#23684</a>中@dentiny对浮点的TRY_CAST抛出异常</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/23671">#23671</a> 中的 @smvv 检查 CI 中的分阶段扩展</li>
+<li>任务执行器使用<a href="https://github.com/duckdb/duckdb/pull/23690">#23690</a>中@dentiny的通知来阻止等待完成</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/23612">#23612</a> 中 @dentiny 指定时跳过压缩检测</li>
+<li>通过 @Maxxen 在 <a href="https://github.com/duckdb/duckdb/pull/23636">#23636</a> 中将 <code>.manual</code> 添加到 shell</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23695">#23695</a> 中 @dentiny 的重复 MAP 条目</li>
+<li>存储：<a href="https://github.com/duckdb/duckdb/pull/23627">#23627</a>中@wufengwind拒绝无效的DICT_FSST符号表</li>
+<li>清理包括 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/23579">#23579</a> 中绘制的图表</li>
+<li>通过 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/23696">#23696</a> 中改进 TPC-DS dsdgen 进度报告和生成性能</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/23689">#23689</a>中通过@EshwarCVS将VARCHAR转换为BIGNUM时一致舍入十进制字符串</li>
+<li>APPLY_PATCHES 回到 mysql_scanner、postgres_scanner、sqlite_scanner 和 sqlsmith by @carlopi in <a href="https://github.com/duckdb/duckdb/pull/23717">#23717</a></li>
+<li>由 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/23718">#23718</a> 中进行扩展补丁检查</li>
+<li>[异步 I/O] 预读接口 + Parquet by @pdet in <a href="https://github.com/duckdb/duckdb/pull/23662">#23662</a></li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23557">#23557</a> 中通过 @dentiny 尽可能收集准确的行组统计信息</li>
+<li>在过滤器下推之后移动类型下推，不要推动过滤器由 @myrrc 在 <a href="https://github.com/duckdb/duckdb/pull/23734">#23734</a> 中出现</li>
+<li>由 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23699">#23699</a> 中修复 BETWEEN</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23738">#23738</a> 中通过 @carlopi 使 DataChunk::size() 和 optional_idx 访问器可内联</li>
+<li>内部 #9890：ENUM::VARCHAR 比较 <a href="https://github.com/duckdb/duckdb/pull/23751">#23751</a> 中 @hawkfish 的常量</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23749">#23749</a> 中实现 <code>prefix</code> 的统计传播回调</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/23528">#23528</a>中通过@myrrc将标量函数下推到文件读取器</li>
+<li>delta/uc ext：更新参考，删除<a href="https://github.com/duckdb/duckdb/pull/23711">#23711</a>中@benfleis的补丁</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23754">#23754</a> 中@Tmonster 撞冰山</li>
+<li>部分恢复 #23649，这仍然可以由 <a href="https://github.com/duckdb/duckdb/pull/23755">#23755</a> 中的 @carlopi 显式触发</li>
+<li>通过 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/23759">#23759</a> 中的 AttachedDatabase::GetOriginalPath() 保留逐字 ATTACH 路径</li>
+<li>@Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/23756">#23756</a> 中将 <code>LogicalSimple</code> 分成单独的类</li>
+<li>将 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23767">#23767</a> 中写入的镶木地板上的 TIMETZ 转换为 UTC</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23784">#23784</a> 中 @krenzland 使用 NATIVE_ARCH=1 进行编译时，将架构标志传播到 C 依赖项</li>
+<li>避免 CI 根据 <a href="https://github.com/duckdb/duckdb/pull/23783">#23783</a> 中 @carlopi 的 CI 机器配置随机失败</li>
+<li>删除补丁，修改 postgres 以包含 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/23777">#23777</a> 中的 CONNECT 修复（redshift + DDL 修复返回）</li>
+<li>修复 @carlopi 最近在 <a href="https://github.com/duckdb/duckdb/pull/23761">#23761</a> 中 dsdgen 并行化工作中的一些错误</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23781">#23781</a> 中 @apoorva-01 将纪元前 TIMESTAMP_NS 转换为 TIME_NS 的内部错误</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23765">#23765</a> 中 @souvikDevloper 的嵌套 VARIANT 的 CLI JSON 渲染</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23779">#23779</a> 中 @dentiny 插入时外部文件缓存崩溃的问题</li>
+<li>通过 @krleonid 在 <a href="https://github.com/duckdb/duckdb/pull/23706">#23706</a> 中修复/lambda 中断检查</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23747">#23747</a> 中传播 <code>abs</code> 函数的浮点统计信息</li>
+<li>修复：<a href="https://github.com/duckdb/duckdb/pull/23773">#23773</a> 中 @Functionhx 的 VARCHAR 到 DECIMAL 科学计数法舍入截断</li>
+<li>将 azure、delta、unity_catalog 扩展添加到 <a href="https://github.com/duckdb/duckdb/pull/23799">#23799</a> 中的 @benfleis 的 main/HEAD</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/23771">#23771</a> 中@gropaul 在本地线程累积探针匹配计数</li>
+<li>修复了 @evertlammerts 在 <a href="https://github.com/duckdb/duckdb/pull/23797">#23797</a> 中将箭头读入字典向量的有效性</li>
+<li>由 @evertlammerts 在 <a href="https://github.com/duckdb/duckdb/pull/23802">#23802</a> 中修复十进制的 IsComplete</li>
+<li>存储：通过@wufengwind在<a href="https://github.com/duckdb/duckdb/pull/23630">#23630</a>中验证字典字符串索引</li>
+<li>错误修正：当另一个事务在 <a href="https://github.com/duckdb/duckdb/pull/23791">#23791</a> 中由 @Liuzw1998 固定旧快照时，ALTER TYPE 重写可能会实现陈旧值</li>
+<li>通过 @hacoobamatata 在 <a href="https://github.com/duckdb/duckdb/pull/23764">#23764</a> 中添加 binom 函数</li>
+<li>SQLLogic Tester：添加对 <code>init_sqllogic</code> / <code>cleanup_sqllogic</code> 的支持，允许在 <a href="https://github.com/duckdb/duckdb/pull/23807">#23807</a> 中 @Mytherin 的测试配置中的测试之前和之后运行 sqllogictest 语句</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23731">#23731</a> 中添加外部资源类型注册表 + SQL 级别（和 C++ 级别）<code>create_external_resource</code> by @carlopi</li>
+<li>由 @pdet 在 <a href="https://github.com/duckdb/duckdb/pull/23814">#23814</a> 中构建修复</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23815">#23815</a> 中 @dentiny 的 DICT_FSST 过滤器</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23822">#23822</a> 中处理 parquet 时间戳的无限时间戳</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23817">#23817</a> 中修复 timestamp_tz_ns_t -> timestamp_ns_t 转换死循环</li>
+<li>添加 @evertlammerts 在 <a href="https://github.com/duckdb/duckdb/pull/23812">#23812</a> 中缺少的包含内容</li>
+<li>修复：通过<a href="https://github.com/duckdb/duckdb/pull/23811">#23811</a>中的@wmTJc9IK0Q重置TIMESTAMP range()表函数中的empty_range</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23798">#23798</a> 中 @JelteF 的 QualifiedName::ParseComponents 中的引用规则</li>
+<li>凹凸 aws，在 <a href="https://github.com/duckdb/duckdb/pull/23830">#23830</a> 中添加 @carlopi 的 cloudformation 列表和资源类型</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/23825">#23825</a> 中 @dentiny 的表达式过滤器句柄 NOT IN NULL</li>
+<li>Parquet：通过<a href="https://github.com/duckdb/duckdb/pull/23826">#23826</a>中的@wufengwind验证布隆过滤器有效负载长度</li>
+<li>通过 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/23839">#23839</a> 中修复嵌套公共子计划的规范绑定</li>
+<li>更多缺失包括打破 @evertlammerts 在 <a href="https://github.com/duckdb/duckdb/pull/23837">#23837</a> 中的非统一构建</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/23733">#23733</a> 中 @dentiny 默认启用 DICT_FSST</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/23832">#23832</a>中通过@dentiny实现TIMESTAMP_NS -> TIMESTAMPTZ_NS</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23834">#23834</a> 中修复 epoch_ns 的无限时间戳</li>
+<li>验证 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23836">#23836</a> 中读取的目录条目</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23829">#23829</a> 中 @kryonix 的 Parquet 布隆过滤器修剪斑点问题</li>
+<li>通过 @sebastiaan-dev 在 <a href="https://github.com/duckdb/duckdb/pull/23831">#23831</a> 中添加防护以防止 <code>test_vector_types</code> 中出现异常</li>
+<li>支持 <code>ANALYSE</code>，我们在 <a href="https://github.com/duckdb/duckdb/pull/23843">#23843</a> 中支持 @Dtenwolde 的 <code>ANALYZE</code></li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23726">#23726</a> 中的 NumericStats zonemap 对布尔列进行行组修剪</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23728">#23728</a> 中的字符串统计信息改进修剪</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23786">#23786</a> 中添加 @mustafahasankhan 的 json_set()、json_insert()、json_replace() 和 json_remove() 标量函数</li>
+<li>修复了 <a href="https://github.com/duckdb/duckdb/pull/23862">#23862</a> 中 @Mytherin 在扩展内使用时的新扩展构建问题</li>
+<li>内联值::IsNan by @dentiny in <a href="https://github.com/duckdb/duckdb/pull/23852">#23852</a></li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23753">#23753</a> 中 @kryonix 保留 CTE 分隔符中的 NULL 语义
+*延迟设置基数由<a href="https://github.com/duckdb/duckdb/pull/23850">#23850</a>中的@dentiny为appender设置</li>
+<li>存储：通过<a href="https://github.com/duckdb/duckdb/pull/23827">#23827</a>中的@wufengwind验证字典位打包宽度</li>
+<li>添加回归测试以确保 <a href="https://github.com/duckdb/duckdb/pull/23847">#23847</a> 中 @dentiny 的默认 DICT_FSST</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23701">#23701</a> 中修复 <code>median</code> 的 INTERVAL 类型</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23708">#23708</a> 中实现时间相关类型的 TRY_CAST</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23851">#23851</a> 中缓存 Vector::size</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23846">#23846</a> 中优化 DICT_FSST 的统计数据编写器</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23876">#23876</a> 中的字符串统计数据修剪 <code>contains</code> 的行组</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23878">#23878</a> 中通过 @dentiny 修剪带有字符串统计信息的后缀函数的行组</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23881">#23881</a> 中使用异步 IO 修复外部文件缓存的文件句柄生命周期</li>
+<li>将 <code>VARCHAR</code> 重写为 <code>substring</code>、<code>substr</code>、<code>array_slice</code>、<code>list_slice</code>、<code>s[:]</code>，在 <a href="https://github.com/duckdb/duckdb/pull/23869">#23869</a> 中以 @sebastiaan-dev 为前缀</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23801">#23801</a> 中的 ORDER BY 和 TOP N 的 EXPLAIN 中使用输出列名称 by @Hespian</li>
+<li><code>SHOW ALL</code> 在 <a href="https://github.com/duckdb/duckdb/pull/23845">#23845</a> 中由 @Dtenwolde 使 <code>TABLES</code> 成为可选</li>
+<li>[ASYNC IO] CSV 读取器由 @pdet 在 <a href="https://github.com/duckdb/duckdb/pull/23868">#23868</a> 中重构</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23871">#23871</a> 中修剪字符串 min 添加缺失的行组修剪</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23873">#23873</a> 中的字符串长度统计来修剪 <code>strlen</code> 函数的行组</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/23902">#23902</a> 中@dentiny 使用 NULL 处理行组修剪</li>
+<li>添加缺失的 AOC 基准查询并修复 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/23895">#23895</a> 中的 LEFT JOIN 问题</li>
+<li>公开析构函数，因此它们是 <a href="https://github.com/duckdb/duckdb/pull/23954">#23954</a> 中@carlopi 可调用的模块边界</li>
+<li>如果可能的话，将<code>instr</code>函数重写为<a href="https://github.com/duckdb/duckdb/pull/23931">#23931</a>中的@dentiny前缀</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23897">#23897</a> 中 @smvv 的分阶段安装检查和 alpha 版本控制</li>
+<li>支持 <a href="https://github.com/duckdb/duckdb/pull/23760">#23760</a> 中 @mengdilin 的 GetTableNames API 的 CTA</li>
+<li>内部 #9925：<a href="https://github.com/duckdb/duckdb/pull/23928">#23928</a> 中的 @hawkfish 更新时区 2026c</li>
+<li>存储：通过@wufengwind在<a href="https://github.com/duckdb/duckdb/pull/23950">#23950</a>中验证元数据块索引</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/23886">#23886</a>中添加@Andrewtangtang的NOT合取简化规则</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23942">#23942</a> 中 @dentiny 在 shell 中读取的递归文件</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23893">#23893</a> 中添加 @evertlammerts 的更多缺失内容</li>
+<li>在TableDescription中，通过<a href="https://github.com/duckdb/duckdb/pull/23866">#23866</a>中@evertlammerts的catalog解析catalog、schema和表名</li>
+<li>优化器：限制<a href="https://github.com/duckdb/duckdb/pull/23947">#23947</a>中@wufengwind对谓词的等于或空重写</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/23904">#23904</a>中实现@dentiny签名的统计回调</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23923">#23923</a> 中实现 INTERVAL 类型的统计</li>
+<li>[Secret] 为 SECRET 添加 <code>TRANSACTION</code> 持久类型，由 @Tishj 在 <a href="https://github.com/duckdb/duckdb/pull/23882">#23882</a> 中添加到 <code>MetaTransaction</code></li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/19962">#19962</a> 中添加 @wojiushixiaobai 的 16KB 页面大小的 LoongArch64 支持</li>
+<li>@dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23915">#23915</a> 中修剪镶木地板的日期类型</li>
+<li>通过 @Andrewtangtang 在 <a href="https://github.com/duckdb/duckdb/pull/23948">#23948</a> 中简化比较的布尔包装器</li>
+<li>[WIP] 添加对 <a href="https://github.com/duckdb/duckdb/pull/23809">#23809</a> 中 @Mytherin 在嵌套模式中创建和删除表的支持</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23750">#23750</a> 中为 @kryonix 添加物化 CTE 的流扇出执行</li>
+<li>修复了 <a href="https://github.com/duckdb/duckdb/pull/23952">#23952</a> 中 @EslamAhmed171 的 SEMI/ANTI 连接错误处理带有剩余谓词的重复等式键的问题</li>
+<li>通过 @hacoobamatata 在 <a href="https://github.com/duckdb/duckdb/pull/23926">#23926</a> 中向标量数学函数添加单调性属性</li>
+<li>Capi 在 <a href="https://github.com/duckdb/duckdb/pull/23945">#23945</a> 中通过 @ProjectMutilation 添加分配处理程序</li>
+<li>添加验证压缩来测试 FSST，而无需在 <a href="https://github.com/duckdb/duckdb/pull/23967">#23967</a> 中通过 @smvv 回归 reassert</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23973">#23973</a> 中@Mytherin 的函数绑定后远程下推参数返工</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/23968">#23968</a> 中的 @staticlibs 在 main 上添加 Postgres 扩展</li>
+<li>跳过 CI 中的 win32 测试（如果需要），并将 alpha 版本视为 @smvv 在 <a href="https://github.com/duckdb/duckdb/pull/23960">#23960</a> 中的（预）发布</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23977">#23977</a> 中 @dentiny 导出时的额外分号</li>
+<li>通过@Maxxen在<a href="https://github.com/duckdb/duckdb/pull/23660">#23660</a>中添加<code>lttb</code>聚合函数</li>
+<li>[MultiFileReader][Parquet] 在 <a href="https://github.com/duckdb/duckdb/pull/22478">#22478</a> 中添加 @Tishj 的 <code>variant_extract</code> 下推</li>
+<li>通过 @smvv 在 <a href="https://github.com/duckdb/duckdb/pull/23974">#23974</a> 中减少一些快速测试的测试时间（2+秒）</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23958">#23958</a> 中修复 TIME_NS 与 parquet 的读/写</li>
+<li>改进 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/23912">#23912</a> 中登录到 CLI 的漂亮打印</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23992">#23992</a> 中通过 @dentiny 修剪行组以实现空字符串串联</li>
+<li>外部资源：<a href="https://github.com/duckdb/duckdb/pull/23910">#23910</a> 中@carlopi 通过表函数提供的外部资源</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24018">#24018</a> 中应用@dentiny 的 parquet UUID 类型的布隆过滤器</li>
+<li>支持 <a href="https://github.com/duckdb/duckdb/pull/23840">#23840</a> 中 @krleonid 的 AFTER UPDATE 触发器的 OLD 转换表</li>
+<li>[ASYNC I/O] 通过 @pdet 在 <a href="https://github.com/duckdb/duckdb/pull/23961">#23961</a> 中为 CSV 读取器添加按需 ASYNC I/O</li>
+<li>修剪实木复合地板行组，使其在 <a href="https://github.com/duckdb/duckdb/pull/24011">#24011</a> 中 @dentiny 之间相等</li>
+<li>StorageLock：在 <a href="https://github.com/duckdb/duckdb/pull/24009">#24009</a> 中等待条件变量而不是 @ywelsch 忙旋转</li>
+<li>@Andrewtangtang 在 <a href="https://github.com/duckdb/duckdb/pull/23922">#23922</a> 中传播幂表达式的统计数据</li>
+<li>修复 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/23855">#23855</a> 中缺少的模式演化触发器分配</li>
+<li>[ASYNC I/O] CSV 由 @pdet 在 <a href="https://github.com/duckdb/duckdb/pull/24022">#24022</a> 中预读</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24002">#24002</a>中@mustafahasankhan在绑定时解析常量JSON路径一次</li>
+<li>@sebastiaan-dev 在 <a href="https://github.com/duckdb/duckdb/pull/23286">#23286</a> 中初步实现 <code>variant_type</code> 处理函数</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24023">#24023</a> 中@smvv 调用发布调度摘要（预）发布</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/23920">#23920</a> 中的 @sdk011 使用字符串统计信息优化 GLOB 进行行组修剪</li>
+<li>添加显式用户代理以避免<a href="https://github.com/duckdb/duckdb/pull/24032">#24032</a>中@smvv禁止r2的403</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24025">#24025</a>中添加通过@Maxxen获取常量函数参数的访问器</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24035">#24035</a> 中通过 @smvv 使用优化的结帐操作并简化 CI 工作流程</li>
+<li>内部 #9937：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/24029">#24029</a> 中的 AsOf 基数估计</li>
+<li>支持 <a href="https://github.com/duckdb/duckdb/pull/24005">#24005</a> 中 @dentiny 的镶木地板的 NOT DISTINCT FROM 布隆过滤器</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/23939">#23939</a> 中 @dentiny 的日期解析</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/23919">#23919</a> 中的 @sdk011 修复 DECIMAL 类型的布隆过滤器修剪</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24019">#24019</a>中添加@carlopi的assert_true宏</li>
+<li>缩小 <a href="https://github.com/duckdb/duckdb/pull/23964">#23964</a> 中 @ywelsch 删除的行的内存占用</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24057">#24057</a> 中使用 @smvv 的固定长度提交 sha 缩写</li>
+<li>问题 #23927：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/24037">#24037</a> 中的嵌套不等式 NULL</li>
+<li>通过 @evertlammerts 在 <a href="https://github.com/duckdb/duckdb/pull/24028">#24028</a> 中将绑定数据传递给聚合状态大小/初始化回调和批处理状态初始化</li>
+<li>存储：通过 @wufengwind 在 <a href="https://github.com/duckdb/duckdb/pull/24016">#24016</a> 中验证已弃用的 FSST 元数据</li>
+<li>通过 @Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/23863">#23863</a> 中抛出链接运算符的描述性错误</li>
+<li>Packrat 解析堆栈溢出由 @Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/23705">#23705</a> 中修复</li>
+<li>在 <code>main</code> 上增强 httpfs 并删除 <a href="https://github.com/duckdb/duckdb/pull/24059">#24059</a> 中 @lnkuiper 的补丁</li>
+<li>通过 @hacoobamatata 在 <a href="https://github.com/duckdb/duckdb/pull/24046">#24046</a> 中修复浮点数值函数的单调性注释</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24061">#24061</a> 中添加 @maiadegraaf 的 SetVal</li>
+<li>通过 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/24008">#24008</a> 中将 <code>BoundCastExpression</code> 转换为 <code>BoundFunctionExpression</code></li>
+<li>[WIP] 添加对 <a href="https://github.com/duckdb/duckdb/pull/24076">#24076</a> 中@Mytherin 将数据插入嵌套模式表中的支持</li>
+<li>由 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/24055">#24055</a> 中将 DISTINCT 聚合重写为 CTE</li>
+<li>修复警告并支持 @smvv 在 <a href="https://github.com/duckdb/duckdb/pull/24083">#24083</a> 扩展中的 alpha 发布版本</li>
+<li>@artjomPlaunov 在 <a href="https://github.com/duckdb/duckdb/pull/23653">#23653</a> 中存在索引时的默认清理</li>
+<li>Bump DuckLake 由 @pdet 在 <a href="https://github.com/duckdb/duckdb/pull/24082">#24082</a></li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24106">#24106</a>中通过@smvv在extensions.yml中设置OVERRIDE_GIT_DESCRIBE</li>
+<li>优化<a href="https://github.com/duckdb/duckdb/pull/23990">#23990</a>中@dentiny对substr的行组剪枝</li>
+<li>@artjomPlaunov 在 <a href="https://github.com/duckdb/duckdb/pull/24038">#24038</a> 中的未绑定索引缓冲重构</li>
+<li>当 <code>preserve_insertion_order</code> 为 false 时，通过 <a href="https://github.com/duckdb/duckdb/pull/24117">#24117</a> 中的 @DinosL 并行化 <code>UNION ALL</code> 分支</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/24074">#24074</a> 中通过浇注料类型修剪行组</li>
+<li>[main] 删除 Julia client，以支持 @evertlammerts 在 <a href="https://github.com/duckdb/duckdb/pull/24126">#24126</a> 中的 duckdb/DuckDB.jl</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24129">#24129</a> 中用 @nantiamak 替换微扩展基准中的旧 lambda 语法</li>
+<li>[主要] 在 <a href="https://github.com/duckdb/duckdb/pull/24135">#24135</a> 中替换 @evertlammerts 的 C API 规范和代码生成</li>
+<li>使<a href="https://github.com/duckdb/duckdb/pull/24134">#24134</a>中的@smvv更容易阅读基准运行器输出/回归</li>
+<li>Arena 通过 <a href="https://github.com/duckdb/duckdb/pull/24125">#24125</a> 中的 @maiadegraaf 为 TDigest 中的每个聚合状态分配内存</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24163">#24163</a> 中 @krleonid 在基表上默默接受 INSTEAD OF 触发器的问题</li>
+<li>修复 @d-justen 在 <a href="https://github.com/duckdb/duckdb/pull/22683">#22683</a> 中的 Mark Join Null 处理</li>
+<li>Windows CLI：通过<a href="https://github.com/duckdb/duckdb/pull/24036">#24036</a>中的@BragaD通过应用程序清单选择进入段堆（多线程实现速度加快约2.2倍）</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24181">#24181</a> 中 @dentiny 区域映射中的有效性列更新检查</li>
+<li>内部 #5184：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/24162">#24162</a> 中的嵌套相等</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/24154">#24154</a> 中更新螺纹销钉</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24152">#24152</a>中引入@dentiny的数据损坏异常类型</li>
+<li>当<a href="https://github.com/duckdb/duckdb/pull/24132">#24132</a>中@Maxxen没有可用任务时实际阻塞</li>
+<li>CSV：由 @wufengwind 在 <a href="https://github.com/duckdb/duckdb/pull/24140">#24140</a> 中将空的多文件模式报告为输入错误</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24101">#24101</a> 中 @Andrewtangtang 为 IN 过滤器修剪 Parquet 行组</li>
+<li>通过 @smvv 在 <a href="https://github.com/duckdb/duckdb/pull/24190">#24190</a> 中修复 main 上的小 CI 问题</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24195">#24195</a> 中@smvv 的矢量操作弃用警告</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24176">#24176</a> 中 @jokasimr 围绕扩展语义版本模式的引用</li>
+<li>[Parquet] 在 <a href="https://github.com/duckdb/duckdb/pull/24175">#24175</a> 中添加 @hertelukas 对 INT32 和 INT64 的 BYTE_STREAM_SPLIT 支持</li>
+<li>@smvv 在 <a href="https://github.com/duckdb/duckdb/pull/24184">#24184</a> 中运行新旧替代基准测试</li>
+<li>@lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/24185">#24185</a> 中自动将 <code>DECIMAL</code> 提升到 <code>BIGINT</code> 边界之外</li>
+<li>内部 #9925：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/24124">#24124</a> 中的微小缓冲区重新分配</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24168">#24168</a>中由@Vamsi-klu在聚合组合中抛出巨大的SUM/AVG溢出</li>
+<li>跳过 @souvikDevloper 在 <a href="https://github.com/duckdb/duckdb/pull/23944">#23944</a> 中对 NaN 进行 Parquet 开花修剪</li>
+<li>连接+分离种族并添加缺失的 InvokeCloseIfLastReference，作者：<a href="https://github.com/duckdb/duckdb/pull/24202">#24202</a> 中的 @artjomPlaunov</li>
+<li>添加对 <code>enable_optimistic_write</code> 设置的支持，该设置禁用 <a href="https://github.com/duckdb/duckdb/pull/24194">#24194</a> 中 @Mytherin 的乐观写入</li>
+<li>性能回归：热循环中的 ValidateDictionaryIndex 和 @gropaul 在 <a href="https://github.com/duckdb/duckdb/pull/24014">#24014</a> 中的共享指针访问</li>
+<li>跟踪已解析节点的完整源范围，而不仅仅是 <a href="https://github.com/duckdb/duckdb/pull/24159">#24159</a> 中@Maxxen 的偏移量</li>
+<li>Parquet：通过@wufengwind在<a href="https://github.com/duckdb/duckdb/pull/24104">#24104</a>中验证平面列值计数</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24122">#24122</a> 中通过 @myrrc 下推标量函数以进行 LIMIT 查询</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24198">#24198</a> 中修复 @smvv 的 NightlyTests</li>
+<li>通过 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/24217">#24217</a> 中使 <code>COPY</code> 可用于 CTE</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24137">#24137</a>中添加@Maxxen对<code>NEAREST BY</code>的加入支持</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/24058">#24058</a> 中的@krleonid 定义多匹配目标行的 UPDATE … FROM 和 MERGE 行为</li>
+<li>通过<a href="https://github.com/duckdb/duckdb/pull/24216">#24216</a>中的@smvv覆盖cli版本中的git hash</li>
+<li>相关的非 <code>INNER</code> 由@lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/23658">#23658</a> 中加入</li>
+<li>[WIP] 在 <a href="https://github.com/duckdb/duckdb/pull/24222">#24222</a> 中添加对 @Mytherin 从嵌套模式查询的支持</li>
+<li>修复@smvv 在 <a href="https://github.com/duckdb/duckdb/pull/24224">#24224</a> 中的长凳运行</li>
+<li>外部资源：改进了 <a href="https://github.com/duckdb/duckdb/pull/24024">#24024</a> 中 @carlopi 列出任意资源的界面</li>
+<li>[MultiFileReader] 在<a href="https://github.com/duckdb/duckdb/pull/24226">#24226</a>中通过@Tishj为<code>DynamicFilterPushdown</code>参数添加列索引</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24026">#24026</a> 中通过 @Tmonster 碰撞 avro、aws、iceberg</li>
+<li>确保字典向量不包含 @hannes 在 <a href="https://github.com/duckdb/duckdb/pull/24223">#24223</a> 中的无效值</li>
+<li>功能：通过 @sdk011 在 <a href="https://github.com/duckdb/duckdb/pull/24090">#24090</a> 中实现任何不等式的极值重写</li>
+<li>外部资源：<a href="https://github.com/duckdb/duckdb/pull/24056">#24056</a> 中 @carlopi 用于创建/销毁/显示/注册的 SQL 表面</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24227">#24227</a> 中@nantiamak 的微基准测试中的错误</li>
+<li>修复<a href="https://github.com/duckdb/duckdb/pull/24100">#24100</a>中@dentiny的rowid行组修剪问题</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/24150">#24150</a> 中的 @dentiny 修剪镶木地板 LIST 类型的行组，并使用布隆过滤器</li>
+<li>通过 @jingdaws 在 <a href="https://github.com/duckdb/duckdb/pull/24258">#24258</a> 中修复公共子计划优化器中的表过滤器规范化</li>
+<li>通过 @JelteF 在 <a href="https://github.com/duckdb/duckdb/pull/24238">#24238</a> 中添加 <code>Value::GetValue&#x3C;Identifier>()</code></li>
+<li>通过 @smvv 在 <a href="https://github.com/duckdb/duckdb/pull/24229">#24229</a> 中将 bwc-test-utils 升级到最新的 main</li>
+<li>由 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/24235">#24235</a> 中修复#23979</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/24262">#24262</a> 中删除不需要的文件</li>
+<li>CSV：删除<a href="https://github.com/duckdb/duckdb/pull/24219">#24219</a>中@wufengwind的无法访问类型检查</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/24267">#24267</a> 中的 @JelteF 将 <code>StartsWith</code> 助手添加到 <code>Identifier</code></li>
+<li>[MultiFileReader] 在 <a href="https://github.com/duckdb/duckdb/pull/24234">#24234</a> 中通过 @Tishj 添加可选的 <code>extra_columns</code> 到 <code>MultiFileReaderData</code></li>
+<li>利用布隆过滤器在 <a href="https://github.com/duckdb/duckdb/pull/24266">#24266</a> 中通过 @dentiny 修剪镶木地板结构</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24242">#24242</a> 中通过 @smvv 重新启用 CI 中的 clangd-tidy 检查</li>
+<li>在 C++ API 中重新设计 <code>PreparedStatement</code>，使其不再保持状态，而是与 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/24273">#24273</a> 中的 <code>PREPARE, EXECUTE, DEALLOCATE</code> 工作流程统一</li>
+<li>允许通过<a href="https://github.com/duckdb/duckdb/pull/24274">#24274</a>中的@JelteF直接将标识符传递给SQLQuotedIdentifier</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24271">#24271</a> 中通过 @lnkuiper 重新启用复合行 ID 的 MERGE</li>
+<li>只为 <a href="https://github.com/duckdb/duckdb/pull/24248">#24248</a> 中 @JelteF 读取它的源定义 EXT_VERSION_<name></name></li>
+<li>通过 @Mytherin 将 <code>v1.5-variegata</code> 合并到 <a href="https://github.com/duckdb/duckdb/pull/24275">#24275</a> 的主目录中</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24211">#24211</a> 中 @dentiny 默认重命名的结构字段</li>
+<li>对 <a href="https://github.com/duckdb/duckdb/pull/24041">#24041</a> 中 @Andrewtangtang 的 VARIANT 转换中的 JSON 对象键进行重复数据删除</li>
+<li>由 @rpbouman 在 <a href="https://github.com/duckdb/duckdb/pull/24316">#24316</a> 中修复 <a href="https://github.com/duckdb/duckdb/discussions/24315">github.com/duckdb/duckdb/discussions/24315</a></li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24312">#24312</a> 中@dentiny 的加密实用程序访问</li>
+<li>不要在<a href="https://github.com/duckdb/duckdb/pull/24300">#24300</a>中通过@dentiny导出临时目录</li>
+<li>将 FTS 扩展扩展到 <a href="https://github.com/duckdb/duckdb/pull/24095">#24095</a> 中 @kryonix 的最新主版本</li>
+<li>@Andrewtangtang 在 <a href="https://github.com/duckdb/duckdb/pull/24063">#24063</a> 中下推安全的 ILIKE 前缀范围</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24084">#24084</a>中添加@kryonix对PhysicalColumnDataScan的批量索引支持</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24105">#24105</a>中通过@dentiny重建只读数据库的内存索引</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24318">#24318</a>中@dentiny处理字符串格式的hive NULL</li>
+<li>通过 @smvv 在 <a href="https://github.com/duckdb/duckdb/pull/24230">#24230</a> 中隐式启用 Linux 发行版本的模具</li>
+<li>通过 @Andrewtangtang 在 <a href="https://github.com/duckdb/duckdb/pull/24290">#24290</a> 中的 LIST 转换传播 ARRAY 统计数据</li>
+<li>删除 <a href="https://github.com/duckdb/duckdb/pull/24323">#24323</a> 中@smvv 已弃用的工作流程调度调用</li>
+<li>避免在ClientContext方法中传入<code>const string &#x26;query</code>，而是通过<a href="https://github.com/duckdb/duckdb/pull/24324">#24324</a>中的@Mytherin从SQLStatement中获取字符串</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24325">#24325</a> 中通过@lnkuiper 提升 httpfs</li>
+<li>跳过 @smvv 在 <a href="https://github.com/duckdb/duckdb/pull/24340">#24340</a> 中进行的片状 CTE 订单保存测试</li>
+<li>嵌套模式：支持<a href="https://github.com/duckdb/duckdb/pull/24322">#24322</a>中@Mytherin的其余目录条目类型</li>
+<li>通过<a href="https://github.com/duckdb/duckdb/pull/24331">#24331</a>中的@smvv优化单元测试启动并减少快速测试运行时间</li>
+<li>通过<a href="https://github.com/duckdb/duckdb/pull/24236">#24236</a>中的@JelteF使<code>AtClause::Unit()</code>返回<code>Identifier</code></li>
+<li>修复：<a href="https://github.com/duckdb/duckdb/pull/24332">#24332</a> 中 @Ansh2004P 在字典编码列上使用 TRY() 进行 url_decode 中的 segfauly</li>
+<li>强化递归 CTE 执行并优化 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/24031">#24031</a> 中的 <code>USING KEY</code> 连接</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24349">#24349</a> 中 @kryonix 修复 EXPLAIN ANALYZE 中与管道相关的 CTE 元数据</li>
+<li>[Bug] 修复 <a href="https://github.com/duckdb/duckdb/pull/24352">#24352</a> 中@pdet 在异步 I/O 中产生工作线程的问题</li>
+<li>避免<a href="https://github.com/duckdb/duckdb/pull/24353">#24353</a>中的@u70b3在decode(…, ‘replace’)中改变输入缓冲区</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24338">#24338</a> 中修剪镶木地板行组，使其与 @dentiny 的 IS NOT DISTINCT FROM 不同</li>
+<li>通过 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/24351">#24351</a> 中将所有 <code>PreparedStatement</code> 成员设为私有</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24345">#24345</a> 中的 @smvv 将主要扩展拆分为较低的 CI 关键路径</li>
+<li>使用<code>Identifier</code>作为<a href="https://github.com/duckdb/duckdb/pull/24269">#24269</a>中@JelteF的复制和扫描选项名称</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24260">#24260</a> 中 @p1p1bear 失败的检查点标记恢复</li>
+<li>测试工具：LOCAL_{TEMP,DATA}_DIR，添加 —env-passthrough，远程临时目录由 @HendrikLambert 在 <a href="https://github.com/duckdb/duckdb/pull/24355">#24355</a> 中修复</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24382">#24382</a> 中 @dentiny 引用字符串的导出</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24372">#24372</a> 中 @carlopi 取消跳过 15 个测试配置中的 75 个陈旧条目</li>
+<li>修复 @gropaul 在 <a href="https://github.com/duckdb/duckdb/pull/24365">#24365</a> 中读取 Clickbench Q11 的 FSST 字符串段时出现的错误损坏错误</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24367">#24367</a> 中 @carlopi 的 LIST->ARRAY 转换中的错误结果和越界读取</li>
+<li>将 <code>DUCKDB_SMALLER_BINARY</code> 重组为预处理器宏，允许 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/24364">#24364</a> 中进行细粒度归因</li>
+<li>[ASYNC I/O] 通过<a href="https://github.com/duckdb/duckdb/pull/24360">#24360</a>中的@pdet重构本机文件中的异步准备</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24356">#24356</a> 中删除多基准支持并通过 @smvv 拆分 CTE 作业</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24388">#24388</a>中使用@dentiny对内部异常未实现的异常</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24358">#24358</a>中由@kryonix重置递归CTE迭代之间的批次索引</li>
+<li>通过 @DinosL 在 <a href="https://github.com/duckdb/duckdb/pull/24348">#24348</a> 中修复空帧或反向帧的排名功能</li>
+<li>检查<a href="https://github.com/duckdb/duckdb/pull/24390">#24390</a>中@dentiny解析后无意义的后缀字符</li>
+<li>@sebastiaan-dev 在 <a href="https://github.com/duckdb/duckdb/pull/24343">#24343</a> 中初步实现 <code>variant_contains</code> 处理函数</li>
+<li>@Tmonster 在 <a href="https://github.com/duckdb/duckdb/pull/24264">#24264</a> 中碰撞冰山</li>
+<li>通过 @alexprabhat99 在 <a href="https://github.com/duckdb/duckdb/pull/24179">#24179</a> 中修复大型 DOUBLE 排序范围的 fill() 插值</li>
+<li>通过 @u70b3 在 <a href="https://github.com/duckdb/duckdb/pull/24277">#24277</a> 中使用布隆过滤器修剪 Parquet INTERVAL 列的行组</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24397">#24397</a> 中针对 @carlopi 的碰撞引脚重新生成 Iceberg 0003 补丁</li>
+<li>将 <code>BaseQueryResult</code> 成员设为私有，并通过 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/24357">#24357</a> 中将名称转换为 <code>vector&#x3C;Identifier></code>（而不是 <code>vector&#x3C;string></code>）</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24394">#24394</a> 中修剪 @carlopi 在 <code>SMALLER_BINARY</code> 下的排序键布局专业化</li>
+<li>通过 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/24403">#24403</a> 中实现不依赖 ICU 的排序规则</li>
+<li>删除 <a href="https://github.com/duckdb/duckdb/pull/24408">#24408</a> 中 @artjomPlaunov 的片状测试</li>
+<li>拒绝 <a href="https://github.com/duckdb/duckdb/pull/24420">#24420</a> 中 @dentiny 变体的非整数索引</li>
+<li>修复 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/24423">#24423</a> 中的单调时钟使用</li>
+<li>拒绝<a href="https://github.com/duckdb/duckdb/pull/24425">#24425</a>中@u70b3无效导入的approx_quantile状态</li>
+<li>内联检查 - @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/24404">#24404</a> 中抛出异常</li>
+<li>范围检查 float => int 通过 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/24393">#24393</a> 中对舍入值进行强制转换</li>
+<li>如果可能的话，通过 <a href="https://github.com/duckdb/duckdb/pull/24384">#24384</a> 中的 @dentiny 传播镶木地板最小/最大长度</li>
+<li>修剪 <a href="https://github.com/duckdb/duckdb/pull/24374">#24374</a> 中 @dentiny 读取的 IN 运算符和 parquet 的行组</li>
+<li>外部资源：现在取消跳过发现测试，因为@carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/24371">#24371</a> 中引入了依赖项</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24354">#24354</a> 中 @hannes 未定义排序的情况下在结果集上使用 OFFSET 时添加警告</li>
+<li>使用较小的实例进行扩展加载/安装检查，并跳过 @smvv 在 <a href="https://github.com/duckdb/duckdb/pull/24426">#24426</a> 中对 musl 进行的 ducklake 测试</li>
+<li>通过 @Tmonster 在 <a href="https://github.com/duckdb/duckdb/pull/24430">#24430</a> 中将 debug_ds 扩展添加到基准运行程序</li>
+<li>通过在 <a href="https://github.com/duckdb/duckdb/pull/24432">#24432</a> 中使用 @Mytherin 的矢量化友好代码来优化 <code>BLOB</code> 排序键构造</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/24435">#24435</a> 中的 @Maxxen 统一 C-API 符号版本控制（在 main 上）</li>
+<li>删除 <code>icu</code> 依赖，而是通过 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/24463">#24463</a> 中自行实现 TimeZone 和 Calendar 功能</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24368">#24368</a> 中 @carlopi 的表达式重写器中的两个错误结果错误</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24468">#24468</a> 中由 @NiclasHaderer 解码位打包巨整型时，使用位掩码而不是模数</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/24469">#24469</a> 中的 @DinosL 修复 VariantMetadata 中的整数下溢</li>
+<li>通过@dentiny在<a href="https://github.com/duckdb/duckdb/pull/24472">#24472</a>中优化LRU缓存</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24470">#24470</a>中添加@DinosL对<code>json_execute_serialized</code>的空检查
+*unittest：允许@HendrikLambert在<a href="https://github.com/duckdb/duckdb/pull/24459">#24459</a>中使用require-env传递变量</li>
+<li>通过 @DinosL 在 <a href="https://github.com/duckdb/duckdb/pull/24480">#24480</a> 中修复空 ENUM 类型上 enum_first/enum_last 中的崩溃</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24466">#24466</a> 中 @kryonix 在高线程数下保留递归 CTE 并行性</li>
+<li>通过 @Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/24436">#24436</a> 中改进字符串文字转换</li>
+<li>通过<a href="https://github.com/duckdb/duckdb/pull/24489">#24489</a>中的@dentiny检查时间存储区操作溢出</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24490">#24490</a> 中通过 @dentiny 转换为 array_value 的常见参数类型</li>
+<li>仅当 <a href="https://github.com/duckdb/duckdb/pull/24492">#24492</a> 中的 @h4nsmuller 支持时才启用 Mold —icf=safe</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24482">#24482</a> 中 @fallintoplace 保留 StringUtil::RTrim 中的尾随 UTF-8 字节</li>
+<li>通过<a href="https://github.com/duckdb/duckdb/pull/24478">#24478</a>中的@vvvdwbvvv通过<code>lower</code>和<code>upper</code>传播有效性统计</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24471">#24471</a>中通过@Mytherin将日历/TZ代码从使用<code>double</code>切换到使用<code>int64_t</code></li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24428">#24428</a> 中 @u70b3 索引提取中的 VARIANT 字段提取</li>
+<li>@lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/24500">#24500</a> 中的并发非位置写入</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/23709">#23709</a>中添加@Dtenwolde的<code>SET SCHEMA</code>语法支持</li>
+<li>当函数被错误地标记为绝对可靠时抛出内部错误，并通过 <a href="https://github.com/duckdb/duckdb/pull/24389">#24389</a> 中的 @Mytherin 修复了许多函数的问题</li>
+<li>通过 @NiclasHaderer 改进 <a href="https://github.com/duckdb/duckdb/pull/24437">#24437</a> 中时区功能的性能</li>
+<li>在 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/24487">#24487</a> 中投射之前检查条目类型</li>
+<li>@sebastiaan-dev 在 <a href="https://github.com/duckdb/duckdb/pull/24347">#24347</a> 中初步实现 <code>variant_group_array</code> 处理函数</li>
+<li>直接压缩 FSST 输入，而不是通过 @gropaul 在 <a href="https://github.com/duckdb/duckdb/pull/24496">#24496</a> 中将其复制为 511 字节块</li>
+<li>通过 @u70b3 在 <a href="https://github.com/duckdb/duckdb/pull/24497">#24497</a> 中修复框架窗口的 FIRST_VALUE 流资格</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24411">#24411</a>中通过@dentiny重写IS DISTINCT FROM NULL</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24434">#24434</a>中@p1p1bear在WAL检查点预扫描期间跳过不必要的有效负载</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24509">#24509</a> 中@dentiny 的小数宽度溢出问题</li>
+<li>通过 @Vihaan275 在 <a href="https://github.com/duckdb/duckdb/pull/24511">#24511</a> 中修复分位数巨大精度</li>
+<li>避免使用带有括号的数组，在 <a href="https://github.com/duckdb/duckdb/pull/24515">#24515</a> 中通过 @Dtenwolde 创建额外的尺寸</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/24510">#24510</a> 中的 @smvv 将 Linux 测试配置拆分为更多 CI 作业</li>
+<li>由 @Andrewtangtang 在 <a href="https://github.com/duckdb/duckdb/pull/24505">#24505</a> 中传播 Parquet 表达式读取器统计信息</li>
+<li>通过 @Andrewtangtang 在 <a href="https://github.com/duckdb/duckdb/pull/24508">#24508</a> 中修复缺失列的投影类型</li>
+<li>通过 @u70b3 在 <a href="https://github.com/duckdb/duckdb/pull/24486">#24486</a> 中修复重复箱的直方图溢出计数</li>
+<li>修复 @gulugulubing 在 <a href="https://github.com/duckdb/duckdb/pull/24484">#24484</a> 中下推提取后 LogicalGet 中过时的投影 ID</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24334">#24334</a> 中 @staticlibs 在 Windows 上的编译</li>
+<li>通过 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/24517">#24517</a> 中向 <code>HTTPUtil</code> 添加选中的演员助手</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24512">#24512</a>中添加@lnkuiper可重用的关系统计提取</li>
+<li>通过 @lnkuiper 改进 <a href="https://github.com/duckdb/duckdb/pull/24520">#24520</a> 中的 <code>PartitionedExecution</code> 覆盖率</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24518">#24518</a> 中通过@okruitho 提升 httpfs 版本</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24278">#24278</a>中通过@JelteF在表函数绑定回调中取<code>vector&#x3C;Identifier></code></li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24523">#24523</a>中通过@smvv重试CI中挂起的命令时杀死进程组</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24519">#24519</a> 中@Dtenwolde 错误地标记转义字符串的问题</li>
+<li>改进了 @Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/24522">#24522</a> 中的嵌套注释标记化</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24501">#24501</a> 中@Mytherin 的 SETOF 返回函数中保持与旧 DuckDB 版本的更好兼容性</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24498">#24498</a> 中 @JelteF 从 GetDefaultSchema/Table/TableSchema 返回标识符</li>
+<li>通过 @fallintoplace 在 <a href="https://github.com/duckdb/duckdb/pull/24483">#24483</a> 中扫描 Arrow ListView 数组的完整子范围</li>
+<li>修复：<a href="https://github.com/duckdb/duckdb/pull/24228">#24228</a> 中 @jokasimr 没有 ON 子句的连接的错误连接顺序</li>
+<li><code>COPY</code> 与 <code>ORDER_BY</code> 不带 <code>PARTITION_BY</code> 由 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/24525">#24525</a> 中</li>
+<li>问题 #24288：在 <a href="https://github.com/duckdb/duckdb/pull/24526">#24526</a> 中加入 @hawkfish 的谓词绑定</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24545">#24545</a> 中通过 @Tishj 修改 avro 并删除补丁</li>
+<li>通过 @matthiasgoergens 在 <a href="https://github.com/duckdb/duckdb/pull/24554">#24554</a> 中为小数 VARIANT 小数生成有效的 JSON</li>
+<li>保留 <a href="https://github.com/duckdb/duckdb/pull/24558">#24558</a> 中 @matthiasgoergens 整理的字符串的正则表达式语义</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24550">#24550</a> 中 @matthiasgoergens 中 <code>LIKE</code>/<code>ILIKE</code> 运算符中的 NUL 转义处理</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24503">#24503</a> 中的@smvv 迭代基准运行并使报告更易于理解</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24336">#24336</a> 中 @baolinhuang 将完全可见的部分删除压缩为位掩码</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24531">#24531</a> 中使用 @Andrewtangtang 的 VARIANT 最小/最大逻辑排序</li>
+<li>当构建端使用<a href="https://github.com/duckdb/duckdb/pull/24539">#24539</a>中@erwinzhang7的字典发射时终止死胡同链</li>
+<li>内部 #10187：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/24577">#24577</a> 中的易失性窗口输入</li>
+<li>内部 #10053：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/24572">#24572</a> 中重置 IEJoin 密钥</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24199">#24199</a> 中 @williampsouza 的 ASOF 连接前缀比较中的 NULL 处理</li>
+<li>通过 @sebastiaan-dev 在 <a href="https://github.com/duckdb/duckdb/pull/24582">#24582</a> 中修复 <code>string_agg</code> 中的堆溢出</li>
+<li>让 SetDefaultDatabase 在 <a href="https://github.com/duckdb/duckdb/pull/24583">#24583</a> 中采用 @JelteF 的标识符</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24566">#24566</a> 中添加 @JelteF 的 CIEndsWith 和 Identifier::EndsWith</li>
+<li>将基准TPC-DS替换为SF=10，修复<a href="https://github.com/duckdb/duckdb/pull/24567">#24567</a>中@smvv的模具版本检查</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24361">#24361</a> 中并行化 @kryonix 的有序缓冲 CTE 扫描</li>
+<li>@kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/24565">#24565</a> 中的递归运行时调用指标</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24606">#24606</a> 中 @tempewda 静默接受非整数参数的 <code>DECIMAL</code> 语法</li>
+<li>添加 data_page_size_limit 选项到 Parquet COPY by @djouallah in <a href="https://github.com/duckdb/duckdb/pull/24645">#24645</a></li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/24640">#24640</a> 中修复 ALP 的 UB</li>
+<li>通过 @AbhinavPandey01 在 <a href="https://github.com/duckdb/duckdb/pull/24601">#24601</a> 中修复有符号整数参数的分组 printf 格式</li>
+<li>@yohaku999 在 <a href="https://github.com/duckdb/duckdb/pull/24643">#24643</a> 中进行 string_agg 溢出测试需要 16GB RAM</li>
+<li>修复：避免 <a href="https://github.com/duckdb/duckdb/pull/24571">#24571</a> 中 @ybapat 的 fill() 通用 InterpolateOperator 中 int64 溢出</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24589">#24589</a> 中使用 @JelteF 的标识符进行配置和秘密</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24585">#24585</a> 中 @dentiny 取消缓存读取时的外部文件缓存查找</li>
+<li>通过 @Pyolar 在 <a href="https://github.com/duckdb/duckdb/pull/23796">#23796</a> 中添加对 roaring container_count 的边界检查</li>
+<li>@sebastiaan-dev 在 <a href="https://github.com/duckdb/duckdb/pull/24060">#24060</a> 中初步实现 <code>variant_extract_string</code> 处理函数</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24614">#24614</a> 中 @alwaysprince05 的 CREATE SEQUENCE 在 NULL 选项值上引发内部错误</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24369">#24369</a> 中 @carlopi 的 EXPLAIN (FORMAT) 和 EXPLAIN (FORMAT default) 的内部错误</li>
+<li>修复了 <a href="https://github.com/duckdb/duckdb/pull/24370">#24370</a> 中@carlopi 连接到往返标识符的错误</li>
+<li>修复 (#24115)：在 <a href="https://github.com/duckdb/duckdb/pull/24146">#24146</a> 中使用单列 ART 索引扫描 @kid-ye 的 IS NOT DISTINCT FROM
+*修复#24303 date_trunc与<a href="https://github.com/duckdb/duckdb/pull/24409">#24409</a>中@idle-lab的无限时间戳的比较</li>
+<li>允许 <a href="https://github.com/duckdb/duckdb/pull/24548">#24548</a> 中的 @matthiasgoergens 将整数字面量设置为类型化宏默认值</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24555">#24555</a> 中拒绝 @matthiasgoergens 的文件名和 Hive 分区冲突</li>
+<li>重新启用五个过时的模式跳过，包括 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/24392">#24392</a> 中进行的两个模糊器回归测试</li>
+<li>修复了 test_not_distinct_index_scan.test 实际上被强制为序列扫描（与检查点列数据扫描后优化）由 <a href="https://github.com/duckdb/duckdb/pull/24671">#24671</a> 中的@carlopi</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24688">#24688</a> 中禁用 @Tishj 的片状 FSST 测试</li>
+<li>删除了 delta 的补丁。由 @okruitho 在 <a href="https://github.com/duckdb/duckdb/pull/24699">#24699</a> 中更新了 sha
+*修复：当参数<code>ORDER BY</code>是<a href="https://github.com/duckdb/duckdb/pull/24693">#24693</a>中@alonfaraj的窗口<code>ORDER BY</code>的前缀时，<code>RANK/PERCENT_RANK/CUME_DIST</code>对等</li>
+<li>[扩展] 在<a href="https://github.com/duckdb/duckdb/pull/24684">#24684</a>中添加@Tishj在<code>extension_entries.hpp</code>中的存储扩展映射</li>
+<li>通过 @Tishj 在 <a href="https://github.com/duckdb/duckdb/pull/24682">#24682</a> 中修改 aws 并删除补丁</li>
+<li>省略外部扩展，因为在 <a href="https://github.com/duckdb/duckdb/pull/24658">#24658</a> 中这两个扩展都被 @smvv 手动禁用</li>
+<li>添加聚合重用优化器，以减少 <a href="https://github.com/duckdb/duckdb/pull/24543">#24543</a> 中 @kryonix 跨连接的冗余聚合</li>
+<li>问题#24617：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/24705">#24705</a> 中抛出 ICU TRY_CAST</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24683">#24683</a> 中 @kryonix 的嵌套依赖连接的相关检测</li>
+<li>修复 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/24700">#24700</a> 中的递归外嵌套循环连接状态重用</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24729">#24729</a> 中 @smvv 回收文件缓存块时的竞争条件</li>
+<li>问题#24450：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/24573">#24573</a> 中的 DatePart 二进制双精度数</li>
+<li>修复了 @hannes 在 <a href="https://github.com/duckdb/duckdb/pull/24730">#24730</a> 中整理的 null 导致组崩溃的问题</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24723">#24723</a> 中 @smvv 的 json 变体转换文件中的 clang 整洁错误</li>
+<li>通过<a href="https://github.com/duckdb/duckdb/pull/24738">#24738</a>中的@Maxxen使<code>LogicalType</code>不可变</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24249">#24249</a> 中 @gulugulubing 缺少的 index_key 目录依赖项注册</li>
+<li>当聚合外部时溢出聚合状态 @mustafahasankhan 在 <a href="https://github.com/duckdb/duckdb/pull/24499">#24499</a></li>
+<li>通过 @Andrewtangtang 在 <a href="https://github.com/duckdb/duckdb/pull/24203">#24203</a> 中修复索引 DELETE 列解析</li>
+<li>问题 #24455：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/24674">#24674</a> 中的窗口化独特模式</li>
+<li>由 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/24359">#24359</a> 中将模式和熵重写为多阶段聚合</li>
+<li>通过<a href="https://github.com/duckdb/duckdb/pull/24746">#24746</a>中的@Maxxen使<code>Value</code>不可变</li>
+<li>问题 #24455：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/24673">#24673</a> 中进行 ApproxTopK 常量绑定</li>
+<li>缓冲区管理索引，Pt。 1 由 @artjomPlaunov 在 <a href="https://github.com/duckdb/duckdb/pull/21458">#21458</a></li>
+<li>通过 @DinosL 在 <a href="https://github.com/duckdb/duckdb/pull/24664">#24664</a> 中为 TPC-H 和 TPC-DS 发生器添加防护装置</li>
+<li>修复 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/24696">#24696</a> 中准备好的语句中过时的表统计信息</li>
+<li>凹凸天蓝色 &#x26;&#x26; 删除 <a href="https://github.com/duckdb/duckdb/pull/24732">#24732</a> 中 @benfleis 的补丁</li>
+<li>对 <a href="https://github.com/duckdb/duckdb/pull/24763">#24763</a> 中 @dentiny 输入的无效变体使用 IO 异常</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24726">#24726</a> 中 @dentiny 修剪结构段</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24718">#24718</a> 中 @dentiny 的 Parquet 变体粉碎中的字典有效性检查</li>
+<li>通过@dentiny删除<a href="https://github.com/duckdb/duckdb/pull/24734">#24734</a>中未使用的功能</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24656">#24656</a>中添加@Dtenwolde针对不正确的<code>EXPLAIN FORMAT</code>的测试用例</li>
+<li>内部 #10053：<a href="https://github.com/duckdb/duckdb/pull/24504">#24504</a> 中 @hawkfish 的 Postgres 嵌套语义</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/24015">#24015</a> 中修剪行组以获得具有相同边界的最大/最小</li>
+<li>通过 @idle-lab 在 <a href="https://github.com/duckdb/duckdb/pull/24727">#24727</a> 中修复 NULL 动态 ROWS 窗口框架边界</li>
+<li>通过 @tempewda 在 <a href="https://github.com/duckdb/duckdb/pull/24712">#24712</a> 中修复 TPC-H <code>dbgen</code> 中的架构冲突</li>
+<li>修复@kid-ye在<a href="https://github.com/duckdb/duckdb/pull/24704">#24704</a>中左进位留下负字段时的间隔比较</li>
+<li>修复 <code>INTERNAL Error</code>：<a href="https://github.com/duckdb/duckdb/pull/24701">#24701</a> 中的 @tempewda 将 <code>regexp_full_match</code> 标记为容易出错</li>
+<li>修复 list_reduce 在 <a href="https://github.com/duckdb/duckdb/pull/24663">#24663</a> 中 @alwaysprince05 的 lambda 抛出时引发内部错误的问题</li>
+<li>比较<a href="https://github.com/duckdb/duckdb/pull/24685">#24685</a>中@m0g3r设置的窗口分区</li>
+<li>[序列] 通过 <a href="https://github.com/duckdb/duckdb/pull/24724">#24724</a> 中的 @Tishj 禁用具有 <code>nextval(...)</code> 列的表的并行插入</li>
+<li>[ASYNC-IO] 用于本机 DuckDB 表的按需 ASYNC IO，作者：<a href="https://github.com/duckdb/duckdb/pull/24654">#24654</a> 中的 @pdet</li>
+<li>缓冲区管理索引，Pt.2 by @artjomPlaunov in <a href="https://github.com/duckdb/duckdb/pull/23605">#23605</a></li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24600">#24600</a> 中 @Maxxen 传播物化 CTE 和数组距离/相似度函数中的统计数据</li>
+<li>外部资源：<a href="https://github.com/duckdb/duckdb/pull/24771">#24771</a> 中的@carlopi 为创建参数提供了自己的语法规则</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24646">#24646</a> 中添加 @Maxxen 在 <code>json</code> 扩展中对 GeoJSON 的支持</li>
+<li>修复了 <a href="https://github.com/duckdb/duckdb/pull/24760">#24760</a> 中@RagamuffinCat 对除所有/交集所有子项之外的 ASOF 加入问题</li>
+<li>通过 @Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/24770">#24770</a> 中修复多列上 <code>COPY TO</code> 的 <code>PARTITION BY</code> 语法</li>
+<li>通过<a href="https://github.com/duckdb/duckdb/pull/24774">#24774</a>中的@lghavami将typed_value列添加到duckdb_settings()</li>
+<li>[Dev] 重构<code>BaseTokenizer</code>，并在<a href="https://github.com/duckdb/duckdb/pull/24772">#24772</a>中通过@Tishj重命名为<code>Tokenizer</code></li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24803">#24803</a>中将duckdb-httpfs添加到main并缩小@carlopi的补丁</li>
+<li>将琐碎的任意连接折叠回叉积，由 @Maxxen 在 <a href="https://github.com/duckdb/duckdb/pull/24788">#24788</a> 中实现</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24784">#24784</a> 中 @gulugulubing 消耗的必须应用成本谓词的未使用剩余集合</li>
+<li>不要在 <a href="https://github.com/duckdb/duckdb/pull/24800">#24800</a> 中 dlopen 已由 @GavinPizza 链接的扩展</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24776">#24776</a> 中 @tempewda 不匹配案例列引用的案例恢复</li>
+<li>在 MacOS 中实际使用 __restrict 通过 <a href="https://github.com/duckdb/duckdb/pull/24681">#24681</a> 中的 @flashmouse</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24768">#24768</a> 中 @dentiny 进行有效性检查时修剪嵌套类型的段</li>
+<li>当 IN 列表覆盖整个区域映射范围时修剪行组并由 @vvvdwbvvv 在 <a href="https://github.com/duckdb/duckdb/pull/24521">#24521</a> 中添加</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24669">#24669</a>中通过@jaiswalvikas9991处理时间戳比较优化中的无限日期</li>
+<li>修复<a href="https://github.com/duckdb/duckdb/pull/24429">#24429</a>中@Liuzw1998对显式压缩方法的检查点分析处理</li>
+<li>通过 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/24754">#24754</a> 中使外部管道输入依赖感知</li>
+<li>修复了 <a href="https://github.com/duckdb/duckdb/pull/24756">#24756</a> 中@HendrikLambert 跨时代边界的 ICU 日历差异</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24172">#24172</a> 中通过 @Vamsi-klu 扩展 Parquet 嵌套重映射的多文件 UNION 列</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24649">#24649</a>中添加@hannes的限时查询代理指令</li>
+<li>由 @samansmink 在 <a href="https://github.com/duckdb/duckdb/pull/24815">#24815</a> 中更新 security.md</li>
+<li>由 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/24564">#24564</a> 中统一和优化标量执行器基础设施</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24814">#24814</a> 中 @xuke-hat 的 FLOAT 到 DECIMAL 转换中的精度损失</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24193">#24193</a> 中 @ywelsch 提交时在 WAL 锁之前刷新和 fsync 乐观写入的块</li>
+<li>不要使用 <a href="https://github.com/duckdb/duckdb/pull/24752">#24752</a> 中 @h4nsmuller 覆盖的配置单元分区列的文件统计信息</li>
+<li>[Dev][Parser] @Tishj 在 <a href="https://github.com/duckdb/duckdb/pull/24818">#24818</a> 中对可重写/可扩展 <code>MatcherFactory</code> 的初步工作</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24801">#24801</a> 中 @Tishj 的 <code>DialectExtension</code> 初始样板</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24822">#24822</a> 中 @dentiny 分离后重置默认数据库</li>
+<li>由 @artjomPlaunov 在 <a href="https://github.com/duckdb/duckdb/pull/24819">#24819</a> 中转换为 unpivot_list 的常见参数类型</li>
+<li>[Dev][Parser] <code>Identifier</code> 匹配逻辑由 @Tishj 在 <a href="https://github.com/duckdb/duckdb/pull/24812">#24812</a> 中清理</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24816">#24816</a> 中@carlopi 在 <strong>HIVE_DEFAULT_PARTITION</strong> 碰撞中分区 COPY 丢失行的问题</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24824">#24824</a> 中 @staticlibs 对 common_subplan_optimizer 的修复</li>
+<li>通过 @Maxxen 在 <a href="https://github.com/duckdb/duckdb/pull/24594">#24594</a> 中擦除 <code>Function::EraseArgument</code></li>
+<li>不要在 <a href="https://github.com/duckdb/duckdb/pull/24832">#24832</a> 中断言三个相等间隔中的哪一个成为 @h4nsmuller 的组密钥</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24786">#24786</a> 中 @ishan121028 跨越三个或更多关系的交叉产品的连接顺序重建</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24716">#24716</a> 中@matthiasgoergens 粉碎期间保留区分大小写的 VARIANT 字段</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24821">#24821</a> 中 @idle-lab 的 Parquet 间隔毫秒溢出问题</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24721">#24721</a>中@dentiny利用镶木地板元数据缓存之前验证加密密钥</li>
+<li>修复 @mattyy-k 在 <a href="https://github.com/duckdb/duckdb/pull/24735">#24735</a> 中区分大小写的 ENUM 类型的 duckbox 渲染</li>
+<li>可选择将逐出的外部文件缓存块溢出到 <a href="https://github.com/duckdb/duckdb/pull/24062">#24062</a> 中的 @mustafahasankhan 的临时目录</li>
+<li>允许反序列化镶木地板扫描，其文件全部被 <a href="https://github.com/duckdb/duckdb/pull/24834">#24834</a> 中的 @h4nsmuller 修剪掉</li>
+<li>不要在 <a href="https://github.com/duckdb/duckdb/pull/24660">#24660</a> 中的 @fvaleye 已提取的列上下推提取物</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/24557">#24557</a> 中的 @matthiasgoergens 解决非下推表函数的分区列</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24836">#24836</a> 中 @dentiny 剪枝图提取行组</li>
+<li>添加“连接”秘密存储，用于 <a href="https://github.com/duckdb/duckdb/pull/23527">#23527</a> 中@carlopi 的连接范围上下文</li>
+<li>在配置上发布链接的扩展，以便扩展也可以通过 <a href="https://github.com/duckdb/duckdb/pull/24823">#24823</a> 中的 @carlopi 加载它们</li>
+<li>在 CLI 中使用压缩 tarball，在 <a href="https://github.com/duckdb/duckdb/pull/24773">#24773</a> 中使用 @smvv 的共享库</li>
+<li>自动检测 ISO-8601 时间戳，偏移量为 JSON 中的 TIMESTAMPTZ by @Vamsi-klu in <a href="https://github.com/duckdb/duckdb/pull/24171">#24171</a></li>
+<li>[Dev][Parser] 将 <code>Matcher</code> 实现 + <code>MatcherFactory</code> 移动到 @Tishj 在 <a href="https://github.com/duckdb/duckdb/pull/24838">#24838</a> 中分隔文件</li>
+<li>[开发][解析器] 在 <a href="https://github.com/duckdb/duckdb/pull/24753">#24753</a> 中添加 @Tishj 的 <code>TokenIterator</code> 抽象</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24842">#24842</a> 中添加对 @Mytherin 的 <code>SECURE</code> 视图的支持</li>
+<li>[开发][解析器]通过<a href="https://github.com/duckdb/duckdb/pull/24865">#24865</a>中的@Tishj将<code>optional_ptr&#x3C;ClientContext></code>添加到<code>ParserCache::GetMatcher</code></li>
+<li>[开发][解析器]将<code>PEGKeywordHelper</code>放入<a href="https://github.com/duckdb/duckdb/pull/24844">#24844</a>中的@Tishj的<code>CompiledGrammar</code>中</li>
+<li>[开发][解析器]将<a href="https://github.com/duckdb/duckdb/pull/24864">#24864</a>中的@Tishj将<code>Tokenizer</code>放入<code>CompiledGrammar</code>中</li>
+<li>远程下推优化器：在 <a href="https://github.com/duckdb/duckdb/pull/24854">#24854</a> 中添加 @Mytherin 对 <code>CREATE</code>、<code>ALTER</code>、<code>DROP</code> 和 <code>MERGE INTO</code> 的支持</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/24849">#24849</a> 中的 @Maxxen 修复几何行组修剪与空/空（在主线上）</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24584">#24584</a> 中@NiclasHaderer 在PhysicalInsert 中并行合并小集合</li>
+<li>通过 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/24856">#24856</a> 中保持 list_aggregate 绑定数据明确</li>
+<li>修复<a href="https://github.com/duckdb/duckdb/pull/24868">#24868</a>中@maiadegraaf的非恒定地图切换错误</li>
+<li>由 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/24860">#24860</a> 中修复与转换错误相关的各种错误</li>
+<li>@carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/24858">#24858</a> 中没有构建 rtti</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24817">#24817</a> 中添加多重感知组合支持并通过 @Alignyx 修复 LIST 状态组合</li>
+<li>问题 #24826：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/24890">#24890</a> 中的陈旧模式关系</li>
+<li>由 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/24647">#24647</a> 中提供 USING KEY … UNION 更改键增量语义</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24898">#24898</a> 中 @mdlavin 尾随溢出字符串的 NULL 的病态扫描内存 (#24897)</li>
+<li>修复了 <a href="https://github.com/duckdb/duckdb/pull/24896">#24896</a> 中@hawkfish 按降序排列的percentile_cont/disc(0)</li>
+<li>通过<a href="https://github.com/duckdb/duckdb/pull/23782">#23782</a>中的@apoorva-01以降序修复percentile_cont/disc(0)</li>
+<li>始终在 <a href="https://github.com/duckdb/duckdb/pull/24878">#24878</a> 中的 @JelteF 引用错误消息中的标识符</li>
+<li>不要将 <a href="https://github.com/duckdb/duckdb/pull/24901">#24901</a> 中 @GavinPizza 的下推过滤器常量缩小为文件的物理类型</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/24846">#24846</a> 中的 @alwaysprince05 修复 top_n_window_elimination 延迟物化损坏 try-cast 和nested-cast 有效负载</li>
+<li>通过@dentiny在<a href="https://github.com/duckdb/duckdb/pull/24837">#24837</a>中删除默认数据库</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24889">#24889</a> 中 @smvv 在回归 CI 作业中使用容器</li>
+<li>通过 @Andrewtangtang 在 <a href="https://github.com/duckdb/duckdb/pull/24805">#24805</a> 中进行跨列比较来修剪行组</li>
+<li>支持<a href="https://github.com/duckdb/duckdb/pull/23732">#23732</a>中@JelteF的SHOW &#x3C;设置></li>
+<li>通过<a href="https://github.com/duckdb/duckdb/pull/24743">#24743</a>中的@xproblematique将utf8_validation（严格、忽略、替换）添加到Parquet阅读器</li>
+<li>@artjomPlaunov 在 <a href="https://github.com/duckdb/duckdb/pull/24887">#24887</a> 中对分离描述更正的检查点</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24851">#24851</a> 中的 @JelteF 也为标识符添加 ToString SQLIdentifier::ToString</li>
+<li>[开发][解析器] 将 <code>ParsedGrammar</code> 中间体添加到 @Tishj 在 <a href="https://github.com/duckdb/duckdb/pull/24866">#24866</a> 中创建的 <code>CompiledGrammar</code></li>
+<li>在 COPY FROM 绑定路径中使用 <a href="https://github.com/duckdb/duckdb/pull/24839">#24839</a> 中 @JelteF 的 CSV/JSON 列名称标识符</li>
+<li>ARM64 可移植性强化：<a href="https://github.com/duckdb/duckdb/pull/24884">#24884</a> 中 @u70b3 进行了机械 UB 修复，没有行为改变</li>
+<li>修复限定名称 APIs 以正确处理 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/24910">#24910</a> 中的嵌套模式</li>
+<li>通过 @ThijDreef 在 <a href="https://github.com/duckdb/duckdb/pull/24913">#24913</a> 中恢复 C API 的静态链接行为</li>
+<li>通过@dataders在<a href="https://github.com/duckdb/duckdb/pull/24375">#24375</a>中将<code>preserve_identifier_case</code>设为三态设置</li>
+<li>使 <code>FunctionSet</code> 和 <code>Bound*Function</code> 包含 <a href="https://github.com/duckdb/duckdb/pull/24964">#24964</a> 中 @Maxxen 的 <code>shared_ptr&#x3C;const Function></code></li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24947">#24947</a> 中 @carlopi 的 Abandon() 和 any_abandoned</li>
+<li>当 @carlopi 在 <a href="https://github.com/duckdb/duckdb/pull/24962">#24962</a> 中未完成时，避免计划时部分预计算</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/24930">#24930</a> 中重新启用 @artjomPlaunov 的 art 前缀测试</li>
+<li>允许一些像 musl 这样的拱门失败（对于 alpha 版本），@smvv 在 <a href="https://github.com/duckdb/duckdb/pull/24928">#24928</a> 中</li>
+<li>Parquet writer：通过 @djouallah 在 <a href="https://github.com/duckdb/duckdb/pull/24957">#24957</a> 中写入 ColumnMetaData.encoding_stats</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24952">#24952</a> 中 @dentiny 的异步写入器不稳定测试</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24917">#24917</a>中@smvv在更多CI作业中使用主容器</li>
+<li>C-API-V2：@Maxxen 在 <a href="https://github.com/duckdb/duckdb/pull/24702">#24702</a> 中的第 1 部分</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24909">#24909</a>中@kryonix在列修剪期间保留投影图</li>
+<li>[Parquet Stats] 通过 <a href="https://github.com/duckdb/duckdb/pull/24886">#24886</a> 中的 @pdet 返回 parquet 字符串统计数据的准确性</li>
+<li>添加重载：regexp_extract(‘string’, ‘pattern’, ‘options’) by @lghavami in <a href="https://github.com/duckdb/duckdb/pull/24857">#24857</a></li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/23669">#23669</a> 中引用@simi 的 CSV 输出时尊重注释选项</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24893">#24893</a> 中@carlopi 分配的相关错误</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/24895">#24895</a> 中的 @HendrikLambert 添加 CompressionSegmentReader 用于固定大小的未压缩段</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24668">#24668</a> 中 @saime428 抛出 invoke() lambda 时的内部错误</li>
+<li>Arena 在 bitstring_agg、bit_and/bit_or/bit_xor 中分配每组缓冲区，并通过 @maiadegraaf 在 <a href="https://github.com/duckdb/duckdb/pull/24855">#24855</a> 中分配模式</li>
+<li>[ASYNC I/O] <a href="https://github.com/duckdb/duckdb/pull/24778">#24778</a> 中 @pdet 的预读重构</li>
+<li>由 @Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/24912">#24912</a> 中统一 <code>Match</code> 和 <code>MatchParseResult</code></li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/24975">#24975</a> 中修复 <code>Value::ToSQLString</code> 嵌套类型往返</li>
+<li>@dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/24974">#24974</a> 中标记 <code>last_day</code> 函数可能会出错</li>
+<li>GetDefaultSchema 返回 @Tmonster 在 <a href="https://github.com/duckdb/duckdb/pull/24979">#24979</a> 中的可选 <identifier></identifier></li>
+<li>问题 #24449：<a href="https://github.com/duckdb/duckdb/pull/24986">#24986</a> 中 @hawkfish 的 MINMAX Constant N</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/24988">#24988</a> 中 @dentiny 的 TIMETZ 格式</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/24995">#24995</a> 中传播时间戳转换的统计信息</li>
+<li>[序列化][Parquet][变体]修复<a href="https://github.com/duckdb/duckdb/pull/24982">#24982</a>中@Tishj与<code>ShreddingType</code>相等运算符相关的错误</li>
+<li>不要从 <a href="https://github.com/duckdb/duckdb/pull/24970">#24970</a> 中的 @Maxxen 的函数中删除 lambda 表达式</li>
+<li>内部 #10417：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/24891">#24891</a> 中进行 AsOf Hive 分区</li>
+<li>修复触发器依赖性跟踪，以便 DROP TABLE 遵循 @EtgarDev 在 <a href="https://github.com/duckdb/duckdb/pull/24591">#24591</a> 中的触发器主体</li>
+<li>允许 @Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/24524">#24524</a> 中进行 TablaAliasColon 子查询</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/24959">#24959</a> 中传播除法运算符的统计信息</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/24958">#24958</a> 中传播合并运算符的统计数据</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/24954">#24954</a> 中传播行组修剪的大小写转换统计信息</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/24953">#24953</a> 中 @dentiny 修剪前缀函数的行组</li>
+<li>传播 <code>left</code> 函数的统计信息，以通过 <a href="https://github.com/duckdb/duckdb/pull/24951">#24951</a> 中的 @dentiny 修剪行组</li>
+<li>对于 CLI 尝试使用 -march x86-64-v3，对于 <a href="https://github.com/duckdb/duckdb/pull/24391">#24391</a> 中 @smvv 的扩展尝试使用 v2</li>
+<li>修剪 <a href="https://github.com/duckdb/duckdb/pull/24940">#24940</a> 中 @dentiny 包含的字符串的行组</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24943">#24943</a>中通过@dentiny实现日期时间行组修剪</li>
+<li>通过 @sakshichitnis27 在 <a href="https://github.com/duckdb/duckdb/pull/23896">#23896</a> 中修复 COPY FROM 语句触发器</li>
+<li>避免<a href="https://github.com/duckdb/duckdb/pull/24544">#24544</a>中@dentiny取消任务时出现busyloop</li>
+<li>优化<a href="https://github.com/duckdb/duckdb/pull/24990">#24990</a>中的StringUtil::替换为@jprafael</li>
+<li>通过 @JaySon-Huang 在 <a href="https://github.com/duckdb/duckdb/pull/24999">#24999</a> 中的代码点下界修剪 length()/char_length() 过滤器的行组</li>
+<li>使用 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/24916">#24916</a> 中经过验证的整数范围进行未经检查的转换</li>
+<li>允许扩展通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/24968">#24968</a> 中注册自定义压缩文件系统</li>
+<li>在嵌套模式解析中 - 避免通过 @Mytherin 在 <a href="https://github.com/duckdb/duckdb/pull/25005">#25005</a> 中对 DuckDB 目录进行硬编码</li>
+<li>[Dev][Parser] 修复 <a href="https://github.com/duckdb/duckdb/pull/25007">#25007</a> 中 @Tishj 的 <code>MatchParseResult</code> 回归</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/25004">#25004</a>中@hannes在整数除以零时引发错误而不是返回NULL</li>
+<li>[JSON] 修复 <code>DECIMAL</code> 值往返错误，该错误是由 @Tishj 在 <a href="https://github.com/duckdb/duckdb/pull/25006">#25006</a> 中的有损 <code>json_read</code> 行为引起的</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/25009">#25009</a> 中的 @Mytherin 正确处理远程下推优化器中的嵌套模式</li>
+<li>通过 @smvv 将最新的 alpha 版本文件上传到 <a href="https://github.com/duckdb/duckdb/pull/24894">#24894</a> 中的暂存桶</li>
+<li>修复<a href="https://github.com/duckdb/duckdb/pull/24998">#24998</a>中@hannes常量折叠MAX_INT时的错误结果</li>
+<li>内部 #10417：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/25016">#25016</a> 中进行 AsOf Hive 分区</li>
+<li>内部 #10514：@hawkfish 在 <a href="https://github.com/duckdb/duckdb/pull/25020">#25020</a> 的 AsOf 进展</li>
+<li>修复 ALTER TYPE 在 <a href="https://github.com/duckdb/duckdb/pull/25008">#25008</a> 中删除 @ywelsch 并发提交的更新</li>
+<li>修剪行组以在 <a href="https://github.com/duckdb/duckdb/pull/24044">#24044</a> 中将无操作替换为 @dentiny</li>
+<li>在 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/24915">#24915</a> 中进行 delim join 重写期间保留选定的域</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/25025">#25025</a> 中 @mlafeldt 合并中扩展/加载程序的混合路径分隔符</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/25029">#25029</a> 中使用 @smvv 的 -march=haswell 进行 windows_amd64_mingw (GCC 10 中断)</li>
+<li>修复 <a href="https://github.com/duckdb/duckdb/pull/25002">#25002</a> 中 @Tishj 丢失类型信息的类型化 NULL 值字符串化错误</li>
+<li>如果 @lnkuiper 在 <a href="https://github.com/duckdb/duckdb/pull/24840">#24840</a> 中查询中止，则清理由 <code>COPY</code> 创建的文件</li>
+<li>通过 @sebastiaan-dev 在 <a href="https://github.com/duckdb/duckdb/pull/24922">#24922</a> 中解决十进制到双精度转换基准回归问题</li>
+<li>保留 @kryonix 在 <a href="https://github.com/duckdb/duckdb/pull/24907">#24907</a> 中跨下推和统计传播的过滤器重写</li>
+<li>修复 @fvaleye 在 <a href="https://github.com/duckdb/duckdb/pull/24607">#24607</a> 中重写 COUNT(*) 后 COUNT(x) 仍然读取计数列的问题</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/24847">#24847</a> 中的 @Alignyx 正确计算排除子帧中的行数，修复不正确的过滤 MAD 窗口结果</li>
+<li>修复参数排序，以正确处理 <a href="https://github.com/duckdb/duckdb/pull/24875">#24875</a> 中 @Alignyx 排除当前行的帧</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24164">#24164</a>中添加@Vamsi-klu对窗口自连接ROWS框架的值级测试（关闭#21592）</li>
+<li>由 @smvv 在 <a href="https://github.com/duckdb/duckdb/pull/25023">#25023</a> 中统一 Linux 版本</li>
+<li>传播列重命名以触发<a href="https://github.com/duckdb/duckdb/pull/24578">#24578</a>中@krleonid的更新列表</li>
+<li>[Dev] 修复 <a href="https://github.com/duckdb/duckdb/pull/25042">#25042</a> 中 @Tishj 对 <code>completed</code> 的 <code>PhysicalIEJoin</code> 越界访问</li>
+<li>[Dev] 修复统一构建 + 从 <a href="https://github.com/duckdb/duckdb/pull/25043">#25043</a> 中的 @Tishj 从面向公众的标头中删除第三方包含内容</li>
+<li>@Dtenwolde 在 <a href="https://github.com/duckdb/duckdb/pull/25034">#25034</a> 中修复了相邻字符串</li>
+<li>修复 #25018：当 <a href="https://github.com/duckdb/duckdb/pull/25021">#25021</a> 中的 @c0d3l0v3r-HeHe 线程设置为 NULL 时，抛出面向用户的错误</li>
+<li>避免在<a href="https://github.com/duckdb/duckdb/pull/25032">#25032</a>中通过@p1p1bear重建CountZeros查找表</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/24876">#24876</a> 中修剪 <code>list_contains</code> 函数的行组</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/24997">#24997</a> 中传播聚合函数的统计数据</li>
+<li>避免在<a href="https://github.com/duckdb/duckdb/pull/24861">#24861</a>中@jaiswalvikas9991覆盖NULL行上的流式NTH_VALUE结果</li>
+<li>不要重试 <a href="https://github.com/duckdb/duckdb/pull/25047">#25047</a> 中 @lnkuiper 的非幂等 HTTP 请求</li>
+<li>在<a href="https://github.com/duckdb/duckdb/pull/24587">#24587</a>中通过@dentiny实现HTTP缓存控制</li>
+<li>在 <a href="https://github.com/duckdb/duckdb/pull/25053">#25053</a> 中使用 @smvv 进行大多数 CI 工作的 clang</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/25061">#25061</a> 中修剪 NONOTEQUAL 操作的数字比较</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/25063">#25063</a> 中 @dentiny 修剪 FALSE_OR_NULL 上的行组</li>
+<li><a href="https://github.com/duckdb/duckdb/pull/25064">#25064</a> 中 @dentiny 修剪 FALSE_OR_NULL 上的段</li>
+<li>FinalizeScan() for MultiFileReader by @myrrc in <a href="https://github.com/duckdb/duckdb/pull/25036">#25036</a></li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/25067">#25067</a> 中的 @smvv 将静态库作业合并到 Linux、macOS 和 Windows 发布 CI 作业中</li>
+<li>[CAPI][扩展] 改进 @Tishj 在 <a href="https://github.com/duckdb/duckdb/pull/25055">#25055</a> 中加载 API（V1 和 V2）的扩展内联文档</li>
+<li>通过 @dentiny 在 <a href="https://github.com/duckdb/duckdb/pull/25044">#25044</a> 中修复 <code>CREATE TABLE IF NOT EXISTS</code> 中的外键副作用</li>
+<li>@hannes 在 <a href="https://github.com/duckdb/duckdb/pull/24777">#24777</a> 中的外部扩展存储库</li>
+<li>在#25006上扩展，@carlopi在<a href="https://github.com/duckdb/duckdb/pull/25077">#25077</a>中也需要类型递归</li>
+<li>收紧 rclone ext 推送，避免 @benfleis 在 <a href="https://github.com/duckdb/duckdb/pull/25080">#25080</a> 中进行预 PUT HEAD 调用</li>
+<li>通过 <a href="https://github.com/duckdb/duckdb/pull/25079">#25079</a> 中的 @dentiny 修剪 <code>list_position</code> 函数的行组</li>
+<li><code>Index</code> 生命周期重构由 @sebastiaan-dev 在 <a href="https://github.com/duckdb/duckdb/pull/23570">#23570</a> 中</li>
+<li>通过 @HendrikLambert 在 <a href="https://github.com/duckdb/duckdb/pull/25076">#25076</a> 中验证块分配大小和有效性掩码</li>
+<li>根据 @smvv 在 <a href="https://github.com/duckdb/duckdb/pull/25073">#25073</a> 中更改的文件在主 CI 中运行 osx 工作流程</li>
+<li>ISSUE-21492：优化器：@herbenderbler 在 <a href="https://github.com/duckdb/duckdb/pull/25059">#25059</a> 中折叠 <code>struct_extract(struct_pack(...))</code> 的表下标
+<strong>完整 Changelog</strong>：<a href="https://github.com/duckdb/duckdb/compare/v1.5.6...v2.0.0">变更对比链接</a></li>
+</ul>
+<hr></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v2.0.1" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>v2.0.1</span> </a> <a href="/zh/release_note/duckdb/duckdb_v1.5.6" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>v1.5.6</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/duckdb/duckdb/releases/tag/v2.0.0" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>duckdb/duckdb</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v2.0.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.0.1</span> <span class="d" data-astro-cid-leljebqj>26-11-20</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v2.0.0" aria-current="true" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.0.0</span> <span class="d" data-astro-cid-leljebqj>26-10-21</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v1.5.6" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.6</span> <span class="d" data-astro-cid-leljebqj>26-09-28</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v1.5.5" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.5</span> <span class="d" data-astro-cid-leljebqj>26-07-22</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v1.5.4" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.4</span> <span class="d" data-astro-cid-leljebqj>26-06-17</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v1.4.5" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.4.5</span> <span class="d" data-astro-cid-leljebqj>26-06-17</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v1.5.3" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.3</span> <span class="d" data-astro-cid-leljebqj>26-05-20</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/duckdb/duckdb_v1.5.2" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.5.2</span> <span class="d" data-astro-cid-leljebqj>26-04-13</span> </a> </li> </ul> <a href="/zh/releases/duckdb" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 20 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

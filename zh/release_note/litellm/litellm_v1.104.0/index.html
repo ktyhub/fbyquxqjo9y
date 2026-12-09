@@ -1,0 +1,793 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>litellm v1.104.0 — STAGS NextStack</title><meta name="description" content="All LiteLLM Docker images are signed with cosign. Every release is signed with the same key introduced in commit 0112e53."><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/litellm/litellm_v1.104.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/litellm/1.104.0"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/litellm/litellm_v1.104.0/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/litellm/1.104.0"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="litellm v1.104.0 — STAGS NextStack"><meta property="og:description" content="All LiteLLM Docker images are signed with cosign. Every release is signed with the same key introduced in commit 0112e53."><meta property="og:url" content="https://www.stags.cn/zh/release_note/litellm/litellm_v1.104.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/litellm/litellm_v1.104.0/#article","headline":"litellm v1.104.0 release notes","datePublished":"2026-10-03","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/BerriAI/litellm"},"opinion":"预算、支出和重试行为更改：如果您依赖于准确的每组成本归因或严格的预算执行，请升级。"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/litellm/1.104.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/litellm/litellm_v1.104.0/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/litellm/1.104.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/litellm/1.104.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/litellm/1.104.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/litellm/1.104.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/litellm/1.104.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/litellm/1.104.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/litellm/1.104.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/litellm/1.104.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/litellm/1.104.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/litellm/1.104.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/litellm/1.104.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/litellm/1.104.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/litellm/1.104.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/litellm/1.104.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/litellm/1.104.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/litellm/1.104.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/litellm/1.104.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/litellm/1.104.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/litellm/1.104.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/litellm/1.104.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/litellm/1.104.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/litellm/1.104.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/litellm/1.104.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/litellm/1.104.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/litellm/1.104.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/litellm/1.104.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/litellm/1.104.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/litellm/1.104.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/litellm/1.104.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/litellm/1.104.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/litellm/1.104.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/litellm/1.104.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/litellm/1.104.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/litellm" data-astro-cid-leljebqj>litellm</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>litellm</span> v1.104.0 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj>  <span class="by-author" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>STAGS 研究组</span> </span> <span class="by-role" data-astro-cid-leljebqj>编辑解读</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>47811 字 · 120 分钟阅读</span>  <span class="by-mode mode-analysis" data-astro-cid-leljebqj>原创解读</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--minor" data-astro-cid-leljebqj>小版本</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2026年10月3日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/litellm/litellm_v1.104.0/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>   <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised" data-astro-cid-leljebqj> <p class="verdict-eyebrow" data-astro-cid-leljebqj>STAGS 解读</p> <div class="verdict-hd" data-astro-cid-leljebqj> <h2 id="verdict-h" data-astro-cid-leljebqj>升级判断</h2> <span class="verdict-level level-upgrade" data-astro-cid-leljebqj>建议升级</span> </div> <p class="verdict-text" data-astro-cid-leljebqj>预算、支出和重试行为更改：如果您依赖于准确的每组成本归因或严格的预算执行，请升级。</p> <div class="verdict-row" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>适用对象</span> <span class="verdict-tags" data-astro-cid-leljebqj> <span class="tag" data-astro-cid-leljebqj>如果您的部署涉及映像来源</span><span class="tag" data-astro-cid-leljebqj>如果您使用这些特定的提供商或 MCP</span><span class="tag" data-astro-cid-leljebqj>如果您依赖于准确的每组成本归因或严格的预算执行</span><span class="tag" data-astro-cid-leljebqj>还包括密码泄露检测和强制重置、关闭明文密码泄漏的自助密码更改以及拒绝</span> </span> </div> <div class="verdict-row verdict-risk" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>风险提醒</span> <span data-astro-cid-leljebqj>迁移：在升级之前设置一个真实、强大的 LITELLM_MASTER_KEY，否则代理将无法启动</span> </div> <div class="verdict-row verdict-evidence" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>证据链接</span> <span class="verdict-links" data-astro-cid-leljebqj> <a href="https://github.com/BerriAI/litellm/pull/42019" target="_blank" rel="noopener" data-astro-cid-leljebqj>证据链接 1 ↗</a><a href="https://github.com/BerriAI/litellm/pull/42011" target="_blank" rel="noopener" data-astro-cid-leljebqj>证据链接 2 ↗</a><a href="https://github.com/BerriAI/litellm/pull/39321" target="_blank" rel="noopener" data-astro-cid-leljebqj>证据链接 3 ↗</a> </span> </div>  </section>  <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：litellm v1.104.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">litellm v1.104.0 · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">用户层变更概览</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="455.0" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">供应链</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">签名的 Docker 图像*</text>
+<rect x="649.0" y="54" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">命令行入口</text>
+<text x="663.0" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">应用层变更概览</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="455.0" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">突破</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">主密钥现在是强制性的并经过验</text>
+<text x="621.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#42019</text>
+<rect x="649.0" y="186" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">业务流程</text>
+<text x="663.0" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">能力层变更概览</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="455.0" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">提供程序和协议修复</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">提供程序和协议修复 </text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#42067</text>
+<rect x="649.0" y="318" width="455.0" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="334" r="5" fill="var(--amber)"></circle>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">主要是内部流失</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">主要是内部流失 - 独立</text>
+<text x="1088.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#42127</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">数据层变更概览</text>
+<rect x="182.0" y="450" width="455.0" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">预算、支出和重试行为更改</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">预算、支出和重试行为更改</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#42097</text>
+<rect x="649.0" y="450" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">配置存储</text>
+<text x="663.0" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">建议尽快升级</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="litellm-v11040">litellm v1.104.0</h1>
+
+<h2 id="亮点">亮点</h2>
+<p><strong>结论先行</strong>：预算、支出和重试行为更改：如果您依赖于准确的每组成本归因或严格的预算执行，请升级。</p>
+<ul>
+<li>
+<p><strong>突破：主密钥现在是强制性的并经过验证</strong> - 如果主密钥未设置、为空或公开的值（例如 <code>sk-1234</code>），<code>feat(proxy)!</code> (PR #42019) 会使代理拒绝启动，该值也从附带的配置和示例中删除 (PR #42011)。迁移：在升级之前设置一个真实、强大的 <code>LITELLM_MASTER_KEY</code>，否则代理将无法启动，并更新依赖于默认密钥的任何自动化。这是在本地主机之外运行代理的任何人进行升级的主要原因 - 还包括密码泄露检测和强制重置（PR #39321，#40107）、关闭明文密码泄漏的自助密码更改（PR #39562）以及拒绝刷新缓存状态的停用 JWT 用户（PR #42064）。</p>
+</li>
+<li>
+<p><strong>预算、支出和重试行为更改</strong> — <code>BudgetExceededError</code> 现在返回 HTTP 422 而不是 429 (PR #42097)，因此将 429 解释为速率限制的 clients 必须进行调整。成本核算得到强化：不可重新发送的批次不再从 Redis 缓冲区 (PR #41994) 重播，后台成本轮询 404s 跳过冷却 (PR #42046)，并且可以通过 <code>NotFoundErrorRetries</code> (PR #42045) 使用重试策略固定，批次令牌获得 <code>model_group</code> 标记以进行归属（PR #42062，#38499 的内部副本），并为 JEV 测试路由（PR #41879）强制执行虚拟密钥预算。如果您依赖于准确的每组成本归因或严格的预算执行，请升级。</p>
+</li>
+<li>
+<p><strong>提供程序和协议修复</strong> — <code>google_genai</code> 通过 <code>generateContent</code> 适配器 (PR #42067) 转发响应模式和工具参数；原生<code>/v1/messages</code>通过不变地传递<code>safeguards</code>和<code>anthropic-beta</code>（PR #42152）； <code>safety_identifier</code> 通过聊天完成/响应桥转发 (PR #42193)； A2A 发送 <code>message/stream</code> 用于 Bedrock AgentCore 流式传输 (PR #42239)； MCP <code>tools/call</code> 不再对尚未服务 <code>tools/list</code> (PR #42072) 的工作人员发出 404 错误。新报道：通过 fal 队列 API (PR #41980) 和 MAI-Image-2.5-Pro 定价的 Seedance 2.5/2.0 视频以及 Fireworks/Together/Groq-deprecation/Bedrock 区域 Qwen3 Next 注册表更正 (PR #34941)。如果您使用这些特定的提供商或 MCP，则值得。</p>
+</li>
+<li>
+<p><strong>供应链：签名的 Docker 图像</strong> — 所有图像均使用提交 <code>0112e53</code> 中引入的密钥进行联合签名； changelog 为 <code>ghcr.io/berriai/litellm:v1.104.0</code> 提供了两个 <code>cosign verify</code> 配方，建议针对固定提交哈希的 <code>cosign.pub</code> 而不是发布标签进行验证（标签受到保护，但该路径依赖于保护规则）。如果您的部署涉及映像来源，则相关；其他信息。</p>
+</li>
+<li>
+<p><strong>主要是内部流失 - 独立升级价值很小</strong> - 大部分差异是测试重新定位到 <code>tests/unit</code>，用经过验证的类型（PR #42127，#42220）替换 <code>Any</code>，Rust 令牌计数器/秘密管理器重构（PR #42165，#42173），从SDK/CLI/configs (PR #42071)，以及数十个 OpenRouter/Azure/Bedrock 价格同步。少数操作项目是 v2 数据库迁移和容器恢复的启动协调 (PR #40932) 以及禁用 HPA 时的 Helm <code>replicaCount</code> 修复 (PR #42207)。如果上述安全性、成本或提供商修复均不适用于您，则可以跳过此版本，而不会错过用户可见的更改。</p>
+</li>
+</ul></section>  <section aria-labelledby="cl-h" data-strength="weak" class="weak-section" data-astro-cid-leljebqj> <h2 id="cl-h" data-astro-cid-leljebqj>变更清单</h2> <details class="weak-fold" data-astro-cid-leljebqj> <summary data-astro-cid-leljebqj>展开变更清单（601 条）</summary> <div class="prose" data-astro-cid-leljebqj><h2 id="验证docker镜像签名">验证Docker镜像签名</h2>
+<p>所有 LiteLLM Docker 映像均使用 <a href="https://docs.sigstore.dev/cosign/overview/">cosign</a> 进行签名。每个版本都使用 <a href="https://github.com/BerriAI/litellm/commit/0112e53046018d726492c814b3644b7d376029d0">commit <code>0112e53</code></a> 中引入的相同密钥进行签名。
+<strong>使用固定提交哈希进行验证（推荐）：</strong>
+提交哈希在加密上是不可变的，因此这是确保您使用原始签名密钥的最强方法：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">cosign</span><span style="color:#032563"> verify</span><span style="color:#A0111F"> \</span></span>
+<span class="line"><span style="color:#023B95">  --key</span><span style="color:#032563"> https://raw.githubusercontent.com/BerriAI/litellm/0112e53046018d726492c814b3644b7d376029d0/cosign.pub</span><span style="color:#A0111F"> \</span></span>
+<span class="line"><span style="color:#032563">  ghcr.io/berriai/litellm:v1.104.0</span></span></code></pre>
+<p><strong>使用发布标签进行验证（方便）：</strong>
+标签在此存储库中受到保护并解析为相同的密钥。此选项更易于阅读，但依赖于标签保护规则：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">cosign</span><span style="color:#032563"> verify</span><span style="color:#A0111F"> \</span></span>
+<span class="line"><span style="color:#023B95">  --key</span><span style="color:#032563"> https://raw.githubusercontent.com/BerriAI/litellm/v1.104.0/cosign.pub</span><span style="color:#A0111F"> \</span></span>
+<span class="line"><span style="color:#032563">  ghcr.io/berriai/litellm:v1.104.0</span></span></code></pre>
+<p>预期输出：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>The following checks were performed on each of these signatures:</span></span>
+<span class="line"><span>  - The cosign claims were validated</span></span>
+<span class="line"><span>  - The signatures were verified against the specified public key</span></span></code></pre>
+<hr>
+<h2 id="发生了什么变化">发生了什么变化</h2>
+<ul>
+<li>build(deps)：在osv-scan中重新抑制GHSA-h7x2-h6g9-p789，mlflow在<a href="https://github.com/BerriAI/litellm/pull/41036">#41036</a>中仍然没有由@devin-ai-integration[bot]修复的版本</li>
+<li>feat(auth)：通过 @ojensen-berri 在 <a href="https://github.com/BerriAI/litellm/pull/39321">#39321</a> 中将密码泄露检测添加到密码策略中</li>
+<li>feat(auth)：在 <a href="https://github.com/BerriAI/litellm/pull/39562">#39562</a> 中添加自助密码更改并堵住 @ojensen-berri 泄露的明文密码</li>
+<li>feat(auth)：强制重置 <a href="https://github.com/BerriAI/litellm/pull/40107">#40107</a> 中@ojensen-berri 泄露的密码或管理员设置的密码</li>
+<li>perf(proxy): 通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/41061">#41061</a> 中使用 orjson 序列化 /model/info 列表一次</li>
+<li>修复（utils）：停止wrapper_async通过<a href="https://github.com/BerriAI/litellm/pull/41058">#41058</a>中的@devin-ai-integration[bot]两次提交同步成功处理程序</li>
+<li>测试（集成）：<a href="https://github.com/BerriAI/litellm/pull/42010">#42010</a> 中 @devin-ai-integration[bot] 的本机响应和消息成本案例</li>
+<li>修复（代理）：停止通过 <a href="https://github.com/BerriAI/litellm/pull/41994">#41994</a> 中的 @devin-ai-integration[bot] 从 Redis 缓冲区重新发送不可重新发送的支出批次
+*修复（路由器）：跳过<a href="https://github.com/BerriAI/litellm/pull/42046">#42046</a>中@devin-ai-integration[bot]的后台响应成本民意调查404s的冷却时间</li>
+<li>修复（路由器）：检索批次时标记 model_group，因此批次标记可归因于 <a href="https://github.com/BerriAI/litellm/pull/42062">#42062</a> 中的 @devin-ai-integration[bot]（#38499 的内部副本）</li>
+<li>测试（mcp）：恢复 @joshua-berri 在 <a href="https://github.com/BerriAI/litellm/pull/42050">#42050</a> 中的作用域执行和凭证隔离回归</li>
+<li>feat(proxy)!: 拒绝以 <a href="https://github.com/BerriAI/litellm/pull/42019">#42019</a> 中的 @ryan-crabbe-berri 未设置、空或公开的主密钥启动</li>
+<li>文档：停止在 <a href="https://github.com/BerriAI/litellm/pull/42011">#42011</a> 中 @ryan-crabbe-berri 提供的配置和示例中宣传 sk-1234 作为主密钥</li>
+<li>测试（日志记录）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42061">#42061</a> 中将自动路由器估计密钥添加到 GCS pub/sub 支出日志黄金中</li>
+<li>修复（路由器）：添加 NotFoundErrorRetries，以便重试策略可以通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42045">#42045</a> 中固定 404 重试</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42077">#42077</a> 中 @berriai-litellm-provider-info-sync[bot] 的 2 个模型</li>
+<li>修复（google_genai）：通过<a href="https://github.com/BerriAI/litellm/pull/42067">#42067</a>中的@devin-ai-integration[bot]通过generateContent适配器转发响应模式和工具参数</li>
+<li>测试（e2e）：通过 <a href="https://github.com/BerriAI/litellm/pull/42051">#42051</a> 中的 @joshua-berri 恢复 MCP OAuth 快乐路径覆盖率（LIT-3467）</li>
+<li>修复（mcp）：在 <a href="https://github.com/BerriAI/litellm/pull/42072">#42072</a> 中 @devin-ai-integration[bot] 未提供工具/列表的工作人员上，工具/调用不再出现 404 错误</li>
+<li>杂务（价格）：同步 OpenRouter 价格：7 个型号，其中 6 个已被 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42082">#42082</a> 中弃用</li>
+<li>修复（代理）：在 <a href="https://github.com/BerriAI/litellm/pull/41974">#41974</a> 中通过 @devin-ai-integration[bot] 创建启动视图之前等待支出日志表</li>
+<li>修复（guardrails）：在 n>1 个流上扫描每个选择的工具调用参数，并记录 <a href="https://github.com/BerriAI/litellm/pull/40986">#40986</a> 中 @devin-ai-integration[bot] 放弃重写的原因</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42089">#42089</a> 中 @berriai-litellm-provider-info-sync[bot] 的 1 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42092">#42092</a> 中 @berriai-litellm-provider-info-sync[bot] 的 1 个模型
+*杂务：从SDK、代理CLI和<a href="https://github.com/BerriAI/litellm/pull/42071">#42071</a>中的@devin-ai-integration[bot]的配置中删除死遥测标志</li>
+<li>文档（测试）：通过 <a href="https://github.com/BerriAI/litellm/pull/42099">#42099</a> 中的 @devin-ai-integration[bot] 定义单元、集成和 e2e 的层合同</li>
+<li>修复（代理）：通过 <a href="https://github.com/BerriAI/litellm/pull/40932">#40932</a> 中的 @yuneng-berri 协调 v2 迁移启动并限定容器恢复</li>
+<li>ci（测试）：将测试/单元连接到 CircleCI 中，并通过 <a href="https://github.com/BerriAI/litellm/pull/42103">#42103</a> 中的 @devin-ai-integration[bot] 将 GHA 碎片保持绿色</li>
+<li>test(unit): 在导入时阻止外部套接字并通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42113">#42113</a> 中添加套接字策略回归测试</li>
+<li>修复（ci）：在<a href="https://github.com/BerriAI/litellm/pull/42116">#42116</a>中由@devin-ai-integration[bot]原谅预算棘轮中退休的测试质量规则</li>
+<li>测试：通过 <a href="https://github.com/BerriAI/litellm/pull/42108">#42108</a> 中的 @devin-ai-integration[bot] 将第一波第二阶段遗留单元测试迁移到测试/单元</li>
+<li>test(llms)：通过<a href="https://github.com/BerriAI/litellm/pull/42110">#42110</a>中的@devin-ai-integration[bot]将bedrock、baseten和base_llm批量测试迁移到tests/unit</li>
+<li>test(llms)：通过 <a href="https://github.com/BerriAI/litellm/pull/42107">#42107</a> 中的 @devin-ai-integration[bot] 将第 6 阶段提供程序单元测试迁移到测试/单元</li>
+<li>测试：将 nvidia、oci、ocr、oobabooga 和 openai 遗留测试迁移到 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42115">#42115</a> 中的测试/单元</li>
+<li>测试：通过 <a href="https://github.com/BerriAI/litellm/pull/42117">#42117</a> 中的 @devin-ai-integration[bot] 将第 9 阶段遗留 llm 提供商测试迁移到测试/单元</li>
+<li>test(llms)：通过 <a href="https://github.com/BerriAI/litellm/pull/42114">#42114</a> 中的 @devin-ai-integration[bot] 将第 7 阶段提供程序单元测试迁移到测试/单元</li>
+<li>测试：通过 <a href="https://github.com/BerriAI/litellm/pull/42112">#42112</a> 中的 @devin-ai-integration[bot] 将第 1 波第 8 阶段遗留 llm 测试迁移到测试/单元</li>
+<li>test(llms)：通过 <a href="https://github.com/BerriAI/litellm/pull/42109">#42109</a> 中的 @devin-ai-integration[bot] 将第 5 阶段提供程序单元测试迁移到测试/单元</li>
+<li>重构（类型）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42127">#42127</a> 中用 30 个文件中经过验证的类型替换 Any</li>
+<li>test(unit)：使每个测试/单元目录成为一个包，以便<a href="https://github.com/BerriAI/litellm/pull/42135">#42135</a>中的@devin-ai-integration[bot]使pytest集合是唯一的</li>
+<li>测试（单元）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42118">#42118</a> 中迁移第一波第 3 阶段人类、apiserpent、azure 和 azure_ai 遗留测试</li>
+<li>测试：通过 <a href="https://github.com/BerriAI/litellm/pull/42128">#42128</a> 中的 @devin-ai-integration[bot] 将 openai、openai_like 和 openrouter 遗留测试迁移到测试/单元</li>
+<li>测试：通过 <a href="https://github.com/BerriAI/litellm/pull/42132">#42132</a> 中的 @devin-ai-integration[bot] 将第 14 阶段第 2 波提供商测试迁移到测试/单元</li>
+<li>测试：通过 <a href="https://github.com/BerriAI/litellm/pull/42131">#42131</a> 中的 @devin-ai-integration[bot] 将第 16 阶段遗留测试迁移到测试/单元</li>
+<li>测试：通过 <a href="https://github.com/BerriAI/litellm/pull/42123">#42123</a> 中的 @devin-ai-integration[bot] 将第一波第一阶段遗留测试迁移到测试/单元</li>
+<li>测试：通过 <a href="https://github.com/BerriAI/litellm/pull/42137">#42137</a> 中的 @devin-ai-integration[bot] 将第 12 阶段遗留 llm 提供商测试迁移到测试/单元</li>
+<li>测试：通过 <a href="https://github.com/BerriAI/litellm/pull/42136">#42136</a> 中的 @devin-ai-integration[bot] 将第 15 阶段遗留测试迁移到测试/单元</li>
+<li>修复（代理）：通过 <a href="https://github.com/BerriAI/litellm/pull/41879">#41879</a> 中的 @devin-ai-integration[bot] 强制执行 JEV 测试路由的虚拟密钥预算</li>
+<li>feat(fal_ai)：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/41980">#41980</a> 中通过 fal 队列 API 添加 Seedance 2.5 / 2.0 视频生成</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42096">#42096</a> 中 @berriai-litellm-provider-info-sync[bot] 的 11 个型号</li>
+<li>测试：通过 <a href="https://github.com/BerriAI/litellm/pull/42145">#42145</a> 中的 @devin-ai-integration[bot] 将遗留提供商测试迁移到测试/单元（第 2 波，第 13 阶段）</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42154">#42154</a> 中 @berriai-litellm-provider-info-sync[bot] 的 2 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42155">#42155</a> 中 @berriai-litellm-provider-info-sync[bot] 的 5 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42157">#42157</a> 中 @berriai-litellm-provider-info-sync[bot] 的 2 个模型</li>
+<li>修复（auth）：拒绝停用的 JWT 用户并通过 @joshua-berri 在 <a href="https://github.com/BerriAI/litellm/pull/42064">#42064</a> 中刷新缓存状态</li>
+<li>修复（mcp）：通过 @joshua-berri 在 <a href="https://github.com/BerriAI/litellm/pull/42148">#42148</a> 中解释缺少的公共 client 依赖项</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42162">#42162</a> 中 @berriai-litellm-provider-info-sync[bot] 的 2 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42163">#42163</a> 中 @berriai-litellm-provider-info-sync[bot] 的 3 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42164">#42164</a> 中 @berriai-litellm-provider-info-sync[bot] 的 2 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42166">#42166</a> 中 @berriai-litellm-provider-info-sync[bot] 的 1 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42168">#42168</a> 中 @berriai-litellm-provider-info-sync[bot] 的 3 个模型</li>
+<li>重构（rust）：<a href="https://github.com/BerriAI/litellm/pull/42165">#42165</a> 中的 @devin-ai-integration[bot] 分割令牌计数器后端</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42169">#42169</a> 中 @berriai-litellm-provider-info-sync[bot] 的 2 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42175">#42175</a> 中 @berriai-litellm-provider-info-sync[bot] 的 3 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42178">#42178</a> 中 @berriai-litellm-provider-info-sync[bot] 的 4 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42179">#42179</a> 中 @berriai-litellm-provider-info-sync[bot] 的 3 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42182">#42182</a> 中 @berriai-litellm-provider-info-sync[bot] 的 1 个模型
+*壮举（rust）：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42173">#42173</a>中添加类型化秘密管理器和共享身份验证适配器</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42184">#42184</a> 中 @berriai-litellm-provider-info-sync[bot] 的 2 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42187">#42187</a> 中 @berriai-litellm-provider-info-sync[bot] 的 2 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42192">#42192</a> 中 @berriai-litellm-provider-info-sync[bot] 的 2 个模型</li>
+<li>修复（响应）：<a href="https://github.com/BerriAI/litellm/pull/42193">#42193</a> 中的 @devin-ai-integration[bot] 通过聊天完成桥转发 safety_identifier</li>
+<li>重构（类型）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42220">#42220</a> 中用 32 个文件中经过验证的类型替换 Any</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42227">#42227</a> 中 @berriai-litellm-provider-info-sync[bot] 的 2 个模型</li>
+<li>修复（helm）：当<a href="https://github.com/BerriAI/litellm/pull/42207">#42207</a>中的@devin-ai-integration[bot]禁用HPA时，在组件化部署上呈现固定的replicaCount</li>
+<li>修复（代理）：<a href="https://github.com/BerriAI/litellm/pull/42097">#42097</a> 中 @devin-ai-integration[bot] 的 BudgetExceededError 返回 422 而不是 429</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42234">#42234</a> 中 @berriai-litellm-provider-info-sync[bot] 的 1 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42240">#42240</a> 中 @berriai-litellm-provider-info-sync[bot] 的 1 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42243">#42243</a> 中 @berriai-litellm-provider-info-sync[bot] 的 4 个模型</li>
+<li>修复（a2a）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42239">#42239</a> 中发送 Bedrock AgentCore 流请求的消息/流</li>
+<li>修复（注册表）：添加 MAI-Image-2.5-Pro 定价，修复 Fireworks/Together 条目，吸收经过验证的开放注册表 PR，添加 Groq 弃用和 Bedrock 区域 Qwen3 Next 定价（由 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/34941">#34941</a> 中提供）</li>
+<li>修复（anthropic）：<a href="https://github.com/BerriAI/litellm/pull/42152">#42152</a> 中 @devin-ai-integration[bot] 在本机 /v1/messages 上的前向保护措施和 anthropic-beta 保持不变</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42246">#42246</a> 中 @berriai-litellm-provider-info-sync[bot] 的 4 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42251">#42251</a> 中 @berriai-litellm-provider-info-sync[bot] 的 3 个模型</li>
+<li>杂务（价格）：同步 Azure 价格：1 个型号，1 个已被 <a href="https://github.com/BerriAI/litellm/pull/42249">#42249</a> 中的 @berriai-litellm-provider-info-sync[bot] 弃用</li>
+<li>杂务（价格）：同步 AWS Bedrock 价格：25 个模型 [丰富失败：AWS Bedrock，持有 66 个] 由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42250">#42250</a></li>
+<li>test(a2a)：通过 <a href="https://github.com/BerriAI/litellm/pull/42160">#42160</a> 中的 @devin-ai-integration[bot] 将 a2a_protocol 遗留测试迁移到测试/单元（第 3 波第 17 阶段）</li>
+<li>feat(proxy): 默认为 <a href="https://github.com/BerriAI/litellm/pull/42105">#42105</a> 中 @yuneng-berri 的 v2 迁移解析器</li>
+<li>feat(auto-router): 通过 @tin-berri 在 <a href="https://github.com/BerriAI/litellm/pull/42252">#42252</a> 中配置启发式 v2 成功阈值</li>
+<li>杂务（价格）：同步 AI 价格：<a href="https://github.com/BerriAI/litellm/pull/42258">#42258</a> 中 @berriai-litellm-provider-info-sync[bot] 的 2 个模型</li>
+<li>杂务（价格）：同步 OpenRouter 价格：6 个型号，1 个新型号，由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42253">#42253</a> 提供</li>
+<li>修复（key_generate）：<a href="https://github.com/BerriAI/litellm/pull/41588">#41588</a> 中 @devin-ai-integration[bot] 使用用户自己的预算作为 UI 会话个人密钥的上限</li>
+<li>feat(team): 显示成员是否遵循团队默认预算并允许通过 <a href="https://github.com/BerriAI/litellm/pull/41906">#41906</a> 中的 @devin-ai-integration[bot] 重置</li>
+<li>杂务（价格）：同步 AWS Bedrock 价格：13 个模型，1 个新模型 [1 个有间隙，丰富失败：AWS Bedrock，38 个持有] 由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42254">#42254</a></li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42261">#42261</a> 中 @berriai-litellm-provider-info-sync[bot] 的 7 个模型</li>
+<li>feat(proxy)：添加 GET /utils/model_info 以通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42121">#42121</a> 中查找未注册模型的成本地图信息</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42265">#42265</a> 中 @berriai-litellm-provider-info-sync[bot] 的 4 个模型</li>
+<li>feat(xai)：通过<a href="https://github.com/BerriAI/litellm/pull/42264">#42264</a>中的@devin-ai-integration[bot]将grok-4.7添加到成本地图中</li>
+<li>ci(e2e)：修复阶段镜像批次红色并通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42143">#42143</a> 中保留经过编辑的 pytest 日志</li>
+<li>杂务（价格）：同步 AWS Bedrock 价格：3 个模型 [丰富失败：AWS Bedrock，持有 32 个] 由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42269">#42269</a></li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42270">#42270</a> 中 @berriai-litellm-provider-info-sync[bot] 的 6 个模型</li>
+<li>feat(fal_ai)：在 <a href="https://github.com/BerriAI/litellm/pull/42095">#42095</a> 中添加 gpt-image-2.5 耀斑/旭日、通量/dev 和 @devin-ai-integration[bot] 的图像编辑</li>
+<li>feat(bedrock)：添加 us.moonshotai.kimi-k3 定价并通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42271">#42271</a> 中填写全球 Kimi K3 条目</li>
+<li>测试（google）：通过 @yuneng-berri 在 <a href="https://github.com/BerriAI/litellm/pull/42120">#42120</a> 中使用真正的主密钥启动统一的 Google 代理装置</li>
+<li>壮举（自动路由器）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/41886">#41886</a> 中添加 JEV 分类器和 LLM 分类器</li>
+<li>修复（代理）：将重新排队的支出日志存放在 Redis 中，以便它们在 <a href="https://github.com/BerriAI/litellm/pull/42022">#42022</a> 中 @devin-ai-integration[bot] 的数据库中断期间重新启动 pod 后继续存在</li>
+<li>修复（基岩）：<a href="https://github.com/BerriAI/litellm/pull/42275">#42275</a> 中的 @devin-ai-integration[bot] 在 Claude 平台消息路径上逐字转发 anthropic-beta 标头</li>
+<li>杂务（价格）：同步 AWS Bedrock 价格：4 个模型 [丰富失败：AWS Bedrock，26 个持有] 由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42279">#42279</a></li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42280">#42280</a> 中 @berriai-litellm-provider-info-sync[bot] 的 3 个模型</li>
+<li>修复（azure_ai）：将 gpt-5.4+ 功能工具与 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42041">#42041</a> 中的 Foundry 响应 API 进行推理桥接
+*修复：在<a href="https://github.com/BerriAI/litellm/pull/41956">#41956</a>中应用@devin-ai-integration[bot]在client cache_control标记旁边配置的cache_control_injection_points</li>
+<li>修复（token_counter）：对重放的 redacted_thinking 块进行计数，以便 Prompt_caching 继续由 <a href="https://github.com/BerriAI/litellm/pull/42069">#42069</a> 中的 @devin-ai-integration[bot] 固定</li>
+<li>修复（mcp）：在 <a href="https://github.com/BerriAI/litellm/pull/39189">#39189</a> 中通过 @devin-ai-integration[bot] 对提示和资源发现进行分页</li>
+<li>杂务（价格）：同步 AWS Bedrock 价格：3 个模型 [丰富失败：AWS Bedrock，持有 18 个] 由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42290">#42290</a></li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42289">#42289</a> 中 @berriai-litellm-provider-info-sync[bot] 的 1 个模型</li>
+<li>修复（路由器）：当断点通过<a href="https://github.com/BerriAI/litellm/pull/42080">#42080</a>中的@devin-ai-integration[bot]移动时，保持提示缓存亲和力</li>
+<li>feat(ui)：显示@tin-berri 在 <a href="https://github.com/BerriAI/litellm/pull/42055">#42055</a> 中的提示缓存请求和净节省</li>
+<li>feat(bedrock_mantle)：通过 <a href="https://github.com/BerriAI/litellm/pull/42049">#42049</a> 中的 @devin-ai-integration[bot] 在 Mantle 的本地人类消息 API 上为 Claude 模型提供 /v1/messages</li>
+<li>feat(policy_engine)：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42119">#42119</a>中添加默认后备策略附件</li>
+<li>修复（mcp）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/34919">#34919</a> 中处理分割的 UTF-8 路由预览</li>
+<li>修复（基岩）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42262">#42262</a> 中发送 s3BucketOwner 批量输入和输出数据配置
+*壮举（rust）：Python奇偶校验的脚手架缓存基础，由@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42196">#42196</a>中实现</li>
+<li>修复（fal_ai）：由 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42282">#42282</a> 中返回 fal 维度的价格图像</li>
+<li>杂务（价格）：同步 AWS Bedrock 价格：1 个模型 [丰富失败：AWS Bedrock，持有 16 个] 由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42298">#42298</a></li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42297">#42297</a> 中 @berriai-litellm-provider-info-sync[bot] 的 1 个模型</li>
+<li>feat(fal_ai)：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42286">#42286</a> 中添加 MiniMax H3 文本到视频和视频参考</li>
+<li>修复（ci）：让安装烟雾测试通过 <a href="https://github.com/BerriAI/litellm/pull/42296">#42296</a> 中的 @devin-ai-integration[bot] 启动其无密钥代理配置</li>
+<li>修复：<a href="https://github.com/BerriAI/litellm/pull/42284">#42284</a>中@devin-ai-integration[bot]将中国大陆品牌重命名为Qianwen AI Platform</li>
+<li>测试（集成）：成本控制中的端点、故障组件和故障支持，由 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/41999">#41999</a> 中提供</li>
+<li>测试（集成）：<a href="https://github.com/BerriAI/litellm/pull/42020">#42020</a> 中 @devin-ai-integration[bot] 的嵌入、重新排名、完成和审核成本案例</li>
+<li>杂务（价格）：同步 OpenRouter 价格：4 个型号，3 个新型号，由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42305">#42305</a> 提供</li>
+<li>测试（集成）：<a href="https://github.com/BerriAI/litellm/pull/42024">#42024</a> 中@devin-ai-integration[bot] 的音频、图像和单位成本案例
+*壮举（ui）：在<a href="https://github.com/BerriAI/litellm/pull/40429">#40429</a>中添加由@kerry-berri提供的最新版本changelog统计数据的升级横幅
+*修复（fal_ai）：在<a href="https://github.com/BerriAI/litellm/pull/42306">#42306</a>中由@devin-ai-integration[bot]在视频状态和内容中显示fal错误，而不是完整的和通用的500</li>
+<li>测试（集成）：<a href="https://github.com/BerriAI/litellm/pull/42028">#42028</a> 中 @devin-ai-integration[bot] 的直通路由成本案例</li>
+<li>修复（代理）：当模型编辑器在 <a href="https://github.com/BerriAI/litellm/pull/42291">#42291</a> 中通过 @devin-ai-integration[bot] 选择“无”时，分离存储的凭据</li>
+<li>修复（代理）：在 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/40322">#40322</a> 中请求时更新预算预订计数器 TTL</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42320">#42320</a> 中 @berriai-litellm-provider-info-sync[bot] 的 1 个模型</li>
+<li>测试（集成）：定价维度和提供商报告的成本案例，由 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42035">#42035</a> 中</li>
+<li>修复（人为）：将 Claude 代码防护措施和危险工具使用测试版转发至 <a href="https://github.com/BerriAI/litellm/pull/42288">#42288</a> 中的 @devin-ai-integration[bot] 上的 /v1/messages 上的 Bedrock Invoke 和 Vertex</li>
+<li>feat(edenai)：通过 <a href="https://github.com/BerriAI/litellm/pull/41101">#41101</a> 中的@hMED22 在聊天、响应、消息、嵌入、音频、图像和视频中添加 Eden AI 提供程序</li>
+<li>feat(rust-cache)：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42317">#42317</a> 中将 RedisClusterCache 本机提供为 Redis 拓扑</li>
+<li>测试（集成）：@devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42052">#42052</a> 中提供电汇成本案例</li>
+<li>测试（e2e）：将自定义端点_client 替换为 <a href="https://github.com/BerriAI/litellm/pull/34358">#34358</a> 中@mateo-berri 提供者 SDK clients</li>
+<li>修复（mcp）：将 oauth 范围保留在管理员 api 凭证编辑中，由 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/39805">#39805</a> 中进行</li>
+<li>修复（otel v2）：将 OCR 页面降价映射到 <a href="https://github.com/BerriAI/litellm/pull/42267">#42267</a> 中 @devin-ai-integration[bot] 的生成输出</li>
+<li>测试（集成）：@devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42060">#42060</a> 中的代理行为成本案例</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42333">#42333</a> 中 @berriai-litellm-provider-info-sync[bot] 的 1 个模型</li>
+<li>测试（集成）：@devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42066">#42066</a> 中的批量和实时成本案例</li>
+<li>修复（代理）：当 <a href="https://github.com/BerriAI/litellm/pull/41505">#41505</a> 中的 @devin-ai-integration[bot] 读取配置未返回 model_list 时，保留配置定义的部署
+*壮举（rust）：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42303">#42303</a>中添加CyberArk Conjur秘密管理器后端</li>
+<li>修复（rust）：通过<a href="https://github.com/BerriAI/litellm/pull/42300">#42300</a>中的@devin-ai-integration[bot]在本机边界保留Python设置语义</li>
+<li>修复（警报）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42314">#42314</a> 中传递在一个刷新窗口中排队的每个不同警报</li>
+<li>修复（基岩）：在 <a href="https://github.com/BerriAI/litellm/pull/42312">#42312</a> 中通过 @devin-ai-integration[bot] 将批量 S3 凭据保留在聊天请求和调试日志之外</li>
+<li>修复（代理）：当 SCIM 或 /user/delete 通过 <a href="https://github.com/BerriAI/litellm/pull/42315">#42315</a> 中的 @devin-ai-integration[bot] 删除用户时，逐出缓存的用户行
+*修复（auth）：当<a href="https://github.com/BerriAI/litellm/pull/42036">#42036</a>中的@devin-ai-integration[bot]在团队成员查找遇到数据库中断时失败关闭</li>
+<li>测试（迁移）：覆盖 <a href="https://github.com/BerriAI/litellm/pull/42294">#42294</a> 中 @yuneng-berri 的版本到版本升级路径</li>
+<li>壮举(rust)：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42309">#42309</a> 中添加 Azure Key Vault 秘密管理器后端</li>
+<li>feat(rust)：<a href="https://github.com/BerriAI/litellm/pull/42321">#42321</a> 中的 @devin-ai-integration[bot] 原生 Azure Blob 响应缓存后端</li>
+<li>杂务（价格）：同步 AWS Bedrock 价格：6 个模型 [丰富失败：AWS Bedrock，4 个持有] 由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42338">#42338</a></li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42337">#42337</a> 中 @berriai-litellm-provider-info-sync[bot] 的 3 个模型</li>
+<li>重构（类型）：删除 <a href="https://github.com/BerriAI/litellm/pull/40251">#40251</a> 中 @mateo-berri 跨 169 个后端文件的 1,173 个任何错误</li>
+<li>修复（响应）：通过 @Atharva-Kanherkar 在 <a href="https://github.com/BerriAI/litellm/pull/40121">#40121</a> 中跨 MCP 自动执行回合流式传输一个生命周期</li>
+<li>修复（响应）：阻止代理后续在 <a href="https://github.com/BerriAI/litellm/pull/41560">#41560</a> 中由 @chopratejas 两次传递请求参数</li>
+<li>修复（流式传输）：在 <a href="https://github.com/BerriAI/litellm/pull/42323">#42323</a> 中 @devin-ai-integration[bot] 的流式使用中保留显式提供程序提示_tokens=0 或完成_tokens=0</li>
+<li>修复（路由器）：<a href="https://github.com/BerriAI/litellm/pull/42283">#42283</a> 中的 @devin-ai-integration[bot] 在中流失败后遍历回退列表的每个条目</li>
+<li>重构（mcp）：提取显式操作上下文并由<a href="https://github.com/BerriAI/litellm/pull/42292">#42292</a>中的@joshua-berri分派</li>
+<li>测试：修复 <a href="https://github.com/BerriAI/litellm/pull/42339">#42339</a> 中@yuneng-berri 的陈旧预算状态和错误数据库 URL 断言</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42349">#42349</a> 中 @berriai-litellm-provider-info-sync[bot] 的 3 个模型
+*修复（响应）：在<a href="https://github.com/BerriAI/litellm/pull/41561">#41561</a>中@chopratejas在护栏写回上修补custom_tool_call_output
+*壮举（rust）：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42311">#42311</a>中添加本机磁盘缓存后端</li>
+<li>feat(auth)：<a href="https://github.com/BerriAI/litellm/pull/42278">#42278</a> 中@devin-ai-integration[bot] 的密码泄露检测、自助更改密码和强制密码重置</li>
+<li>feat(docker)：在 <a href="https://github.com/BerriAI/litellm/pull/42326">#42326</a> 中添加 @yuneng-berri 从产品存储库提供的快速入门撰写文件</li>
+<li>修复（xai）：<a href="https://github.com/BerriAI/litellm/pull/42353">#42353</a> 中的 @devin-ai-integration[bot] 接受 max_completion_tokens 作为支持的参数</li>
+<li>feat(rust)：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42325">#42325</a>中添加原生GCS对象存储缓存后端
+*壮举（rust）：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42308">#42308</a>中添加HashiCorp Vault秘密管理器箱</li>
+<li>修复（代理）：在<a href="https://github.com/BerriAI/litellm/pull/42122">#42122</a>中@devin-ai-integration[bot]在记录器初始化之前应用数据库存储的回调编辑设置</li>
+<li>修复（mcp）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/41074">#41074</a> 中保持服务器列表在刷新时保持稳定</li>
+<li>杂务（价格）：同步 OpenRouter 价格：4 个型号，其中 3 个已被 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42357">#42357</a> 中弃用</li>
+<li>feat(rust)：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42313">#42313</a>中添加原生S3缓存后端</li>
+<li>feat(xiaomi_mimo)：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42362">#42362</a> 中添加具有实时 e2e 覆盖的 mimo-v2.6-pro 和 mimo-v2.6-flash 成本地图行
+*修复（基岩）：在<a href="https://github.com/BerriAI/litellm/pull/42363">#42363</a>中添加@devin-ai-integration[bot]的裸moonshotai.kimi-k3成本地图条目</li>
+<li>feat(cache): 通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42316">#42316</a> 添加原生 Valkey 语义缓存后端
+*修复（logging_worker）：使flush（）在<a href="https://github.com/BerriAI/litellm/pull/42355">#42355</a>中@devin-ai-integration [bot]的事件循环更改中幸存
+*修复（auth）：让jwt team_allowed_routes路径授予@ryan-crabbe-berri在<a href="https://github.com/BerriAI/litellm/pull/42346">#42346</a>中的auth=true直通</li>
+<li>修复（rust）：在<a href="https://github.com/BerriAI/litellm/pull/42364">#42364</a>中通过@devin-ai-integration[bot]在本机存根中声明_CacheTestHandle.valkey_semantic</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42365">#42365</a> 中 @berriai-litellm-provider-info-sync[bot] 的 2 个模型</li>
+<li>feat(ui)：通过 @tin-berri 在 <a href="https://github.com/BerriAI/litellm/pull/42026">#42026</a> 中添加内部用户节省和自动路由器使用</li>
+<li>测试（model_management）：覆盖演员边缘和通配符模型由@yuneng-berri在<a href="https://github.com/BerriAI/litellm/pull/41769">#41769</a></li>
+<li>feat(ui)：通过 <a href="https://github.com/BerriAI/litellm/pull/42293">#42293</a> 中的 @devin-ai-integration[bot] 公开剩余的复杂性路由器高级设置</li>
+<li>测试（ui）：在 <a href="https://github.com/BerriAI/litellm/pull/41773">#41773</a> 中覆盖 @yuneng-berri 的仪表板表单旅程</li>
+<li>测试（路由器）：覆盖 <a href="https://github.com/BerriAI/litellm/pull/41795">#41795</a> 中 @yuneng-berri 的传统最低 TPM 选择</li>
+<li>feat(proxy)：报告 @yuneng-berri 在 <a href="https://github.com/BerriAI/litellm/pull/41788">#41788</a> 中读取的警报源、UI 和路由器设置</li>
+<li>修复（代理）：当 <a href="https://github.com/BerriAI/litellm/pull/41213">#41213</a> 中的 @yu Cheng-berri 在关闭时取消支出日志清理时，记录中止的结果</li>
+<li>修复（路由器）：通过 @tin-berri 在 <a href="https://github.com/BerriAI/litellm/pull/41872">#41872</a> 中选择加入上下文窗口升级</li>
+<li>feat(cache)：通过<a href="https://github.com/BerriAI/litellm/pull/42319">#42319</a>中的@devin-ai-integration[bot]在Rust中本地提供Redis语义缓存
+*修复（cli）：在<a href="https://github.com/BerriAI/litellm/pull/42356">#42356</a>中@tin-berri设置期间保留更新的安装状态行</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42371">#42371</a> 中 @berriai-litellm-provider-info-sync[bot] 的 4 个模型</li>
+<li>feat(agents)：将访问组附加到代理，并通过 <a href="https://github.com/BerriAI/litellm/pull/41634">#41634</a> 中的 @devin-ai-integration[bot] 对模型、MCP 服务器和代理调用强制执行它们</li>
+<li>修复（护栏）：通过 <a href="https://github.com/BerriAI/litellm/pull/42354">#42354</a> 中的 @devin-ai-integration[bot] 在 /v1/videos 上运行钥匙附加护栏</li>
+<li>修复（azure）：在 <a href="https://github.com/BerriAI/litellm/pull/42295">#42295</a> 中传播 asyncio.CancelledError，而不是通过 @devin-ai-integration[bot] 引发 500</li>
+<li>测试(e2e)：通过 @yuneng-berri 在 <a href="https://github.com/BerriAI/litellm/pull/41794">#41794</a> 中覆盖聊天和响应注册表差距</li>
+<li>壮举（缓存）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42324">#42324</a> 中从 Rust 本地提供 QdrantSemanticCache</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42377">#42377</a> 中 @berriai-litellm-provider-info-sync[bot] 的 4 个模型</li>
+<li>feat(ui)：在 <a href="https://github.com/BerriAI/litellm/pull/42057">#42057</a> 中显示 @tin-berri 的能力和 FUSE v2 路由预测</li>
+<li>修复（缓存）：在 <a href="https://github.com/BerriAI/litellm/pull/42379">#42379</a> 中通过 @devin-ai-integration[bot] 合并后保留本机 Redis 语义绑定和 Qdrant 批量写入</li>
+<li>feat(ui)：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42367">#42367</a> 中将每个用户的细分添加到团队使用情况导出中</li>
+<li>feat(jwt-key-mapping): 在 <a href="https://github.com/BerriAI/litellm/pull/39578">#39578</a> 中接受 @Louis-Vauterin 的 token_id 作为明文密钥的替代</li>
+<li>修复（openrouter）：通过<a href="https://github.com/BerriAI/litellm/pull/42386">#42386</a>中的@devin-ai-integration[bot]从成本图中删除已退役的stealth/union-alpha模型</li>
+<li>壮举（定价）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42384">#42384</a> 中添加来自 /v1/language-models 的 xai grok-4.20 别名和图像代币价格</li>
+<li>测试（代理）：通过<a href="https://github.com/BerriAI/litellm/pull/42389">#42389</a>中的@devin-ai-integration[bot]隔离未知代理测试之间的代理通读单例</li>
+<li>修复(mcp): 在 SDK 2 升级后由 <a href="https://github.com/BerriAI/litellm/pull/42352">#42352</a> 中的 @devin-ai-integration[bot] 从 /v1/mcp/tools 返回驼峰式工具密钥</li>
+<li>修复（日志记录）：价格终端响应通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42385">#42385</a> 中从其内部响应中流式传输事件
+*修复（基岩）：通过<a href="https://github.com/BerriAI/litellm/pull/42376">#42376</a>中的@devin-ai-integration[bot]发送基岩/地幔路线上anthropic-beta标头中的每个地幔beta</li>
+<li>修复（基岩）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42342">#42342</a> 中使用 s3_access_key_id 和 s3_secret_access_key 签署批量 S3 请求</li>
+<li>feat(fal_ai)：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42334">#42334</a>中添加flux-lora深度图像编辑和moondream3聊天完成</li>
+<li>feat(proxy): 在 JSON 错误体中选择加入 litellm_call_id 通过 <a href="https://github.com/BerriAI/litellm/pull/42391">#42391</a> 中的 @devin-ai-integration[bot]</li>
+<li>修复（fal_ai）：对 <a href="https://github.com/BerriAI/litellm/pull/42336">#42336</a> 中最近行的非规范图像尺寸进行定价，并尊重 @devin-ai-integration[bot] 的转储选项</li>
+<li>修复（代理）：删除 <a href="https://github.com/BerriAI/litellm/pull/41944">#41944</a> 中 @devin-ai-integration[bot] 模型保存时回显的成本地图元数据</li>
+<li>feat(openrouter): 价格 typesafe/jev-1.13 并在 <a href="https://github.com/BerriAI/litellm/pull/42301">#42301</a> 中添加 @devin-ai-integration[bot] 的 openrouter 决策传递</li>
+<li>feat(cost)：对<a href="https://github.com/BerriAI/litellm/pull/42345">#42345</a>中@devin-ai-integration[bot]的计费请求发出警告并计算$0成本</li>
+<li>修复（代理）：在 <a href="https://github.com/BerriAI/litellm/pull/42304">#42304</a> 中的 @devin-ai-integration[bot] 请求结束时释放无人认领的预算预留</li>
+<li>测试（集成）：通过 <a href="https://github.com/BerriAI/litellm/pull/42395">#42395</a> 中的 @devin-ai-integration[bot] 将小米 MiMo 覆盖范围从实时 e2e 移动到提供商线路分片</li>
+<li>feat(fal_ai)：在 <a href="https://github.com/BerriAI/litellm/pull/42360">#42360</a> 中添加仅队列 /fal_ai 直通路由，并通过 @devin-ai-integration[bot] 进行支出跟踪</li>
+<li>修复（auth）：当 <a href="https://github.com/BerriAI/litellm/pull/42344">#42344</a> 中的 @devin-ai-integration[bot] JWT 单团队后备或紧凑编辑器成员资格读取遇到数据库中断时，失败关闭</li>
+<li>重构（agentic-loop）：在一个地方构建后续 kwargs，这样执行器就无法在 <a href="https://github.com/BerriAI/litellm/pull/42307">#42307</a> 中重复@ryan-crabbe-berri 的请求参数</li>
+<li>修复（响应）：删除 client_metadata 并合并 <a href="https://github.com/BerriAI/litellm/pull/42390">#42390</a> 中 @devin-ai-integration[bot] 的 Databricks 仅聊天模型的系统消息</li>
+<li>测试（e2e-ui）：通过<a href="https://github.com/BerriAI/litellm/pull/42397">#42397</a>中的@devin-ai-integration[bot]检查MCP工具选项卡与上游自己的工具/列表</li>
+<li>测试（集成）：通过 <a href="https://github.com/BerriAI/litellm/pull/42396">#42396</a> 中的 @devin-ai-integration[bot] 在成本套件中链接代理发布的 previous_response_id
+*壮举（rust-bridge）：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42328">#42328</a>中添加缓存和秘密迁移基础</li>
+<li>修复（代理）：从 <a href="https://github.com/BerriAI/litellm/pull/42399">#42399</a> 中的 @devin-ai-integration[bot] 读取为 503 no_db_connection 的用户处发现数据库中断</li>
+<li>测试（定价）：断言缓存定价的顶点 grok 行通过 <a href="https://github.com/BerriAI/litellm/pull/41526">#41526</a> 中的@kumarpriyanshu09 宣传supports_prompt_caching</li>
+<li>修复（基岩）：<a href="https://github.com/BerriAI/litellm/pull/42402">#42402</a> 中 @devin-ai-integration[bot] 为基本模型行的基岩/地幔/&#x3C;模型> 部署定价</li>
+<li>修复（anthropic_adapter）：将 Reasoning_effort 保留为 <a href="https://github.com/BerriAI/litellm/pull/42401">#42401</a> 中 @devin-ai-integration[bot] 保持聊天完成状态的目标的字符串</li>
+<li>杂务（价格）：同步 OpenRouter 价格：2 个型号，其中 2 个已被 <a href="https://github.com/BerriAI/litellm/pull/42381">#42381</a> 中的 @berriai-litellm-provider-info-sync[bot] 弃用</li>
+<li>壮举（代理）：在 <a href="https://github.com/BerriAI/litellm/pull/41099">#41099</a> 中添加 TinyFish Agent API 直通以及 @Zechereh 的按步骤计费</li>
+<li>杂务（价格）：同步 OpenRouter 价格：2 个型号，2 个新型号，由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42407">#42407</a> 中</li>
+<li>ci：跳过对 PR 的成本映射文件检查，使 <a href="https://github.com/BerriAI/litellm/pull/42406">#42406</a> 中的 @devin-ai-integration[bot] 未触及成本映射</li>
+<li>feat(tokenizer)：保留 Python 默认值，并选择加入 Rust 由 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42174">#42174</a> 中调度</li>
+<li>修复（presidio）：在 <a href="https://github.com/BerriAI/litellm/pull/42351">#42351</a> 中 @devin-ai-integration[bot] 输出的流媒体 /v1/messages 中屏蔽 PII</li>
+<li>修复（otel v2）：将补全、图像、语音、转录和审核输出映射到 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42394">#42394</a> 中的 Langfuse 生成输出</li>
+<li>修复（成本）：在 <a href="https://github.com/BerriAI/litellm/pull/42403">#42403</a> 中遵循 @devin-ai-integration[bot] 对每个提供商的聊天完成情况进行每秒自定义定价</li>
+<li>杂务（价格）：同步 OpenRouter 价格：<a href="https://github.com/BerriAI/litellm/pull/42418">#42418</a> 中 @berriai-litellm-provider-info-sync[bot] 的 2 个模型</li>
+<li>壮举（错误）：<a href="https://github.com/BerriAI/litellm/pull/42065">#42065</a> 中 @devin-ai-integration[bot] 预填充 GitHub 未映射内部错误的问题链接</li>
+<li>测试（e2e）：通过 <a href="https://github.com/BerriAI/litellm/pull/42359">#42359</a> 中的 @devin-ai-integration[bot] 添加跨聊天、消息和响应的对话矩阵</li>
+<li>修复（代理）：当调用者的用户读取命中 <a href="https://github.com/BerriAI/litellm/pull/42410">#42410</a> 中的 @devin-ai-integration[bot] 数据库中断时，在管理路由上回答 503 no_db_connection</li>
+<li>修复（e2e-stack）：仅在 <a href="https://github.com/BerriAI/litellm/pull/42423">#42423</a> 中 @devin-ai-integration[bot] 的 GitHub 操作下打印添加掩码行</li>
+<li>壮举（错误）：将流和安全配置标志添加到 <a href="https://github.com/BerriAI/litellm/pull/42428">#42428</a> 中 @ryan-crabbe-berri 的错误报告链接
+*壮举（路由器）：本机紧凑型适合跨对话 APIs 由 @tin-berri 在 <a href="https://github.com/BerriAI/litellm/pull/42074">#42074</a></li>
+<li>修复（mcp）：将<a href="https://github.com/BerriAI/litellm/pull/42299">#42299</a>中@joshua-berri的配置定义服务器保持为只读</li>
+<li>ci（代码质量）：@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42442">#42442</a>中的递归检测器中将_render_json列入白名单</li>
+<li>修复（guardrails）：当 Presidio 屏蔽 <a href="https://github.com/BerriAI/litellm/pull/42441">#42441</a> 中 @devin-ai-integration[bot] 的响应时，将屏蔽输出存储在支出日志中</li>
+<li>修复（jwt）：通过 <a href="https://github.com/BerriAI/litellm/pull/42445">#42445</a> 中的 @devin-ai-integration[bot] 接受 x-litellm-team-id 中的团队别名</li>
+<li>杂务（价格）：同步 OpenRouter 价格：14 个型号，1 个已弃用 [丰富失败：OpenRouter，5 个持有] 由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42438">#42438</a>
+*壮举（rust）：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42480">#42480</a>中对齐秘密管理器操作上下文</li>
+<li>杂务（价格）：同步 OpenRouter 价格：1 个模型 [丰富失败：OpenRouter，5 个持有] 由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42485">#42485</a></li>
+<li>feat(arize)：<a href="https://github.com/BerriAI/litellm/pull/42383">#42383</a> 中 @devin-ai-integration[bot] 的 Arize AX 回调的每团队成功和错误采样率
+*测试（单元）：通过<a href="https://github.com/BerriAI/litellm/pull/42405">#42405</a>中的@devin-ai-integration[bot]使基岩收集器和秘密扫描计时测试具有确定性
+*壮举（人类）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42489">#42489</a> 中添加 Claude Opus 5.5</li>
+<li>修复（gemini）：简化@philschmid在<a href="https://github.com/BerriAI/litellm/pull/42465">#42465</a>中的模型版本检查</li>
+<li>修复（bedrock/claude_platform）：在 <a href="https://github.com/BerriAI/litellm/pull/31203">#31203</a> 中删除 AWS 端点被 @mateo-berri 拒绝的主体参数</li>
+<li>修复（代理）：永远不会在 <a href="https://github.com/BerriAI/litellm/pull/42493">#42493</a> 中 @devin-ai-integration[bot] 的错误报告中呈现带有凭证的配置密钥</li>
+<li>修复（成本）：在 <a href="https://github.com/BerriAI/litellm/pull/39861">#39861</a> 中 @mateo-berri 在 OpenAI 的长上下文批处理层中账单批处理提示超过 272K</li>
+<li>修复（otel v2）：将重新排序和搜索输出以及 OCR、图像编辑和搜索输入映射到 <a href="https://github.com/BerriAI/litellm/pull/42444">#42444</a> 中 @devin-ai-integration[bot] 的 Langfuse 生成上</li>
+<li>test(response_metadata)：通过<a href="https://github.com/BerriAI/litellm/pull/42429">#42429</a>中的@devin-ai-integration[bot]使详细定时接收锚点测试时区独立
+*修复（utils）：阻止嵌套的additional_drop_params条目崩溃<a href="https://github.com/BerriAI/litellm/pull/42492">#42492</a>中@yuneng-berri的openai兼容调用</li>
+<li>修复（jwt）：说 x-litellm-team-id 与 <a href="https://github.com/BerriAI/litellm/pull/42495">#42495</a> 中的 @devin-ai-integration[bot] 的 403 中没有团队 ID 或别名匹配</li>
+<li>修复（ui）：通过<a href="https://github.com/BerriAI/litellm/pull/38220">#38220</a>中的@devin-ai-integration[bot]在没有自己预算的情况下在键上显示所有者的用户预算</li>
+<li>测试（代理）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42430">#42430</a> 中为每个 ui 设置端点测试提供一个新的设置存储</li>
+<li>杂务（价格）：同步 Azure 价格：<a href="https://github.com/BerriAI/litellm/pull/42502">#42502</a> 中 @berriai-litellm-provider-info-sync[bot] 的 34 个模型</li>
+<li>杂务（价格）：同步 OpenAI 价格：25 个模型 [丰富失败：OpenAI，32 个持有] 由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42501">#42501</a></li>
+<li>feat(router)：时间窗口团队通过 <a href="https://github.com/BerriAI/litellm/pull/42398">#42398</a> 中的 @devin-ai-integration[bot] 通过 model_info.access_windows 保留部署</li>
+<li>feat(terraform)：在 litellm_key 上公开 server_metadata，以便 <a href="https://github.com/BerriAI/litellm/pull/42453">#42453</a> 中的 @devin-ai-integration[bot] 可以看到未声明的元数据</li>
+<li>修复（mcp）：在 <a href="https://github.com/BerriAI/litellm/pull/42382">#42382</a> 中恢复旧版 SSE 和 @joshua-berri 的有界取消清理</li>
+<li>杂务（价格）：同步 Google Gemini 价格：<a href="https://github.com/BerriAI/litellm/pull/42500">#42500</a> 中 @berriai-litellm-provider-info-sync[bot] 的 13 个型号</li>
+<li>修复（实时）：将上游握手拒绝作为错误事件和策略通过 <a href="https://github.com/BerriAI/litellm/pull/42388">#42388</a> 中的 @devin-ai-integration[bot] 关闭</li>
+<li>feat(openai)：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42515">#42515</a> 中添加 GPT-6 Sol 和 GPT-6 Luna</li>
+<li>修复（路由器）：在 <a href="https://github.com/BerriAI/litellm/pull/42509">#42509</a> 中 @devin-ai-integration[bot] 提出的错误中用简单的语言解释回退结果</li>
+<li>修复（成本）：遵守 @patel-26meet 在 <a href="https://github.com/BerriAI/litellm/pull/39311">#39311</a> 中生成图像的部署定价</li>
+<li>修复（流）：让稍后的使用事件将过时的缓存计数清零（#40736），由 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42330">#42330</a> 中实现</li>
+<li>修复（fal_ai）：处理 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42504">#42504</a> 中的 minimax h3 视频的秒数=自动和超大尺寸</li>
+<li>修复（代理）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42446">#42446</a> 中写入级联和别名密钥删除的密钥删除审核日志</li>
+<li>修复（rust_bridge）：通过 <a href="https://github.com/BerriAI/litellm/pull/42517">#42517</a> 中的 @devin-ai-integration[bot] 在 Python 上保留消息、令牌计数器和令牌生成器路由</li>
+<li>杂务（定价）：删除 <a href="https://github.com/BerriAI/litellm/pull/42521">#42521</a> 中 @devin-ai-integration[bot] 同步提供商标记的退役模型</li>
+<li>feat(proxy): 仅限管理员 /debug/report 通过 <a href="https://github.com/BerriAI/litellm/pull/42440">#42440</a> 中的 @devin-ai-integration[bot] 共享错误报告环境</li>
+<li>修复（aws_secret_manager_v2）：恢复计划删除的密钥，而不是通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42454">#42454</a> 中使 CreateSecret 失败
+*壮举（rust）：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42510">#42510</a>中添加Python数据格式的python兼容箱</li>
+<li>修复（langsmith）：json.dumps 默认为 str，因此不可序列化的元数据不会因 <a href="https://github.com/BerriAI/litellm/pull/42424">#42424</a> 中的 @devin-ai-integration[bot] 导致批量刷新崩溃</li>
+<li>修复（代理）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42519">#42519</a> 中使每个 Python 版本上的惰性 OpenAPI 快照字节相同</li>
+<li>test(rust_bridge): 删除路由调度断言，直接通过 <a href="https://github.com/BerriAI/litellm/pull/42536">#42536</a> 中的 @devin-ai-integration[bot] 测试桥</li>
+<li>修复（websearch_interception）：在父请求会话下保留截获的搜索，并通过 <a href="https://github.com/BerriAI/litellm/pull/41711">#41711</a> 中的 @devin-ai-integration[bot] 进行跟踪</li>
+<li>测试（e2e）：通过 <a href="https://github.com/BerriAI/litellm/pull/42422">#42422</a> 中的 @devin-ai-integration[bot] 断言冷却时间在 1 秒 Redis 读取间隔内到达同级副本</li>
+<li>feat(proxy): 选择加入 include_guardrail_response 在 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42327">#42327</a> 的响应中返回guardrail_information</li>
+<li>feat(logs): 在<a href="https://github.com/BerriAI/litellm/pull/42491">#42491</a>中添加span类型过滤器以通过@devin-ai-integration[bot]请求日志</li>
+<li>修复(e2e)：通过 <a href="https://github.com/BerriAI/litellm/pull/42506">#42506</a> 中的 @devin-ai-integration[bot] 将凭证、成本映射和 UI 登录调用路由到控制平面</li>
+<li>测试（google_genai）：通过<a href="https://github.com/BerriAI/litellm/pull/42520">#42520</a>中的@devin-ai-integration[bot]将unified_google_tests移动到gemini-3.5-flash-lite</li>
+<li>feat(router): 在<a href="https://github.com/BerriAI/litellm/pull/42378">#42378</a>中添加@tin-berri的组范围优先路由策略</li>
+<li>修复（fal_ai）：将 /fal_ai 队列门与定价器对齐，并通过 <a href="https://github.com/BerriAI/litellm/pull/42505">#42505</a> 中的 @devin-ai-integration[bot] 标准化分辨率类型
+*修复（fal_ai）：在<a href="https://github.com/BerriAI/litellm/pull/42511">#42511</a>中通过@devin-ai-integration[bot]重用视频结果探针上的状态client和标头</li>
+<li>重构（rust）：将缓存箱与 Python 对齐，并通过 <a href="https://github.com/BerriAI/litellm/pull/42530">#42530</a> 中的 @devin-ai-integration[bot] 连接每个本机后端</li>
+<li>修复（fal_ai）：在 <a href="https://github.com/BerriAI/litellm/pull/42512">#42512</a> 中尊重全局 api_base 进行图像生成，并拒绝 @devin-ai-integration[bot] 中的 400 的非字符串 Reasoning_effort</li>
+<li>修复（ui）：在 <a href="https://github.com/BerriAI/litellm/pull/42370">#42370</a> 中将提醒标记重命名为忽略 @tin-berri 的自定义标签
+*杂务（价格）：同步Baseten价格：12个模型，9个新[丰富失败：Baseten，15个持有]由@berriai-litellm-provider-info-sync[bot]在<a href="https://github.com/BerriAI/litellm/pull/42558">#42558</a></li>
+<li>修复：在 <a href="https://github.com/BerriAI/litellm/pull/42437">#42437</a> 中强制执行来自@yuneng-berri 的general_settings 的disable_custom_api_keys</li>
+<li>壮举：通过 @togear 在 <a href="https://github.com/BerriAI/litellm/pull/41033">#41033</a> 中添加可配置的提供者亲和性标头映射</li>
+<li>修复（代理）：通过 <a href="https://github.com/BerriAI/litellm/pull/42516">#42516</a> 中的 @devin-ai-integration[bot] 在 model_group_alias 与其目标之间共享模型速率限制存储桶</li>
+<li>测试（e2e）：@devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42540">#42540</a> 中的一个请求在每个表面上产生相同的支出</li>
+<li>修复（mcp）：在 <a href="https://github.com/BerriAI/litellm/pull/41530">#41530</a> 中应用 @devin-ai-integration[bot] 进行调用后重写，而无需过时的结构化输出</li>
+<li>杂务（价格）：同步 Baseten 价格：4 个型号，4 个新 [丰富失败：Baseten，3 个持有] 由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42578">#42578</a></li>
+<li>修复（otel）：在 <a href="https://github.com/BerriAI/litellm/pull/42106">#42106</a> 中通过 @devin-ai-integration[bot] 在 OTLP HTTP 导出器中尊重 SSL_CERT_FILE 和 ssl_verify</li>
+<li>杂务（价格）：同步 OpenAI 价格：<a href="https://github.com/BerriAI/litellm/pull/42557">#42557</a> 中 @berriai-litellm-provider-info-sync[bot] 的 3 个模型</li>
+<li>修复（ssrf）：通过 <a href="https://github.com/BerriAI/litellm/pull/42508">#42508</a> 中的 @devin-ai-integration[bot] 将阻塞地址修复指向 litellm_settings</li>
+<li>修复（model_prices）：注册审计 2026-09-22，吸收 <a href="https://github.com/BerriAI/litellm/pull/42543">#42543</a> 中 @devin-ai-integration[bot] 的公开定价 PR</li>
+<li>修复（网关）：通过 <a href="https://github.com/BerriAI/litellm/pull/42572">#42572</a> 中的 @devin-ai-integration[bot] 在网关白名单上公开 /api/event_logging/batch</li>
+<li>修复（代理）：在 <a href="https://github.com/BerriAI/litellm/pull/42556">#42556</a> 中通过 @devin-ai-integration[bot] 在 litellm CLI 中遵守 DATABASE_DISABLE_PREPARED_STATEMENTS</li>
+<li>杂务（价格）：同步 Vertex AI 价格：<a href="https://github.com/BerriAI/litellm/pull/42577">#42577</a> 中 @berriai-litellm-provider-info-sync[bot] 的 20 个模型</li>
+<li>修复（代理）： <a href="https://github.com/BerriAI/litellm/pull/41077">#41077</a> 中 @devin-ai-integration[bot] 拒绝 pre_call_hook 的属性提供程序和 model_info</li>
+<li>杂务（成本地图）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42435">#42435</a> 中删除超过弃用日期的模型</li>
+<li>测试（vcr）：保护泄漏的盒式补丁并通过 <a href="https://github.com/BerriAI/litellm/pull/42542">#42542</a> 中的 @devin-ai-integration[bot] 使注入传输嵌入测试免疫</li>
+<li>修复（otel）：在 <a href="https://github.com/BerriAI/litellm/pull/42537">#42537</a> 中 @devin-ai-integration[bot] 的合成消息旁边保留文本完成选择字段</li>
+<li>修复（mcp）：通过 <a href="https://github.com/BerriAI/litellm/pull/42541">#42541</a> 中的 @joshua-berri 保留发现属性并清理日志记录标头
+*修复（proxy_cli）：在<a href="https://github.com/BerriAI/litellm/pull/42584">#42584</a>中通过@devin-ai-integration[bot]在脚本式启动时导入proxy_server一次</li>
+<li>壮举（基岩）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42588">#42588</a> 中添加 Claude Opus 5.5 定价和功能</li>
+<li>测试（e2e）：在<a href="https://github.com/BerriAI/litellm/pull/42552">#42552</a>中@devin-ai-integration[bot]在任何流量之前将每个工作人员保持在空闲RSS预算下</li>
+<li>壮举（成本地图）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42599">#42599</a> 中为 Vertex AI 和 Azure AI 添加 Claude Opus 5.5</li>
+<li>feat(proxy)：可配置 key_alias_pattern，用于 <a href="https://github.com/BerriAI/litellm/pull/42553">#42553</a> 中的 @devin-ai-integration[bot] 生成、更新和重新生成密钥</li>
+<li>测试（代理）：通过 @yuneng-berri 在 <a href="https://github.com/BerriAI/litellm/pull/42581">#42581</a> 中进行两个独立于同级测试状态的代理基础测试</li>
+<li>测试：在 <a href="https://github.com/BerriAI/litellm/pull/42570">#42570</a> 中 @devin-ai-integration[bot] 的迁移部署超时测试中将僵尸孙子算作消失</li>
+<li>测试（e2e）：在<a href="https://github.com/BerriAI/litellm/pull/42518">#42518</a>中通过@devin-ai-integration[bot]在共享堆栈上单独运行内存单元</li>
+<li>修复（缓存）：保持嵌入缓存命中与 <a href="https://github.com/BerriAI/litellm/pull/42571">#42571</a> 中 @devin-ai-integration[bot] 的请求输入保持一致</li>
+<li>杂务（价格）：同步 xAI 价格：3 个模型，3 个新模型 [3 个有间隙] by @berriai-litellm-provider-info-sync[bot] in <a href="https://github.com/BerriAI/litellm/pull/42591">#42591</a></li>
+<li>修复（otel）：通过 <a href="https://github.com/BerriAI/litellm/pull/42431">#42431</a> 中的 @devin-ai-integration[bot] 在 OpenTelemetry 两条线上的日志 API 记录 GenAI 异常事件</li>
+<li>修复（花费）：对于 <a href="https://github.com/BerriAI/litellm/pull/42497">#42497</a> 中的 @devin-ai-integration[bot] 没有定价行的模型，从 /spend/calculate 返回 400</li>
+<li>修复（anthropic）：当 <a href="https://github.com/BerriAI/litellm/pull/42420">#42420</a> 中的内容列表包含 @devin-ai-integration[bot] 的裸字符串时，返回 400 而不是 500
+*壮举（rust）：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42604">#42604</a>中添加独立成本计算器</li>
+<li>壮举（日志记录）：通过<a href="https://github.com/BerriAI/litellm/pull/41715">#41715</a>中的@devin-ai-integration[bot]将normalized_error集群键添加到error_information</li>
+<li>测试（基岩）：在 <a href="https://github.com/BerriAI/litellm/pull/42606">#42606</a> 中的 @devin-ai-integration[bot] 仍在成本图中对模型 id 进行点单元测试
+*壮举（rust）：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42605">#42605</a>中添加不可变模型目录箱</li>
+<li>修复（ui）：让创建密钥用户选择器通过 user_id 查找用户，而不仅仅是 <a href="https://github.com/BerriAI/litellm/pull/41687">#41687</a> 中 @devin-ai-integration[bot] 的电子邮件</li>
+<li>测试（cost_calculator）：通过 <a href="https://github.com/BerriAI/litellm/pull/42615">#42615</a> 中的 @devin-ai-integration[bot] 在实时 Gemini 行进行点图像生成部署价格测试</li>
+<li>测试（utils）：接受<a href="https://github.com/BerriAI/litellm/pull/42612">#42612</a>中@devin-ai-integration[bot]在价格图模式检查中的按尺寸图像成本键</li>
+<li>修复(ollama)：发送 PNG 和 JPEG 图像而不需要 Pillow。作者：@Pawan-Shahane，<a href="https://github.com/BerriAI/litellm/pull/41979">#41979</a>
+*修复：回答github_copilot和chatgpt的get_api_base，而不通过<a href="https://github.com/BerriAI/litellm/pull/42602">#42602</a>中的@devin-ai-integration[bot]运行登录流程</li>
+<li>测试：在 <a href="https://github.com/BerriAI/litellm/pull/42617">#42617</a> 中的@yuneng-berri 的成本地图中将仅限 CircleCI 的套件指向仍在成本图中的模型</li>
+<li>修复：通过 <a href="https://github.com/BerriAI/litellm/pull/42623">#42623</a> 中的 @devin-ai-integration[bot] 从价格图中删除重复的 cache_read_input_token_cost_batches 键
+*修复（s3）：用<a href="https://github.com/BerriAI/litellm/pull/40452">#40452</a>中的@mubashir1osmani替换生成的日志文件名中的冒号</li>
+<li>测试（实时）：删除旧的 InvalidStatusCode 测试并通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42624">#42624</a> 中固定 websockets 导入</li>
+<li>修复（基岩）：将空白 AWS_S3_* 环境变量视为 <a href="https://github.com/BerriAI/litellm/pull/42528">#42528</a> 中 @devin-ai-integration[bot] 未设置的批处理作业</li>
+<li>ci(test-unit)：删除死杂项分片路径并跳过丢失的路径，并在 <a href="https://github.com/BerriAI/litellm/pull/42603">#42603</a> 中通过 @devin-ai-integration[bot] 发出警告</li>
+<li>修复（代理）：当关闭取消<a href="https://github.com/BerriAI/litellm/pull/42593">#42593</a>中@devin-ai-integration[bot]的刷新时，保留正在进行的每日支出批次</li>
+<li>修复（utils）：通过<a href="https://github.com/BerriAI/litellm/pull/42535">#42535</a>中的@devin-ai-integration[bot]隔离async_post_call_success_deployment_hook中的回调错误</li>
+<li>测试(e2e)：在 <a href="https://github.com/BerriAI/litellm/pull/42503">#42503</a> 中为 HashiCorp Vault 和 CyberArk Conjur 添加秘密管理通道，作者为 @yujonglee-berri</li>
+<li>feat(ui)：简化自动路由器设置并澄清<a href="https://github.com/BerriAI/litellm/pull/42625">#42625</a>中@moe-berri的功能限制</li>
+<li>feat(ui): 在 <a href="https://github.com/BerriAI/litellm/pull/42443">#42443</a> 中添加 @tin-berri 的原生 LiteAdmin 助手</li>
+<li>修复（mcp）：在 <a href="https://github.com/BerriAI/litellm/pull/42563">#42563</a> 中通过 @devin-ai-integration[bot] 保留 DCR 桥认证中的凭证权限</li>
+<li>feat(ci)：关闭开放的拉取请求，并由<a href="https://github.com/BerriAI/litellm/pull/42609">#42609</a>中@devin-ai-integration[bot]对其链接问题的合并修复取代</li>
+<li>测试（成本）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42631">#42631</a> 中重新指向 gpt-image-2 处的 Azure 映像成本测试</li>
+<li>feat(logger)：通过 <a href="https://github.com/BerriAI/litellm/pull/42616">#42616</a> 中的 @devin-ai-integration[bot] 通过 Rust 诊断处理器调度 Python 日志记录</li>
+<li>修复（基岩）：在 <a href="https://github.com/BerriAI/litellm/pull/39834">#39834</a> 中 @emerzon 删除逆向推理模型上不支持的采样参数</li>
+<li>测试（utils）：通过<a href="https://github.com/BerriAI/litellm/pull/42646">#42646</a>中的@devin-ai-integration[bot]在失败挂钩回归中从护栏引发成功后挂钩错误</li>
+<li>杂务（docker）：通过使用 Wolfi-base 摘要来获取 <a href="https://github.com/BerriAI/litellm/pull/42643">#42643</a> 中 @yuneng-berri 的 glibc 2.44-r6</li>
+<li>杂务：碰撞 litellm-enterprise 0.1.69 -> 0.1.70、litellm-proxy-extras 0.4.100 -> 0.4.101、litellm 1.103.0 -> 1.104.0 by @yuneng-berri in <a href="https://github.com/BerriAI/litellm/pull/42633">#42633</a></li>
+<li>修复：修复由 @yuneng-berri 在 <a href="https://github.com/BerriAI/litellm/pull/42640">#42640</a> 上的 CircleCI 在 main 上捕获的七个回归</li>
+<li>Chore(e2e)：通过 <a href="https://github.com/BerriAI/litellm/pull/42608">#42608</a> 中的 @devin-ai-integration[bot] 将 compat-matrix populator 从 GCE VM 移动到 Render cron 作业</li>
+<li>杂务（价格）：同步 Google Gemini 价格：<a href="https://github.com/BerriAI/litellm/pull/42642">#42642</a> 中 @berriai-litellm-provider-info-sync[bot] 的 1 个模型</li>
+<li>杂务（价格）：同步 OpenAI 价格：<a href="https://github.com/BerriAI/litellm/pull/42648">#42648</a> 中 @berriai-litellm-provider-info-sync[bot] 的 1 个模型</li>
+<li>修复（基岩）：流 /v1/messages 通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42607">#42607</a> 中调用字节，而不是将它们保存在 1024 字节分块器中
+*修复（基岩）：将json_schema作为<a href="https://github.com/BerriAI/litellm/pull/42644">#42644</a>中的@devin-ai-integration[bot]在Claude Opus 4.7和4.8 Converse上的强制工具发送</li>
+<li>测试（e2e）：在 <a href="https://github.com/BerriAI/litellm/pull/42628">#42628</a> 中通过 @devin-ai-integration[bot] 在五个全套单元上容忍提供商端薄片</li>
+<li>杂务（价格）：通过 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42632">#42632</a> 中同步 AWS Bedrock 价格和 AWS 价目表中的来源</li>
+<li>修复（定价）：从 <a href="https://github.com/BerriAI/litellm/pull/42651">#42651</a> 中的 @devin-ai-integration[bot] 删除 Gemini Live 预览条目中未发布的缓存速率</li>
+<li>测试（集成）：<a href="https://github.com/BerriAI/litellm/pull/42621">#42621</a> 中 @devin-ai-integration[bot] 对 8 月提供程序翻译和流媒体错误进行回归测试</li>
+<li>修复（vector_stores）：让<a href="https://github.com/BerriAI/litellm/pull/42574">#42574</a>中的@devin-ai-integration[bot]列出配置定义的向量存储并使其只读</li>
+<li>测试（集成）：@devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42622">#42622</a> 中对 8 月成本跟踪和预算错误进行回归测试</li>
+<li>杂务（价格）：同步 Vertex AI 价格：2 个模型，2 个新的 [丰富失败：Vertex AI，持有 224 个] 由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42589">#42589</a></li>
+<li>修复（定价）：将 bedrock_mantle/openai.gpt-daybreak-blue-5.6-sol 与 <a href="https://github.com/BerriAI/litellm/pull/42672">#42672</a> 中 @devin-ai-integration[bot] 的 Bedrock 模型卡对齐</li>
+<li>杂务（价格）：同步 AWS Bedrock 价格：<a href="https://github.com/BerriAI/litellm/pull/42673">#42673</a> 中 @berriai-litellm-provider-info-sync[bot] 的 2 个模型</li>
+<li>杂务（价格）：同步 AWS Bedrock 价格：<a href="https://github.com/BerriAI/litellm/pull/42677">#42677</a> 中 @berriai-litellm-provider-info-sync[bot] 的 11 个模型</li>
+<li>修复（价格）：将区域 Bedrock Mistral Large 24.02 密钥与 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42684">#42684</a> 中的 AWS 定价页面对齐</li>
+<li>杂务（价格）：同步 AWS Bedrock 价格：<a href="https://github.com/BerriAI/litellm/pull/42685">#42685</a> 中 @berriai-litellm-provider-info-sync[bot] 的 1 个模型</li>
+<li>测试（集成）：允许跳过节点并通过 <a href="https://github.com/BerriAI/litellm/pull/42687">#42687</a> 中的 @devin-ai-integration[bot] 降低分片上限</li>
+<li>杂务（价格）：同步 Vertex AI 价格：<a href="https://github.com/BerriAI/litellm/pull/42680">#42680</a> 中 @berriai-litellm-provider-info-sync[bot] 的 1 个模型</li>
+<li>修复（policy_engine）：当<a href="https://github.com/BerriAI/litellm/pull/42548">#42548</a>中的@devin-ai-integration[bot]错过子策略条件时，保留继承的父护栏</li>
+<li>修复（代理）：在后台发布身份验证缓存失效，以便楔形协调 Redis 无法阻止 <a href="https://github.com/BerriAI/litellm/pull/42534">#42534</a> 中 @devin-ai-integration[bot] 的用户更新</li>
+<li>feat(otel)：从 <a href="https://github.com/BerriAI/litellm/pull/42486">#42486</a> 中的 @devin-ai-integration[bot] 在 v2 LLM 上的调用者会话 ID 中发出 gen_ai.conversation.id</li>
+<li>ci：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42696">#42696</a> 中删除未使用的创建-发布工作流程</li>
+<li>修复（代理）：在 <a href="https://github.com/BerriAI/litellm/pull/42463">#42463</a> 中@ojensen-berri 注销和更改密码时撤销 UI 会话令牌</li>
+<li>重构（类型）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42722">#42722</a> 中用 5 个文件中经过验证的类型替换 Any</li>
+<li>杂务（价格）：同步 OpenRouter 价格：19 个型号，9 个新型号 [18 个持有] 由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42592">#42592</a></li>
+<li>修复（model_prices）：通过 <a href="https://github.com/BerriAI/litellm/pull/42738">#42738</a> 中的 @devin-ai-integration[bot] 添加 azure_ai gpt-image-2 和 groq llama-guard-3-8b 弃用日期</li>
+<li>修复（代理）：仅当 <a href="https://github.com/BerriAI/litellm/pull/42701">#42701</a> 中的 @devin-ai-integration[bot] 更改模型凭证名称时才验证模型凭证名称</li>
+<li>壮举（模型）：在 <a href="https://github.com/BerriAI/litellm/pull/42743">#42743</a> 中添加 @devin-ai-integration[bot] 的 openrouter/aion-labs/aion-3.5-mini 定价</li>
+<li>测试（集成）：通过 <a href="https://github.com/BerriAI/litellm/pull/42711">#42711</a> 中的 @devin-ai-integration[bot] 添加带有专用 mcp 分片和代理覆盖工件的 MCP 网关覆盖波 1
+*修复（ui）：在<a href="https://github.com/BerriAI/litellm/pull/42703">#42703</a>中由@devin-ai-integration[bot]保存时保持未触及的存储的自动路由器布尔值和提醒标记外壳</li>
+<li>壮举（基岩）：在 <a href="https://github.com/BerriAI/litellm/pull/42746">#42746</a> 中添加 @devin-ai-integration[bot] 的 gpt-6-sol 和 gpt-6-luna 模型定价</li>
+<li>Chore(ci): 删除 litellm_internal_staging 和 litellm_oss_staging 引用，main 是 <a href="https://github.com/BerriAI/litellm/pull/42745">#42745</a> 中 @devin-ai-integration[bot] 的唯一主干</li>
+<li>壮举（成本图）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42747">#42747</a> 中添加 gpt-6-sol 和 gpt-6-luna 的 Azure Foundry 定价</li>
+<li>feat(secrets)：通过<a href="https://github.com/BerriAI/litellm/pull/42619">#42619</a>中的@devin-ai-integration[bot]通过本机Rust后端路由秘密解析</li>
+<li>测试：由 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42125">#42125</a> 中进行 deflake 模糊选择器、密码泄露 HIBP 和 MCP stdio 超时测试（滚动 deflake 2026-09-22）
+*壮举（gemini）：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42752">#42752</a>中添加gemini-3.8-flash-tts和gemini-3.8-flash-lite-tts价格</li>
+<li>测试（集成）：@devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42693">#42693</a> 中对 7 月提供程序翻译、路由和流媒体错误进行回归测试</li>
+<li>测试（集成）：@devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42694">#42694</a> 中对 7 月成本跟踪、预算和支出错误进行回归测试</li>
+<li>壮举（模型）：在 <a href="https://github.com/BerriAI/litellm/pull/42759">#42759</a> 中添加 @devin-ai-integration[bot] 的 openrouter/stealth/space-bunny-alpha
+*修复（参数）：阻止stream_chunk_size通过<a href="https://github.com/BerriAI/litellm/pull/42664">#42664</a>中的@devin-ai-integration[bot]到达提供者请求主体</li>
+<li>ci：在 <a href="https://github.com/BerriAI/litellm/pull/42709">#42709</a> 中添加带有仅环回线束的合并烟雾检查工作流程和 @devin-ai-integration[bot] 的 11 个精选案例</li>
+<li>修复（completion_extras）：通过响应桥转发非枚举reasoning_effort，而不是通过<a href="https://github.com/BerriAI/litellm/pull/42452">#42452</a>中的@devin-ai-integration[bot]丢弃它
+*修复（基岩）：在<a href="https://github.com/BerriAI/litellm/pull/42686">#42686</a>中@devin-ai-integration[bot]调用流中尊重stream_chunk_size</li>
+<li>修复（价格）：在 <a href="https://github.com/BerriAI/litellm/pull/42764">#42764</a> 中添加 @devin-ai-integration[bot] 的 baseten/zai-org/GLM-5.3-Fast 定价</li>
+<li>修复（ui）：在 <a href="https://github.com/BerriAI/litellm/pull/42652">#42652</a> 中由 @devin-ai-integration[bot] 设置后，保持每用户 MCP 凭证可更新和可清除</li>
+<li>测试（rust）：将阻塞 OCR 钩子建模为护栏，以便其提升通过 <a href="https://github.com/BerriAI/litellm/pull/42775">#42775</a> 中的 @devin-ai-integration[bot] 传播
+*壮举（护栏）：straiker护栏通过@PhimmStraiker在<a href="https://github.com/BerriAI/litellm/pull/41880">#41880</a>中讲述v3平台API（/api/v3/Detect）</li>
+<li>修复（anthropic）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42783">#42783</a> 中保留非 Anthropic 消息桥中的 MCP 工具结果</li>
+<li>测试（集成）：涵盖客户报告的缓存密钥、cache_control、基岩请求 ID、响应模式、scim 和标签预算合同（由 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42785">#42785</a> 中）</li>
+<li>杂务（价格）：同步 OpenRouter 价格：2 个型号，2 个已弃用 [20 个持有]，由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42756">#42756</a> 中</li>
+<li>ci：在<a href="https://github.com/BerriAI/litellm/pull/42773">#42773</a>中添加仅测试的CircleCI管道，并通过@devin-ai-integration[bot]进行覆盖和文档验证</li>
+<li>杂务（价格）：同步 Baseten 价格：<a href="https://github.com/BerriAI/litellm/pull/42771">#42771</a> 中 @berriai-litellm-provider-info-sync[bot] 的 1 个模型</li>
+<li>壮举（基岩）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42798">#42798</a> 中添加裸露的 openai.gpt-6-sol 和 openai.gpt-6-luna 成本地图行</li>
+<li>feat(cache)：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42769">#42769</a> 中添加受保护的本机响应缓存解析器基础</li>
+<li>壮举（嵌入）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42799">#42799</a> 中添加原生调度基础</li>
+<li>修复（mcp）：在 <a href="https://github.com/BerriAI/litellm/pull/42782">#42782</a> 中 @devin-ai-integration[bot] 在没有主题令牌的情况下对 REST 令牌交换工具调用返回 401 质询</li>
+<li>修复（mcp）：<a href="https://github.com/BerriAI/litellm/pull/42787">#42787</a> 中 @devin-ai-integration[bot] 在 REST oauth_delegate 工具调用上转发调用者承载</li>
+<li>壮举（模型）：在 <a href="https://github.com/BerriAI/litellm/pull/42807">#42807</a> 中添加 @devin-ai-integration[bot] 的 Together_ai/together/Tev1-4B-experimental</li>
+<li>杂务（价格）：同步 Fireworks AI 价格：2 个模型，2 个新的 [2 个有间隙]，由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42590">#42590</a> 中
+*壮举（rust-bridge）：通过<a href="https://github.com/BerriAI/litellm/pull/42805">#42805</a>中的@devin-ai-integration[bot]将本机调度基础扩展到聊天完成、响应和消息</li>
+<li>feat(bedrock)：通过<a href="https://github.com/BerriAI/litellm/pull/42767">#42767</a>中的@devin-ai-integration[bot]在基岩运行时的本机响应API（#38489的内部副本）上为OpenAI模型提供服务</li>
+<li>修复（redis）：通过 @SiluPanda 在 <a href="https://github.com/BerriAI/litellm/pull/40204">#40204</a> 中使用 IAM 凭证提供程序验证同步集群</li>
+<li>修复（代理）：通过 <a href="https://github.com/BerriAI/litellm/pull/42796">#42796</a> 中的 @devin-ai-integration[bot] 将 user_api_key_cache_max_size 应用到关键对象分区</li>
+<li>修复（mcp）：在 <a href="https://github.com/BerriAI/litellm/pull/42790">#42790</a> 中通过 @devin-ai-integration[bot] 在护栏阻止的 REST 调用上保留工具属性</li>
+<li>杂务（价格）：同步 OpenRouter 价格：1 个模型 [17 个持有] 由 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42806">#42806</a></li>
+<li>修复（key_management）：<a href="https://github.com/BerriAI/litellm/pull/36719">#36719</a> 中 @devin-ai-integration[bot] 的密钥更新时缓存对象权限无效</li>
+<li>文档：<a href="https://github.com/BerriAI/litellm/pull/42813">#42813</a> 中的 @devin-ai-integration[bot] 将拉取请求模板简化为简单的英语问题</li>
+<li>测试（straiker）：由 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42781">#42781</a> 中对 v3 平台中继进行确定性集成审核</li>
+<li>修复（otel）：根响应后服务跨越自己的跟踪，链接到<a href="https://github.com/BerriAI/litellm/pull/42826">#42826</a>中@devin-ai-integration[bot]的请求</li>
+<li>恢复：通过<a href="https://github.com/BerriAI/litellm/pull/42828">#42828</a>中的@devin-ai-integration[bot]恢复完整的拉取请求模板（恢复#42813）</li>
+<li>修复（ui）：在 Playground 中隐藏 LiteAdmin 并通过 @tin-berri 在 <a href="https://github.com/BerriAI/litellm/pull/42755">#42755</a> 中添加管理员首选项</li>
+<li>修复（ui）：在 <a href="https://github.com/BerriAI/litellm/pull/42639">#42639</a> 中 @tin-berri 的自动路由器预设中更喜欢本机提供程序</li>
+<li>修复（shadow-eval）：在 <a href="https://github.com/BerriAI/litellm/pull/42774">#42774</a> 中重放 @tin-berri 批准的调用前护栏快照</li>
+<li>修复（ui）：在 <a href="https://github.com/BerriAI/litellm/pull/42638">#42638</a> 中每页显示 @tin-berri 的十个提示缓存请求</li>
+<li>feat(lint): 添加 LIT013 标记 *-ok 抑制，不抑制任何内容，并通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42793">#42793</a> 中删除 240 个过时的抑制</li>
+<li>修复（mcp）：通过 <a href="https://github.com/BerriAI/litellm/pull/42791">#42791</a> 中的 @devin-ai-integration[bot] 拒绝重复的 MCP 服务器名称和别名</li>
+<li>feat(proxy): 在 <a href="https://github.com/BerriAI/litellm/pull/42825">#42825</a> 中的 @devin-ai-integration[bot] 的模型列表端点上尊重 model_info.discoverable</li>
+<li>feat(cost-map)：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42837">#42837</a> 中添加顶点 ai llama 3.3 70b、veo 2/3、虚拟试穿和 2.5 tts 行</li>
+<li>修复（代理）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42699">#42699</a> 中对密钥和团队进行禁用_全局_防护栏门以代理管理员</li>
+<li>修复（型号）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42832">#42832</a> 中同步 API 型号的 openrouter 价格</li>
+<li>壮举（模型）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42833">#42833</a> 中添加 Gemini 预览别名和深入研究 04-2026 行</li>
+<li>文档（pr-template）：从 PR 正文中删除空白部分，并通过 <a href="https://github.com/BerriAI/litellm/pull/42794">#42794</a> 中的 @devin-ai-integration[bot] 收紧用户流程</li>
+<li>feat(ui): 通过 @tin-berri 在 <a href="https://github.com/BerriAI/litellm/pull/42842">#42842</a> 中配置每页提示缓存请求行</li>
+<li>修复（ollama）：阅读<a href="https://github.com/BerriAI/litellm/pull/42838">#42838</a>中@devin-ai-integration[bot]关于非流式完成的JSON思维领域</li>
+<li>feat(models)：通过 <a href="https://github.com/BerriAI/litellm/pull/42834">#42834</a> 中的 @devin-ai-integration[bot] 从模型文档中添加 openai chat-latest、codex 和深度研究行</li>
+<li>修复（代理）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42802">#42802</a> 中记录 OpenAPI 中响应 API 的请求正文和响应模式</li>
+<li>修复（模型）：将 2026 年 6 月 1 日退休日期添加到 <a href="https://github.com/BerriAI/litellm/pull/42850">#42850</a> 中的 @devin-ai-integration[bot] 的 vertex_ai gemini-2.0-flash 行</li>
+<li>修复（缓存）：在同步缓存命中日志上标记提供程序，以便响应通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42830">#42830</a> 中花费日志记录提供程序</li>
+<li>壮举（型号）：在 <a href="https://github.com/BerriAI/litellm/pull/42851">#42851</a> 中添加 39 个 Together_ai 聊天行，按 @devin-ai-integration[bot] 的 Together 型号 API 定价</li>
+<li>杂务（模型）：将 deprecation_date 从 <a href="https://github.com/BerriAI/litellm/pull/42845">#42845</a> 中的 @devin-ai-integration[bot] 从 Anthropic 弃用页面添加到 claude-mythos-preview</li>
+<li>测试（集成）：断言 /v1/responses 使用报告人类系统缓存写入，然后由 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42855">#42855</a> 中读取</li>
+<li>修复（模型）：通过 <a href="https://github.com/BerriAI/litellm/pull/42846">#42846</a> 中的 @devin-ai-integration[bot] 将 sora-2-pro 关闭日期添加到 sora-2-pro-high-res 行</li>
+<li>feat(models): 通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42847">#42847</a> 中添加 openrouter/openai/gpt-oss-120b:batch 从 OpenRouter 型号 API
+*壮举（模型）：在<a href="https://github.com/BerriAI/litellm/pull/42848">#42848</a>中添加@devin-ai-integration[bot]从lyria-3.5继承的gemini lyria-realtime-exp行</li>
+<li>feat(bedrock)：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42852">#42852</a> 中从提供商同步添加 17 个 aws-bedrock 成本地图行</li>
+<li>修复（模型）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42849">#42849</a> 中添加 kimi k2.6 fast、kimi k2.7 code fast 和 glm 5.2 fast 的烟花弃用日期
+*修复（模型目录）：在<a href="https://github.com/BerriAI/litellm/pull/42856">#42856</a>中通过@devin-ai-integration[bot]在ModelInfo上声明above_32k成本字段</li>
+<li>修复（model_prices）：注册表审核 2026 年 9 月 23 日，<a href="https://github.com/BerriAI/litellm/pull/42779">#42779</a> 中 @devin-ai-integration[bot] 的区域内 Bedrock Claude 价格</li>
+<li>测试（集成）：覆盖每个关键标签 rpm 限制，并由 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42859">#42859</a> 中重置标签预算_持续时间</li>
+<li>修复（模型）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42866">#42866</a> 中为 glm 5.2 快速无服务器行添加烟花弃用日期</li>
+<li>Chore(vertex_ai)：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42867">#42867</a> 中添加退役的 claude 3 和 jamba 1.5 合作伙伴模型的弃用日期</li>
+<li>测试（集成）：assert /v1/models 通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42858">#42858</a> 中报告 max_input_tokens 和 max_output_tokens</li>
+<li>修复（fireworks_ai）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42814">#42814</a> 中按路由模型的费率路由 firerouter 短名称和账单直通支路</li>
+<li>修复（模型）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42873">#42873</a> 中添加 azure gpt-4o-mini-transcribe 和 gpt-4o-mini-tts 弃用日期</li>
+<li>修复（模型）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42872">#42872</a> 中添加 gpt-5-chat-latest 和 gpt-5-chat 的 openai 弃用日期</li>
+<li>修复（模型）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42874">#42874</a> 中为 glm 5.2、kimi k2.6、kimi k2.7 代码、deepseek v4 和 muse glimmer 行添加烟花 2026-09-25 弃用日期</li>
+<li>修复（model_prices）：基岩裸 Claude id 按 <a href="https://github.com/BerriAI/litellm/pull/42875">#42875</a> 中的 @devin-ai-integration[bot] 按全球 SKU（aws-bedrock 同步）定价</li>
+<li>feat(cost-map)：通过 <a href="https://github.com/BerriAI/litellm/pull/42878">#42878</a> 中的 @devin-ai-integration[bot] 添加已退役的 azure gpt-5 聊天和 o1-preview 数据区行</li>
+<li>修复（模型）：通过 <a href="https://github.com/BerriAI/litellm/pull/42877">#42877</a> 中的 @devin-ai-integration[bot] 更正 Gemini Robotics er 2 预览音频输入价格</li>
+<li>feat(vertex_ai)：在 <a href="https://github.com/BerriAI/litellm/pull/42879">#42879</a> 中添加 @devin-ai-integration[bot] 的 Gemini-3.8-flash-cyber 定价</li>
+<li>修复（presidio）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42777">#42777</a> 中未缓冲的 post_call 挂钩流式传输非人类原始 SSE</li>
+<li>修复（成本图）：<a href="https://github.com/BerriAI/litellm/pull/42881">#42881</a> 中 @devin-ai-integration[bot] 将 openrouter deepseek-v4-flash-0731 输出价格减半</li>
+<li>修复（成本图）：通过 <a href="https://github.com/BerriAI/litellm/pull/42882">#42882</a> 中的 @devin-ai-integration[bot] 从 Vertex 模型生命周期页面同步 vertex-ai 弃用日期</li>
+<li>修复（成本地图）：通过 <a href="https://github.com/BerriAI/litellm/pull/42883">#42883</a> 中的 @devin-ai-integration[bot] 添加 azure gpt-realtime-mini 弃用日期</li>
+<li>修复（模型）：将 Fireworks kimi k3 US 定价正确为 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42884">#42884</a> 中发布的价格</li>
+<li>修复（成本地图）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42885">#42885</a> 中添加 azure gpt-realtime-mini-2025-10-06 弃用日期</li>
+<li>修复（日志记录）：线性扫描超出预算的措辞，以便精心制作的错误消息无法通过 <a href="https://github.com/BerriAI/litellm/pull/42778">#42778</a> 中的 @devin-ai-integration[bot] 停止代理</li>
+<li>修复（代理）：在 <a href="https://github.com/BerriAI/litellm/pull/42780">#42780</a> 中 @devin-ai-integration[bot] 保留缓存命中 post_call 护栏拒绝上的部署标签</li>
+<li>修复（代理）：不要重新排队每日支出批次，该批次的提交已由 <a href="https://github.com/BerriAI/litellm/pull/42786">#42786</a> 中的 @devin-ai-integration[bot] 留给 postgres</li>
+<li>修复（成本地图）：同步 openrouter 价格并通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42889">#42889</a> 中添加烟花 ember-1</li>
+<li>修复（成本地图）：<a href="https://github.com/BerriAI/litellm/pull/42890">#42890</a> 中 @devin-ai-integration[bot] 的基岩地幔 gpt-5.4 和 gpt-5.5 的源和聊天完成端点
+*壮举（成本地图）：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42891">#42891</a>中添加vertex_ai/gemini-3.8-live</li>
+<li>修复（直通）：记录上游 4xx/5xx 错误体，并通过 <a href="https://github.com/BerriAI/litellm/pull/42695">#42695</a> 中的 @devin-ai-integration[bot] 将它们带入故障钩子</li>
+<li>测试（集成）：通过 <a href="https://github.com/BerriAI/litellm/pull/42692">#42692</a> 中的 @devin-ai-integration[bot] 将读取副本路由工具添加到 CircleCI 集成套件中</li>
+<li>修复（s3_v2）：绑定每次刷新的并发 S3 上传，并通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/41258">#41258</a> 中添加选择加入 JSONL 批处理文件
+*修复（成本地图）：基岩地幔gpt-5.6 luna、sol、terra和grok-4.6的来源，由@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42898">#42898</a>中</li>
+<li>测试（集成）：@yuneng-berri 在 <a href="https://github.com/BerriAI/litellm/pull/42895">#42895</a> 中针对格式错误的令牌限制和回调设置形状的边缘情况矩阵</li>
+<li>修复（cost-map）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42897">#42897</a> 中添加 gpt-6 和 gpt-realtime-whisper 的 azure 弃用日期</li>
+<li>feat(cost-map): 通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42924">#42924</a> 添加 wandb DeepSeek-V4.1-Flash 和 gemma-4-26B-A4B-it</li>
+<li>修复（cost-map）：通过 <a href="https://github.com/BerriAI/litellm/pull/42932">#42932</a> 中的 @devin-ai-integration[bot] 更新 openrouter kimi-k2.7-code 输入价格</li>
+<li>修复（cost-map）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42933">#42933</a> 中添加区域 gpt-6 行的 azure 弃用日期</li>
+<li>杂务（techdebt）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42710">#42710</a> 中清除过去 24 小时（滚动，2026-09-06 至 2026-09-24）的新科技债务</li>
+<li>修复（成本图）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42942">#42942</a> 中同步 vertex-ai 行（gemma 4 maas 缓存价格，chirp_2）</li>
+<li>壮举（基岩）：在 <a href="https://github.com/BerriAI/litellm/pull/42941">#42941</a> 中添加 gpt-5.4 和 gpt-5.5 美国以及 @devin-ai-integration[bot] 的全局推理配置文件定价</li>
+<li>修复（成本地图）：通过 <a href="https://github.com/BerriAI/litellm/pull/42947">#42947</a> 中的 @devin-ai-integration[bot] 更新 azure gpt-4.1-nano 和 gpt-4o-2024-05-13 退休日期</li>
+<li>修复（代理）：在 <a href="https://github.com/BerriAI/litellm/pull/42908">#42908</a> 中通过 @devin-ai-integration[bot] 列出 GET /v1/models 中的密钥和团队模型别名</li>
+<li>修复（cost-map）：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42952">#42952</a>中同步deepseek v4和glm-5.3的openrouter价格</li>
+<li>修复（cost-map）：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42953">#42953</a>中添加顶点gemini-3.8-flash-cyber的批量价格</li>
+<li>修复（成本地图）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42954">#42954</a> 中添加 azure 实时、音频和合作伙伴模型行</li>
+<li>修复（成本地图）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42956">#42956</a> 中同步 openrouter deepseek-v4-pro 价格</li>
+<li>修复（成本地图）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42964">#42964</a> 中同步 openrouter deepseek-v4-pro 价格</li>
+<li>修复（代理）：在 <a href="https://github.com/BerriAI/litellm/pull/42654">#42654</a> 中 @devin-ai-integration[bot] 停止时，停放的数据库查找在截止日期前失败并翻转准备状态</li>
+<li>修复（成本地图）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42969">#42969</a> 中同步 openrouter deepseek-v4-pro 价格</li>
+<li>feat(cost-map)：同步azure模型，通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/42970">#42970</a>中添加MAI-Image-2.6、deepseek-v4.1-flash、muse-spark-1.3</li>
+<li>修复（基岩）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42971">#42971</a> 中推断 gpt-5.4 和 gpt-5.5 的全球危机定价</li>
+<li>修复（成本图）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42974">#42974</a> 中同步 openrouter deepseek v4 flash、v4 pro 和 v4.1 flash 价格</li>
+<li>重构（类型）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42937">#42937</a> 中用 13 个文件中经过验证的类型替换 Any</li>
+<li>修复（成本地图）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42978">#42978</a> 中同步 openrouter deepseek-v4-pro 价格</li>
+<li>修复（成本图）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42980">#42980</a> 中为 Gemini Flash 行添加顶点 AI 优先音频输入价格</li>
+<li>feat(rust_bridge)：通过 <a href="https://github.com/BerriAI/litellm/pull/42758">#42758</a> 中的 @devin-ai-integration[bot] 在桥接边界处的本机同步和异步流上标记 x-litellm-rust</li>
+<li>feat(azure)：通过<a href="https://github.com/BerriAI/litellm/pull/42981">#42981</a>中的@devin-ai-integration[bot]从Azure模型列表中添加gpt-audio和gpt-realtime别名行</li>
+<li>修复（成本图）：将 openrouter deepseek-v4-pro 缓存命中价格与 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42985">#42985</a> 中读取的缓存对齐</li>
+<li>修复（cost-map）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42986">#42986</a> 中获取 gpt-4.1-nano、gpt-4o-transcribe 和 gpt-realtime-2.1 的稍后 azure 弃用日期</li>
+<li>修复（cost-map）：通过<a href="https://github.com/BerriAI/litellm/pull/42989">#42989</a>中的@devin-ai-integration[bot]将supports_reasoning添加到azure/eu/gpt-6-astra</li>
+<li>修复（mcp）：拒绝<a href="https://github.com/BerriAI/litellm/pull/42649">#42649</a>中@joshua-berri配置的白名单之外的来源</li>
+<li>修复（cost-map）：通过<a href="https://github.com/BerriAI/litellm/pull/42994">#42994</a>中的@devin-ai-integration[bot]从openrouter deepseek-v4-pro中删除陈旧的cache_hit字段</li>
+<li>修复（cost-map）：通过<a href="https://github.com/BerriAI/litellm/pull/42995">#42995</a>中的@devin-ai-integration[bot]为Gemini图像预览行添加顶点缓存读取、批量和20万以上价格</li>
+<li>test(ollama)：断言发送到 Ollama 的图像，而不是通过 <a href="https://github.com/BerriAI/litellm/pull/42905">#42905</a> 中 @yuneng-berri 的响应来回显它们</li>
+<li>修复（ui）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/43003">#43003</a> 模型页面团队钻取中为代理管理员传递 is_proxy_admin</li>
+<li>测试（e2e/ui）：通过 @yuneng-berri 在 <a href="https://github.com/BerriAI/litellm/pull/42930">#42930</a> 中为注销规范提供自己的管理会话</li>
+<li>修复（azure）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/43017">#43017</a> 中更新 gpt-audio-mini 和 gpt-5-chat 弃用日期</li>
+<li>测试（vertex_ai）：在 <a href="https://github.com/BerriAI/litellm/pull/42914">#42914</a> 中运行文件峰值内存防护，无需 @yuneng-berri 进行覆盖跟踪</li>
+<li>test(mcp)：通过 <a href="https://github.com/BerriAI/litellm/pull/42906">#42906</a> 中的 @yuneng-berri 阻止理解变量遮蔽 body() 帮助器</li>
+<li>测试（mcp）：在 <a href="https://github.com/BerriAI/litellm/pull/42916">#42916</a> 中 @yuneng-berri 的 store-model-in-db MCP 测试中修补 create_mcp_server_if_identifier_free</li>
+<li>测试（guardrails）：在 <a href="https://github.com/BerriAI/litellm/pull/42925">#42925</a> 中的 @yuneng-berri 在共享的owned_redis 帮助程序上运行缓存命中 redis 中断测试
+*壮举（rust）：通过<a href="https://github.com/BerriAI/litellm/pull/42982">#42982</a>中的@devin-ai-integration[bot]本地塑造人类消息请求</li>
+<li>修复（prometheus）：将 model_group 标签添加到 <a href="https://github.com/BerriAI/litellm/pull/42966">#42966</a> 中的 @ahamedshaik16 的部署请求和速率限制指标</li>
+<li>修复（cost-map）：通过<a href="https://github.com/BerriAI/litellm/pull/43024">#43024</a>中的@devin-ai-integration[bot]将Vertex关闭日期添加到gemini-2.5-flash-native-audio</li>
+<li>feat(vertex)：本机批量 JSONL 直通，并通过 <a href="https://github.com/BerriAI/litellm/pull/42810">#42810</a> 中的 @devin-ai-integration[bot] 进行成本跟踪</li>
+<li>修复（日志记录）：通过 <a href="https://github.com/BerriAI/litellm/pull/42824">#42824</a> 中的 @devin-ai-integration[bot] 将提供商响应标头传递给每个端点上的回调</li>
+<li>feat(usage)：在<a href="https://github.com/BerriAI/litellm/pull/42827">#42827</a>中通过@devin-ai-integration[bot]搜索超出前N个使用子集的关键字</li>
+<li>feat(usage)：在<a href="https://github.com/BerriAI/litellm/pull/42857">#42857</a>中通过@devin-ai-integration[bot]在团队使用视图中搜索超出前N个的团队键
+*修复（基岩）：路由未映射的openai系列模型ID以通过<a href="https://github.com/BerriAI/litellm/pull/42713">#42713</a>中的@devin-ai-integration[bot]进行对话</li>
+<li>重构（rust）：移动tests.rs文件内联或在tests/下，并通过<a href="https://github.com/BerriAI/litellm/pull/43028">#43028</a>中的@devin-ai-integration[bot]删除autotests = false</li>
+<li>修复（cost-map）：通过<a href="https://github.com/BerriAI/litellm/pull/43036">#43036</a>中的@devin-ai-integration[bot]将视频和推理输出价格添加到顶点gemini-omni-1.1-flash</li>
+<li>feat(proxy)：<a href="https://github.com/BerriAI/litellm/pull/42996">#42996</a> 中 @devin-ai-integration[bot] 的服务器端团队使用情况导出超出了 top-N 键帽</li>
+<li>修复（代理）：在 <a href="https://github.com/BerriAI/litellm/pull/42784">#42784</a> 中由 @devin-ai-integration[bot] 重新加载每个数据库配置时停止泄漏定期任务</li>
+<li>杂务（成本地图）：添加 API 模型中五个实时的天蓝色弃用日期，并通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/43037">#43037</a> 中转录行</li>
+<li>修复（代理）：将团队成员花费行传递为 jsonb，因此 $0 刷新不会毒害 <a href="https://github.com/BerriAI/litellm/pull/43029">#43029</a> 中 @ryan-crabbe-berri 的池连接</li>
+<li>修复（vertex_ai）：保持批处理output_file_id为空，直到Vertex通过<a href="https://github.com/BerriAI/litellm/pull/43030">#43030</a>中的@devin-ai-integration[bot]报告outputInfo</li>
+<li>修复（playground）：停止关注流式令牌，通过 <a href="https://github.com/BerriAI/litellm/pull/42968">#42968</a> 中的 @devin-ai-integration[bot] 添加跳转到底部按钮</li>
+<li>修复（cost-map）：通过 <a href="https://github.com/BerriAI/litellm/pull/43050">#43050</a> 中的 @devin-ai-integration[bot] 删除顶点 Gemini-2.5-flash-image 的优先输入价格</li>
+<li>feat(compat-matrix)：在 <a href="https://github.com/BerriAI/litellm/pull/43038">#43038</a> 中每次运行时解析并安装 @devin-ai-integration[bot] 的 Claude 代码 CLI</li>
+<li>测试（e2e/ui）：在 <a href="https://github.com/BerriAI/litellm/pull/43033">#43033</a> 中由 @yuneng-berri 隐藏共享管理会话中的 LiteAdmin 按钮</li>
+<li>ci：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42900">#42900</a> 中修复 litellm-tests 单元作业（sysmon、失败时的 codecov、env -i 白名单、选择错误、重新运行参数）</li>
+<li>测试：在通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42901">#42901</a> 中移动它们之前，从遗留代理、企业和 mcp 单元测试中取出密钥</li>
+<li>feat(terraform): 通过 <a href="https://github.com/BerriAI/litellm/pull/42987">#42987</a> 中的 @devin-ai-integration[bot] 将 display_name 添加到 litellm_model 资源和模型数据源</li>
+<li>feat(proxy_cli)：在 <a href="https://github.com/BerriAI/litellm/pull/41705">#41705</a> 中添加 @devin-ai-integration[bot] 的 —validate_config 空运行标志</li>
+<li>修复（e2e）：通过 <a href="https://github.com/BerriAI/litellm/pull/43053">#43053</a> 中的 @devin-ai-integration[bot] 跳过 Claude Code PR-gate 解析器中未发布的 npm 版本</li>
+<li>杂务（成本地图）：将 azure gpt-realtime-2.1-mini 弃用日期移至 <a href="https://github.com/BerriAI/litellm/pull/43058">#43058</a> 中的@devin-ai-integration[bot] 后面的型号 API 日期</li>
+<li>文档（github）：在<a href="https://github.com/BerriAI/litellm/pull/43021">#43021</a>中@devin-ai-integration[bot]在PR模板中需要屏幕截图之前/之后的UI以及有意的UX更改注释</li>
+<li>ci：将缓存、代理附加、网关和企业测试移动到测试/单元中，并通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42902">#42902</a> 中从 litellm-tests 运行它们</li>
+<li>feat(proxy)：让回调通过<a href="https://github.com/BerriAI/litellm/pull/43027">#43027</a>中的@devin-ai-integration[bot]过滤每个调用者的模型列表路由</li>
+<li>ci：将tests/proxy_unit_tests移动到tests/unit/proxy并通过<a href="https://github.com/BerriAI/litellm/pull/42903">#42903</a>中的@devin-ai-integration[bot]从litellm-tests运行proxy-db分片</li>
+<li>ci：将独立于提供商的 MCP 测试移至测试/单元中，并通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42904">#42904</a> 中从 litellm-tests 运行 mcp-integration</li>
+<li>修复（vertex_ai）：通过<a href="https://github.com/BerriAI/litellm/pull/43042">#43042</a>中的@devin-ai-integration[bot]通过Responses-to-Chat桥翻译/v1/responses批处理行</li>
+<li>修复（成本图）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/43069">#43069</a> 中添加 Gemini-3-pro-image-preview 的顶点优先级价格和 Gemini-embedding-001 的批量价格</li>
+<li>壮举（代理）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42841">#42841</a> 中添加可选的每个代理终止开关 webhook</li>
+<li>修复（代理）：停止 /utils/transform_request 调用提供程序并通过 <a href="https://github.com/BerriAI/litellm/pull/33954">#33954</a> 中的 @devin-ai-integration[bot] 阻止事件循环</li>
+<li>修复（ui）：解释未回填的密钥生命周期花费并通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42967">#42967</a> 中发送回填脚本</li>
+<li>杂务（成本地图）：通过 <a href="https://github.com/BerriAI/litellm/pull/43073">#43073</a> 中的 @devin-ai-integration[bot] 将视频输入价格添加到 Gemini 3.8 直播行</li>
+<li>修复（cost-map）：通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/43078">#43078</a>中删除从顶点gemini-2.5-flash-image的缓存读取价格</li>
+<li>文档（e2e）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/43076">#43076</a> 中将线束测试从无单元测试的硬规则中剔除</li>
+<li>修复（mcp）：将代理密钥的工具限制为调用者和团队可能通过 <a href="https://github.com/BerriAI/litellm/pull/42478">#42478</a> 中的 @yassin-berriai 调用的工具</li>
+<li>feat(spend)：<a href="https://github.com/BerriAI/litellm/pull/43044">#43044</a> 中 @devin-ai-integration[bot] 根据 OpenAI 法案对 LiteLLM 支出进行捕获率检查</li>
+<li>ci：通过 <a href="https://github.com/BerriAI/litellm/pull/43077">#43077</a> 中的 @devin-ai-integration[bot] 在 lint 作业中运行 claude_code 线束单元测试树</li>
+<li>修复（成本地图）：同步 openrouter deepseek v4 和 glm-5.3-flash 价格，通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/43090">#43090</a> 添加 Mistra-large-2512
+*壮举（成本地图）：通过<a href="https://github.com/BerriAI/litellm/pull/43092">#43092</a>中的@devin-ai-integration[bot]添加烟花glm-5p3美国专用行和kimi-k3-us优先价格</li>
+<li>feat(ui)：当<a href="https://github.com/BerriAI/litellm/pull/42835">#42835</a>中的@devin-ai-integration[bot]更改团队默认值时，提供自定义成员预算的重置</li>
+<li>修复（路由器）：当加密内容源没有边界对等点时，<a href="https://github.com/BerriAI/litellm/pull/43015">#43015</a> 中的@devin-ai-integration[bot] 会从同级提供响应</li>
+<li>杂务（成本地图）：从 <a href="https://github.com/BerriAI/litellm/pull/43091">#43091</a> 中的 @devin-ai-integration[bot] 同步 Gemini API 定价页面的 Gemini 优先级、Flex 和视频代币价格</li>
+<li>feat(cost-map)：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/43097">#43097</a> 中添加烟花 deepseek-v4p1-flash 仅美国行</li>
+<li>修复（路由器）：匹配 <a href="https://github.com/BerriAI/litellm/pull/43062">#43062</a> 中 @devin-ai-integration[bot] 通配符部署所服务的裸模型组的提供商前缀后备密钥</li>
+<li>修复（基岩）：通过 <a href="https://github.com/BerriAI/litellm/pull/43087">#43087</a> 中的 @devin-ai-integration[bot] 以实时方式映射人类批处理行参数</li>
+<li>feat(ui)：通过<a href="https://github.com/BerriAI/litellm/pull/42808">#42808</a>中的@devin-ai-integration[bot]使审核日志详细信息抽屉更宽并可调整大小</li>
+<li>feat(proxy)：在<a href="https://github.com/BerriAI/litellm/pull/41807">#41807</a>中通过@devin-ai-integration[bot]强制在标签对象上设置tpm_limit和rpm_limit</li>
+<li>feat(rust_bridge)：通过Python从Rust路由读取秘密，并通过@devin-ai-integration[bot]在<a href="https://github.com/BerriAI/litellm/pull/43057">#43057</a>中使用NO_PYTHON声明仅限Rust的路由</li>
+<li>refactor(ocr)：删除Python OCR执行路径，并通过<a href="https://github.com/BerriAI/litellm/pull/43081">#43081</a>中的@devin-ai-integration[bot]要求Rust路由</li>
+<li>修复（花费）：将 CLI 会话花费属性赋予每个用户 cli 会话别名，而不是 <a href="https://github.com/BerriAI/litellm/pull/40541">#40541</a> 中@mateo-berri 的哈希会话令牌</li>
+<li>测试（e2e）：通过 <a href="https://github.com/BerriAI/litellm/pull/43093">#43093</a> 中的 @devin-ai-integration[bot] 在 /v1/responses 上固定最终用户和标签属性</li>
+<li>修复（vertex_ai）：从 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/43100">#43100</a> 中的 search_api 向量存储中返回块内容、提取文本和 structData</li>
+<li>feat(lint)：在<a href="https://github.com/BerriAI/litellm/pull/42650">#42650</a>中@devin-ai-integration[bot]对一个for和一个if子句(LIT014)进行上限理解</li>
+<li>杂务（成本地图）：通过 <a href="https://github.com/BerriAI/litellm/pull/43102">#43102</a> 中的 @devin-ai-integration[bot] 从弃用页面添加 openai 弃用日期</li>
+<li>杂务（成本地图）：通过 <a href="https://github.com/BerriAI/litellm/pull/43103">#43103</a> 中的 @devin-ai-integration[bot] 从 Gemini API 定价页面添加 Gemini tts 批量输出价格</li>
+<li>壮举（代理）：当 <a href="https://github.com/BerriAI/litellm/pull/42555">#42555</a> 中的 @devin-ai-integration[bot] 启用时，让团队管理员更新成员关键预算</li>
+<li>修复（vertex_ai）：在 200 中显示 Gemma 容器自身的错误：<a href="https://github.com/BerriAI/litellm/pull/43075">#43075</a> 中 @devin-ai-integration[bot] 的预测响应</li>
+<li>杂务（成本地图）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/43104">#43104</a> 中从退役的 Foundry 模型页面添加蔚蓝退役日期</li>
+<li>修复（fal_ai）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/43101">#43101</a> 中的分辨率对 nano-banana-2 和 nano-banana-pro 图像生成进行定价</li>
+<li>杂务（成本地图）：通过 <a href="https://github.com/BerriAI/litellm/pull/43116">#43116</a> 中的 @berriai-litellm-provider-info-sync[bot] 从 openai 弃用页面添加计算机使用预览弃用日期</li>
+<li>修复（代理）：在 <a href="https://github.com/BerriAI/litellm/pull/43049">#43049</a> 中通过 @devin-ai-integration[bot] 以与团队别名相同的方式授权关键模型别名</li>
+<li>杂务（成本地图）：通过 <a href="https://github.com/BerriAI/litellm/pull/43117">#43117</a> 中的 @berriai-litellm-provider-info-sync[bot] 添加 command-r-plus 和 gpt-4 的 azure 停用日期</li>
+<li>修复（vertex_ai）：停止在 <a href="https://github.com/BerriAI/litellm/pull/43079">#43079</a> 中通过 @devin-ai-integration[bot] 在 Gemma 和 Llama 路线上广告 OpenAI 平台专用参数
+*修复（路由器）：在<a href="https://github.com/BerriAI/litellm/pull/43111">#43111</a>中由@devin-ai-integration[bot]在中流回退中尊重disable_fallbacks</li>
+<li>重构（类型）：将 litellm 拥有的 kwargs 声明为类型化对象，并通过 <a href="https://github.com/BerriAI/litellm/pull/42843">#42843</a> 中的 @devin-ai-integration[bot] 从其字段派生列表</li>
+<li>杂务：在 <a href="https://github.com/BerriAI/litellm/pull/43120">#43120</a> 中通过 @yuneng-berri 碰撞 litellm-enterprise 0.1.70 -> 0.1.71、litellm-proxy-extras 0.4.101 -> 0.4.102</li>
+<li>修复（成本）：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/43114">#43114</a> 中将部署的定价覆盖应用于实时会话</li>
+<li>重构（rust）：通过<a href="https://github.com/BerriAI/litellm/pull/43129">#43129</a>中的@devin-ai-integration[bot]将主机协程提取到自己的箱子中</li>
+<li>杂务（成本地图）：通过 @berriai-litellm-provider-info-sync[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/43127">#43127</a> 中添加 gpt-oss-20b 和 gemma-4-31B-it 的 ai 弃用日期</li>
+<li>feat(mcp): 允许 mcp_tool_permissions 中的 [”*”] 通配符通过 <a href="https://github.com/BerriAI/litellm/pull/43108">#43108</a> 中的 @devin-ai-integration[bot] 授予所有当前和未来的工具</li>
+<li>ci：太平洋时间每周五凌晨 3 点通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/43121">#43121</a> 切断 rc/&#x3C;X.Y.0> 主线</li>
+<li>修复（人择）：保持重播前缀字节稳定，以保留 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/42630">#42630</a> 中对聊天完成的思考</li>
+<li>feat(providers): 在 <a href="https://github.com/BerriAI/litellm/pull/33227">#33227</a> 中添加 @doramirdor 的 Nadir 智能路由器提供商 (nadir/auto)</li>
+<li>修复（together_ai）：在 <a href="https://github.com/BerriAI/litellm/pull/43135">#43135</a> 中由 @berriai-litellm-provider-info-sync[bot] 从 Together 弃用历史记录中回填 deprecation_date</li>
+<li>测试（e2e）：通过<a href="https://github.com/BerriAI/litellm/pull/43122">#43122</a>中的@devin-ai-integration[bot]通过本机ID和服务帐户密钥覆盖Azure code_interpreter容器文件</li>
+<li>修复（路由器）：在 <a href="https://github.com/BerriAI/litellm/pull/43125">#43125</a> 中的 @devin-ai-integration[bot] 同步读取（#32618 的内部副本）之前等待预算 redis 管道</li>
+<li>杂务（成本地图）：通过 <a href="https://github.com/BerriAI/litellm/pull/43143">#43143</a> 中的 @berriai-litellm-provider-info-sync[bot] 从定价页面添加 openai 缓存图像输入价格</li>
+<li>feat(langfuse)!: 通过 <a href="https://github.com/BerriAI/litellm/pull/36741">#36741</a> 中的 @yu Cheng-berri 将 sdk 回调迁移到 langfuse v4</li>
+<li>修复（key_management）：在 <a href="https://github.com/BerriAI/litellm/pull/41231">#41231</a> 中通过 @devin-ai-integration[bot] 验证密钥 MCP 授权时，对团队统一访问组 MCP 服务器进行计数</li>
+<li>修复（ui）：<a href="https://github.com/BerriAI/litellm/pull/43008">#43008</a> 中 @devin-ai-integration[bot] 按模型组对成本优化缓存泄漏进行分组</li>
+<li>修复（presidio）：当第一个上游读取是 keepalive、无数据 ping 或 <a href="https://github.com/BerriAI/litellm/pull/43023">#43023</a> 中 @devin-ai-integration[bot] 的分割 utf8 字符时，屏蔽流式 /v1/messages 输出</li>
+<li>测试：向后移植过时和状态泄漏测试修复了 <a href="https://github.com/BerriAI/litellm/pull/43267">#43267</a> 中的 @yuneng-berri 的 rc/1.104.0 (#43266)</li>
+<li>杂务：向后移植 CI 修复，#43206 和 Rust 由 @yuneng-berri 在 <a href="https://github.com/BerriAI/litellm/pull/43338">#43338</a> 中更改为 rc/1.104.0</li>
+<li>修复（s3_v2）：将#43022向后移植到 <a href="https://github.com/BerriAI/litellm/pull/43354">#43354</a> 中的 @yuneng-berri 的 rc/1.104.0</li>
+<li>杂务：通过 @yuneng-berri 在 <a href="https://github.com/BerriAI/litellm/pull/43372">#43372</a> 中重建 rc/1.104.0 的管理 UI 包</li>
+<li>杂务：向后移植 CircleCI 加速（#43347）和成本映射修复（#42951）到 <a href="https://github.com/BerriAI/litellm/pull/43366">#43366</a> 中的 @yuneng-berri 的 rc/1.104.0</li>
+<li>恢复（用法）：从 <a href="https://github.com/BerriAI/litellm/pull/43385">#43385</a> 中的 @yuneng-berri 的 rc/1.104.0 中删除 top-N 键帽、其后续操作以及每日全球支出汇总代码</li>
+<li>修复（流）：将文本完成使用块修复（#43047）向后移植到 <a href="https://github.com/BerriAI/litellm/pull/43402">#43402</a> 中的 @yuneng-berri 的 rc/1.104.0</li>
+<li>测试（e2e）：在<a href="https://github.com/BerriAI/litellm/pull/43406">#43406</a>中由@yuneng-berri在rc/1.104.0上将批量清理剩余物报告为简单的UserWarning</li>
+<li>测试（e2e）：跳过 rc/1.104.0 上的 LangSmith 批量序列化 e2e，直到 CI 在 <a href="https://github.com/BerriAI/litellm/pull/43418">#43418</a> 中拥有 @yuneng-berri 的 LangSmith 密钥</li>
+<li>test(unit): 阻止测试模块将自己的目录放在 <a href="https://github.com/BerriAI/litellm/pull/43420">#43420</a> 中 @yuneng-berri 的 rc/1.104.0 上的 sys.path 上</li>
+<li>修复（代理）：取消注册日志回调，由 <a href="https://github.com/BerriAI/litellm/pull/43432">#43432</a> 中的 @yuneng-berri 从 rc/1.104.0 上的存储配置中删除</li>
+<li>杂务（发布）：通过 @yuneng-berri 在 <a href="https://github.com/BerriAI/litellm/pull/43825">#43825</a> 中将 rc/1.104.0 同步到 v1.104.0-rc.2</li>
+<li>修复（代理）：通过 @yuneng-berri 在 <a href="https://github.com/BerriAI/litellm/pull/44054">#44054</a> 中向后移植 #43962 到 rc/1.104.0</li>
+<li>杂务（发布）：通过 <a href="https://github.com/BerriAI/litellm/pull/44156">#44156</a> 中的 @devin-ai-integration[bot] 将 #43948、#44109、#44124 向后移植到 rc/1.104.0</li>
+<li>恢复：将 #43948、#44109、#44124 反向移植到 <a href="https://github.com/BerriAI/litellm/pull/44212">#44212</a> 中的 @yuneng-berri 的 rc/1.104.0 (#44156)</li>
+<li>杂务（发布）：向后移植 #44066 到 <a href="https://github.com/BerriAI/litellm/pull/44216">#44216</a> 中的 @yuneng-berri 的 rc/1.104.0</li>
+<li>修复（代理）：默认情况下强制执行迁移检查，并停止在 <a href="https://github.com/BerriAI/litellm/pull/44206">#44206</a> 中的@devin-ai-integration[bot] 在迁移（rc/1.104.0）中构建 SpendLogs 索引</li>
+<li>杂务：通过 @devin-ai-integration[bot] 在 <a href="https://github.com/BerriAI/litellm/pull/44224">#44224</a> 中将 litellm-proxy-extras 提升到 0.4.102.post1</li>
+<li>测试（集成）：选择配置传递支出日志案例到身份验证（#44265 的 rc/1.104.0 向后移植），由 @yuneng-berri 在 <a href="https://github.com/BerriAI/litellm/pull/44267">#44267</a> 中</li>
+<li>测试：修复 <a href="https://github.com/BerriAI/litellm/pull/44280">#44280</a> 中 @yuneng-berri 的三个依赖于顺序和时序不稳定的测试（#44271 的 rc/1.104.0 向后移植）</li>
+<li>杂务（发布）：向后移植 #44277 到 rc/1.104.0 并通过 @yuneng-berri 在 <a href="https://github.com/BerriAI/litellm/pull/44304">#44304</a> 中碰撞 oauthlib</li>
+<li>杂务（发布）：将 #44283 和 #44229 的一部分向后移植到 <a href="https://github.com/BerriAI/litellm/pull/44312">#44312</a> 中的 @yuneng-berri 的 rc/1.104.0</li>
+<li>杂务（发布）：将 #43902 和 #43983 的部分向后移植到 <a href="https://github.com/BerriAI/litellm/pull/44332">#44332</a> 中的 @yuneng-berri 的 rc/1.104.0</li>
+<li>修复（proxy-extras）：防止迁移后健全性检查由 @yuneng-berri 在 <a href="https://github.com/BerriAI/litellm/pull/44397">#44397</a> 中构建手工构建的 SpendLogs 索引</li>
+</ul>
+<h2 id="新贡献者">新贡献者</h2>
+<ul>
+<li>@chopratejas 在 <a href="https://github.com/BerriAI/litellm/pull/41560">#41560</a> 中做出了第一个贡献</li>
+<li>@Zechereh 在 <a href="https://github.com/BerriAI/litellm/pull/41099">#41099</a> 中做出了第一个贡献</li>
+<li>@philschmid 在 <a href="https://github.com/BerriAI/litellm/pull/42465">#42465</a> 中做出了第一个贡献</li>
+<li>@patel-26meet 在 <a href="https://github.com/BerriAI/litellm/pull/39311">#39311</a> 中做出了第一个贡献</li>
+<li>@togear 在 <a href="https://github.com/BerriAI/litellm/pull/41033">#41033</a> 中做出了第一个贡献</li>
+<li>@Pawan-Shahane 在 <a href="https://github.com/BerriAI/litellm/pull/41979">#41979</a> 中做出了第一个贡献</li>
+<li>@SiluPanda 在 <a href="https://github.com/BerriAI/litellm/pull/40204">#40204</a> 中做出了第一个贡献</li>
+<li>@ahamedshaik16 在 <a href="https://github.com/BerriAI/litellm/pull/42966">#42966</a> 中做出了第一个贡献</li>
+<li>@doramirdor 在 <a href="https://github.com/BerriAI/litellm/pull/33227">#33227</a> 中做出了第一个贡献
+<strong>完整 Changelog</strong>：<a href="https://github.com/BerriAI/litellm/compare/v1.103.0...v1.104.0">变更对比链接</a></li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>来源</strong> <a href="https://github.com/BerriAI/litellm">BerriAI/litellm</a> · <code>v1.104.0</code> · 2026-10-03 · <a href="https://github.com/BerriAI/litellm/releases/tag/v1.104.0">上游发布</a>
+<em>逐字镜像以进行索引。所有权利属于上游项目。</em></p>
+</blockquote>
+<hr></div> </details> </section>   </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/litellm/litellm_v1.100.5" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>v1.100.5</span> </a> <a href="/zh/release_note/litellm/litellm_v1.103.3" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>v1.103.3</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/BerriAI/litellm/releases/tag/v1.104.0" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>BerriAI/litellm</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>项目深度分析</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/analysis/litellm/" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>看整体判断 →</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>本页目录</summary> <nav data-astro-cid-leljebqj> <a href="#变更架构图" class data-astro-cid-leljebqj>变更架构图</a><a href="#亮点" class data-astro-cid-leljebqj>亮点</a><a href="#验证docker镜像签名" class data-astro-cid-leljebqj>验证Docker镜像签名</a><a href="#发生了什么变化" class data-astro-cid-leljebqj>发生了什么变化</a><a href="#新贡献者" class data-astro-cid-leljebqj>新贡献者</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/releases/litellm/1.110.4" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.110.4</span> <span class="d" data-astro-cid-leljebqj>26-11-25</span> </a> </li><li data-astro-cid-leljebqj> <a href="/releases/litellm/1.109.5" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.109.5</span> <span class="d" data-astro-cid-leljebqj>26-11-25</span> </a> </li><li data-astro-cid-leljebqj> <a href="/releases/litellm/1.110.3" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.110.3</span> <span class="d" data-astro-cid-leljebqj>26-11-24</span> </a> </li><li data-astro-cid-leljebqj> <a href="/releases/litellm/1.109.4" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.109.4</span> <span class="d" data-astro-cid-leljebqj>26-11-24</span> </a> </li><li data-astro-cid-leljebqj> <a href="/releases/litellm/1.108.17" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.108.17</span> <span class="d" data-astro-cid-leljebqj>26-11-24</span> </a> </li><li data-astro-cid-leljebqj> <a href="/releases/litellm/1.108.16" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.108.16</span> <span class="d" data-astro-cid-leljebqj>26-11-23</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/litellm/litellm_v1.108.15" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.108.15</span> <span class="d" data-astro-cid-leljebqj>26-11-21</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/litellm/litellm_v1.110.2" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.110.2</span> <span class="d" data-astro-cid-leljebqj>26-11-20</span> </a> </li> </ul> <a href="/zh/releases/litellm" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 74 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

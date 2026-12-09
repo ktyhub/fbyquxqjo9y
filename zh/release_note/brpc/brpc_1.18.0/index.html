@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>brpc 1.18.0 — STAGS NextStack</title><meta name="description" content="Apache bRPC 1.18.0 broadens protocol coverage and platform support, and significantly hardens parsers and transport internals."><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/brpc/brpc_1.18.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/brpc/1.18.0"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/brpc/brpc_1.18.0/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/brpc/1.18.0"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="brpc 1.18.0 — STAGS NextStack"><meta property="og:description" content="Apache bRPC 1.18.0 broadens protocol coverage and platform support, and significantly hardens parsers and transport internals."><meta property="og:url" content="https://www.stags.cn/zh/release_note/brpc/brpc_1.18.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/brpc/brpc_1.18.0/#article","headline":"brpc 1.18.0 release notes","datePublished":"2026-09-17","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/brpc"},"opinion":"当安全升级看待并改探针、规划 C++14；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/brpc/1.18.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/brpc/brpc_1.18.0/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/brpc/1.18.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/brpc/1.18.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/brpc/1.18.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/brpc/1.18.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/brpc/1.18.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/brpc/1.18.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/brpc/1.18.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/brpc/1.18.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/brpc/1.18.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/brpc/1.18.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/brpc/1.18.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/brpc/1.18.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/brpc/1.18.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/brpc/1.18.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/brpc/1.18.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/brpc/1.18.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/brpc/1.18.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/brpc/1.18.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/brpc/1.18.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/brpc/1.18.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/brpc/1.18.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/brpc/1.18.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/brpc/1.18.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/brpc/1.18.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/brpc/1.18.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/brpc/1.18.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/brpc/1.18.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/brpc/1.18.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/brpc/1.18.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/brpc/1.18.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/brpc/1.18.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/brpc/1.18.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/brpc/1.18.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/brpc" data-astro-cid-leljebqj>brpc</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>brpc</span> 1.18.0 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj>  <span class="by-author" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>STAGS 研究组</span> </span> <span class="by-role" data-astro-cid-leljebqj>编辑解读</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>4986 字 · 13 分钟阅读</span>  <span class="by-mode mode-analysis" data-astro-cid-leljebqj>原创解读</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--minor" data-astro-cid-leljebqj>小版本</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2026年9月17日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/brpc/brpc_1.18.0/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>   <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised" data-astro-cid-leljebqj> <p class="verdict-eyebrow" data-astro-cid-leljebqj>STAGS 解读</p> <div class="verdict-hd" data-astro-cid-leljebqj> <h2 id="verdict-h" data-astro-cid-leljebqj>升级判断</h2> <span class="verdict-level level-upgrade" data-astro-cid-leljebqj>建议升级</span> </div> <p class="verdict-text" data-astro-cid-leljebqj>当安全升级看待并改探针、规划 C++14；其余可等</p> <div class="verdict-row" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>适用对象</span> <span class="verdict-tags" data-astro-cid-leljebqj> <span class="tag" data-astro-cid-leljebqj>解析器安全</span><span class="tag" data-astro-cid-leljebqj>internal_port</span><span class="tag" data-astro-cid-leljebqj>C++14</span> </span> </div> <div class="verdict-row verdict-risk" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>风险提醒</span> <span data-astro-cid-leljebqj>内置服务迁 internal_port 要改探针，超大负载拒绝和 C++14 基线要规划</span> </div>   </section>  <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)"> · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">内置服务端口、协议与安全</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">内置服务端口</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">/vars、/status、</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">迁至 ServerOptio</text>
+<text x="465.3" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3308</text>
+<rect x="493.3" y="54" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="70" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MySQL 客户端</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">依赖独立 MySQL 客户端</text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">内置干净室 MySQL 客户</text>
+<text x="776.7" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3310</text>
+<rect x="804.7" y="54" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="70" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">TLS 与对端校验</text>
+<text x="818.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无 TLSv1.3 与客户端</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">TLSv1.3 (#3319</text>
+<text x="1088.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3319</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">HTTP 安全与请求大小</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="202" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">HTTP/1 请求走私</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">desync 分帧与丢弃 c</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复 (#3521)</text>
+<text x="465.3" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3521</text>
+<rect x="493.3" y="186" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">HTTP/2 接收路径</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">资源增长缺陷</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">限制 (#3474)</text>
+<text x="776.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3474</text>
+<rect x="804.7" y="186" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">负载大小限制</text>
+<text x="818.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">超大/深层嵌套负载被容忍</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="818.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">限制线路声明大小与解压输出 </text>
+<text x="1088.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3382</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">RDMA 传输与状态同步</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">RDMA 握手</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无 ECE 协商握手 V3</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">握手 V3 + ECE 协商</text>
+<text x="387.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3350</text>
+<rect x="415.5" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">UBShmTran</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无共享内存传输</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">基于 LD/ST 的 UBS</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3290</text>
+<rect x="649.0" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="334" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">RDMA 回退路径</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">失败 socket 而非降到</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复 (#3424/#340</text>
+<text x="854.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3424</text>
+<rect x="882.5" y="318" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Socket::_</text>
+<text x="896.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">非原子</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="896.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">改为原子 (#3347)</text>
+<text x="1088.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3347</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">流式约束、路由与工具链基</text>
+<rect x="182.0" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">流式 RPC</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无流 ID 校验/每请求流上</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">重构并加入上述限制 (#34</text>
+<text x="387.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3422</text>
+<rect x="415.5" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="466" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">负载均衡器</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无 Peak-EWMA p2</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">可选启用 (#3367/#3</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3367</text>
+<rect x="649.0" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">C++ 基线</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">未统一 C++14</text>
+<text x="854.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">所有构建以 C++14 为目</text>
+<text x="854.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3419</text>
+<rect x="882.5" y="450" width="221.5" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="466" r="5" fill="var(--amber)"></circle>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">bthread b</text>
+<text x="896.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">存在未实现的 barrier</text>
+<text x="1088.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="896.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">移除 (#3504)</text>
+<text x="1088.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3504</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">当作安全与迁移升级：内置服务迁 internal_port 需改探针，超大负载拒绝与 C++14 基线需上线前规划。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="brpc-1180">brpc 1.18.0</h1>
+<blockquote>
+<p><strong>这个项目是干啥的</strong>：百度开源的 RPC 网络框架，让不同服务之间高效互相调用，支持多种协议和高并发，适合写高性能后端服务的工程师。</p>
+</blockquote>
+
+<h2 id="亮点">亮点</h2>
+<ul>
+<li><strong>解析器加固是重头戏——把 1.18.0 当作安全升级</strong> — 本版本大量限制线路声明的大小与解压输出（#3382, #3476），并关闭可远程触发的内存安全缺陷：HTTP/2 接收路径资源增长（#3474）、通过 HTTP/1 desync 分帧与丢弃 chunked trailer 实现的请求走私（#3521）、header/URL 查找表中字符符号性导致的越界读（#3376）、AVC SPS 解析中的 exp-golomb 越界读（#3371, #3483, #3334），以及 <code>SingleIOBuf::assign</code> 的释放后使用（#3397）。Redis、AMF、mcpack2pb 与 Thrift 也加入深度/分配上限（#3344, #3353, #3499, #3500）。若把 brpc 的 HTTP 或 Redis 端点暴露给不可信流量，升级能关闭真实可远程触发的缺陷——但要有心理准备：此前被容忍的超大或深层嵌套负载现在会被拒绝。</li>
+<li><strong>内置服务迁到 <code>internal_port</code>——上线前规划迁移</strong> — #3308、#3511、#3512 与 #3525 把内置服务（<code>/vars</code>、<code>/status</code>、pprof 等）置于 <code>ServerOptions.internal_port</code> 之后，并对到达公网端口的内置请求施加鉴权检查。这是对运维最具干扰性的变化：在你设置 <code>internal_port</code> 并重新指向之前，健康检查、指标抓取与调试端点将不再在公网端口响应，因此在把 1.18.0 放到负载均衡后面之前，先更新探针与监控配置。</li>
+<li><strong>新协议与现代 TLS 显著拓宽采用面</strong> — 干净室实现的 MySQL 客户端覆盖认证、文本协议、事务与预处理语句（#3310, #3330），简单集成可去掉独立的 MySQL 客户端；TLSv1.3（#3319）加上客户端对端名称校验（#3408）让传输安全现代化（对端校验是新行为——外部调用应开启）；支持 Protobuf v35（#3429）解除较新 protobuf 项目的阻塞，body+attachment 校验和（#3407）端到端保护大负载。</li>
+<li><strong>RDMA 迎来正确性整治——另有共享内存替代方案</strong> — 带 ECE 协商的握手 V3（#3350, #3326, #3352）与基于 LD/ST 的 UBShmTransport（#3290）一同到来，同时修复此前回退路径失败 socket 而非降到 TCP 的问题（#3424, #3406）、重新布防后漏掉接收 CQE（#3425）、服务端数据竞争（#3505）与陈旧 CQ 回调（#3412）。RDMA 用户应重新测试故障转移：<code>Socket::_state</code> 现为原子（#3347），回退时机与状态转换已改变。</li>
+<li><strong>流式 RPC 重构，带来新限制与两个新负载均衡器</strong> — #3422 重构流式 RPC 并加入流 ID 校验、每请求流上限与重组消息大小限制（#3485, #3489, #3493, #3494）；请对照这些新上限核验流数量与消息大小。路由方面，Peak-EWMA p2c（#3367）与有界负载一致性哈希 <code>c_murmurhash_bl</code>（#3502）变为可选，<code>WeightedRandomizedLoadBalancer</code> 不再跳过最后一台服务器（#3426）——这是微小但真实的流量分布变化，升级后值得观察。</li>
+<li><strong>工具链基线与 API 面变化——构建前请检查</strong> — 所有构建现以 C++14 为目标（#3419），bthread 移除此前未实现的 barrier 与 rwlockattr API（#3504）；<code>ADD/SUB_TLS_PTHREAD_LOCK_COUNT</code> 宏变为内联函数（#3394），ARM 上 TLS 指针访问加入宏保护（#3380）。Bazel 用户获得修复的外部依赖 proto 规则（#3427）与 bzlmod 指南（#3468），RISC-V 新增 Zvbc CRC32C（#3332）及一系列 RVV memcpy/base64/string 优化。升级前请确认编译器满足 C++14，并移除对已移除 bthread 符号的引用。</li>
+</ul>
+<p>Apache bRPC 1.18.0 扩大了协议覆盖范围和平台支持，并显着强化了解析器和传输内部结构。</p></section>  <section aria-labelledby="cl-h" data-strength="weak" class="weak-section" data-astro-cid-leljebqj> <h2 id="cl-h" data-astro-cid-leljebqj>变更清单</h2> <details class="weak-fold" data-astro-cid-leljebqj> <summary data-astro-cid-leljebqj>展开变更清单（74 条）</summary> <div class="prose" data-astro-cid-leljebqj><h2 id="特点">特点</h2>
+<ul>
+<li>添加 MySQL client 协议，包括 @rajvarun77 的无尘室身份验证、文本协议、事务和准备好的语句 (#3330)</li>
+<li>支持 TLSv1.3 by @neilxxxxx (#3319)</li>
+<li>支持 Protobuf v35 by @wasphin (#3429)</li>
+<li>支持 @wasphin 的流控制 gRPC client 请求 (#3430)</li>
+<li>通过 @wwbmmm 添加 clients 的 TLS 对等名称验证 (#3408)</li>
+<li>支持对附件和正文进行校验和，@yanglimingcn (#3407)</li>
+<li>支持 RDMA 握手协议 V3 by @chenBright (#3350, #3326)</li>
+<li>支持 RDMA 握手 V3 中的端到端 ECE 协商，作者：@chenBright (#3352)</li>
+<li>通过 @zchuago 基于 LD/ST 共享内存语义的 UBShmTransport 进行互连 (#3290)</li>
+<li>添加 Power-of-Two-Choices Peak-EWMA (p2c) 负载均衡器，作者：@rajvarun77 (#3367)</li>
+<li>添加有界负载一致性哈希 (c_murmurhash_bl) 负载均衡器，作者：@rajvarun77 (#3502)</li>
+<li>添加用于零拷贝 I/O 的 IOBuf&#x3C;->std::iostream 适配器，作者：@chenBright (#3341)</li>
+<li>添加@Felix-Gong 的 RISC-V Zvbc 矢量 CRC32C 加速 (#3332)</li>
+<li>支持 LeakSanitizer by @chenBright (#3361)</li>
+</ul>
+<h2 id="错误修复">错误修复</h2>
+<ul>
+<li>通过 @wwbmmm 对公共端口上的内置请求应用身份验证检查 (#3308)</li>
+<li>通过 @wwbmmm 修复 HPACK 动态表大小更新递归解码 (#3343)</li>
+<li>修复内联 redis 协议消耗 HTTP/2 连接的问题（@rajvarun77）（#3338）</li>
+<li>修复 HTTPS 池 client 在意外 SSL EOF 上崩溃的问题，作者：@Felix-Gong (#3316)</li>
+<li>通过 @lh2debug-2 修复 rpcz root client 的生命周期 (#3421)</li>
+<li>绑定 SSL 握手以防止 @yerixu 泄露 ESTABLISHED 套接字 (#3296)</li>
+<li>修复了 @Felix-Gong 的 AdaptiveMaxConcurrency 中的静态初始化顺序失败问题 (#3315)</li>
+<li>在连接之前通过 @howzi 设置套接字缓冲区选项 (#3368)</li>
+<li>@daeho-ro 守护 SO_BINDTODEVICE (#3320)</li>
+<li>修复了 @legionxiong 从 RDMA 回退到 TCP 时的竞争问题 (#3406)</li>
+<li>修复了 RDMA 握手使套接字失败的问题，而不是回退到 TCP by @chenBright (#3424)</li>
+<li>修复了 @chenBright 重新装备 CQ 后 RDMA PollCq 丢失的接收 CQE (#3425)</li>
+<li>通过 @chenBright 修复 RDMA 服务器的 Socket::_read_buf 上的数据竞争 (#3505)</li>
+<li>修复了 EndRPC 之后的延迟选择性通道重试，作者：@hjwsm1989 (#3359)</li>
+<li>修复 @ljcjclljc 的 StreamCreate 失败处理 (#3357)</li>
+<li>修复 @lo-tk 添加流失败时的 SetHostSocket (#3386)</li>
+<li>修复 @chenBright 未在 client 端设置额外流的 host_socket (#3373)</li>
+<li>修复 @zchuago 的不可反射消息的 SelectiveChannel 响应副本 (#3514)</li>
+<li>修复了 WeightedRandomizedLoadBalancer 通过 @Nas01010101 跳过最后一个服务器的问题 (#3426)</li>
+<li>@yannan-wyn 使用每个 ED 分片重构分片优先级队列 (#3270)</li>
+<li>修复 @chenBright 将 bthread_interrupt 安排到错误的标签组 (#3351)</li>
+<li>通过 @chenBright 在全局 VarMap 锁之外运行 describe()/dump() 来修复潜在的 bvar 死锁 (#3470)</li>
+<li>在 Bazel 下隐藏 libunwind 的 <em>Unwind</em>* 符号以修复 bthread_tracer 崩溃，作者：@chenBright (#3297)</li>
+<li>修复 @wwbmmm 解析空 Redis 命令数组的问题 (#3354)</li>
+<li>修复 SOFA PBRPC 解析器不限制元数据大小的问题 @wwbmmm (#3449)</li>
+<li>修复 @wwbmmm 解析 mcpack2pb 中零长度字符串字段时的错误 (#3450)</li>
+<li>修复 RTMP 中止消息删除 @wwbmmm 正在解析的块流 (#3452)</li>
+<li>修复 @wasphin 的流式 RPC 帧验证 (#3481)</li>
+<li>修复 ParseSPS 中的越界读取解析 AVC SPS，作者：@ubeddulla (#3371)</li>
+<li>修复@ubeddulla 在 url 和标头查找表中读取的字符签名越界问题 (#3376)</li>
+<li>修复 @ubeddulla 的 SingleIOBuf::assign 中新块的释放后使用问题 (#3397)</li>
+<li>通过 @ubeddulla 修复 avc_nalu_read_uev 中的 exp-golomb 位位置 (#3483)</li>
+<li>通过 @sahvx655-wq 将绑定的 exp-golomb 后缀读取到 avc_nalu_read_uev 中的比特流 (#3334)</li>
+<li>通过 @darion-yaphet 防止在 Channel 重新初始化期间泄漏 SocketMap 引用 (#3433)</li>
+<li>通过 @darion-yaphet 将 /vars 渲染为 HTML 名称-值表 (#3413)</li>
+<li>将 RISC-V cpu_relax fence.i 替换为 @Felix-Gong 的自旋等待暂停提示 (#3374)</li>
+<li>@waterWang 释放并行_http 中的 AccessThreadArgs 数组以避免内存泄漏 (#3491)</li>
+<li>通过 @darion-yaphet 从 bthread 中删除未实现的屏障和 rwlockattr API (#3504)</li>
+</ul>
+<h2 id="增强功能">增强功能</h2>
+<ul>
+<li>通过 @wwbmmm 在协议解析器中强制执行正文大小限制 (#3382)</li>
+<li>@wwbmmm 解析期间绑定线声明的大小和解压缩输出 (#3476)</li>
+<li>通过 @wwbmmm 强化 HTTP/2 接收路径以防止资源无限增长 (#3474)</li>
+<li>拒绝不同步帧的 HTTP/1 标头形式，删除 @chenBright 的分块预告片 (#3521)</li>
+<li>通过 @sahvx655-wq 拒绝 H2Context::OnData 中的零长度填充数据帧 (#3325)</li>
+<li>在 OnGoAway 中的附加调试数据之前读取 GOAWAY 字段，作者：@ubeddulla (#3395)</li>
+<li>@ubeddulla 将 HPACK 动态表调整为 33 字节最小条目 (#3462)</li>
+<li>避免 HPACK DecodeInteger 中对 @ubeddulla 精心设计的整数进行未定义的移位 (#3379)</li>
+<li>@ubeddulla 在 HTTP 序列化中跳过包含 CR/LF 的标头字段 (#3387)</li>
+<li>@sahvx655-wq 在 untrusted 请求字节上的 ctype 调用中转换为 unsigned char (#3335)</li>
+<li>像同级控件处理程序一样对 OnUserControlMessage 进行边界检查，作者：@sahvx655-wq (#3329)</li>
+<li>拒绝 FlvReader::Read 中的零数据大小 FLV 标签 @sahvx655-wq (#3366)</li>
+<li>@ubeddulla 拒绝 SplitHostAndPort 中超出范围的端口 (#3434)</li>
+<li>通过 @wwbmmm 限制 Redis 回复和 AMF 解析器中的嵌套容器深度 (#3344)</li>
+<li>通过 @wwbmmm 限制 AMF 字符串和数组解析 (#3353)</li>
+<li>通过 @wwbmmm 限制 Redis 内联命令分配 (#3363)</li>
+<li>RedisReply::ConsumePartialIOBuf 中的简单字符串长度上限，作者：@ubeddulla (#3404)</li>
+<li>通过 @ubeddulla 保护 memcache PopStore 中的负 value_size (#3392)</li>
+<li>保护 @ubeddulla 的 couchbase 集合响应中的下溢值大小 (#3402)</li>
+<li>根据 @ubeddulla 的 MySQL Field::Parse 中的剩余缓冲区检查字段长度 (#3381)</li>
+<li>拒绝 @wasphin 的空 MySQL 响应数据包 (#3536)</li>
+<li>将 mcpack2pb 数组项数限制为实际有效负载</li>
+</ul>
+<hr></div> </details> </section>   </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj></span> <a href="/zh/release_note/brpc/brpc_1.17.0" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>1.17.0</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/apache/brpc/releases/tag/1.18.0" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/apache/brpc" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>apache/brpc</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold rail-toc" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>本页目录</summary> <nav data-astro-cid-leljebqj> <a href="#变更架构图" class data-astro-cid-leljebqj>变更架构图</a><a href="#亮点" class data-astro-cid-leljebqj>亮点</a><a href="#特点" class data-astro-cid-leljebqj>特点</a><a href="#错误修复" class data-astro-cid-leljebqj>错误修复</a><a href="#增强功能" class data-astro-cid-leljebqj>增强功能</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/release_note/brpc/brpc_1.18.0" aria-current="true" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>1.18.0</span> <span class="d" data-astro-cid-leljebqj>26-09-17</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/brpc/brpc_1.17.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>1.17.0</span> <span class="d" data-astro-cid-leljebqj>26-05-28</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/brpc/brpc_1.16.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>1.16.0</span> <span class="d" data-astro-cid-leljebqj>26-01-25</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/brpc/brpc_1.15.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>1.15.0</span> <span class="d" data-astro-cid-leljebqj>25-10-27</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/brpc/brpc_1.14.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>1.14.1</span> <span class="d" data-astro-cid-leljebqj>25-08-06</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/brpc/brpc_1.14.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>1.14.0</span> <span class="d" data-astro-cid-leljebqj>25-07-28</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/brpc/brpc_1.13.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>1.13.0</span> <span class="d" data-astro-cid-leljebqj>25-05-18</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/brpc/brpc_1.12.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>1.12.1</span> <span class="d" data-astro-cid-leljebqj>25-01-23</span> </a> </li> </ul> <a href="/zh/releases/brpc" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 16 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

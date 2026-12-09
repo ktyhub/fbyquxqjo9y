@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>claude-code v2.1.311 — STAGS NextStack</title><meta name="description" content="Added --hold-idle-file and --max-hold-min to self-hosted-runner, to keep an idle session while your host reports processes it left running"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/claude-code/claude-code_v2.1.311/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/claude-code/2.1.311"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/claude-code/claude-code_v2.1.311/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/claude-code/2.1.311"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="claude-code v2.1.311 — STAGS NextStack"><meta property="og:description" content="Added --hold-idle-file and --max-hold-min to self-hosted-runner, to keep an idle session while your host reports processes it left running"><meta property="og:url" content="https://www.stags.cn/zh/release_note/claude-code/claude-code_v2.1.311/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/claude-code/claude-code_v2.1.311/#article","headline":"claude-code v2.1.311 release notes","datePublished":"2026-10-26","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/anthropics/claude-code"},"opinion":"长会话或多代理用户可升并验 JSON 输出；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/claude-code/2.1.311/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/claude-code/claude-code_v2.1.311/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/claude-code/2.1.311/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/claude-code/2.1.311/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/claude-code/2.1.311/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/claude-code/2.1.311/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/claude-code/2.1.311/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/claude-code/2.1.311/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/claude-code/2.1.311/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/claude-code/2.1.311/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/claude-code/2.1.311/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/claude-code/2.1.311/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/claude-code/2.1.311/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/claude-code/2.1.311/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/claude-code/2.1.311/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/claude-code/2.1.311/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/claude-code/2.1.311/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/claude-code/2.1.311/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/claude-code/2.1.311/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/claude-code/2.1.311/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/claude-code/2.1.311/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/claude-code/2.1.311/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/claude-code/2.1.311/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/claude-code/2.1.311/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/claude-code/2.1.311/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/claude-code/2.1.311/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/claude-code/2.1.311/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/claude-code/2.1.311/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/claude-code/2.1.311/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/claude-code/2.1.311/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/claude-code/2.1.311/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/claude-code/2.1.311/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/claude-code/2.1.311/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/claude-code/2.1.311/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/claude-code/2.1.311/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/claude-code" data-astro-cid-leljebqj>claude-code</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>claude-code</span> v2.1.311 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj>  <span class="by-author" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>STAGS 研究组</span> </span> <span class="by-role" data-astro-cid-leljebqj>编辑解读</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>5966 字 · 15 分钟阅读</span>  <span class="by-mode mode-analysis" data-astro-cid-leljebqj>原创解读</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--patch" data-astro-cid-leljebqj>修订</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2026年10月26日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/claude-code/claude-code_v2.1.311/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>   <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised" data-astro-cid-leljebqj> <p class="verdict-eyebrow" data-astro-cid-leljebqj>STAGS 解读</p> <div class="verdict-hd" data-astro-cid-leljebqj> <h2 id="verdict-h" data-astro-cid-leljebqj>升级判断</h2> <span class="verdict-level level-upgrade" data-astro-cid-leljebqj>建议升级</span> </div> <p class="verdict-text" data-astro-cid-leljebqj>长会话或多代理用户可升并验 JSON 输出；其余可等</p> <div class="verdict-row" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>适用对象</span> <span class="verdict-tags" data-astro-cid-leljebqj> <span class="tag" data-astro-cid-leljebqj>长会话</span><span class="tag" data-astro-cid-leljebqj>多代理</span><span class="tag" data-astro-cid-leljebqj>IDE</span><span class="tag" data-astro-cid-leljebqj>云端</span> </span> </div> <div class="verdict-row verdict-risk" data-astro-cid-leljebqj> <span class="verdict-k" data-astro-cid-leljebqj>风险提醒</span> <span data-astro-cid-leljebqj>检查压缩覆盖与 JSON 输出解析</span> </div>   </section>  <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)"> · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">CLI、桌面与 IDE </text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ultrathink</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">默认 effort</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">通过 Anthropic A</text>
+<rect x="493.3" y="54" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CLI 交互界面</text>
+<text x="507.3" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="804.7" y="54" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">VS Code</text>
+<text x="818.7" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">会话、代理、工具与集成的</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">200K 令牌后压</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">失败</text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">压缩并继续</text>
+<rect x="415.5" y="186" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SubagentS</text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">完成时多次运行</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">只运行一次</text>
+<rect x="649.0" y="186" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">后台子代理 wor</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不可用</text>
+<text x="854.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">使用期间保持可用</text>
+<rect x="882.5" y="186" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">代理团队会话</text>
+<text x="896.5" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">模型、权限、沙箱与执行引</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">大型 Write/Edi</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">启动/文件操作冻结</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复</text>
+<rect x="493.3" y="318" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="334" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">不可重试 API 响应</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">回合停摆或无限期卡住</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">在 RETRY_WATCHD</text>
+<rect x="804.7" y="318" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">权限系统</text>
+<text x="818.7" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">配置、凭据、遥测与会话数</text>
+<rect x="182.0" y="450" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">DISABLE_COMP</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">可关闭也可重新启用</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">只能关闭压缩，不能重新启用</text>
+<rect x="493.3" y="450" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">--output-for</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">原始 DEL、C1 字符</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">转义为 \uXXXX</text>
+<rect x="804.7" y="450" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">配置存储</text>
+<text x="818.7" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">长时间运行、多代理、IDE 与云端用户应升级；检查压缩覆盖与 JSON 输出解析。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body" data-astro-cid-leljebqj><h2 id="亮点">亮点</h2>
+<ul>
+<li><strong>长会话卡死与重试失败</strong> — 修复了由过长的 <code>CLAUDE.md</code> 列表项、MCP 读取或技能下载期间的延迟中断，以及大型 Write/Edit 操作导致的启动/文件操作冻结。标准上下文会话超过 200K 令牌后现在会压缩并继续，而不是失败；标记为不可重试的 API 响应不再让回合停摆——在 <code>CLAUDE_CODE_RETRY_WATCHDOG</code> 下也不会无限期卡住。长时间运行或无值守用户应升级。</li>
+<li><strong>子代理与后台会话可靠性</strong> — 子代理现在可以使用延迟连接的服务器上的 MCP 工具，<code>SubagentStop</code> 在完成时只运行一次，隔离 worktree 在后台子代理使用期间保持可用。恢复的代理团队会话保留其任务列表，符合条件的后台会话在崩溃后会重启。对多代理和后台工作流来说这是有意义的升级。</li>
+<li><strong>压缩与转录正确性</strong> — 自动压缩不再留下过期的 <code>CLAUDE.md</code> 或 <code>MEMORY.md</code>，缺失的摘要通常会在替换前重新请求。<code>claude -p</code> 和 SDK 的转录顺序与已撤销消息处理也已修复。<strong>行为变更：</strong> 设置中的 <code>DISABLE_COMPACT</code> 和 mod 的 <code>$.env.set</code> 现在只能关闭压缩，不能重新启用；请移除冲突的重新启用覆盖。</li>
+<li><strong>配置与输出兼容性</strong> — 模型名称和 ID 去掉了无效的 <code>[1m]</code> 后缀，但仍接受该写法，因此现有引用应继续可用。<code>--output-format json</code> 和 <code>stream-json</code> 现在把 DEL、C1 和 Unicode 格式字符转义为 <code>\uXXXX</code>；解析后的值不变，但原始输出解析器应做测试。Bedrock、Mantle、Vertex 和 Foundry 现在会获取签名模型目录；若不想要这个网络依赖，使用 <code>CLAUDE_CODE_MODEL_CATALOG=off</code>。</li>
+<li><strong>IDE/云端改进与升级结论</strong> — VS Code 现在为自定义技能和斜杠命令保留打开文件/选择上下文，在关闭遥测时不拉取功能开关即遵守设置，并新增语法着色。云端例行任务、远程服务器认证显示和 Claude Tag 技能分析也有改进。<code>ultrathink</code> 现在通过 Anthropic API 在 Opus 5.5、Sonnet 5.5、Haiku 5.5 和 Fable 5.1 上以 xhigh effort 运行。IDE、云端、Slack 及受影响的 CLI 用户应升级；不受这些修复影响的短终端工作流可以跳过。</li>
+</ul></section>  <section aria-labelledby="cl-h" data-strength="weak" class="weak-section" data-astro-cid-leljebqj> <h2 id="cl-h" data-astro-cid-leljebqj>变更清单</h2> <details class="weak-fold" data-astro-cid-leljebqj> <summary data-astro-cid-leljebqj>展开变更清单（92 条）</summary> <div class="prose" data-astro-cid-leljebqj><h2 id="发生了什么变化">发生了什么变化</h2>
+<ul>
+<li>将 <code>--hold-idle-file</code> 和 <code>--max-hold-min</code> 添加到 <code>self-hosted-runner</code>，以在主机报告进程保持运行时保持空闲会话</li>
+<li>添加了解释性输出样式的提示，当您向克劳德询问解释时显示</li>
+<li>修复了当 CLAUDE.md 文件包含非常长的列表项时启动时以及读取或编辑文件后长时间冻结的问题</li>
+<li>修复了当 MCP 服务器未响应资源读取或技能仍在下载时，中断克劳德直到超时才生效的问题</li>
+<li>修复了当请求运行超过 200K 代币时标准上下文会话因“1M 上下文所需的使用积分”而停止的问题；克劳德·科德现在压缩对话并继续</li>
+<li>修复了写入和编辑在运行后停止长达 5 秒的问题，并在更改文件中的数千行时报告 0 行已更改</li>
+<li>修复了子代理无法从子代理启动后完成连接的服务器使用 MCP 工具的问题</li>
+<li>修复了当会话中早些时候编辑这些文件时，Claude 在自动压缩后立即看到过时的 MEMORY.md 和 CLAUDE.md 内容的问题</li>
+<li>修复了 <code>claude -p</code> 和 SDK 会话保存无序的转录消息或保留已收回的消息</li>
+<li>修复了每个正在运行的子代理每分钟运行两次的 <code>SubagentStop</code> 挂钩，而不是完成时运行一次</li>
+<li>修复了 @ 文件选择器忽略 <code>.ignore</code>/<code>.rgignore</code> 否定规则，重新包含 git 忽略的文件</li>
+<li>修复了子代理的独立工作树被删除，而它启动的后台子代理仍在其中工作的问题</li>
+<li>修复了自动模式下的后台代理在每次唤醒时等待自己的外壳开始新的主要对话的问题</li>
+<li>修复了 Bash 工具描述，声称工作目录在调用之间始终保留</li>
+<li>修复了命名 shell 命令不运行的环境块，例如 Bash 工具使用 zsh 时的 Fish</li>
+<li>修复了 <code>claude mcp add</code>、<code>claude mcp remove</code> 和 <code>/mcp</code> 命名当前文件夹而不是 <code>~/.claude.json</code> 中的项目条目，该条目在存储库根目录下运行时保存本地范围服务器</li>
+<li>修复了 <code>claude mcp list</code> 和 <code>claude mcp get</code> 在失败的连接线上两次显示错误代码的问题（例如 <code>ENOENT: ENOENT: …</code>）</li>
+<li>修复了当网络代理阻止启动请求时远程控制会话停留在“连接”状态大约两分钟的问题</li>
+<li>修复了克劳德发送到云或远程控制会话的消息在克劳德移动应用程序中显示为您自己的消息</li>
+<li>修正了当通过远程控制发送的消息或云会话附加的文件因磁盘已满而无法保存时，或者消息的前 20 个附件被遗漏时，克劳德没有被告知原因</li>
+<li>修复了 Cowork 云会话中 WebFetch 和 WebSearch 响应停滞的问题；未完成的请求现在会在 300 秒后失败</li>
+<li>修复了在连接、固定或设置计划任务或唤醒时未重新启动的回合之间崩溃的后台会话</li>
+<li>修复了“后台服务没有响应”提示禁用<code>claude daemon restart</code>的错误；它现在建议 <code>claude daemon stop --any</code> 并表示它结束后台会话</li>
+<li>修复了 <code>claude respawn &#x3C;id></code> 在报告没有后台会话与 ID 匹配之前启动后台服务的问题</li>
+<li>修复了当计划模型与会话模型不同时，<code>/effort</code> 在计划模式下不会警告提示缓存未命中的问题</li>
+<li>修复了 <code>/ide</code> 表示在安装完成之前或失败时安装了 VS Code 扩展的问题</li>
+<li>修复了当行比终端宽时，写入工具的文件预览会跳过行并错误计数隐藏行</li>
+<li>修复了代理聊天选项卡中的 ↑ 召回仍在等待发送的消息，因此重新发送会发送第二份副本</li>
+<li>修复了当插件或您的设置名为 <code>agent</code> 时，Cowork 云会话在重新启动后丢失其连接器和大多数工具的问题； Cowork 云会话现在忽略该设置</li>
+<li>修复了代理团队会话在使用 <code>--resume</code>、<code>--continue</code>、<code>/resume</code> 或 <code>--session-id</code> 返回时显示空任务列表的问题，包括在 <code>/clear</code> 或崩溃之后以及 <code>/branch</code> 写入原始会话列表之后</li>
+<li>修复了粘贴提及图像文件（例如 <code>! open /tmp/shot.png</code> 或 <code>/review look at /tmp/shot.png</code>）的文本、附加图像并从提示中删除其路径的问题</li>
+<li>修复了当提示有文本时反馈草稿卡显示其 1/2/0 和 Esc 快捷键（当这些键作用于提示而不是卡片时）</li>
+<li>修复了引号或括号中的单独反斜杠，例如 <code>"\"</code> 或 <code>(\)</code>，从克劳德的回复中消失</li>
+<li>修复了设置 <code>DISABLE_COMPACT</code> 时特工队友压缩历史记录的问题</li>
+<li>修复了设置 <code>DISABLE_COMPACT</code> 时倒带菜单提供“从此处汇总”和“汇总到此处”的问题</li>
+<li>修复了已完成的 <code>/code-review</code> 或在子代理中运行的其他技能在云或后台会话重新启动时第二次运行的问题</li>
+<li>修复了在 AWS 上的 Google Vertex AI、Microsoft Foundry 和 Claude Platform 上长期隐藏的思维被视为闲置而被切断的问题，其中端点发送思维进度更新</li>
+<li>修复了 <code>/ide</code> 在未安装任何内容时显示已安装 JetBrains 插件的问题</li>
+<li>修复了 Claude Pro 和 Max 订阅者在无法使用订阅时被告知询问管理员的问题；该消息现在指向计费设置</li>
+<li>修复了在宽全屏终端中编辑后没有任何内容可显示的差异窗格自行打开的问题</li>
+<li>修复了当服务器在未登录的情况下工作时，<code>/mcp</code> 在“清除身份验证”后显示远程服务器失败的问题</li>
+<li>修复了 <code>/mcp</code> 显示克劳德代码未向其发送凭据的远程服务器“已验证”的问题</li>
+<li>修复了当空的 <code>.mcp.json</code> 位于其顶部时，<code>--plugin-dir</code> 插件文件夹作为一个插件加载的问题</li>
+<li>修复了 <code>/usage</code> 永远不会在“什么影响了您的限制使用？”下显示大量提示缓存未命中的问题。</li>
+<li>修复了从支持链接的终端打开状态行链接后，状态行链接在后台会话中保持纯文本的问题</li>
+<li>修正了 /rewind 确认，当后面的消息从对话中删除时，对话“将被分叉”</li>
+<li>修复了 /rewind 警告，该警告错误地表示手动和 Bash 编辑永远不会受到代码恢复的影响</li>
+<li>修复了屏幕阅读器模式下的计划批准发送您已通过 Escape 忽略的反馈</li>
+<li>修复了克劳德代码重试请求标记为不重试的 API，这可能会持续几分钟，或者在无人值守重试模式 (<code>CLAUDE_CODE_RETRY_WATCHDOG</code>) 下无限期地持续</li>
+<li>Linux：修复了当 <code>--plugin-dir</code> 文件夹也是添加目录并且 <code>permissions.blockReadsOutsideWorkingDirectories</code> 处于打开状态时，沙盒 Bash 命令因 <code>bwrap: Can't create file</code> 失败的问题</li>
+<li>自托管运行器：修复了当速率限制（HTTP 429 或退出 75 的 git 包装器）阻止添加的只读存储库时会话无法启动的问题；现在它在没有该存储库的情况下启动</li>
+<li>通过在上次检查后一小时内启动时跳过两个网络请求，改进了 Pro 和 Max 帐户的启动时间</li>
+<li>改进了 <code>/teleport</code> 和 <code>claude --teleport</code>，以在压缩的云会话从上次压缩加载时发出警告，因此它总结的消息不在本地副本中</li>
+<li>改进了后台会话进程退出时显示的消息：它们不再承诺不会重新启动，并且说明如何恢复会话</li>
+<li>改进了具有多个视图的工件：克劳德现在在链接的 <code>#name</code> 上路由每个视图，并且不再说切换视图时地址栏保持不变</li>
+<li>改进了达到超时的 shell 命令：结果现在显示到目前为止的输出，并表示该命令仍在后台运行</li>
+<li>改进的压缩：当模型的回复中没有摘要时，克劳德代码现在通常会在替换对话之前再次询问摘要</li>
+<li>改进了 Artifact 工具在页面和文档之间的选择：解释器和视觉或交互式作品成为 Artifact 页面；文件是用来写的，人们不断编辑或传递</li>
+<li>改进了唯一参数是选项及其值的启动的启动时间，例如 <code>claude --model opus</code></li>
+<li>改进了“连接丢失”API 错误：它现在显示首先查看哪里（正在使用的代理或网关，否则 VPN 或防火墙；仅限 Anthropic API，Bedrock、Vertex 和 Foundry 不变）</li>
+<li>改进的屏幕阅读器模式：删除 /permissions 中的规则会立即显示“已删除允许规则…”</li>
+<li>改进了粘贴登录代码被拒绝时显示的消息：现在显示该代码可能已过期或已被使用，并重新登录</li>
+<li>改进的 Slack 连接器发送：Claude 现在在向您未命名的频道发送消息之前检查频道主题的发布规则</li>
+<li>改进的屏幕阅读器模式：克劳德的问题列为“问题：颜色（已回答），页面”，没有箭头或符号</li>
+<li>将交互终端中的<code>ultrathink</code>改为通过Anthropic的API在Opus 5.5、Sonnet 5.5、Haiku 5.5和Fable 5.1上极力运行；当克劳德正在工作时输入，它会引发该回合的其余部分</li>
+<li>更改了 <code>ultrathink</code> 彩虹，使其仅出现在关键字可以提高工作量的位置，而不是在引用单词或文件路径的一部分时出现</li>
+<li>更改了代理视图中的 Ctrl+D 以匹配提示：在空输入上，按两次退出</li>
+<li>更改了 <code>--output-format json</code> 和 <code>stream-json</code> 输出，以将 DEL、C1 控制和 Unicode 格式字符写入字符串内，作为 <code>\uXXXX</code> 转义；解析值不变</li>
+<li>更改了型号名称和 ID，以删除 <code>[1m]</code> 后缀及其在后缀无效的型号上的标签；后缀仍然被接受</li>
+<li>将设置文件中有关权限规则的启动警告更改为每个用户显示一次，直到规则更改</li>
+<li>更改了 <code>/code-review</code> 以告诉克劳德将努力水平放在第一位，并且仅在被要求时才使用最大值</li>
+<li>更改了设置文件和 mod 的 <code>$.env.set</code> 中的 <code>DISABLE_COMPACT</code>，以便它们只能关闭压缩，而不能重新打开</li>
+<li>更改了基岩、地幔、顶点和铸造厂上的克劳德代码，以从 downloads.claude.ai 上的签名文件加载模型设置；设置 CLAUDE_CODE_MODEL_CATALOG=off 将其关闭</li>
+<li>更改了将 <code>CLAUDE_CODE_SYNC_SKILLS</code> 设置为具有提取功能标志的会话，以重用机器上另一个会话提取的 10 分钟内的 claude.ai 技能列表</li>
+<li>更改了全屏列表中滚动条箭头和条上的 click，使其在释放鼠标按钮时起作用，因此在放手之前移开滚动条会取消 click</li>
+<li>将 <code>claude purge</code> 更改为仅删除此计算机上的数据，而不删除 Anthropic 存储的任何内容</li>
+<li>[VSCode] 在 Claude 的回复中为代码块添加了语法着色，包括浅色、深色和高对比度深色主题</li>
+<li>[VSCode] 为缓慢的 UserPromptSubmit 挂钩添加了“正在运行 UserPromptSubmit 挂钩”微调器状态和屏幕阅读器公告</li>
+<li>[VSCode] 修复了从 VS Code 或 JetBrains 面板发送的自定义技能和自定义斜杠命令，遗漏了普通消息包含的打开文件或选定行 (anthropics/claude-code#102799)</li>
+<li>[VSCode] 修复了登录 shell 运行其启动文件以读取 macOS 和 Linux 上的 PATH 时扩展主机冻结的问题</li>
+<li>[VSCode] 修复了 clicking 工具结果中的图像，或关闭其预览，同时在编辑器选项卡中打开结果的文本</li>
+<li>[VSCode] 修复了使用“发送”按钮发送消息后继续录制语音听写的问题；现在发送首先停止听写，就像按 Enter 已经做的那样</li>
+<li>[VSCode] 更改了扩展，以便在 VS Code 的遥测设置关闭时启动设置为 <code>DISABLE_TELEMETRY</code> 的 Claude Code 会话，因此它们不会发送使用指标或错误报告，也不会获取任何功能标志</li>
+<li>[VSCode] 更改了会话列表侧栏，以在首次打开 Web 选项卡时加载 Web 会话，而不是在启动时加载</li>
+<li>[云会话]修复了人类托管环境中的例程在其所有者离开组织并重新加入后保持锁定状态；所有者现在可以重新打开它们</li>
+<li>[云会话] 修复了如果编辑对话框已关闭，则 API 令牌删除或重新生成失败的例程不显示任何内容；现在显示错误 toast</li>
+<li>[云会话]修复了云环境对话框，包括管理对话框，接受重复名称；他们现在拒绝使用另一个列出的环境已经有的名称</li>
+<li>[Claude Tag] 在 Claude Tag 分析中添加了技能视图，显示 Claude 在 Slack 通道中运行每个附加技能的频率以及未使用的技能，并在管理设置中提供使用链接</li>
+<li>[Claude Tag] 改进了在新会话中运行的 Claude Tag 例程：现在可以结束没有任何报告的运行，而无需向频道发布一次性消息</li>
+<li>[Claude Tag] 更改了 Claude Tag 管理设置，以显示您自己的 Slack 帐户可以看到的私人 Slack 频道的锁而不是 #</li>
+<li>[代码审查] 改进了代码审查的检查运行，表示当模型仍然无法分析自动重试的更改时，不会启动进一步的自动审查</li>
+<li>[代码审查]改进了代码审查可靠性：由于暂时性服务器故障而导致会话无法启动的审查现在会自动重试一次，并且其检查运行是这样说的</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>来源</strong> <a href="https://github.com/anthropics/claude-code">anthropics/claude-code</a> · <code>v2.1.311</code> · 2026-10-26 · <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.311">上游版本</a>
+<em>逐字镜像以进行索引。所有权利属于上游项目。</em></p>
+</blockquote>
+<hr></div> </details> </section>   </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/claude-code/claude-code_v2.1.312" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>v2.1.312</span> </a> <a href="/zh/release_note/claude-code/claude-code_v2.1.310" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>v2.1.310</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.311" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>anthropics/claude-code</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>项目深度分析</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/analysis/claude-code/" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>看整体判断 →</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>本页目录</summary> <nav data-astro-cid-leljebqj> <a href="#变更架构图" class data-astro-cid-leljebqj>变更架构图</a><a href="#亮点" class data-astro-cid-leljebqj>亮点</a><a href="#发生了什么变化" class data-astro-cid-leljebqj>发生了什么变化</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/releases/claude-code/2.1.331" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.1.331</span> <span class="d" data-astro-cid-leljebqj>26-11-23</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/claude-code/claude-code_v2.1.330" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.1.330</span> <span class="d" data-astro-cid-leljebqj>26-11-20</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/claude-code/claude-code_v2.1.329" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.1.329</span> <span class="d" data-astro-cid-leljebqj>26-11-19</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/claude-code/claude-code_v2.1.328" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.1.328</span> <span class="d" data-astro-cid-leljebqj>26-11-19</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/claude-code/claude-code_v2.1.327" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.1.327</span> <span class="d" data-astro-cid-leljebqj>26-11-17</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/claude-code/claude-code_v2.1.326" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.1.326</span> <span class="d" data-astro-cid-leljebqj>26-11-16</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/claude-code/claude-code_v2.1.325" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.1.325</span> <span class="d" data-astro-cid-leljebqj>26-11-13</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/claude-code/claude-code_v2.1.323" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v2.1.323</span> <span class="d" data-astro-cid-leljebqj>26-11-12</span> </a> </li> </ul> <a href="/zh/releases/claude-code" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 92 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 

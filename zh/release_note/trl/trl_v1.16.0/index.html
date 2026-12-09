@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>trl v1.16.0 — STAGS NextStack</title><meta name="description" content="The fused LM head from v1.15 is what made Neuron tractable; the remaining gaps are closed here. There is a guide to go with it."><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/trl/trl_v1.16.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/trl/1.16.0"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/trl/trl_v1.16.0/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/trl/1.16.0"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="trl v1.16.0 — STAGS NextStack"><meta property="og:description" content="The fused LM head from v1.15 is what made Neuron tractable; the remaining gaps are closed here. There is a guide to go with it."><meta property="og:url" content="https://www.stags.cn/zh/release_note/trl/trl_v1.16.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/trl/trl_v1.16.0/#article","headline":"trl v1.16.0 release notes","datePublished":"2026-10-15","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/trl"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DagJ_ASO.css">
+<style>.by-origin[data-astro-cid-leljebqj]{font-family:var(--sans);font-weight:400}.verdict-neutral[data-astro-cid-leljebqj]{margin-top:var(--s4);font-family:var(--mono);font-size:12px;color:var(--fg-tertiary)}
+.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/releases">版本发布</a><a href="/zh/projects">项目</a><a href="/zh/topics">专题</a><a href="/zh/compare">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/releases" class="navmenu-item">版本发布</a><a href="/zh/projects" class="navmenu-item">项目</a><a href="/zh/topics" class="navmenu-item">专题</a><a href="/zh/compare" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/releases/trl/1.16.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/trl/trl_v1.16.0/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/trl/1.16.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/trl/1.16.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/trl/1.16.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/trl/1.16.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/trl/1.16.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/trl/1.16.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/trl/1.16.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/trl/1.16.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/trl/1.16.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/trl/1.16.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/trl/1.16.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/trl/1.16.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/trl/1.16.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/trl/1.16.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/trl/1.16.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/trl/1.16.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/trl/1.16.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/trl/1.16.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/trl/1.16.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/trl/1.16.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/trl/1.16.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/trl/1.16.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/trl/1.16.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/trl/1.16.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/trl/1.16.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/trl/1.16.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/trl/1.16.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/trl/1.16.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/trl/1.16.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/trl/1.16.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/trl/1.16.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/trl/1.16.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/trl/1.16.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap" data-astro-cid-leljebqj> <div class="detail" data-astro-cid-leljebqj> <article data-astro-cid-leljebqj> <header class="detail-hd" data-astro-cid-leljebqj> <nav class="crumbs" aria-label="Breadcrumb" data-astro-cid-leljebqj> <a href="/zh/" data-astro-cid-leljebqj>首页</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases" data-astro-cid-leljebqj>版本发布</a> <span class="sep" data-astro-cid-leljebqj>/</span> <a href="/zh/releases/trl" data-astro-cid-leljebqj>trl</a> </nav> <h1 class="detail-title" data-astro-cid-leljebqj> <span class="p" data-astro-cid-leljebqj>trl</span> v1.16.0 </h1> <div class="byline" role="group" aria-label="文章信息" data-astro-cid-leljebqj> <span class="by-origin" data-astro-cid-leljebqj> 内容来自上游发布说明，未经人工改写 </span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span class="k" data-astro-cid-leljebqj>上游仓库</span> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener" data-astro-cid-leljebqj>huggingface/trl ↗</a>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <span data-astro-cid-leljebqj>4544 字 · 12 分钟阅读</span>  <span class="by-mode mode-mirror" data-astro-cid-leljebqj>发布记录</span> </div> <div class="detail-meta" data-astro-cid-leljebqj> <span class="chip chip--minor" data-astro-cid-leljebqj>小版本</span> <span data-astro-cid-leljebqj><span class="k" data-astro-cid-leljebqj>发布时间</span>2026年10月15日</span>  <span class="sep" aria-hidden="true" data-astro-cid-leljebqj></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/trl/trl_v1.16.0/" data-astro-cid-leljebqj>复制链接</button> </div> </header> <div class="article-body" data-astro-cid-leljebqj>     <figure data-strength="strong" aria-labelledby="map-h" class="diagram" data-astro-cid-leljebqj> <span id="变更架构图" class="anchor-keep" aria-hidden="true" data-astro-cid-leljebqj></span> <h2 id="map-h" data-astro-cid-leljebqj>变更架构图</h2> <div class="diagram-scroll" data-astro-cid-leljebqj><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：trl v1.16.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">trl v1.16.0 · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">用户可见的文档、CLI </text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="70" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Trainium </text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无 Neuron/Train</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增 AWS Trainiu</text>
+<text x="387.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7729</text>
+<rect x="415.5" y="54" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">trl env 命</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不报告 Neuron 设备信</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">报告 Neuron 设备与遥</text>
+<text x="621.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7672</text>
+<rect x="649.0" y="54" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">pad_to_mu</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">默认 None</text>
+<text x="854.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Neuron 上默认 "au</text>
+<text x="854.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7724</text>
+<rect x="882.5" y="54" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">依赖版本要求</text>
+<text x="896.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无明确最低版本约束</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="896.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">要求 transformer</text>
+<text x="1088.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7641</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">训练流程、异步编排与示例</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AsyncGRPO</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">平面序列顺序打包，共享前缀令</text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">按前缀树打包微批次行，共享前</text>
+<text x="387.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7328</text>
+<rect x="415.5" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">异步训练器 AMD</text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">异步 GRPO/蒸馏训练器不</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持 AMD GPU，并在 </text>
+<text x="621.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7689</text>
+<rect x="649.0" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="202" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">异步训练器停止保存</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">停在 num_train_e</text>
+<text x="854.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">保存最后一步</text>
+<text x="854.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7628</text>
+<rect x="882.5" y="186" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CARLA 示例</text>
+<text x="896.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">包含 client 侧观察循</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="896.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">删除 client 侧观察循</text>
+<text x="1088.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7721</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">核心训练引擎、内核、硬件</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="307.7" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">融合 LM 头内核</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">依赖 Triton，Trit</text>
+<text x="309.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">无 Triton 设备也可运</text>
+<text x="309.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7688</text>
+<rect x="337.7" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="351.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">工具调用参数解析 </text>
+<text x="351.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">返回原始解析结果</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="351.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">接收工具 schema，按工</text>
+<text x="465.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7650</text>
+<rect x="493.3" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">激活卸载</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">仅支持有限加速器，torch</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持任意加速器，修复 tor</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7748</text>
+<rect x="649.0" y="318" width="143.7" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="334" r="5" fill="var(--amber)"></circle>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">实验性 SSD 训</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">存在实验性 SSD 训练器</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">已删除</text>
+<text x="776.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7706</text>
+<rect x="804.7" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="930.3" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">RewardTra</text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">接受 nn.DataPara</text>
+<text x="932.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">拒绝 nn.DataPara</text>
+<text x="932.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7571</text>
+<rect x="960.3" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="974.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">vLLM 支持</text>
+<text x="974.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">支持 vLLM 0.21.0</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="974.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">删除 vLLM 0.21.0</text>
+<text x="1088.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7700</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">令牌/张量数据组织、依赖</text>
+<rect x="182.0" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">推出示例令牌存储</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">异步 GRPO 和蒸馏推出示</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">存储为 numpy 数组</text>
+<text x="387.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7626</text>
+<rect x="415.5" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">依赖声明</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">未声明传递获得的直接依赖</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">声明 TRL 直接依赖，声明</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7713</text>
+<rect x="649.0" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="466" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Muse-Spar</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不支持 meta-model</text>
+<text x="854.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持该 816B MoE 模</text>
+<text x="854.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7536</text>
+<rect x="882.5" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="466" r="5" fill="var(--live)"></circle>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">填充整理器序列边界</text>
+<text x="896.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无填充整理器不传递序列边界</text>
+<text x="1088.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">从无填充整理器传递序列边界</text>
+<text x="1088.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7599</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">值得升级：AsyncGRPO 树注意力带来最高 3 倍加速与大幅显存下降，并修复了 torch.compile 静默错误训练等严重 bug，但注意 SSD 训练器被删除及依赖版本要求提升。</text>
+</svg></div> <figcaption data-astro-cid-leljebqj>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body" data-astro-cid-leljebqj><h1 id="trl-v1160">trl v1.16.0</h1>
+
+<h2 id="特点">特点</h2>
+<h3 id="️-trl-现在在-aws-trainium-上进行训练">🛠️ TRL 现在在 AWS Trainium 上进行训练</h3>
+<p>&#x3C;img width=“1672” height=“941” alt=“Neon Warehouse_ AWS 和 Trainium 支持” src=“<a href="https://github.com/user-attachments/assets/dcb6e2a1-0f7c-4635-819b-a1ec6f5e143b%22">github.com/user-attachments/assets/dcb6e2a1-0f7c-4635-819b-a1ec6f5e143b”</a> />
+v1.15 的融合 LM 头使 Neuron 变得易于处理；剩余的差距在这里被弥补。有一个<a href="https://huggingface.co/docs/trl/neuron">指南</a>与之配套。
+神经元对每个输入形状重新编译一次，因此未填充的运行在每个新序列长度上都会停止大约一分钟。 <code>pad_to_multiple_of</code> 现在在 Neuron 上默认为 <code>"auto"</code>: 128，在其他地方默认为 <code>None</code>，因此 GPU 上没有任何变化。 Trainium2、Qwen3-0.6B SFT，20 步：<strong>130 秒，默认为 260 秒，无</strong>。</p>
+<ul>
+<li>添加 @qgallouedec 在 <a href="https://github.com/huggingface/trl/pull/7729">#7729</a> 上进行 AWS Trainium 培训的指南</li>
+<li>@qgallouedec 在 <a href="https://github.com/huggingface/trl/pull/7724">#7724</a> 中将 <code>pad_to_multiple_of</code> 默认为 <code>"auto"</code></li>
+<li>在 <a href="https://github.com/huggingface/trl/pull/7669">#7669</a> 中 @qgallouedec 在没有 Triton 的设备上运行融合的 LM 头和蒸馏内核</li>
+<li>在 <code>trl env</code> 中报告 Neuron 设备并在 <a href="https://github.com/huggingface/trl/pull/7672">#7672</a> 中通过 @qgallouedec 进行遥测</li>
+<li>支持<a href="https://github.com/huggingface/trl/pull/7670">#7670</a>中@qgallouedec激活卸载中的任何加速器</li>
+</ul>
+<h3 id="-asyncgrpo-的树注意力">🌳 AsyncGRPO 的树注意力</h3>
+<p>AsyncGRPO 现在将每个微批次行打包为<strong>前缀树</strong>，而不是平面序列。多回合和多代推出重复了很多前缀：在共享提示上，这些令牌过去每行转发一次。树包装将它们转发一次。</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>rollout 0:  [ prompt ] [ completion A ]              prompt ──┬── completion A ── later turn</span></span>
+<span class="line"><span>rollout 1:  [ prompt ] [ completion B ]        =>             └── completion B</span></span>
+<span class="line"><span>rollout 2:  [ prompt ] [ completion A ] [ … ]</span></span></code></pre>
+<p>没有分叉的链会折叠成段，每个段的查询都会参与在单个 FA3 varlen 调用中沿着其根到段路径收集的 K/V。无掩码张量：除了注意力之外的每一层每个唯一标记运行一次，并且只有 K/V 沿着共享前缀重复。
+Qwen3-1.7B，每次推出 32K 代币，向前 + 向后：</p>
+<table>
+<thead>
+<tr>
+<th>布局</th>
+<th>包装比例</th>
+<th>顺序包装</th>
+<th>树包装</th>
+<th>峰值 GiB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>共享提示</td>
+<td>1.00</td>
+<td>8677 毫秒</td>
+<td>8737 毫秒 (0.99×)</td>
+<td>35.2 → 35.2</td>
+</tr>
+<tr>
+<td>共享提示</td>
+<td>2.29</td>
+<td>8266 毫秒</td>
+<td><strong>4341 毫秒 (1.90×)</strong></td>
+<td>35.2 → 18.0</td>
+</tr>
+<tr>
+<td>共享提示</td>
+<td>3.37</td>
+<td>8179 毫秒</td>
+<td><strong>2755 毫秒 (2.97×)</strong></td>
+<td>35.2 → 13.6</td>
+</tr>
+<tr>
+<td>嵌套叉</td>
+<td>1.60</td>
+<td>8557 毫秒</td>
+<td>6217 毫秒 (1.38×)</td>
+<td>35.2 → ZZPH100​​ZZ</td>
+</tr>
+<tr>
+<td>嵌套叉</td>
+<td>3.56</td>
+<td>8172 毫秒</td>
+<td><strong>2635 毫秒 (3.10×)</strong></td>
+<td>35.2 → 13.5</td>
+</tr>
+<tr>
+<td>没有 <code>packing</code> 选项可供选择：没有任何共享的树行完全是旧的序列包装，成本约为 1%。</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>作者：@AmineDiro，<a href="https://github.com/huggingface/trl/pull/7328">#7328</a></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="muse-spark-开放">Muse Spark 开放</h3>
+<p>支持 <a href="https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"><code>meta-models/Muse-Spark-Open-816B-A42B</code></a>：微型模型脚本、VLM 测试覆盖范围（SFT、DPO、KTO、聊天模板实用程序、融合 LM 头），以及 8 个 8×H100 节点上的 LoRA SFT 示例（带有 <code>DistributedConfig(fsdp_size=64, ep_size=8)</code>、令牌调度和打包）。以 <strong>14.2 s/步、131k 令牌/步、每个 GPU 40.2 GB</strong> 进行测量。
+需要<code>transformers>=5.20.0</code>；适配器保存还需要 <a href="https://github.com/huggingface/transformers/pull/49500">transformers#49500</a> 和 peft 0.21.2。
+通过 @qgallouedec 在 <a href="https://github.com/huggingface/trl/pull/7536">#7536</a></p>
+<h3 id="异步训练器中的-amd-gpu">异步训练器中的 AMD GPU</h3>
+<ul>
+<li>支持 @Abdennacer-Badaoui 在 <a href="https://github.com/huggingface/trl/pull/7689">#7689</a> 中的异步 GRPO 和异步蒸馏训练器中的 AMD GPU</li>
+<li>在 <a href="https://github.com/huggingface/trl/pull/7685">#7685</a> 中 @Abdennacer-Badaoui 在 ROCm 上对异步推出工作线程隐藏 GPU</li>
+</ul>
+<h3 id="由工具的-json-模式键入的工具调用参数">由工具的 JSON 模式键入的工具调用参数</h3>
+<p><code>parse_response</code> 现在接收工具，因此工具调用参数从工具自己的模式返回，而不是生成任何原始解析。
+通过 @qgallouedec 在 <a href="https://github.com/huggingface/trl/pull/7650">#7650</a></p>
+<h3 id="其他">其他</h3>
+<ul>
+<li>@AmineDiro 在 <a href="https://github.com/huggingface/trl/pull/7624">#7624</a> 中的异步 GRPO 工具指标</li>
+<li>通过 <a href="https://github.com/huggingface/trl/pull/7626">#7626</a> 中的 @AmineDiro 将异步 GRPO 和蒸馏推出示例标记存储为 numpy 数组</li>
+<li>当异步训练器停在 <code>num_train_epochs</code> 时，保存最后一步（@lewtun in <a href="https://github.com/huggingface/trl/pull/7628">#7628</a>）</li>
+<li>通过 @qgallouedec 在 <a href="https://github.com/huggingface/trl/pull/7599">#7599</a> 中从无填充整理器传递序列边界</li>
+<li>在 <a href="https://github.com/huggingface/trl/pull/7597">#7597</a>, 中使用 @qgallouedec 的策略 dtype 和注意力实现构建参考模型，在 <a href="https://github.com/huggingface/trl/pull/7616">#7616</a> 中使用 @qgallouedec 的 SDFT/SDPO 教师和学生的 dtype 和注意力实现构建参考模型</li>
+<li>在 <a href="https://github.com/huggingface/trl/pull/7598">#7598</a> 中查找 @qgallouedec 视觉语言模型 DDP 下未使用的参数</li>
+<li>将 <a href="https://github.com/huggingface/trl/pull/7671">#7671</a> 中的生成提示填充为 @qgallouedec 的 <code>pad_to_multiple_of</code></li>
+<li>从 <a href="https://github.com/huggingface/trl/pull/7721">#7721</a> 中@sergiopaniego 的 CARLA 示例中删除 client 侧观察循环</li>
+<li>在 <a href="https://github.com/huggingface/trl/pull/7541">#7541</a> 中 @albertvillanova 在 OpenReward 中将 <code>None</code> 用于未评分的 <code>env.reward</code></li>
+</ul>
+<h3 id="删除和要求提升">删除和要求提升</h3>
+<ul>
+<li><strong>删除 <a href="https://github.com/huggingface/trl/pull/7706">#7706</a> 中 @qgallouedec 的实验性 SSD 训练器</strong></li>
+<li><strong>在 <code>RewardTrainer</code> 中拒绝 <code>nn.DataParallel</code></strong> 由 @albertvillanova 在 <a href="https://github.com/huggingface/trl/pull/7571">#7571</a> 中</li>
+<li>在 <a href="https://github.com/huggingface/trl/pull/7700">#7700</a> 中删除 @qgallouedec 的 vLLM 0.21.0 支持</li>
+<li>需要 <code>accelerate>=1.10.1</code> 并在 <a href="https://github.com/huggingface/trl/pull/7643">#7643</a> 中删除 @albertvillanova 的 <code>ParallelismConfig</code> 垫片</li>
+<li>通过 @albertvillanova 在 <a href="https://github.com/huggingface/trl/pull/7641">#7641</a> 中声明最小的位和字节版本</li>
+<li>声明 TRL 由 @albertvillanova 在 <a href="https://github.com/huggingface/trl/pull/7713">#7713</a> 中传递获得的直接依赖项</li>
+</ul>
+<h2 id="修复">修复</h2>
+<ul>
+<li><strong>修复在火炬&#x3C; 2.11上的Triton损失内核中默默地错误的<code>torch.compile</code>结果。</strong> <code>torch_compile=True</code>在每一步都使用<code>loss=0.0</code>和<code>grad_norm=nan</code>进行训练。 Inductor 在 torch 2.11 之前将标量内核参数作为 <code>constexpr</code> 传递，<code>.to(tl.float32)</code> 在这些参数上进行强制转换，然后 Inductor 假设每个输入都发生了变异并错误编译。作者：@albertvillanova，<a href="https://github.com/huggingface/trl/pull/7688">#7688</a></li>
+<li><strong>通过 @Abdennacer-Badaoui 在 <a href="https://github.com/huggingface/trl/pull/7647">#7647</a> 中修复捆绑嵌入模型的 FSDP2 vLLM 并置权重同步</strong></li>
+<li><strong>防止 VLM 策略在 GRPO、RLOO 和 Distillation 中生成图像占位符令牌</strong>，作者：@albertvillanova，<a href="https://github.com/huggingface/trl/pull/7695">#7695</a></li>
+<li><strong>当提示超过 <code>max_length</code> (<a href="https://github.com/huggingface/trl/pull/7703">#7703</a>) 以及具有 5D 像素值 (<a href="https://github.com/huggingface/trl/pull/7704">#7704</a>) 的处理器时修复在线 DPO VLM 训练</strong>，均由 @albertvillanova 提供</li>
+<li><strong>修复 <a href="https://github.com/huggingface/trl/pull/7748">#7748</a> 中 @albertvillanova 火炬 &#x3C; 2.4</strong> 上的激活卸载</li>
+<li>由 @albertvillanova 在 <a href="https://github.com/huggingface/trl/pull/7719">#7719</a> 中修复割炬 2.6 上的 <code>selective_log_softmax_and_entropy</code> 的 <code>torch.compile(fullgraph=True)</code></li>
+<li>将 Triton 损失内核保留在 <code>torch.compile</code> 下的 fp32 中，@qgallouedec 在 <a href="https://github.com/huggingface/trl/pull/7600">#7600</a> 中</li>
+<li>在融合的 LM 头内核中读取 <code>is_triton_available</code> 一次，这样 Dynamo 就不会在 <a href="https://github.com/huggingface/trl/pull/7731">#7731</a> 中通过 @qgallouedec 发出警告</li>
+<li>修复 @albertvillanova 在 <a href="https://github.com/huggingface/trl/pull/7573">#7573</a> 中跨设备拆分模型的蒸馏问题</li>
+<li>在<a href="https://github.com/huggingface/trl/pull/7668">#7668</a>中由@qgallouedec生成后恢复梯度检查点kwargs</li>
+<li>删除 <a href="https://github.com/huggingface/trl/pull/7620">#7620</a> 中@qgallouedec 对 SFT 中无填充和打包的 FlashAttention 警告</li>
+<li>恢复 <a href="https://github.com/huggingface/trl/pull/7723">#7723</a> 中 @Abdennacer-Badaoui 留下的 vLLM 共置测试的分布式环境变量</li>
+</ul>
+<h3 id="更清晰的错误">更清晰的错误</h3>
+<p>彻底清除故障模式，而不是在堆栈深处崩溃，全部由 @albertvillanova 完成：</p>
+<ul>
+<li>在没有 Triton 的情况下使用熔融 LM 头时会出现明显的错误 (#7639)</li>
+<li>在不支持它的peft版本上提出一个明显的前缀调整错误（#7646）</li>
+<li>当 Distillation 学生和教师头位于不同设备上时，出现明显错误 (#7605)</li>
+<li>在 GOLD VLM 蒸馏中拒绝纯文本教师而不是崩溃 (#7581)</li>
+<li>当服务器无法提供 TRL 服务时，命名缺少的 vLLM 服务器设置 (#7611)</li>
+<li>使用变压器 5.2.0 和 5.3.0 (#7577) 提前启动 <code>use_kernels</code>，并且如果在微型 NemotronH 脚本中安装了变压器 5.3.0 内核 (#7575)</li>
+</ul>
+<h2 id="文档">文档</h2>
+<ul>
+<li>添加 @qgallouedec 在 <a href="https://github.com/huggingface/trl/pull/7729">#7729</a> 上进行 AWS Trainium 培训的指南</li>
+<li>将通过公共 API 进行测试的指南添加到 @albertvillanova 在 <a href="https://github.com/huggingface/trl/pull/7606">#7606</a> 中的贡献指南和代理说明中</li>
+<li>由 @albertvillanova 在 <a href="https://github.com/huggingface/trl/pull/7638">#7638</a> 中记录提高依赖版本下限的标准</li>
+</ul>
+<h2 id="ci">CI</h2>
+<p><strong>真实的对象，而不是模拟。</strong> 这个周期的大部分内容，在整个套件中应用存储库的测试规则，全部由 @albertvillanova 完成：在真正的训练器而不是模拟上运行 GRPO 熵掩码测试（#7566），教师 logprob 在真正的训练器而不是 MagicMock 上进行测试（#7579），在 init 中构建真正的 GOLD 训练器（#7582），输入准备(#7614)、同策略生成 (#7613、#7615)、输出解码 (#7633)、ULD 帮助程序 (#7634) 和无后端分词器 (#7635) 测试，通过训练器检查 GOLD 数据集准备情况 (#7632)，并在推出状态检查点测试中构建真正的异步训练器 (#7583)
+<strong>覆盖范围</strong>，全部由 @albertvillanova 提供：在跨设备的模型上测试 SFT (#7552) 和 DPO/KTO/Reward/GRPO/RLOO (#7601)，在 6 个训练器上测试 fp16 训练 (#7572)
+<strong>main 上的实验套件</strong>，均由 @albertvillanova 提供：在推送到 main (#7675)、每晚 (#7681)、按需 (#7678) 以及 Makefile 目标或依赖项更改 (#7680) 时运行实验测试，并向 Slack 报告失败 (#7676)
+<strong>其他</strong>，作者：@albertvillanova，除非另有说明：在 CI 中默认使用 Python 3.13，作者：<a href="https://github.com/huggingface/trl/pull/7648">#7648</a>, 中的 @qgallouedec 删除缓慢的测试基础设施 (#7604)，将分布式冒烟测试重命名为分布式测试 (#7631)，在未安装 Triton 时跳过内核测试 (#7563)，在实验性异步推出工作线程中保护 aiohttp 导入（＃7578），删除CPU夹具已经覆盖的<code>use_cpu</code>和<code>bf16</code>设置（＃7612），在@qgallouedec融合LM头后重新记录<code>sft_fa2</code>不变参考（＃7591），以及＃7586，＃7588，＃7590，＃7645，＃7727中的警告过滤器</p>
+<h2 id="新贡献者">新贡献者</h2>
+<ul>
+<li>@Abdennacer-Badaoui 在 <a href="https://github.com/huggingface/trl/pull/7647">#7647</a> 中做出了第一个贡献
+<strong>完整 Changelog</strong>：<a href="https://github.com/huggingface/trl/compare/v1.15.0...v1.16.0">变更对比链接</a></li>
+</ul>
+<hr></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)" data-astro-cid-leljebqj> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation" data-astro-cid-leljebqj> <a href="/zh/release_note/trl/trl_v1.17.0" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>← 下一个</span> <span class="t" data-astro-cid-leljebqj>v1.17.0</span> </a> <a href="/zh/release_note/trl/trl_v1.15.0" data-astro-cid-leljebqj> <span class="k" data-astro-cid-leljebqj>上一个 →</span> <span class="t" data-astro-cid-leljebqj>v1.15.0</span> </a> </nav> <aside class="ad-slot" aria-label="广告" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail" data-astro-cid-leljebqj> <div class="rail-card" data-astro-cid-leljebqj> <div class="rail-title" data-astro-cid-leljebqj>来源</div> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="https://github.com/huggingface/trl/releases/tag/v1.16.0" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>GitHub 原文</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> <li data-astro-cid-leljebqj> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener" data-astro-cid-leljebqj> <span data-astro-cid-leljebqj>huggingface/trl</span> <span class="d" data-astro-cid-leljebqj>↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold rail-toc" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>本页目录</summary> <nav data-astro-cid-leljebqj> <a href="#变更架构图" class data-astro-cid-leljebqj>变更架构图</a><a href="#特点" class data-astro-cid-leljebqj>特点</a><a href="#️-trl-现在在-aws-trainium-上进行训练" class="lv3" data-astro-cid-leljebqj>🛠️ TRL 现在在 AWS Trainium 上进行训练</a><a href="#-asyncgrpo-的树注意力" class="lv3" data-astro-cid-leljebqj>🌳 AsyncGRPO 的树注意力</a><a href="#muse-spark-开放" class="lv3" data-astro-cid-leljebqj>Muse Spark 开放</a><a href="#异步训练器中的-amd-gpu" class="lv3" data-astro-cid-leljebqj>异步训练器中的 AMD GPU</a><a href="#由工具的-json-模式键入的工具调用参数" class="lv3" data-astro-cid-leljebqj>由工具的 JSON 模式键入的工具调用参数</a><a href="#其他" class="lv3" data-astro-cid-leljebqj>其他</a><a href="#删除和要求提升" class="lv3" data-astro-cid-leljebqj>删除和要求提升</a><a href="#修复" class data-astro-cid-leljebqj>修复</a><a href="#更清晰的错误" class="lv3" data-astro-cid-leljebqj>更清晰的错误</a><a href="#文档" class data-astro-cid-leljebqj>文档</a><a href="#ci" class data-astro-cid-leljebqj>CI</a><a href="#新贡献者" class data-astro-cid-leljebqj>新贡献者</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold data-astro-cid-leljebqj> <summary class="rail-title" data-astro-cid-leljebqj>版本历史</summary> <ul class="rail-list" data-astro-cid-leljebqj> <li data-astro-cid-leljebqj> <a href="/zh/release_note/trl/trl_v1.18.2" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.18.2</span> <span class="d" data-astro-cid-leljebqj>26-11-19</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/trl/trl_v1.18.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.18.1</span> <span class="d" data-astro-cid-leljebqj>26-11-17</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/trl/trl_v1.18.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.18.0</span> <span class="d" data-astro-cid-leljebqj>26-11-13</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/trl/trl_v1.17.1" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.17.1</span> <span class="d" data-astro-cid-leljebqj>26-10-30</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/trl/trl_v1.17.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.17.0</span> <span class="d" data-astro-cid-leljebqj>26-10-29</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/trl/trl_v1.16.0" aria-current="true" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.16.0</span> <span class="d" data-astro-cid-leljebqj>26-10-15</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/trl/trl_v1.15.0" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.15.0</span> <span class="d" data-astro-cid-leljebqj>26-10-08</span> </a> </li><li data-astro-cid-leljebqj> <a href="/zh/release_note/trl/trl_v1.14.2" data-astro-cid-leljebqj> <span class="v" data-astro-cid-leljebqj>v1.14.2</span> <span class="d" data-astro-cid-leljebqj>26-10-06</span> </a> </li> </ul> <a href="/zh/releases/trl" class="mono rail-all" data-astro-cid-leljebqj> 查看全部 20 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases">版本发布</a></li> <li><a href="/zh/projects">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">中文归档</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy">隐私政策</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release Note 版权归上游项目所有。</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script> 
