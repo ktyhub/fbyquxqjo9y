@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LocalAI v4.9.0 升级判断（中文解读） — STAGS NextStack</title><meta name="description" content="暴露网络的得升并核验公开路由；纯本地可等下版。认证改为默认拒绝，升级前校验公开路由例外和书签。影响 网络部署、KNN、视频能力"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/LocalAI/LocalAI_v4.9.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/LocalAI/LocalAI_v4.9.0/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/zh/release_note/LocalAI/LocalAI_v4.9.0/"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="LocalAI v4.9.0 升级判断（中文解读） — STAGS NextStack"><meta property="og:description" content="暴露网络的得升并核验公开路由；纯本地可等下版。认证改为默认拒绝，升级前校验公开路由例外和书签。影响 网络部署、KNN、视频能力"><meta property="og:url" content="https://www.stags.cn/zh/release_note/LocalAI/LocalAI_v4.9.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/LocalAI/LocalAI_v4.9.0/#article","headline":"LocalAI v4.9.0 升级判断（中文解读）","datePublished":"2026-08-20","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/mudler/LocalAI"},"opinion":"暴露网络的得升并核验公开路由；纯本地可等下版"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/projects/">项目</a><a href="/zh/releases/">版本发布</a><a href="/zh/topics/">专题</a><a href="/zh/compare/">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/projects/" class="navmenu-item">项目</a><a href="/zh/releases/" class="navmenu-item">版本发布</a><a href="/zh/topics/" class="navmenu-item">专题</a><a href="/zh/compare/" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/zh/release_note/LocalAI/LocalAI_v4.9.0/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/zh/">首页</a> <span class="sep">/</span> <a href="/zh/projects/">项目</a> <span class="sep">/</span> <a href="/zh/releases/localai/">LocalAI</a> </nav> <h1 class="detail-title"> <span class="p">LocalAI</span> v4.9.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/zh/releases/localai/">项目版本记录<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息">  <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">编辑解读</span>  <span class="sep" aria-hidden="true"></span> <span>1338 字 · 4 分钟阅读</span>   <span class="trust-mark">原创解读</span> </div> <div class="detail-meta"> <span class="chip chip--minor">小版本</span> <span><span class="k">发布时间</span>2026年8月20日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/LocalAI/LocalAI_v4.9.0/">复制链接</button> </div> </header> <div class="article-body">  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAGS 解读</p> <div class="verdict-hd"> <h2 id="verdict-h">升级判断</h2> <span class="verdict-level level-upgrade">建议升级</span> </div> <p class="verdict-text">暴露网络的得升并核验公开路由；纯本地可等下版</p> <div class="verdict-row"> <span class="verdict-k">适用对象</span> <span class="verdict-tags"> <span class="tag">网络部署</span><span class="tag">KNN</span><span class="tag">视频能力</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">风险提醒</span> <span>认证改为默认拒绝，升级前校验公开路由例外和书签</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">证据链接</span> <span class="verdict-links"> <a href="https://github.com/mudler/LocalAI/pull/11602" target="_blank" rel="noopener">证据链接 1<span class="ext" aria-hidden="true">↗</span></a> </span> </div>  </section>  <figure data-strength="strong" aria-labelledby="map-h" class="diagram"> <span id="变更架构图" class="anchor-keep" aria-hidden="true"></span> <h2 id="map-h">变更架构图</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)"> · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">认证默认策略与 UI 路</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">"路由认证</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">仅受保护前缀列表生效，无前缀</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">默认拒绝，每路由需凭据，显式</text>
+<text x="465.3" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#11602</text>
+<rect x="493.3" y="54" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">UI 规范路由</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">/app/manage 三合</text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">/app/models 管 </text>
+<rect x="804.7" y="54" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="70" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">"聊天上下文压缩</text>
+<text x="818.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">静默截断历史</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">可选 compression</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">视频、路由与准入控制</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="202" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">"MiniMax-H3 </text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无音轨</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">vllm-cpp ABI v</text>
+<rect x="493.3" y="186" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">"KNN 路由</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">分类器模型路由</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">classifier: kn</text>
+<rect x="804.7" y="186" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">"准入控制</text>
+<text x="818.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">单后端限制被误当系统级保护</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="818.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">进程级 HTTP 准入上限 </text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">TTS 覆盖与加载状态</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">"Qwen3-TTS</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">仅 qwen3-tts-cp</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">llama-cpp 在 CU</text>
+<rect x="493.3" y="318" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">"冷模型加载锁</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">每模型咨询锁跨多 GB 暂存</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">仅短暂去重，长加载由持久化任</text>
+<rect x="804.7" y="318" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">"可逆 PII 假名</text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">直接屏蔽</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">EMAIL_001 确定性假</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">公开例外与语料管理</text>
+<rect x="182.0" y="450" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="466" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">"公开路由配置</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">前缀白名单</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">ApplicationCon</text>
+<rect x="493.3" y="450" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">"语料/嵌入管理</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">模型分类配置</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">管理员自管标签语料，更换嵌入</text>
+<rect x="804.7" y="450" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">"API 变更</text>
+<text x="818.7" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">安全与体验大改版：认证默认拒绝、上下文压缩与 UI 规范路由会改变客户端行为；升级前必须校验公开路由例外与书签，KNN/视频能力值得采用。</text>
+</svg></div> <figcaption>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1 id="localai-v490">LocalAI v4.9.0</h1>
+<blockquote>
+<p><strong>这个项目是干啥的</strong>：是一个能在自己电脑上跑的OpenAI兼容接口工具，让没有显卡或不想上云的人也能在本地调用大模型，不花API费用。</p>
+</blockquote>
+
+<h2 id="亮点">亮点</h2>
+<ul>
+<li><strong>认证默认拒绝（deny-by-default，#11602）</strong> — 现在每个路由都需要凭据，除非其方法与路径出现在显式的公开注册表中，这堵上了经由 <code>/models</code>、<code>/backends</code> 和 <code>/mcp/chat/completions</code> 等别名绕过的漏洞。启用数据库认证或旧版 API key 时，<code>/version</code> 和生成的媒体 URL 也需要认证，因此现有客户端必须更新。嵌入式部署可通过 <code>ApplicationConfig.PathWithoutAuth</code> 添加窄范围例外；健康检查、登录、OAuth 等引导路由仍然公开。</li>
+<li><strong>上下文压缩避免静默截断历史</strong> — 按模型可选开启的 <code>compression</code>，会在 PII 过滤和 Assistant/MCP 注入之后，通过配置的 LocalAI 模型压缩较早的完整轮次。它保留开头的 system/developer 提示、最近消息以及完整的工具调用/结果单元，同时为工具 schema 和补全余量做预算。压缩默认关闭，通过响应元数据和指标上报压缩比与耗时，并拒绝云代理透传——翻译模式仍受支持。</li>
+<li><strong>媒体模型获得同步音频与更广的加速器覆盖</strong> — <code>vllm-cpp</code> 使用 vllm.cpp ABI v12，通过第二个引擎句柄加载 MiniMax-H3，并生成带真实 AAC 音轨的 MP4，从而实现提示词语音与口型同步。其声明的分区检查会在昂贵渲染之前拒绝不匹配的参考条件请求。另外，Qwen3-TTS 现在可通过 <code>llama-cpp</code> 在 CUDA、ROCm、SYCL、Vulkan、Metal 和 L4T 上运行；请关注等待 llama.cpp#26603 的临时上游补丁，而现有的 <code>qwen3-tts-cpp</code> 后端保持独立。</li>
+<li><strong>KNN 路由用运维者自管的语料替换分类模型</strong> — <code>classifier: knn</code> 对持久化的带标签提示词做相似度加权投票；低于配置阈值的条目无法投票，而未出现过的提示词会走 fallback，而非被猜测路由。决策和 fallback 会暴露 <code>nearest_similarity</code>，更换嵌入模型会触发重新嵌入。语料管理受管理员权限控制，可通过 API/MCP 工具使用，但部署质量现在取决于能否整理出有代表性的样本。</li>
+<li><strong>准入控制与冷加载暴露真实后端状态</strong> — 进程级 HTTP 准入上限避免了把单个后端限制误当作系统级保护，进行中的操作会显示实时 trace 和直接的日志链接。每模型锁现在只做短暂去重，而不跨越安装、多 GB 暂存和检查点加载；这些工作由持久化任务负责，锁处理同时覆盖 PostgreSQL 的 <code>lock_timeout</code> 和 <code>statement_timeout</code>。这消除了长时间加载时误导性的“永久卡住”状态。</li>
+<li><strong>生命周期管理迁移到规范的 UI 路由</strong> — <code>/app/models</code> 现在负责 Explore 和 Installed，而 <code>/app/backends</code> 负责 Catalog 和 Installed；嵌套的 Host 目的地被移除。没有 API 变更，但 UI 自动化、深链和书签应指向新路由——<code>/app/manage</code> 会重定向并保留旧查询状态。具备能力感知的安装操作出现在 Explore 中，而破坏性的模型操作仍限定在 Installed 中。</li>
+</ul></section>  <p class="upstream-link"> <a href="https://github.com/mudler/LocalAI/releases/tag/v4.9.0" target="_blank" rel="noopener"> 变更清单 · GitHub 原文 <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> 来源 · 已校对 </h2>  </div> <dl class="trust-source-dl"> <div> <dt>上游仓库</dt> <dd><a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener">mudler/LocalAI<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>变更清单</dt> <dd><a href="https://github.com/mudler/LocalAI/releases/tag/v4.9.0" target="_blank" rel="noopener">GitHub 原文<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>证据链接</dt> <dd> <a href="https://github.com/mudler/LocalAI/pull/11602" target="_blank" rel="noopener">证据链接 1<span class="ext" aria-hidden="true">↗</span></a> </dd> </div> <div> <dt>来源</dt> <dd>原创解读</dd> </div> </dl> </section> </div> <p class="muted attribution"> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation"> <a href="/zh/release_note/LocalAI/LocalAI_v4.10.0/"> <span class="k">← 下一个</span> <span class="t">v4.10.0</span> </a> <a href="/zh/release_note/LocalAI/LocalAI_v4.8.2/"> <span class="k">上一个 →</span> <span class="t">v4.8.2</span> </a> </nav> <aside class="ad-slot" aria-label="广告"><div class="ad-slot-label">广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">来源</div> <ul class="rail-list"> <li> <a href="https://github.com/mudler/LocalAI/releases/tag/v4.9.0" target="_blank" rel="noopener"> <span>GitHub 原文</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener"> <span>mudler/LocalAI</span> <span class="d" aria-hidden="true">↗</span> </a> </li>   </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">版本历史</summary> <ul class="rail-list"> <li> <a href="/zh/release_note/LocalAI/localai_4.12.1/"> <span class="v">v4.12.1</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/zh/release_note/LocalAI/localai_4.12.0/"> <span class="v">v4.12.0</span> <span class="d">26-10-22</span> </a> </li><li> <a href="/zh/release_note/LocalAI/localai_4.11.0/"> <span class="v">v4.11.0</span> <span class="d">26-10-02</span> </a> </li><li> <a href="/zh/release_note/LocalAI/LocalAI_v4.10.0/"> <span class="v">v4.10.0</span> <span class="d">26-09-17</span> </a> </li><li> <a href="/zh/release_note/LocalAI/LocalAI_v4.9.0/" aria-current="true"> <span class="v">v4.9.0</span> <span class="d">26-08-20</span> </a> </li><li> <a href="/zh/release_note/LocalAI/LocalAI_v4.8.2/"> <span class="v">v4.8.2</span> <span class="d">26-08-07</span> </a> </li><li> <a href="/zh/release_note/LocalAI/LocalAI_v4.8.1/"> <span class="v">v4.8.1</span> <span class="d">26-08-06</span> </a> </li><li> <a href="/zh/release_note/LocalAI/LocalAI_v4.8.0/"> <span class="v">v4.8.0</span> <span class="d">26-08-05</span> </a> </li> </ul> <a href="/zh/releases/localai/" class="mono rail-all"> 查看全部 19 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases/">版本发布</a></li> <li><a href="/zh/projects/">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">中文归档</a></li>   <li><a href="/zh/chapters/">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li>  </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy/">隐私政策</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release Note 版权归上游项目所有。</span> <a href="/zh/privacy/">隐私政策</a> <span>静态站点 · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

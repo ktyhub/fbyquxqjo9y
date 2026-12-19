@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-pi v18.18.3 版本解读 — STAGS NextStack</title><meta name="description" content="oh-my-pi v18.18.3 · 变更架构图"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/oh-my-pi/oh-my-pi_v18.18.3/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/oh-my-pi/oh-my-pi_v18.18.3/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/zh/release_note/oh-my-pi/oh-my-pi_v18.18.3/"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-pi v18.18.3 版本解读 — STAGS NextStack"><meta property="og:description" content="oh-my-pi v18.18.3 · 变更架构图"><meta property="og:url" content="https://www.stags.cn/zh/release_note/oh-my-pi/oh-my-pi_v18.18.3/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/oh-my-pi/oh-my-pi_v18.18.3/#article","headline":"oh-my-pi v18.18.3 版本解读","datePublished":"2026-11-09","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/can1357/oh-my-pi"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/projects/">项目</a><a href="/zh/releases/">版本发布</a><a href="/zh/topics/">专题</a><a href="/zh/compare/">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/projects/" class="navmenu-item">项目</a><a href="/zh/releases/" class="navmenu-item">版本发布</a><a href="/zh/topics/" class="navmenu-item">专题</a><a href="/zh/compare/" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/zh/release_note/oh-my-pi/oh-my-pi_v18.18.3/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/zh/">首页</a> <span class="sep">/</span> <a href="/zh/projects/">项目</a> <span class="sep">/</span> <a href="/zh/releases/oh-my-pi/">oh-my-pi</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-pi</span> v18.18.3 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/zh/releases/oh-my-pi/">项目版本记录<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">内容来自上游发布说明，未经人工改写</span>  <span class="sep" aria-hidden="true"></span> <span class="k">上游仓库</span> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener">can1357/oh-my-pi<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>1202 字 · 4 分钟阅读</span>    </div> <div class="detail-meta"> <span class="chip chip--patch">修订</span> <span><span class="k">发布时间</span>2026年11月9日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/oh-my-pi/oh-my-pi_v18.18.3/">复制链接</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram"> <span id="变更架构图" class="anchor-keep" aria-hidden="true"></span> <h2 id="map-h">变更架构图</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 784" width="100%" role="img" aria-label="变更架构图：oh-my-pi v18.18.3" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">oh-my-pi v18.18.3 · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">用户可见的 CLI 命令</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="268.8" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ask 工具交互</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">questions[] 问题</text>
+<text x="270.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">HTML 表单 { html</text>
+<rect x="298.8" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="70" r="5" fill="var(--live)"></circle>
+<text x="312.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">/export 导</text>
+<text x="312.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Windows 上保存到当前</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持相对路径保存并显示完整写</text>
+<text x="387.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#18525</text>
+<rect x="415.5" y="54" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="502.2" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">/tree 重新回</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">重新回答问题列表</text>
+<text x="504.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">重新打开原始表单（Navig</text>
+<rect x="532.2" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"></circle>
+<text x="546.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">omp zsh</text>
+<text x="546.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Windows 上大量缺陷（</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">ZLE 行编辑、作业控制、/</text>
+<text x="621.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#18532</text>
+<rect x="649.0" y="54" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="735.8" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">collab-we</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">仅显示问题与答案</text>
+<text x="737.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">显示 HTML 表单字段集图</text>
+<rect x="765.8" y="54" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="779.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">pi-tui as</text>
+<text x="779.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">渲染 QuestionRes</text>
+<text x="854.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="779.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">绘制 { html } 表单</text>
+<rect x="882.5" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="969.2" cy="70" r="5" fill="var(--live)"></circle>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">扩展 UI</text>
+<text x="896.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无表单对话框 API</text>
+<text x="971.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增可选 ui.formDi</text>
+<rect x="999.2" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="70" r="5" fill="var(--live)"></circle>
+<text x="1013.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">文档与工具描述</text>
+<text x="1013.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">history://、pro</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1013.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">澄清了工具和内部 URL 描</text>
+<text x="1088.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#18553</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">代理会话、任务编排与委托</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="338.8" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">委托偏差配置</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无 delegation-b</text>
+<text x="340.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">新增 balanced 偏差</text>
+<rect x="368.8" y="186" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="525.6" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="382.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">task.eage</text>
+<text x="382.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">塑造所有代理的系统提示，子代</text>
+<text x="527.6" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="382.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">仅塑造主代理系统提示，子代理</text>
+<rect x="555.6" y="186" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="712.4" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="569.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">委派提示规则</text>
+<text x="569.6" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">搜索工具描述含“通过任务映射</text>
+<text x="714.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">替换为使用侦察员探索不熟悉子</text>
+<rect x="742.4" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="899.2" cy="202" r="5" fill="var(--live)"></circle>
+<text x="756.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Todo 初始化</text>
+<text x="756.4" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">空阶段未命名导致后续更新无法</text>
+<text x="901.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">空阶段命名为 Tasks</text>
+<text x="901.2" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#18552</text>
+<rect x="929.2" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="202" r="5" fill="var(--live)"></circle>
+<text x="943.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">会话导出流程</text>
+<text x="943.2" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Windows 相对路径导出</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="943.2" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">正确处理 sub/../se</text>
+<text x="1088.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#18369</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">核心工具引擎、表单协议与</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="143.7" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"></rect>
+<circle cx="307.7" cy="334" r="5" fill="var(--amber)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ask 工具协议</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">questions[] 数组</text>
+<text x="309.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">HTML 表单协议，AskT</text>
+<rect x="337.7" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"></circle>
+<text x="351.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ask 表单能力</text>
+<text x="351.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">纯文本问题</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持 &#x3C;img src</text>
+<rect x="493.3" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Tern ask </text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">点击答案后 Note 仅注释</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">右键注释答案而不选中；Not</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#18551</text>
+<rect x="649.0" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="334" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Eval sh 工</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无 shell 命令能力</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Python/JavaScr</text>
+<rect x="804.7" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="930.3" cy="334" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">bash 工具（W</text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">/dev/null、/dev</text>
+<text x="932.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">/dev/null 与 /d</text>
+<text x="932.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#18532</text>
+<rect x="960.3" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="974.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ACP 表单诱导</text>
+<text x="974.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无表单能力的主机逐字段回答</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="974.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">有表单诱导的 ACP cli</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">会话数据、URL 资源与</text>
+<path d="M95 558L95 570" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="338.8" cy="466" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">history:/</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">简明笔录描述含混</text>
+<text x="340.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">澄清描述</text>
+<text x="340.8" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#18553</text>
+<rect x="368.8" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="525.6" cy="466" r="5" fill="var(--live)"></circle>
+<text x="382.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">proc:// 数</text>
+<text x="382.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">作业保留与驻留代理查找描述含</text>
+<text x="527.6" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">澄清描述</text>
+<text x="527.6" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#18553</text>
+<rect x="555.6" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="712.4" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="569.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ask 答案数据结</text>
+<text x="569.6" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">QuestionResult</text>
+<text x="714.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">{ answers: { n</text>
+<rect x="742.4" y="450" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="756.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">会话工作目录</text>
+<text x="756.4" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="929.2" y="450" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="943.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">内嵌 bash 引</text>
+<text x="943.2" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="568" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="568" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="568" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="608" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="632" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">存储、索引、缓存与依赖数</text>
+<rect x="182.0" y="582" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="338.8" cy="598" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="610" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">history:/</text>
+<text x="196.0" y="632" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">简明笔录描述含混</text>
+<text x="340.8" y="632" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="652" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">澄清描述</text>
+<text x="340.8" y="652" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#18553</text>
+<rect x="368.8" y="582" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="525.6" cy="598" r="5" fill="var(--live)"></circle>
+<text x="382.8" y="610" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">proc:// 数</text>
+<text x="382.8" y="632" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">作业保留与驻留代理查找描述含</text>
+<text x="527.6" y="632" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="652" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">澄清描述</text>
+<text x="527.6" y="652" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#18553</text>
+<rect x="555.6" y="582" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="712.4" cy="598" r="5" fill="var(--accent)"></circle>
+<text x="569.6" y="610" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ask 答案数据结</text>
+<text x="569.6" y="632" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">QuestionResult</text>
+<text x="714.4" y="632" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="652" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">{ answers: { n</text>
+<rect x="742.4" y="582" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="756.4" y="610" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">会话工作目录</text>
+<text x="756.4" y="638" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="929.2" y="582" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="943.2" y="610" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">内嵌 bash 引</text>
+<text x="943.2" y="638" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="710" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="710" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="734" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="756" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">值得升级：ask 工具协议有重大不兼容变更（questions[] 改为 HTML 表单），但换来更强的表单交互能力，且 Windows zsh/bash 体验大幅修复；若依赖旧 ask 协议或 QuestionResult 需评估迁移成本。</text>
+</svg></div> <figcaption>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1 id="oh-my-pi-v18183">oh-my-pi v18.18.3</h1>
+
+<h2 id="oh-my-pipi-目录">@oh-my-pi/pi-目录</h2>
+<h3 id="已更改">已更改</h3>
+<ul>
+<li>在 <code>eager</code> 和 <code>restrained</code> 之间添加了 <code>balanced</code> 委托偏差；没有 <code>delegation-bias</code> 规则的模型现在解析为它而不是 <code>eager</code></li>
+</ul>
+<h2 id="oh-my-pipi-coding-agent">@oh-my-pi/pi-coding-agent</h2>
+<h3 id="重大变化">重大变化</h3>
+<ul>
+<li><code>ask</code> 工具采用一种 HTML 表单 (<code>{ html }</code>) 而不是 <code>questions[]</code>：该模型编写一个由单选、复选框、选择、文本输入和文本区域组成的 <code>&#x3C;form></code>，并预选其推荐，并接收提交的表单数据作为 JSON。 <code>AskToolDetails</code> 现在是 <code>{ answers: { name, question, answer }[]; timedOut? }</code>； <code>QuestionResult</code>，工具的“其他”、“聊一下这个”、答案注释和答案图像路径被删除，<code>/tree</code>重新答案重新打开原始形式（<code>NavigateTreeResult.reopenAsk</code>携带<code>html</code>）。</li>
+</ul>
+<h3 id="添加">添加</h3>
+<ul>
+<li>在 Tern 中，右键 clicking <code>ask</code> 答案会提供注释，该注释会注释该答案而不选择它（<a href="https://github.com/can1357/oh-my-pi/pull/18551">#18551</a> by <a href="https://github.com/H4vC">@H4vC</a>）</li>
+<li><code>task.eager</code> (<code>preferred</code>/<code>always</code>) 现在仅塑造主代理人的系统提示；子代理退回到其模型自己的委托策略，而不是被迫产生更多子代理</li>
+<li><code>ask</code> 表单可以显示图片：来自 http(s) URL、<code>data:</code> URI 或本地文件（相对于会话的工作目录）的 <code>&#x3C;img src></code>，以及内联 <code>&#x3C;svg></code> 图表，以终端形式绘制并在 Tern 中本地绘制</li>
+<li><code>ask</code> 表单为每个单选按钮和复选框组提供自由文本“其他”答案：其文本是单选按钮的值或附加到复选框组的数组（包括逐个字段后备、协作访客和 ACP 启发）</li>
+<li>扩展 UI 获得可选的 <code>ui.formDialog(html, options)</code>，它呈现 HTML <code>&#x3C;form></code> 并解析为 <code>{ data, timedOut? }</code>（取消时未定义）。交互式 TUI 将其呈现为表单对话框，具有表单诱导的 ACP client 获得每个字段一个属性的一次诱导，而没有表单诱导的主机 (RPC) 通过 <code>select</code>/<code>input</code>/<code>editor</code> 逐字段回答 <code>ask</code> 工具。</li>
+<li>Eval 单元可以使用 <code>sh</code> 运行 shell 命令：Python 中的 <code>sh("git status")</code>、<code>await sh`ls ${dir}`</code> or <code>await sh("make", { cwd })</code> in JavaScript. Commands run on the embedded bash engine to completion (never auto-backgrounded), return their output, and raise <code>ShellError</code>，失败时返回退出代码。</li>
+<li>Windows 上的 <code>omp zsh</code> 对于 <code>PATH</code> 没有的命令运行 omp 的内置实用程序（<code>ls</code>、<code>cat</code>、<code>head</code>、<code>jq</code> 等），除非 <code>command_not_found_handler</code> 处理它们（<a href="https://github.com/H4vC">@H4vC</a> 的 <a href="https://github.com/can1357/oh-my-pi/pull/18532">#18532</a>）。</li>
+</ul></section>  <p class="upstream-link"> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.18.3" target="_blank" rel="noopener"> 变更清单 · GitHub 原文 <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> 来源 · 已校对 </h2>  </div> <dl class="trust-source-dl"> <div> <dt>上游仓库</dt> <dd><a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener">can1357/oh-my-pi<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>变更清单</dt> <dd><a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.18.3" target="_blank" rel="noopener">GitHub 原文<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>来源</dt> <dd>上游仓库</dd> </div> </dl> </section> </div> <p class="muted attribution"> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation"> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v18.18.4/"> <span class="k">← 下一个</span> <span class="t">v18.18.4</span> </a> <a href="/releases/oh-my-pi/18.18.2/"> <span class="k">上一个 →</span> <span class="t">v18.18.2</span> </a> </nav> <aside class="ad-slot" aria-label="广告"><div class="ad-slot-label">广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">来源</div> <ul class="rail-list"> <li> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.18.3" target="_blank" rel="noopener"> <span>GitHub 原文</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener"> <span>can1357/oh-my-pi</span> <span class="d" aria-hidden="true">↗</span> </a> </li>   </ul> </div>  <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">本页目录</summary> <nav> <a href="#变更架构图" class>变更架构图</a><a href="#oh-my-pipi-目录" class>@oh-my-pi/pi-目录</a><a href="#已更改" class="lv3">已更改</a><a href="#oh-my-pipi-coding-agent" class>@oh-my-pi/pi-coding-agent</a><a href="#重大变化" class="lv3">重大变化</a><a href="#添加" class="lv3">添加</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">版本历史</summary> <ul class="rail-list"> <li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v19.1.1/"> <span class="v">v19.1.1</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v19.1.0/"> <span class="v">v19.1.0</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v19.0.1/"> <span class="v">v19.0.1</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v19.0.0/"> <span class="v">v19.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v18.22.2/"> <span class="v">v18.22.2</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v18.22.1/"> <span class="v">v18.22.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v18.22.0/"> <span class="v">v18.22.0</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v18.21.0/"> <span class="v">v18.21.0</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/zh/releases/oh-my-pi/" class="mono rail-all"> 查看全部 40 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases/">版本发布</a></li> <li><a href="/zh/projects/">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">中文归档</a></li>   <li><a href="/zh/chapters/">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li>  </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy/">隐私政策</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release Note 版权归上游项目所有。</span> <a href="/zh/privacy/">隐私政策</a> <span>静态站点 · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

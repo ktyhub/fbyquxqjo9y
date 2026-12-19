@@ -1,0 +1,540 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>keycloak 26.6.0 排期评估（中文解读） — STAGS NextStack</title><meta name="description" content="如果您需要外部到内部的令牌交换、更少的每个 client；OAuth SPIFFE client 身份验证仍为预览版。提供的摘录没有列出任何删除或强制重大更改，但使用 Keycloak 的旧 Arquillian"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/keycloak/keycloak_26.6.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/keycloak/keycloak_26.6.0/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/zh/release_note/keycloak/keycloak_26.6.0/"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="keycloak 26.6.0 排期评估（中文解读） — STAGS NextStack"><meta property="og:description" content="如果您需要外部到内部的令牌交换、更少的每个 client；OAuth SPIFFE client 身份验证仍为预览版。提供的摘录没有列出任何删除或强制重大更改，但使用 Keycloak 的旧 Arquillian"><meta property="og:url" content="https://www.stags.cn/zh/release_note/keycloak/keycloak_26.6.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/keycloak/keycloak_26.6.0/#article","headline":"keycloak 26.6.0 排期评估（中文解读）","datePublished":"2026-04-08","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/keycloak/keycloak"},"opinion":"如果您需要外部到内部的令牌交换、更少的每个 client；OAuth SPIFFE client 身份验证仍为预览版。"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/projects/">项目</a><a href="/zh/releases/">版本发布</a><a href="/zh/topics/">专题</a><a href="/zh/compare/">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/projects/" class="navmenu-item">项目</a><a href="/zh/releases/" class="navmenu-item">版本发布</a><a href="/zh/topics/" class="navmenu-item">专题</a><a href="/zh/compare/" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/zh/release_note/keycloak/keycloak_26.6.0/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/zh/">首页</a> <span class="sep">/</span> <a href="/zh/projects/">项目</a> <span class="sep">/</span> <a href="/zh/releases/keycloak/">keycloak</a> </nav> <h1 class="detail-title"> <span class="p">keycloak</span> 26.6.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/zh/releases/keycloak/">项目版本记录<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息">  <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">编辑解读</span>  <span class="sep" aria-hidden="true"></span> <span>6938 字 · 18 分钟阅读</span>   <span class="trust-mark">原创解读</span> </div> <div class="detail-meta"> <span class="chip chip--minor">小版本</span> <span><span class="k">发布时间</span>2026年4月8日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/keycloak/keycloak_26.6.0/">复制链接</button> </div> </header> <div class="article-body">  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAGS 解读</p> <div class="verdict-hd"> <h2 id="verdict-h">升级判断</h2> <span class="verdict-level level-schedule">可排期</span> </div> <p class="verdict-text">如果您需要外部到内部的令牌交换、更少的每个 client；OAuth SPIFFE client 身份验证仍为预览版。</p> <div class="verdict-row"> <span class="verdict-k">适用对象</span> <span class="verdict-tags"> <span class="tag">如果您需要外部到内部的令牌交换、更少的每个 client</span><span class="tag">细粒度管理员权限添加了 Groups 范围</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">风险提醒</span> <span>提供的摘录没有列出任何删除或强制重大更改，但使用 Keycloak 的旧 Arquillian</span> </div>   </section>  <figure data-strength="strong" aria-labelledby="map-h" class="diagram"> <span id="变更架构图" class="anchor-keep" aria-hidden="true"></span> <h2 id="map-h">变更架构图</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：keycloak 26.6.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">keycloak 26.6.0 · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">用户层变更概览</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">支持的身份和治理功能</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">支持的身份和治理功能</text>
+<rect x="493.3" y="54" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">新集成仍然是可选的</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">新集成仍然是可选的 </text>
+<rect x="804.7" y="54" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">管理控制和令牌内容</text>
+<text x="818.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">管理控制和令牌内容 </text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">应用层变更概览</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="455.0" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">滚动升级和运行时操作</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">滚动升级和运行时操作</text>
+<rect x="649.0" y="186" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">业务流程</text>
+<text x="663.0" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">能力层变更概览</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">核心引擎</text>
+<text x="196.0" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="649.0" y="318" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">鉴权机制</text>
+<text x="663.0" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">数据层变更概览</text>
+<rect x="182.0" y="450" width="455.0" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">升级影响 - 这是一个实</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">需要受支持的功能或更平滑的滚</text>
+<rect x="649.0" y="450" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">配置存储</text>
+<text x="663.0" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">按维护窗口升级</text>
+</svg></div> <figcaption>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1 id="keycloak-2660">keycloak 26.6.0</h1>
+
+<h2 id="亮点">亮点</h2>
+<p><strong>结论先行</strong>：如果您需要外部到内部的令牌交换、更少的每个 client；OAuth SPIFFE client 身份验证仍为预览版。</p>
+<ul>
+<li>
+<p><strong>支持的身份和治理功能</strong> - <code>JWT Authorization Grant</code> (<code>RFC 7523</code>)、使用外部 OIDC IdP 或 Kubernetes 服务帐户断言的联合 client 身份验证以及 YAML 定义的 <code>Workflows</code> 从预览版升级为受支持。如果您需要外部到内部的令牌交换、更少的每个 client 密钥或自动用户/client 生命周期管理，请升级； OAuth SPIFFE client 身份验证仍为预览版。</p>
+</li>
+<li>
+<p><strong>新集成仍然是可选的</strong> — <code>Identity Brokering APIs V2</code>（预览版）改进了外部令牌检索，作为 <code>legacy Token Exchange V1</code> 内部到外部用例的替代方案。 <code>step-up-authentication-saml</code> 添加了 SAML 逐步身份验证（预览版），而 <code>OAuth Client ID Metadata Document (CIMD)</code> 支持对于 MCP <code>2025-11-25</code> 及更高版本来说是实验性的。</p>
+</li>
+<li>
+<p><strong>管理控制和令牌内容</strong> — 组织获得隔离的组层次结构、基于 IdP 声明的组分配以及 OIDC 令牌和 SAML 断言中的组成员资格。细粒度管理员权限添加了 <code>Groups</code> 范围 <code>manage-membership-of-members</code>，而不更改现有的 <code>manage-membership</code>； client 机密可以来自 <code>Vault SPI</code>，并且可选的“启用 LDAP 密码策略”设置现在会提示强制 LDAP 密码重置，而不是忽略它们。</p>
+</li>
+<li>
+<p><strong>滚动升级和运行时操作</strong> - 默认情况下支持并启用同一 <code>major.minor</code> 流内的零停机补丁升级； Keycloak Operator 部署应将更新策略设置为 <code>Auto</code>。优雅的 HTTP 关闭默认为一秒延迟和一秒超时，因此请针对您的反向代理调整这些。数据库 CLI 选项现在涵盖 TLS 和超时，在启动时检查 UTF-8，并在迁移期间探测报告 <code>UP</code>。支持 <code>OpenJDK 25</code>，但服务器映像保留在 FIPS 的 <code>OpenJDK 21</code> 上。</p>
+</li>
+<li>
+<p><strong>升级影响</strong> - 这是一个实质性的功能版本：需要受支持的功能或更平滑的滚动升级的团队有明确的理由采用它，而不受影响的部署可以推迟。提供的摘录没有列出任何删除或强制重大更改，但使用 Keycloak 的旧 Arquillian 测试基础设施的项目需要迁移到 <code>Keycloak Test Framework</code>；在继续之前，请查看单独的升级和数据库迁移指南。</p>
+</li>
+</ul>
+<div>
+    <h2>亮点</h2>
+<div class="段落">
+<p>此版本为 Keycloak 的用户和管理员提供了新功能。此版本的亮点是：</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>JWT 授权授予</strong>，使用外部签名的 JWT 断言启用外部到内部的令牌交换。</p>
+</li>
+<li>
+<p><strong>联合 client 身份验证</strong>，无需在 Keycloak 中管理单独的 client 机密。</p>
+</li>
+<li>
+<p><strong>工作流程</strong>，使管理员能够自动执行领域管理任务，例如用户和 client 生命周期管理。</p>
+</li>
+<li>
+<p><strong>零停机补丁发布</strong>，允许在次要版本流中滚动更新，而无需服务停机。</p>
+</li>
+<li>
+<p><strong>Keycloak 测试框架</strong>，取代了之前基于 Arquillian 的解决方案。</p>
+</li>
+</ul>
+</div>
+<div class="段落">
+<p>所有这些功能现已得到完全支持，并且不再提供预览版。
+请继续阅读以了解有关每个新功能的更多信息。
+如果您要从以前的版本升级，<a href="https://www.keycloak.org/docs/latest/upgrading/index.html">另请查看升级指南中列出的更改</a>。</p>
+</div>
+<div类=“sect2”>
+<h3 id="_security_and_standards">安全和标准</h3>
+<div类=“sect3”>
+<h4 id="_jwt_authorization_grant_supported">JWT 授权授予（支持）</h4>
+<div class="段落">
+<p>JWT 授权授予 (<a href="https://datatracker.ietf.org/doc/html/rfc7523">RFC 7523</a>) 旨在实现外部到内部的令牌交换用例。此授权允许使用外部签名的 JWT 断言来请求 OAuth 2.0 访问令牌。</p>
+</div>
+<div class="段落">
+<p>在此版本中，JWT 授权授予从预览版升级为支持版。有关更多详细信息，请参阅 <a href="https://www.keycloak.org/securing-apps/jwt-authorization-grant">JWT 授权授予指南</a>。</p>
+</div>
+</div类=“sect3”></div类=“sect2”></div>
+<div类=“sect3”>
+<h4 id="_federated_client_authentication_supported">联合 client 身份验证（支持）</h4>
+<div class="段落">
+<p>一旦与另一个颁发者存在 trust 关系，联合 client 身份验证允许 clients 利用现有凭据。它消除了为 Keycloak 中的每个 client 分配和管理单独机密的需要。</p>
+</div>
+<div class="段落">
+<p>联合 client 身份验证现已升级为支持，包括支持由外部 OpenID Connect 身份提供商和 Kubernetes 服务帐户发出的 client 断言。</p>
+</div>
+<div class="段落">
+<p>由于 OAuth SPIFFE Client 身份验证规范仍处于草案状态，因此此功能仍然是 Keycloak 中的预览功能。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_new_guide_about_demonstrating_proof_of_possession_dpop">有关展示所有权证明 (DPoP) 的新指南</h4>
+<div class="段落">
+<p>保护应用程序指南中的 OAuth 2.0 演示所有权证明 (DPoP) 的新指南提供了有关如何通过限制令牌发送者来降低令牌被盗风险的信息。</p>
+</div>
+<div class="段落">
+<p>有关更多详细信息，请参阅<a href="https://www.keycloak.org/nightly/securing-apps/dpop">使用 DPoP 保护应用程序</a>。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_identity_brokering_apis_v2_preview">身份经纪 APIs V2（预览版）</h4>
+<div class="段落">
+<p>此版本中引入了身份代理 APIs 的新预览版本 2。当在身份验证过程中使用代理时，Keycloak 允许您存储外部身份提供商发出的令牌和响应。应用程序可以调用特定端点来检索这些令牌，而这些令牌又可用于获取额外的用户信息或调用外部 trust 域中的端点。新版本改进了令牌检索端点，以替代内部到外部令牌交换（<a href="https://www.keycloak.org/securing-apps/token-exchange#_legacy-token-exchange">旧令牌交换 V1</a> 的用例）。</p>
+</div>
+<div class="段落">
+<p>有关详细信息，请参阅《服务器开发人员指南》中的<a href="https://www.keycloak.org/docs/26.6.0/server_development/#_identity-brokering-apis">身份代理 APIs</a> 章节。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_step_up_authentication_for_saml_preview">SAML 的逐步身份验证（预览版）</h4>
+<div class="段落">
+<p>功能<code>step-up-authentication-saml</code>扩展了逐步身份验证以包括SAML协议和clients。此功能处于预览模式。更多信息请参阅<a href="https://www.keycloak.org/docs/26.6.0/server_admin/#_step-up-authentication-saml">服务器管理指南</a>。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_oauth_client_id_metadata_document_experimental">OAuth Client ID 元数据文档（实验）</h4>
+<div class="段落">
+<p><a href="https://www.ietf.org/archive/id/draft-ietf-oauth-client-id-metadata-document-01.html">OAuth Client ID 元数据文档 (CIMD)</a> 是一项新兴标准，它定义了用于描述 OAuth 2.0 client 元数据的 JSON 文档格式。自版本 2025-11-25 起，模型上下文协议 (MCP) 需要授权服务器才能符合 CIMD。 Keycloak 现在包括对 CIMD 的实验性支持，使其能够充当 MCP 版本 2025-11-25 或更高版本的授权服务器。</p>
+</div>
+<div class="段落">
+<p>请参阅<a href="https://www.keycloak.org/securing-apps/mcp-authz-server">与模型上下文协议 (MCP) 集成</a>，了解包括 CIMD 在内的更新指南。</p>
+</div>
+<div class="段落">
+<p>非常感谢<a href="[github.com/tnorimat">Takashi](https://github.com/tnorimat">Takashi) Norimatsu</a>的贡献。</p>
+</div>
+
+
+<div类=“sect2”>
+<h3 id="_administration">管理</h3>
+<div类=“sect3”>
+<h4 id="_workflows_supported">工作流程（支持）</h4>
+<div class="段落">
+<p>工作流程允许管理员自动化和编排领域管理任务，将身份治理和管理 (IGA) 的关键功能引入 Keycloak。通过以 YAML 格式定义工作流，您可以根据事件、条件和计划自动执行领域资源（例如用户和 clients）的生命周期。</p>
+</div>
+<div class="段落">
+<p>在此版本中，工作流程从预览版升级为受支持版。此版本还包括新的内置步骤、故障排除指南以及对工作流引擎的各种改进。</p>
+</div>
+<div class="段落">
+<p>有关更多详细信息，请参阅服务器管理指南中的<a href="https://www.keycloak.org/docs/26.6.0/server_admin/#_managing_workflows">管理工作流</a>一章。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_organization_groups">组织群组</h4>
+<div class="段落">
+<p>组织现在支持独立的组层次结构，允许每个组织管理自己的团队和部门，而不会在整个领域出现命名冲突。此更新包括身份提供程序映射器，可根据外部声明自动将联合用户分配到组织组。当请求组织上下文时，组成员身份会自动包含在 OIDC 令牌和 SAML 断言中。</p>
+</div>
+<div class="段落">
+<p>有关更多详细信息，请参阅<a href="https://www.keycloak.org/docs/26.6.0/server_admin/#_managing_groups_">管理组织群组</a>指南。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_new_groups_scope_for_user_membership_changes">用户成员身份更改的新群组范围</h4>
+<div class="段落">
+<p>细粒度管理权限 (FGAP) 现在包含一个新的<code>组</code>范围：<code>manage-membership-of-members</code>。</p>
+</div>
+<div class="段落">
+<p>此作用域现在用作组端桥，用于根据用户当前的组成员身份评估用户端<code>manage-group-membership</code> 权限。
+现有的 <code>manage-membership</code> 范围保留其目标组成员资格管理操作的当前行为。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_looking_up_client_secrets_via_the_vault_spi">通过 Vault SPI 查找 client 机密</h4>
+<div class="段落">
+<p>现在可以通过 Vault SPI 管理和查找 clients 的秘密。</p>
+</div>
+<div class="段落">
+<p>感谢 <a href="[github.com/tsaarni">Tero](https://github.com/tsaarni">Tero) Saarni</a> 贡献此更改。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_forcing_password_change_for_ldap_users">强制 LDAP 用户更改密码</h4>
+<div class="段落">
+<p>现在初步支持 LDAP 密码策略控制。
+支持仅限于当 LDAP 服务器指示必须更改密码时提示用户更新密码。
+此前，Keycloak 让用户进入并忽略强制密码重置。
+LDAP 高级设置中有一个新的可选设置“启用 LDAP 密码策略”来启用此功能。</p>
+</div>
+<div class="段落">
+<p>感谢 <a href="[github.com/tsaarni">Tero](https://github.com/tsaarni">Tero) Saarni</a> 贡献此更改。</p>
+</div>
+
+
+<div类=“sect2”>
+<h3 id="_configuring_and_running">配置和运行</h3>
+<div类=“sect3”>
+<h4 id="_java_25_support">Java 25 支持</h4>
+<div class="段落">
+<p>Keycloak 现在支持与 OpenJDK 25 一起运行。
+服务器容器镜像目前继续使用 OpenJDK 21 以支持 FIPS 模式。有关详细信息，请参阅
+FIPS 指南中的注释。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_zero_downtime_patch_releases_supported">零停机补丁版本（支持）</h4>
+<div class="段落">
+<p>零停机补丁版本允许您在同一<code>major.minor</code>版本流中升级到较新的补丁版本时执行滚动更新，而无需服务停机。</p>
+</div>
+<div class="段落">
+<p>在此版本中，零停机补丁版本已提升为支持并默认启用。
+使用 Keycloak Operator 时，请将更新策略设置为<code>自动</code>以受益于此功能。</p>
+</div>
+<div class="段落">
+<p>有关 Operator 配置的更多详细信息，请参阅<a href="https://www.keycloak.org/operator/rolling-updates">通过滚动更新避免停机</a>指南。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_installation_instructions_for_cloudnativepg">CloudNativePG 安装说明</h4>
+<div class="段落">
+<p>对于在 Kubernetes 上运行 Keycloak 的用户，现在提供了有关如何利用 CloudNativePG Operator 在 Kubernetes 上部署 PostgreSQL 数据库以及如何将 Keycloak 连接到数据库的指南。</p>
+</div>
+<div class="段落">
+<p>有关详细信息，请参阅《高可用性指南》中的<a href="https://www.keycloak.org/nightly/high-availability/single-cluster/deploy-cnpg">在多个可用区中部署 CloudNativePG</a>。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_simplified_database_operations">简化的数据库操作</h4>
+<div class="段落">
+<p>几个新的命令行选项简化了 Keycloak 的数据库操作，并且无需使用原始 JDBC 连接选项：</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>为数据库连接配置 TLS。</p>
+</li>
+<li>
+<p>数据库连接超时。</p>
+</li>
+<li>
+<p>生产就绪默认值的事务超时。</p>
+</li>
+</ul>
+</div>
+<div class="段落">
+<p>它还在启动时验证数据库的 UTF-8 字符编码是否正确，如果情况不正确，则打印警告。</p>
+</div>
+<div class="段落">
+<p>在 Kubernetes 等编排器上运行时，启动和活动探针会在数据库迁移期间返回 UP，从而无需在升级期间调整探针，从而简化了升级。</p>
+</div>
+<div class="段落">
+<p>有关各个方面的更多详细信息，请参阅迁移指南。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_graceful_shutdown_of_http_stack">正常关闭 HTTP 堆栈</h4>
+<div class="段落">
+<p>为了允许滚动更新配置更改或版本更新，Keycloak 节点的正常关闭可防止用户在登录时看到错误响应或在节点关闭时刷新其令牌。</p>
+</div>
+<div class="段落">
+<p>从此版本开始，Keycloak 支持 HTTP 堆栈的正常关闭。
+这包括在收到终止信号后延迟关闭、在此期间耗尽 HTTP/1.1 和 HTTP/2 连接的连接，以及完成正在进行的请求的关闭超时。</p>
+</div>
+<div class="段落">
+<p>默认关闭延迟和关闭超时各一秒。
+这应该非常适合反向代理使用 TLS 边缘终止或重新加密的设置，并且反向代理会收到有关 Keycloak 节点与 Keycloak 节点同时关闭的通知。
+这是常见的设置，例如在 Kubernetes 环境中。</p>
+</div>
+<div class="段落">
+<p>用户应根据其代理设置调整这些值。
+有关详细信息，请参阅反向代理指南中的<a href="https://www.keycloak.org/server/reverseproxy#graceful-http-shutdown">正常 HTTP 关闭</a>部分。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_new_kcraw_prefix_for_environment_variables_to_preserve_literal_values">环境变量的新 <code>KCRAW_</code> 前缀用于保留文字值</h4>
+<div class="段落">
+<p>Keycloak 现在支持环境变量的 <code>KCRAW_</code> 前缀，以完全按照写入方式保留包含 <code>$</code> 字符的值，而无需表达式求值。</p>
+</div>
+<div class="段落">
+<p>使用标准 <code>KC_</code> 前缀时，Keycloak（通过 SmallRye Config）计算值中的表达式（例如，解析 <code>${some_key}</code> 并将 <code>$$</code> 折叠为 <code>$</code>）。
+这可以静默修改由秘密管理器或编排工具注入的密码或秘密，而手动 escaping 不可行。</p>
+</div>
+<div class="段落">
+<p>设置 <code>KCRAW_<key></key></code> 而不是 <code>KC_<key></key></code> 会完全保留所提供的值。</p>
+</div>
+<div class="段落">
+<p>有关详细信息，请参阅服务器配置指南中的<a href="https://www.keycloak.org/server/configuration#kcraw-prefix">保留带有 KCRAW_ 前缀的文字值</a>部分。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_automatic_reload_of_lists_with_disallowed_passwords">自动重新加载包含不允许的密码的列表</h4>
+<div class="段落">
+<p>当不允许的密码列表（也称为黑名单）发生更改时，会自动重新加载。这避免了列表更改时重新启动服务器的需要。</p>
+</div>
+<div class="段落">
+<p>感谢 <a href="[github.com/tsaarni">Tero](https://github.com/tsaarni">Tero) Saarni</a> 贡献此更改。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_automatic_truststore_initialization_on_kubernetes_and_openshift">Kubernetes 和 OpenShift 上自动 truststore 初始化</h4>
+<div class="段落">
+<p>Keycloak 现在在 Kubernetes 或 OpenShift 上运行时自动发现并 trust 集群证书颁发机构，无需操作员预先配置 truststore。</p>
+</div>
+<div class="段落">
+<p>如果容器文件系统中存在以下证书，则会在启动时将以下证书添加到系统 truststore 中：</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>/var/run/secrets/kubernetes.io/serviceaccount/ca.crt</code>（Kubernetes 服务帐户 CA）</p>
+</li>
+<li>
+<p><code>/var/run/secrets/kubernetes.io/serviceaccount/service-ca.crt</code>（OpenShift 服务 CA）</p>
+</li>
+</ul>
+</div>
+<div class="段落">
+<p>此行为默认启用，可以通过服务器选项 <code>--truststore-kubernetes-enabled=true|false</code> 进行控制（默认值：<code>true</code>）。</p>
+</div>
+<div class="段落">
+<p>大多数部署不需要任何操作。如果您之前依赖 Operator 来管理这些 truststore 条目，那么服务器现在可以直接执行相同的功能。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_client_certificate_lookup_providers_for_traefik_and_envoy">适用于 Traefik 和 Envoy 的 Client 证书查找提供商</h4>
+<div class="段落">
+<p>您现在可以为 Traefik 和 Envoy 代理使用新的 client 证书查找提供程序。
+有关详细信息，请参阅文档的<a href="https://www.keycloak.org/server/reverseproxy#_enabling_client_certificate_lookup">启用 Client 证书查找</a>部分。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_configurable_kubernetes_service_name_and_port_in_the_keycloak_operator">Keycloak Operator 中可配置的 Kubernetes 服务名称和端口</h4>
+<div class="段落">
+<p>Keycloak Operator 现在支持覆盖它为 Keycloak 部署创建的 Kubernetes 服务的名称和端口。</p>
+</div>
+<div class="段落">
+<p>以前，服务名称始终派生为 <code><cr-name>-service</cr-name></code>，并且服务端口始终与容器端口匹配。
+您现在可以使用 <code>spec.http.serviceName</code>、<code>spec.http.serviceHttpsPort</code> 和 <code>spec.http.serviceHttpPort</code> 字段来
+独立配置这些。</p>
+</div>
+<div class="段落">
+<p>有关更多详细信息，请参阅<a href="https://www.keycloak.org/operator/advanced-configuration">高级配置</a>指南。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_sensitive_information_is_not_displayed_in_the_http_access_log">敏感信息不显示在 HTTP 访问日志中</h4>
+<div class="段落">
+<p>如果您使用 HTTP 访问日志记录功能，则会忽略敏感信息。
+这意味着“授权”HTTP 标头中的令牌和特定的敏感 cookie 不会显示。</p>
+</div>
+<div class="段落">
+<p>有关详细信息，请参阅<a href="https://www.keycloak.org/server/logging#http-access-logging">配置 HTTP 访问日志记录</a>。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_configurable_log_file_rotation">可配置的日志文件轮换</h4>
+<div class="段落">
+<p>现在可以在使用 Keycloak 的内置文件日志记录处理程序时配置日志文件轮换。
+这包括一个完全禁用日志轮换的简单选项，这在使用 <code>logrotate</code> 等外部日志轮换解决方案时非常有用。</p>
+</div>
+<div class="段落">
+<p>要禁用日志文件轮转：</p>
+</div>
+<div class="listingblock">
+<div类=“内容”>
+<pre class="highlight"><code class="language-bash" data-lang="bash">bin/kc.sh start --log="console,file" --log-file-rotation-enabled=false</code></pre>
+</div类=“内容”></div>
+
+<div class="段落">
+<p>有关详细信息，请参阅<a href="https://www.keycloak.org/server/logging/file">文件日志记录</a>指南。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_http_access_logs_in_a_dedicated_file">HTTP 访问日志位于专用文件中</h4>
+<div class="段落">
+<p>HTTP 访问日志现在可以写入专用文件，与服务器日志分开。
+这使得独立处理和归档访问日志以进行安全审核和合规性监控变得更加容易。</p>
+</div>
+<div class="段落">
+<p>有关详细信息，请参阅<a href="https://www.keycloak.org/server/logging#http-access-logging">配置 HTTP 访问日志记录</a>。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_customizable_service_fields_in_json_log_output">JSON 日志输出中的可自定义服务字段</h4>
+<div class="段落">
+<p>Keycloak 现在提供本机选项来自定义所有日志处理程序（控制台、文件和系统日志）中 JSON 日志输出中的 <code>service.name</code> 和 <code>service.environment</code> 字段。</p>
+</div>
+<div class="段落">
+<p>以前，使用 ECS 格式时，无法通过 Keycloak 配置覆盖 <code>service.name</code> 和 <code>service.environment</code>。
+这使得将 JSON 日志字段与 OpenTelemetry 资源属性对齐变得困难。</p>
+</div>
+<div class="段落">
+<p>您现在可以使用 <code>log-service-name</code> 和 <code>log-service-environment</code> 设置这些字段。</p>
+</div>
+<div class="段落">
+<p>有关详细信息，请参阅<a href="https://www.keycloak.org/server/logging#customize-service-fields">配置日志记录</a>指南。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_new_and_updated_translations">新翻译和更新翻译</h4>
+<div class="段落">
+<p>添加了印度尼西亚语和亚美尼亚语的新翻译。热烈欢迎这些语言的新语言维护者！
+瑞典语翻译还有新的语言维护者，他们翻译了所有剩余的消息密钥。非常感谢！</p>
+</div>
+<div class="段落">
+<p>在<a href="https://www.keycloak.org/translations">翻译状态页面</a>上关注翻译进度，帮助翻译，并阅读有关如何添加其他语言的翻译指南。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_right_to_left_language_support_in_the_account_ui">帐户界面中从右到左的语言支持</h4>
+<div class="段落">
+<p>几个版本之前的登录 UI、管理 UI 和电子邮件模板中添加了对从右到左 (RTL) 语言的支持。此版本向帐户 UI 添加了初始 RTL 支持，从而完成了这项工作。</p>
+</div>
+
+
+<div类=“sect2”>
+<h3 id="_observability">可观测性</h3>
+<div类=“sect3”>
+<h4 id="_telemetry_configuration_via_the_keycloak_cr">通过 Keycloak CR 进行遥测配置</h4>
+<div class="段落">
+<p>Keycloak 现在支持在使用 Operator 时通过 Keycloak CR 配置 OpenTelemetry 属性。
+这些属性在可用的 OpenTelemetry 组件之间共享 - 日志、指标和跟踪。</p>
+</div>
+<div class="段落">
+<p>有关更多详细信息，请参阅<a href="https://www.keycloak.org/observability/telemetry">使用 OpenTelemetry 集中您的可观测性堆栈</a>指南。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_custom_request_headers_for_opentelemetry">OpenTelemetry 的自定义请求标头</h4>
+<div class="段落">
+<p>现在可以设置请求标头以通过 OpenTelemetry 协议 (OTLP) 导出遥测数据。
+这主要用于在请求中提供令牌。</p>
+</div>
+<div class="段落">
+<p>您可以通过 <code>telemetry-header-</code></p><header> 通配符选项指定这些标头，该选项接受任何自定义标头名称。
+或者，对 OpenTelemetry 日志使用 <code>telemetry-logs-header-</code><header><code></code> 或对 OpenTelemetry 指标使用 <code>telemetry-metrics-header-</code><header><code></code>。<p></p>
+</header></header></header></div>
+<div class="段落">
+<p>有关更多详细信息，请参阅<a href="https://www.keycloak.org/observability/telemetry">使用 OpenTelemetry 集中您的可观测性堆栈</a>指南。</p>
+</div>
+
+<div类=“sect3”>
+<h4 id="_service_monitor_annotations_and_labels_via_the_keycloak_cr">通过 Keycloak CR 的服务监视器注释和标签</h4>
+<div class="段落">
+<p>现在可以在使用 Operator 时通过 Keycloak CR 配置服务监视器标签和注释。</p>
+</div>
+<div class="段落">
+<p>有关更多详细信息，请参阅<a href="https://www.keycloak.org/operator/advanced-configuration#_servicemonitor">高级配置操作符</a>指南。</p>
+</div>
+
+
+<div类=“sect2”>
+<h3 id="_extension_development">扩展开发</h3>
+<div类=“sect3”>
+<h4 id="_keycloak_test_framework_supported">Keycloak 测试框架（支持）</h4>
+<div class="段落">
+<p>现在完全支持基于 JUnit 6 的 Keycloak 测试框架。</p>
+</div>
+<div class="段落">
+<p>它取代了之前基于 Arquillian 和 JUnit 4 构建的解决方案。
+该框架在幕后处理 Keycloak、数据库以及任何注入的资源（例如领域和 clients）的生命周期。</p>
+</div>
+<div class="段落">
+<p>测试只需声明他们想要什么，包括特定配置，框架会处理其余的事情。</p>
+</div>
+<div class="段落">
+<p>有关详细信息，请参阅<a href="[github.com/keycloak/keycloak/tree/main/test-framework#readme">Keycloak](https://github.com/keycloak/keycloak/tree/main/test-framework#readme">Keycloak) 测试框架</a>。</p>
+</div>
+
+
+<h2>升级</h2>
+<p>升级之前，请参阅<a href="https://www.keycloak.org/docs/latest/upgrading/#migration-changes">迁移指南</a>以获取完整的更改列表。</p>
+<h2>所有已解决的问题</h2>
+<h3>已弃用的功能</h3>
+<ul>
+<li><a href="[#45156](https://github.com/keycloak/keycloak/issues/45156)">#45156</a> 弃用令牌交换 v1 </li>
+</ul></section>  <p class="upstream-link"> <a href="https://github.com/keycloak/keycloak/releases/tag/26.6.0" target="_blank" rel="noopener"> 变更清单 · GitHub 原文 <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> 来源 · 已校对 </h2>  </div> <dl class="trust-source-dl"> <div> <dt>上游仓库</dt> <dd><a href="https://github.com/keycloak/keycloak" target="_blank" rel="noopener">keycloak/keycloak<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>变更清单</dt> <dd><a href="https://github.com/keycloak/keycloak/releases/tag/26.6.0" target="_blank" rel="noopener">GitHub 原文<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>来源</dt> <dd>原创解读</dd> </div> </dl> </section> </div> <p class="muted attribution"> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation"> <a href="/zh/release_note/keycloak/keycloak_26.6.1/"> <span class="k">← 下一个</span> <span class="t">26.6.1</span> </a> <a href="/zh/release_note/keycloak/keycloak_26.5.7/"> <span class="k">上一个 →</span> <span class="t">26.5.7</span> </a> </nav> <aside class="ad-slot" aria-label="广告"><div class="ad-slot-label">广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">来源</div> <ul class="rail-list"> <li> <a href="https://github.com/keycloak/keycloak/releases/tag/26.6.0" target="_blank" rel="noopener"> <span>GitHub 原文</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/keycloak/keycloak" target="_blank" rel="noopener"> <span>keycloak/keycloak</span> <span class="d" aria-hidden="true">↗</span> </a> </li>   </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">版本历史</summary> <ul class="rail-list"> <li> <a href="/zh/release_note/keycloak/keycloak_26.8.2/"> <span class="v">26.8.2</span> <span class="d">26-11-05</span> </a> </li><li> <a href="/zh/release_note/keycloak/keycloak_26.8.1/"> <span class="v">26.8.1</span> <span class="d">26-10-13</span> </a> </li><li> <a href="/zh/release_note/keycloak/keycloak_26.8.0/"> <span class="v">26.8.0</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/zh/release_note/keycloak/keycloak_26.7.5/"> <span class="v">26.7.5</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/zh/release_note/keycloak/keycloak_26.7.4/"> <span class="v">26.7.4</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/zh/release_note/keycloak/keycloak_26.7.3/"> <span class="v">26.7.3</span> <span class="d">26-08-31</span> </a> </li><li> <a href="/zh/release_note/keycloak/keycloak_26.7.2/"> <span class="v">26.7.2</span> <span class="d">26-08-19</span> </a> </li><li> <a href="/zh/release_note/keycloak/keycloak_26.7.1/"> <span class="v">26.7.1</span> <span class="d">26-08-05</span> </a> </li> </ul> <a href="/zh/releases/keycloak/" class="mono rail-all"> 查看全部 16 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases/">版本发布</a></li> <li><a href="/zh/projects/">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">中文归档</a></li>   <li><a href="/zh/chapters/">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li>  </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy/">隐私政策</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release Note 版权归上游项目所有。</span> <a href="/zh/privacy/">隐私政策</a> <span>静态站点 · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

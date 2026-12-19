@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>trl v1.7.0 版本解读 — STAGS NextStack</title><meta name="description" content="trl v1.7.0 · 变更架构图"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/trl/trl_v1.7.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/trl/trl_v1.7.0/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/zh/release_note/trl/trl_v1.7.0/"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="trl v1.7.0 版本解读 — STAGS NextStack"><meta property="og:description" content="trl v1.7.0 · 变更架构图"><meta property="og:url" content="https://www.stags.cn/zh/release_note/trl/trl_v1.7.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/trl/trl_v1.7.0/#article","headline":"trl v1.7.0 版本解读","datePublished":"2026-06-25","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/trl"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/projects/">项目</a><a href="/zh/releases/">版本发布</a><a href="/zh/topics/">专题</a><a href="/zh/compare/">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/projects/" class="navmenu-item">项目</a><a href="/zh/releases/" class="navmenu-item">版本发布</a><a href="/zh/topics/" class="navmenu-item">专题</a><a href="/zh/compare/" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/zh/release_note/trl/trl_v1.7.0/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/zh/">首页</a> <span class="sep">/</span> <a href="/zh/projects/">项目</a> <span class="sep">/</span> <a href="/zh/releases/trl/">trl</a> </nav> <h1 class="detail-title"> <span class="p">trl</span> v1.7.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/zh/releases/trl/">项目版本记录<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">内容来自上游发布说明，未经人工改写</span>  <span class="sep" aria-hidden="true"></span> <span class="k">上游仓库</span> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener">huggingface/trl<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>3512 字 · 9 分钟阅读</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">小版本</span> <span><span class="k">发布时间</span>2026年6月25日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/trl/trl_v1.7.0/">复制链接</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram"> <span id="变更架构图" class="anchor-keep" aria-hidden="true"></span> <h2 id="map-h">变更架构图</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：trl v1.7.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">trl v1.7.0 · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">用户可见的配置项、CLI</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="338.8" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SFTConfig</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">默认需手动设置 loss_t</text>
+<text x="340.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">默认解析为 chunked_</text>
+<text x="340.8" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#5846</text>
+<rect x="368.8" y="54" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="525.6" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="382.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">trust_rem</text>
+<text x="382.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">需通过多个独立 kwarg </text>
+<text x="527.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="382.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">训练器配置统一 trust_</text>
+<text x="527.6" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#5802</text>
+<rect x="555.6" y="54" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="712.4" cy="70" r="5" fill="var(--live)"></circle>
+<text x="569.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Idefics3 </text>
+<text x="569.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无 generation 标</text>
+<text x="714.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">{% generation </text>
+<text x="714.4" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#5871</text>
+<rect x="742.4" y="54" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="899.2" cy="70" r="5" fill="var(--live)"></circle>
+<text x="756.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">trl[harbo</text>
+<text x="756.4" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无</text>
+<text x="901.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增 trl[harbor]</text>
+<text x="901.2" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6018</text>
+<rect x="929.2" y="54" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="943.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">GRPOConfi</text>
+<text x="943.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">v1.4 已弃用的分页分支，</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="943.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">仍可用但发 FutureWa</text>
+<text x="1088.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#5765</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">训练流程、会话编排与实验</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="307.7" cy="202" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">GMPO 训练器</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无</text>
+<text x="309.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">实验性几何平均策略优化训练器</text>
+<text x="309.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6078</text>
+<rect x="337.7" y="186" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="351.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AsyncGRPO</text>
+<text x="351.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">旧的 2 调用权重转移流程</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="351.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">驱动 vLLM ≥0.22.</text>
+<text x="465.3" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#5892</text>
+<rect x="493.3" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AsyncGRPO</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">右填充最长序列</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">支持无填充路径，展平批次并用</text>
+<text x="621.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#5854</text>
+<rect x="649.0" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">KTO 与 DPO</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">KTO 在 pad_to_m</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">与 DPO 完全对齐，指标移</text>
+<text x="776.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6029,#6030,#6033,#6034,#6035,#6080,#6093,#6148,#6149,#6150,#6152,#6160,#6163</text>
+<rect x="804.7" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="930.3" cy="202" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Harbor 实验</text>
+<text x="818.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无</text>
+<text x="932.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">trl.experiment</text>
+<text x="932.3" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6018</text>
+<rect x="960.3" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="202" r="5" fill="var(--live)"></circle>
+<text x="974.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">evaluate(</text>
+<text x="974.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不接受与训练器相同的数据集类</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="974.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">接受与训练器相同的数据集类型</text>
+<text x="1088.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6116</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">核心训练引擎、损失计算、</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="307.7" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MoE 辅助损失</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">GRPO/RLOO/Asyn</text>
+<text x="309.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">通过 model_init_</text>
+<text x="309.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6083,#6085</text>
+<rect x="337.7" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="351.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">GRPO/RLOO</text>
+<text x="351.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">use_transforme</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="351.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">use_transforme</text>
+<text x="465.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#5765</text>
+<rect x="493.3" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SFT 标签构建</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">标签构建在整理器中</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">移至数据集准备阶段，单个批量</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6037</text>
+<rect x="649.0" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="334" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">内置奖励助手</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增 get_repetit</text>
+<text x="776.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6058,#6066</text>
+<rect x="804.7" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="930.3" cy="334" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">LFM2-VL 多</text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">GRPO/RLOO 不支持 </text>
+<text x="932.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">端到端支持 LFM2-VL </text>
+<text x="932.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6114</text>
+<rect x="960.3" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="974.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">JSD 蒸馏损失</text>
+<text x="974.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">梯度累积下未归一化</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="974.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">通过 num_items_i</text>
+<text x="1088.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6006</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">依赖版本、推理引擎兼容性</text>
+<rect x="182.0" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="338.8" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">vLLM 版本兼容</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不支持 vLLM 0.19.</text>
+<text x="340.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">支持 0.19.1、0.20</text>
+<text x="340.8" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6107,#6108,#6119,#6153,#6109,#6154</text>
+<rect x="368.8" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="525.6" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="382.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">transform</text>
+<text x="382.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无最低版本要求（连续配料相关</text>
+<text x="527.6" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="382.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">连续配料需要 transfo</text>
+<text x="527.6" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#5765</text>
+<rect x="555.6" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="712.4" cy="466" r="5" fill="var(--live)"></circle>
+<text x="569.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SDPO 指标平均</text>
+<text x="569.6" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">对记录指标求平均时包含 Na</text>
+<text x="714.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">删除 NaN 值，与 GRP</text>
+<text x="714.4" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6055</text>
+<rect x="742.4" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="899.2" cy="466" r="5" fill="var(--live)"></circle>
+<text x="756.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Rollout 工</text>
+<text x="756.4" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">固定 aiohttp 限制</text>
+<text x="901.2" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">设为 max(100, ma</text>
+<text x="901.2" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#5861</text>
+<rect x="929.2" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="943.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">预标记化数据集路径</text>
+<text x="943.2" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">带掩码列的预标记化数据集走不</text>
+<text x="1088.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="943.2" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">与普通数据集经历相同的标签构</text>
+<text x="1088.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6037</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">值得升级：SFT 默认 loss_type 带来约 30% VRAM 节省、MoE 辅助损失修复与 vLLM 新版本兼容是实质性改进，且默认行为变更无需手动迁移。</text>
+</svg></div> <figcaption>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1 id="trl-v170">trl v1.7.0</h1>
+
+<h2 id="特点">特点</h2>
+<h3 id="sft-默认-loss_type-现在是-chunked_nll">SFT 默认 <code>loss_type</code> 现在是 <code>"chunked_nll"</code></h3>
+<p>v1.6中宣布的翻盖已经落地。设置 <code>loss_type</code> 是可选的，默认值现在解析为 <code>"chunked_nll"</code> — 使每个 <code>SFTTrainer</code> 的运行峰值 VRAM 平均减少约 30%（在大词汇量型号上高达约 50%）**，挂钟时间为中性或稍快。无需采取任何行动。
+当 <code>use_liger_kernel=True</code> 时，自动解析会回退到 <code>"nll"</code>（两条路径不兼容）。如果你想要旧的行为 - 例如对于自定义头 - 明确固定它：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#0E1116">SFTConfig(</span><span style="color:#702C00">loss_type</span><span style="color:#A0111F">=</span><span style="color:#032563">"nll"</span><span style="color:#0E1116">)</span></span></code></pre>
+<p>作者：@qgallouedec，<a href="https://github.com/huggingface/trl/pull/5846">#5846</a></p>
+<h3 id="moe-grpo--rloo--asyncgrpo-中的辅助损失">MoE GRPO / RLOO / AsyncGRPO 中的辅助损失</h3>
+<p>训练后 MoE 模型现在正确包含路由器负载平衡辅助损耗，与模型自身的参考转发和 <code>SFTTrainer</code> 相匹配。通过 <code>model_init_kwargs</code> 启用：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#0E1116">GRPOConfig(</span></span>
+<span class="line"><span style="color:#023B95">    ...</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#702C00">    model_init_kwargs</span><span style="color:#A0111F">=</span><span style="color:#0E1116">{</span><span style="color:#032563">"output_router_logits"</span><span style="color:#0E1116">: </span><span style="color:#023B95">True</span><span style="color:#0E1116">, </span><span style="color:#032563">"router_aux_loss_coef"</span><span style="color:#0E1116">: </span><span style="color:#023B95">0.001</span><span style="color:#0E1116">},</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span></code></pre>
+<p>通过 <code>_get_per_token_logps_and_entropies</code> 进行检测（现在返回一个 3 元组，包括 <code>aux_loss</code>），将每个训练器匹配的梯度累积缩放折叠到保单损失中，并记录为 <code>aux_loss</code>。 AsyncGRPO 通过分块 LM 头路径中的 <code>load_balancing_loss_func</code> 重新计算它（与 SFT 的分块路径相同）。
+由 @AmineDiro 在 <a href="https://github.com/huggingface/trl/pull/6083">#6083</a>, 加上 <code>router_aux_loss_coef</code> 配置接线 由 @qgallouedec 在 <a href="https://github.com/huggingface/trl/pull/6085">#6085</a></p>
+<h3 id="新实验性-gmpo-培训师">新实验性 GMPO 培训师</h3>
+<p><a href="https://huggingface.co/papers/2507.20673">几何平均策略优化</a> 登陆实验训练器。将 GRPO 的每个标记的重要性比率算术平均值替换为 <strong>序列级几何平均值</strong>（clipped 对数比率的平均值，然后是 <code>exp</code>）； clipping是一种单边优势标志，应用于对数空间。每张纸默认 <code>epsilon=0.4</code>。</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> trl.experimental.gmpo </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> GMPOConfig, GMPOTrainer</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">trainer </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> GMPOTrainer(</span></span>
+<span class="line"><span style="color:#702C00">    model</span><span style="color:#A0111F">=</span><span style="color:#032563">"Qwen/Qwen3-4B"</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#702C00">    args</span><span style="color:#A0111F">=</span><span style="color:#0E1116">GMPOConfig(</span><span style="color:#702C00">epsilon</span><span style="color:#A0111F">=</span><span style="color:#023B95">0.4</span><span style="color:#0E1116">),</span></span>
+<span class="line"><span style="color:#702C00">    reward_funcs</span><span style="color:#A0111F">=</span><span style="color:#0E1116">accuracy_reward,</span></span>
+<span class="line"><span style="color:#702C00">    train_dataset</span><span style="color:#A0111F">=</span><span style="color:#0E1116">dataset,</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span></code></pre>
+<p>作者：@raghulchandramouli，<a href="https://github.com/huggingface/trl/pull/6078">#6078</a></p>
+<h3 id="grpo--rloo-中的变形金刚连续配料">GRPO / RLOO 中的变形金刚连续配料</h3>
+<p><code>use_transformers_paged</code> 在 v1.4 中已弃用；它现在被适当的<a href="https://huggingface.co/docs/transformers/main/en/main_classes/text_generation#transformers.GenerationMixin.generate_batch">变压器连续配料</a>取代。旧分支默默地绕过重要性采样校正（<code>logprobs = None</code>）；新路径从 <code>output.logprobs</code> 捕获 logprobs 并公开 <code>ContinuousBatchingConfig</code> 用于 KV 缓存调整。</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#0E1116">GRPOConfig(</span></span>
+<span class="line"><span style="color:#023B95">    ...</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#702C00">    use_transformers_continuous_batching</span><span style="color:#A0111F">=</span><span style="color:#023B95">True</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#702C00">    transformers_continuous_batching_config</span><span style="color:#A0111F">=</span><span style="color:#0E1116">{</span></span>
+<span class="line"><span style="color:#032563">        "use_cuda_graph"</span><span style="color:#0E1116">: </span><span style="color:#023B95">False</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#032563">        "max_memory_percent"</span><span style="color:#0E1116">: </span><span style="color:#023B95">0.4</span><span style="color:#0E1116">,  </span><span style="color:#66707B"># leave headroom for training</span></span>
+<span class="line"><span style="color:#0E1116">    },</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span></code></pre>
+<p>基准测试（Llama-3.2-1B-Instruct、A100 80GB、GSM8K）：<strong>1.25× 在 N=64 代</strong>速度更快，<strong>-16 GB 峰值 VRAM</strong> 与默认 <code>generate()</code> 相比。当 N ≥ 32 且完成长度可变时使用。
+<code>use_transformers_paged=True</code> 仍然可以工作并使用 <code>FutureWarning</code> 转发到新标志。需要 <code>transformers>=5.8.0</code>。
+作者：@sergiopaniego，<a href="https://github.com/huggingface/trl/pull/5765">#5765</a></p>
+<h3 id="asyncgrpo与-vllm--0220-的本机权重同步">AsyncGRPO：与 vLLM ≥ 0.22.0 的本机权重同步</h3>
+<p><code>WeightTransferClient</code> 现在驱动 vLLM 的本机 <a href="https://docs.vllm.ai/en/latest/training/weight_transfer/">4 相 RL 权重转移 API</a>，而不是旧的 2 调用流程：<code>pause(mode="keep")</code> → <code>start_weight_update</code> → 线程 <code>update_weights</code> + NCCL 广播 → <code>finish_weight_update</code> → <code>resume</code>。在 H100 上跨单节点、FSDP2×4 + TP=4 和 2 节点 FSDP2×4 + DP=2×TP=4 进行端到端验证（权重同步时间 ≈ 0.18-0.8 s）。
+作者：@AmineDiro，<a href="https://github.com/huggingface/trl/pull/5892">#5892</a></p>
+<h3 id="asyncgrpo-中的无填充训练">AsyncGRPO 中的无填充训练</h3>
+<p>AsyncGRPO 现在支持 SFT 已有的相同无填充路径。展平批次并使用基于 <code>position_ids</code> 的文档边界，而不是右填充最长序列 - 对异构长度工作负载有意义的加速和内存节省。
+作者：@qgallouedec，<a href="https://github.com/huggingface/trl/pull/5854">#5854</a></p>
+<h3 id="实验性港口整合">实验性港口整合</h3>
+<p>新的 <code>trl.experimental.harbor</code> 适配器可通过 <code>environment_factory</code> 将 <a href="https://www.harborframework.com">Harbor</a> 代理任务套件插入 <code>GRPOTrainer</code>。与 OpenReward 集成相同的模式 — 一种规格连接所有三个训练器插槽：</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> trl </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> GRPOConfig, GRPOTrainer</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> trl.experimental.harbor </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> HarborSpec</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">spec </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> HarborSpec(</span><span style="color:#032563">"AdithyaSK/data_agent_rl_environment_train"</span><span style="color:#0E1116">, </span><span style="color:#702C00">agent</span><span style="color:#A0111F">=</span><span style="color:#032563">"bash"</span><span style="color:#0E1116">, </span><span style="color:#702C00">num_tasks</span><span style="color:#A0111F">=</span><span style="color:#023B95">64</span><span style="color:#0E1116">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">trainer </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> GRPOTrainer(</span></span>
+<span class="line"><span style="color:#702C00">    model</span><span style="color:#A0111F">=</span><span style="color:#032563">"Qwen/Qwen3-4B"</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#702C00">    args</span><span style="color:#A0111F">=</span><span style="color:#0E1116">GRPOConfig(</span><span style="color:#702C00">num_generations</span><span style="color:#A0111F">=</span><span style="color:#023B95">8</span><span style="color:#0E1116">, </span><span style="color:#702C00">max_steps</span><span style="color:#A0111F">=</span><span style="color:#023B95">50</span><span style="color:#0E1116">, </span><span style="color:#702C00">max_tool_calling_iterations</span><span style="color:#A0111F">=</span><span style="color:#023B95">25</span><span style="color:#0E1116">),</span></span>
+<span class="line"><span style="color:#702C00">    train_dataset</span><span style="color:#A0111F">=</span><span style="color:#0E1116">spec.train_dataset,</span></span>
+<span class="line"><span style="color:#702C00">    environment_factory</span><span style="color:#A0111F">=</span><span style="color:#0E1116">spec.environment_factory,</span></span>
+<span class="line"><span style="color:#702C00">    reward_funcs</span><span style="color:#A0111F">=</span><span style="color:#0E1116">spec.reward_funcs,</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span></code></pre>
+<p>内置 <code>bash</code> 线束，以及 <code>jupyter</code> 和 <code>terminal_notes</code> 示例线束。由新的 <code>trl[harbor]</code> extra 控制。
+作者：@adithya-s-k 在 <a href="https://github.com/huggingface/trl/pull/6018">#6018</a></p>
+<h3 id="训练器配置中的-trust_remote_code">训练器配置中的 <code>trust_remote_code</code></h3>
+<p>训练器配置上的单个 <code>trust_remote_code: bool = False</code> 字段现在涵盖了 <strong>整个负载表面</strong> - 模型、处理器/分词器、参考模型、奖励模型、奖励分词器、教师 - 而不是强迫用户通过几个独立的 kwarg 字典来将其线程化。</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#0E1116">SFTConfig(</span><span style="color:#702C00">trust_remote_code</span><span style="color:#A0111F">=</span><span style="color:#023B95">True</span><span style="color:#0E1116">)</span></span></code></pre>
+<p>删除 <code>ModelConfig.trust_remote_code</code> 以避免组合数据类时出现重复的 <code>--trust_remote_code</code>； CLI 行为不变。
+作者：@qgallouedec，<a href="https://github.com/huggingface/trl/pull/5802">#5802</a></p>
+<h3 id="kto--dpo-对齐测试评估sync_ref_model">KTO ↔ DPO 对齐：测试、评估、sync_ref_model</h3>
+<p>毕业前的最后一个对齐周期：KTO 现在在 <code>pad_to_multiple_of</code>、<code>sync_ref_model</code>、<code>evaluate()</code>、方法顺序/签名、度量放置（全部移至 <code>_compute_loss</code>）以及真实文本 + VLM（包括多图像）测试套件上与 DPO 具有同等性。
+全部由 @albertvillanova 发布的 PR：#6029、#6030、#6033、#6034、#6035、#6080、#6093、#6148、#6149、#6150、#6152、#6160、#6163。</p>
+<h3 id="grpo--rloo-中的-lfm2-vl-多模式输入">GRPO / RLOO 中的 LFM2-VL 多模式输入</h3>
+<p>GRPO 和 RLOO 现在支持 <a href="https://huggingface.co/LiquidAI/LFM2-VL-1.6B">LFM2-VL</a> 端到端多模式输入。
+作者：@zwischenraum，<a href="https://github.com/huggingface/trl/pull/6114">#6114</a></p>
+<h3 id="新的内置奖励助手">新的内置奖励助手</h3>
+<ul>
+<li><code>get_repetition_penalty_reward</code> 由 @qgallouedec 在 <a href="https://github.com/huggingface/trl/pull/6058">#6058</a></li>
+<li><code>get_cosine_scaled_reward</code> 由 @qgallouedec 在 <a href="https://github.com/huggingface/trl/pull/6066">#6066</a></li>
+</ul>
+<h3 id="sft-重构在数据集准备期间构建标签">SFT 重构：在数据集准备期间构建标签</h3>
+<p>标签构建从整理器移出并进入数据集准备，因此“可训练的内容”恰好在一个地方定义。单个批处理的 <code>map</code> 会生成一个 <code>labels</code> 列，其中每个令牌在每个适用掩码为 1 时保留其 ID，否则为 <code>-100</code>。 Plain LM 保持存储中立；带有掩码列的预标记化数据集现在会经历相同的路径。修复#3927 的第 1 步。
+通过 @0xadvait 在 <a href="https://github.com/huggingface/trl/pull/6037">#6037</a></p>
+<h3 id="idefics3-聊天模板">Idefics3 聊天模板</h3>
+<p><code>{% generation %}</code>-Idefics3 的标记训练模板，启用 <code>assistant_only_loss=True</code>。
+作者：@aazizyan 在 <a href="https://github.com/huggingface/trl/pull/5871">#5871</a></p></section>  <p class="upstream-link"> <a href="https://github.com/huggingface/trl/releases/tag/v1.7.0" target="_blank" rel="noopener"> 变更清单 · GitHub 原文 <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> 来源 · 已校对 </h2>  </div> <dl class="trust-source-dl"> <div> <dt>上游仓库</dt> <dd><a href="https://github.com/huggingface/trl" target="_blank" rel="noopener">huggingface/trl<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>变更清单</dt> <dd><a href="https://github.com/huggingface/trl/releases/tag/v1.7.0" target="_blank" rel="noopener">GitHub 原文<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>来源</dt> <dd>上游仓库</dd> </div> </dl> </section> </div> <p class="muted attribution"> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation"> <a href="/zh/release_note/trl/trl_v1.7.1/"> <span class="k">← 下一个</span> <span class="t">v1.7.1</span> </a> <span></span> </nav> <aside class="ad-slot" aria-label="广告"><div class="ad-slot-label">广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">来源</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/trl/releases/tag/v1.7.0" target="_blank" rel="noopener"> <span>GitHub 原文</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span>huggingface/trl</span> <span class="d" aria-hidden="true">↗</span> </a> </li>   </ul> </div>  <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">本页目录</summary> <nav> <a href="#变更架构图" class>变更架构图</a><a href="#特点" class>特点</a><a href="#sft-默认-loss_type-现在是-chunked_nll" class="lv3">SFT 默认 loss_type 现在是 &quot;chunked_nll&quot;</a><a href="#moe-grpo--rloo--asyncgrpo-中的辅助损失" class="lv3">MoE GRPO / RLOO / AsyncGRPO 中的辅助损失</a><a href="#新实验性-gmpo-培训师" class="lv3">新实验性 GMPO 培训师</a><a href="#grpo--rloo-中的变形金刚连续配料" class="lv3">GRPO / RLOO 中的变形金刚连续配料</a><a href="#asyncgrpo与-vllm--0220-的本机权重同步" class="lv3">AsyncGRPO：与 vLLM ≥ 0.22.0 的本机权重同步</a><a href="#asyncgrpo-中的无填充训练" class="lv3">AsyncGRPO 中的无填充训练</a><a href="#实验性港口整合" class="lv3">实验性港口整合</a><a href="#训练器配置中的-trust_remote_code" class="lv3">训练器配置中的 trust_remote_code</a><a href="#kto--dpo-对齐测试评估sync_ref_model" class="lv3">KTO ↔ DPO 对齐：测试、评估、sync_ref_model</a><a href="#grpo--rloo-中的-lfm2-vl-多模式输入" class="lv3">GRPO / RLOO 中的 LFM2-VL 多模式输入</a><a href="#新的内置奖励助手" class="lv3">新的内置奖励助手</a><a href="#sft-重构在数据集准备期间构建标签" class="lv3">SFT 重构：在数据集准备期间构建标签</a><a href="#idefics3-聊天模板" class="lv3">Idefics3 聊天模板</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">版本历史</summary> <ul class="rail-list"> <li> <a href="/zh/release_note/trl/trl_v1.18.2/"> <span class="v">v1.18.2</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/zh/release_note/trl/trl_v1.18.1/"> <span class="v">v1.18.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/zh/release_note/trl/trl_v1.18.0/"> <span class="v">v1.18.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/zh/release_note/trl/trl_v1.17.1/"> <span class="v">v1.17.1</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/zh/release_note/trl/trl_v1.17.0/"> <span class="v">v1.17.0</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/zh/release_note/trl/trl_v1.16.0/"> <span class="v">v1.16.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/zh/release_note/trl/trl_v1.15.0/"> <span class="v">v1.15.0</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/zh/release_note/trl/trl_v1.14.2/"> <span class="v">v1.14.2</span> <span class="d">26-10-06</span> </a> </li> </ul> <a href="/zh/releases/trl/" class="mono rail-all"> 查看全部 20 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases/">版本发布</a></li> <li><a href="/zh/projects/">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">中文归档</a></li>   <li><a href="/zh/chapters/">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li>  </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy/">隐私政策</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release Note 版权归上游项目所有。</span> <a href="/zh/privacy/">隐私政策</a> <span>静态站点 · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>netdata v2.12.2 升级判断（中文解读） — STAGS NextStack</title><meta name="description" content="Functions 或动态配置用户得升并改严格 JSON；其余可等。YAML/表单/纯文本请求体会被拒绝是破坏性变更。影响 Functions、动态配置、严格JSON"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/netdata/netdata_v2.12.2/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/netdata/netdata_v2.12.2/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/zh/release_note/netdata/netdata_v2.12.2/"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="netdata v2.12.2 升级判断（中文解读） — STAGS NextStack"><meta property="og:description" content="Functions 或动态配置用户得升并改严格 JSON；其余可等。YAML/表单/纯文本请求体会被拒绝是破坏性变更。影响 Functions、动态配置、严格JSON"><meta property="og:url" content="https://www.stags.cn/zh/release_note/netdata/netdata_v2.12.2/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/netdata/netdata_v2.12.2/#article","headline":"netdata v2.12.2 升级判断（中文解读）","datePublished":"2026-10-23","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/netdata/netdata"},"opinion":"Functions 或动态配置用户得升并改严格 JSON；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/projects/">项目</a><a href="/zh/releases/">版本发布</a><a href="/zh/topics/">专题</a><a href="/zh/compare/">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/projects/" class="navmenu-item">项目</a><a href="/zh/releases/" class="navmenu-item">版本发布</a><a href="/zh/topics/" class="navmenu-item">专题</a><a href="/zh/compare/" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/zh/release_note/netdata/netdata_v2.12.2/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/zh/">首页</a> <span class="sep">/</span> <a href="/zh/projects/">项目</a> <span class="sep">/</span> <a href="/zh/releases/netdata/">netdata</a> </nav> <h1 class="detail-title"> <span class="p">netdata</span> v2.12.2 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/zh/releases/netdata/">项目版本记录<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息">  <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">编辑解读</span>  <span class="sep" aria-hidden="true"></span> <span>1890 字 · 5 分钟阅读</span>   <span class="trust-mark">原创解读</span> </div> <div class="detail-meta"> <span class="chip chip--patch">修订</span> <span><span class="k">发布时间</span>2026年10月23日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/netdata/netdata_v2.12.2/">复制链接</button> </div> </header> <div class="article-body">  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">STAGS 解读</p> <div class="verdict-hd"> <h2 id="verdict-h">升级判断</h2> <span class="verdict-level level-upgrade">建议升级</span> </div> <p class="verdict-text">Functions 或动态配置用户得升并改严格 JSON；其余可等</p> <div class="verdict-row"> <span class="verdict-k">适用对象</span> <span class="verdict-tags"> <span class="tag">Functions</span><span class="tag">动态配置</span><span class="tag">严格JSON</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">风险提醒</span> <span>YAML/表单/纯文本请求体会被拒绝是破坏性变更</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">证据链接</span> <span class="verdict-links"> <a href="https://github.com/netdata/netdata/pull/24285" target="_blank" rel="noopener">证据链接 1<span class="ext" aria-hidden="true">↗</span></a> </span> </div>  </section>  <figure data-strength="strong" aria-labelledby="map-h" class="diagram"> <span id="变更架构图" class="anchor-keep" aria-hidden="true"></span> <h2 id="map-h">变更架构图</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)"> · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Cloud 状态与告警传</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="70" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">子节点掉线状态</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">断开后仍在 Cloud 显示</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">等待时间为预期重启时间的 1</text>
+<text x="465.3" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#24285</text>
+<rect x="493.3" y="54" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="70" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MQTT 拒绝的告警</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">离线/缓冲区满状态变化被静默</text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">改为重试，快照发送前用一致性</text>
+<text x="776.7" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#24343</text>
+<rect x="804.7" y="54" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="70" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">重连退避</text>
+<text x="818.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">退避值以秒返回却按毫秒睡，约</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">最长退到 20 分钟，修正包</text>
+<text x="1088.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#24224</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">严格 JSON 与 AP</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Functions/动态</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">接受 YAML、表单数据或纯</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">必须是严格 JSON（RFC</text>
+<text x="465.3" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#24409</text>
+<rect x="493.3" y="186" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">非严格 JSON 保存项</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">保存后重新应用成功</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">重新应用失败并记录警告</text>
+<text x="776.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#24410</text>
+<rect x="804.7" y="186" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="202" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">contexts dim</text>
+<text x="818.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">忽略名字等于 id 的指标，</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修正过滤</text>
+<text x="1088.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#24245</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Kubernetes、健</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">告警图表泄漏</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">每轮评估刷新最后访问时间，过</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">不再误刷新，图表可回收</text>
+<text x="465.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#24273</text>
+<rect x="493.3" y="318" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="334" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">健康状态持久化</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">每次状态变化泄漏 prepa</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复泄漏与绑定</text>
+<text x="776.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#24223</text>
+<rect x="804.7" y="318" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SNMPv3 报文</text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">跳过必需认证或使用非 USM</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">拒绝并计为 usm_fail</text>
+<text x="1088.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#24188</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">查询层级与平台构建</text>
+<rect x="182.0" y="450" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="466" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">高层级点隐藏</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">错过精确边界时多隐藏一个层级</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修正边界与空行</text>
+<text x="465.3" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#24405</text>
+<rect x="493.3" y="450" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="466" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">dbengine gor</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">损坏页导致清理卡住或死锁</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">拒绝损坏页</text>
+<text x="776.7" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#24310</text>
+<rect x="804.7" y="450" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="466" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">aarch64 静态构建</text>
+<text x="818.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">未应用 Cortex-A53</text>
+<text x="1088.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">应用 835769/8434</text>
+<text x="1088.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#24051</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">破坏性变更要求 Functions/动态配置调用方改用严格 JSON，Cloud 告警与父子流用户强烈建议升级。</text>
+</svg></div> <figcaption>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1 id="netdata-v2122">netdata v2.12.2</h1>
+<blockquote>
+<p><strong>这个项目是干啥的</strong>：一个开源实时监控工具，能看服务器和容器的CPU、内存等各项指标，给想盯紧机器状态的运维人员用。</p>
+</blockquote>
+
+<h2 id="亮点">亮点</h2>
+<ul>
+<li><strong>破坏性变更——Functions 与动态配置必须用严格 JSON</strong>（#24409、#24410）— Function 和动态配置的请求体现在必须是严格 JSON（RFC 8259）；YAML、表单数据或纯文本会返回 HTTP 400，保存的非严格 JSON 动态配置会重新应用失败并记录警告。请求体在交给插件和流式子节点处会再次校验，所以混合版本部署里父节点和子节点都要升级。<code>go.d.plugin</code> 侧也不再让看起来像插件命令的请求体行劫持、取消或卡死 Function 调用。用非 JSON 载荷脚本化调用这些 API 的人，升级前必须修好调用方。</li>
+<li><strong>Netdata Cloud：子节点掉线、告警丢失、重连风暴</strong>（#24285、#24343、#24224、#24340、#24341、#24252）— 子节点与 Parent 断开后可能仍在 Cloud 里显示”在线”，因为状态更新安排在设置离线标记之前；现在等待时间为预期重启时间的 125%，上限 30 秒，未知重启时间时不再用零延迟定时器。被 MQTT 拒绝的告警状态变化（离线/缓冲区满）以前会静默丢弃，现在会重试；快照在发送前由一次一致性查询构建。重连退避之前返回的是秒却按毫秒睡，导致每秒重试约一次而不是最长退到 20 分钟；计数器回绕时又复用了包 id 1；<code>t-rx</code> 也不再为 0。依赖 Cloud 传递告警或父子流式传输的用户强烈建议升级——这些是正确性 bug，不是新功能。</li>
+<li><strong>Kubernetes 与健康检查：图表泄漏和静默失效的告警</strong>（#24273、#24223、#24402）— 告警评估每轮都会刷新图表的最后访问时间，导致带告警的过期图表永远清不掉，pod 频繁变更时 <code>k8s.cgroup</code> 图表和 Parent 元数据不断增长。健康状态持久化在没有 ACLK 的主机上每次状态变化都泄漏一个 prepared statement，还把 64 位事件 id 当 32 位绑定，并回退到事件 id 0。另外，删除 <code>web-1</code> 会把仍在运行的 <code>web-10</code>…<code>web-19</code> 的图表一起删掉，<code>k8s_state_deployment_condition_available</code> 这类告警会在没有任何可见错误的情况下停摆。K8s 运维应升级；否则陈旧图表越堆越多，告警覆盖悄悄丢失。</li>
+<li><strong>数据库与查询正确性</strong>（#24405、#24406、#24245、#24202、#24342、#24310、#24227、#24344）— 当采集器错过精确边界时，更高层级的点会多隐藏一个层级周期；旧层级提前耗尽时，查询在剩余范围内会返回空行（SES/DES 不再拉伸过期值）。<code>/api/v1/context</code> 和 <code>/api/v1/contexts</code> 上的 <code>dimensions=</code> 过滤会忽略名字等于 id 的指标——大多数指标都是这样——而 <code>instance@node_id</code> 权重模式什么也匹配不到。<code>/api/v1/info</code> 读分析字符串时没加锁（可能 use-after-free）；dbengine 现在会拒绝损坏的 gorilla 页，清理过程不再卡住或死锁。用长范围查询、context/weights API 或图表变更频繁的话值得升级。</li>
+<li><strong>采集器、安全与平台构建</strong>（#24188、#24217、#24051、#24243、#24212、#24207、#24387、#24390、#24294）— 跳过必需认证或使用非 USM 模型的 SNMPv3 报文现在会被拒绝并计为 <code>usm_failures</code>（不予确认、不注册 engine ID），community string/passphrase 也不再写进调试日志。单条格式错误的外部插件输出不再让插件一直禁用到重启（10 × <code>update_every</code>，只有连续无有效输出或 10 次连续失败才禁用）；<code>/proc/diskstats</code> 的 discard/flush 检测和 <code>proc.plugin</code> 开销（在不可 seek 的 <code>/proc</code> 上约 9%，例如 Ubuntu 24.04 HWE 6.14）得到修复。关键是静态 <strong>aarch64</strong> 构建现在会应用 Cortex-A53 勘误 835769/843419 的绕行方案（包括 Rust），避免树莓派 3 / ODROID-C2 启动时 <code>SIGILL</code>；Windows 打包 MSYS2 <code>msys2-runtime</code> 3.6.11 的 <code>msys-2.0.dll</code>，IBM MQ 客户端升级到 9.4.5.1。ARM 静态版和 Windows 用户应专门为启动崩溃升级；都不沾边的单节点用户可以当作常规、非紧急补丁——但这确实是 bug 修复版本，不是重新打标或仅改元数据的空操作。</li>
+</ul></section>  <p class="upstream-link"> <a href="https://github.com/netdata/netdata/releases/tag/v2.12.2" target="_blank" rel="noopener"> 变更清单 · GitHub 原文 <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> 来源 · 已校对 </h2>  </div> <dl class="trust-source-dl"> <div> <dt>上游仓库</dt> <dd><a href="https://github.com/netdata/netdata" target="_blank" rel="noopener">netdata/netdata<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>变更清单</dt> <dd><a href="https://github.com/netdata/netdata/releases/tag/v2.12.2" target="_blank" rel="noopener">GitHub 原文<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>证据链接</dt> <dd> <a href="https://github.com/netdata/netdata/pull/24285" target="_blank" rel="noopener">证据链接 1<span class="ext" aria-hidden="true">↗</span></a> </dd> </div> <div> <dt>来源</dt> <dd>原创解读</dd> </div> </dl> </section> </div> <p class="muted attribution"> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation"> <a href="/zh/release_note/netdata/netdata_v2.12.3/"> <span class="k">← 下一个</span> <span class="t">v2.12.3</span> </a> <a href="/zh/release_note/netdata/netdata_v2.12.1/"> <span class="k">上一个 →</span> <span class="t">v2.12.1</span> </a> </nav> <aside class="ad-slot" aria-label="广告"><div class="ad-slot-label">广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">来源</div> <ul class="rail-list"> <li> <a href="https://github.com/netdata/netdata/releases/tag/v2.12.2" target="_blank" rel="noopener"> <span>GitHub 原文</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/netdata/netdata" target="_blank" rel="noopener"> <span>netdata/netdata</span> <span class="d" aria-hidden="true">↗</span> </a> </li>   </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">版本历史</summary> <ul class="rail-list"> <li> <a href="/zh/release_note/netdata/netdata_v2.12.3/"> <span class="v">v2.12.3</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/zh/release_note/netdata/netdata_v2.12.2/" aria-current="true"> <span class="v">v2.12.2</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/zh/release_note/netdata/netdata_v2.12.1/"> <span class="v">v2.12.1</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/zh/release_note/netdata/netdata_2.12.0/"> <span class="v">v2.12.0</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/zh/release_note/netdata/netdata_v2.11.1/"> <span class="v">v2.11.1</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/zh/release_note/netdata/netdata_2.11.0/"> <span class="v">v2.11.0</span> <span class="d">26-08-12</span> </a> </li><li> <a href="/zh/release_note/netdata/netdata_2.10.4/"> <span class="v">v2.10.4</span> <span class="d">26-07-15</span> </a> </li><li> <a href="/zh/release_note/netdata/netdata_2.10.3/"> <span class="v">v2.10.3</span> <span class="d">26-04-27</span> </a> </li> </ul> <a href="/zh/releases/netdata/" class="mono rail-all"> 查看全部 21 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases/">版本发布</a></li> <li><a href="/zh/projects/">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">中文归档</a></li>   <li><a href="/zh/chapters/">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li>  </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy/">隐私政策</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release Note 版权归上游项目所有。</span> <a href="/zh/privacy/">隐私政策</a> <span>静态站点 · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="zh-CN" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-pi v18.22.1 版本解读 — STAGS NextStack</title><meta name="description" content="oh-my-pi v18.22.1 · 变更架构图"><meta name="keywords" content="开源项目版本发布, Release Note, 更新日志聚合, 破坏性变更, 弃用提醒, Kafka 版本, Spring Boot 版本, Kubernetes 版本"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/zh/release_note/oh-my-pi/oh-my-pi_v18.22.1/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/zh/releases.xml"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/oh-my-pi/oh-my-pi_v18.22.1/"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/zh/release_note/oh-my-pi/oh-my-pi_v18.22.1/"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-pi v18.22.1 版本解读 — STAGS NextStack"><meta property="og:description" content="oh-my-pi v18.22.1 · 变更架构图"><meta property="og:url" content="https://www.stags.cn/zh/release_note/oh-my-pi/oh-my-pi_v18.22.1/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"zh-CN","description":"STAGS 索引基础设施与 AI 开源项目的 Release Note：破坏性变更、弃用与迁移说明，汇成一个英文优先的信息流。","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/zh/release_note/oh-my-pi/oh-my-pi_v18.22.1/#article","headline":"oh-my-pi v18.22.1 版本解读","datePublished":"2026-11-17","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/can1357/oh-my-pi"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">跳到正文</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/zh/" class="brand" aria-label="STAGS NextStack — 开源项目版本发布情报"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/zh/projects/">项目</a><a href="/zh/releases/">版本发布</a><a href="/zh/topics/">专题</a><a href="/zh/compare/">对比</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="打开菜单"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="主导航"> <a href="/zh/projects/" class="navmenu-item">项目</a><a href="/zh/releases/" class="navmenu-item">版本发布</a><a href="/zh/topics/" class="navmenu-item">专题</a><a href="/zh/compare/" class="navmenu-item">对比</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="搜索版本"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">搜索</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="语言"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">中</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="语言"> <p class="langmenu-head">语言</p> <a class="langmenu-item" href="/zh/release_note/oh-my-pi/oh-my-pi_v18.22.1/" hreflang="zh-Hans" lang="zh-CN" aria-current="true" data-on="true"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/zh/">首页</a> <span class="sep">/</span> <a href="/zh/projects/">项目</a> <span class="sep">/</span> <a href="/zh/releases/oh-my-pi/">oh-my-pi</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-pi</span> v18.22.1 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/zh/releases/oh-my-pi/">项目版本记录<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">内容来自上游发布说明，未经人工改写</span>  <span class="sep" aria-hidden="true"></span> <span class="k">上游仓库</span> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener">can1357/oh-my-pi<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>7222 字 · 19 分钟阅读</span>    </div> <div class="detail-meta"> <span class="chip chip--patch">修订</span> <span><span class="k">发布时间</span>2026年11月17日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/zh/release_note/oh-my-pi/oh-my-pi_v18.22.1/">复制链接</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram"> <span id="变更架构图" class="anchor-keep" aria-hidden="true"></span> <h2 id="map-h">变更架构图</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="变更架构图：oh-my-pi v18.22.1" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">oh-my-pi v18.22.1 · 变更架构图</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">变更</text>
+<rect x="623" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="640" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">移除/破坏</text>
+<rect x="725" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="742" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">新增/修复</text>
+<rect x="827" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="844" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">未变更</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">用户层</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">用户可见的 CLI 命令</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="307.7" cy="70" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">providers</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">无该设置，无密钥服务始终可用</text>
+<text x="309.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">默认启用的设置，可禁用以将网</text>
+<rect x="337.7" y="54" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="70" r="5" fill="var(--live)"></circle>
+<text x="351.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">live.endp</text>
+<text x="351.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">实时语音依赖 Codex/C</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">可配置任意 OpenAI R</text>
+<rect x="493.3" y="54" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">/continue</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">/continue 可能恢复</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">/continue 恢复当前</text>
+<rect x="649.0" y="54" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="70" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">/restart </text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">重启后不经过原始启动器</text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">通过原始启动器重启，恢复的会</text>
+<rect x="804.7" y="54" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="930.3" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">eval comm</text>
+<text x="818.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">参数校验宽松，提交未更改仓库</text>
+<text x="932.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="818.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">严格校验参数（未知选项抛 T</text>
+<rect x="960.3" y="54" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="974.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">pi-coding</text>
+<text x="974.3" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">应用层</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">代理会话编排、子代理、浏</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="338.8" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">子代理浏览器上下文</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">子代理在用户的 Chrome</text>
+<text x="340.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">默认使用自己的浏览器上下文，</text>
+<rect x="368.8" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="525.6" cy="202" r="5" fill="var(--live)"></circle>
+<text x="382.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Git 提交流程</text>
+<text x="382.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">合并等操作期间可能创建不正确</text>
+<text x="527.6" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">操作进行中或冲突时拒绝提交，</text>
+<rect x="555.6" y="186" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="712.4" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="569.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">浏览器任务指导</text>
+<text x="569.6" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">指导提供时机不固定</text>
+<text x="714.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">首次浏览器调用后自动提供，调</text>
+<rect x="742.4" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="899.2" cy="202" r="5" fill="var(--live)"></circle>
+<text x="756.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">浏览器中继</text>
+<text x="756.4" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">可能无法识别清空并隐藏在选项</text>
+<text x="901.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">改进隐藏框架错误识别，选项卡</text>
+<rect x="929.2" y="186" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="943.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">浏览器任务编排</text>
+<text x="943.2" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">能力层</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">模型请求适配、鉴权凭据、</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="338.8" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Anthropic</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">扩展自定义 api 上的模型</text>
+<text x="340.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">通过 remoteCompa</text>
+<text x="340.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#19580</text>
+<rect x="368.8" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="525.6" cy="334" r="5" fill="var(--live)"></circle>
+<text x="382.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Anthropic</text>
+<text x="382.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">不支持请求特定的 beta </text>
+<text x="527.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">buildAnthropic</text>
+<rect x="555.6" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="712.4" cy="334" r="5" fill="var(--live)"></circle>
+<text x="569.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">OAuth 鉴权</text>
+<text x="569.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">OAuthPrompt 无登</text>
+<text x="714.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">新增 riskAcknowl</text>
+<rect x="742.4" y="318" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="899.2" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="756.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">OpenAI Co</text>
+<text x="756.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">客户端版本固定，格式与旧版 </text>
+<text x="901.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="756.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">自动跟踪最新兼容 @open</text>
+<rect x="929.2" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="943.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">提供者错误处理</text>
+<text x="943.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">失败的工具调用作为拒绝解释反</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="943.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">不再将失败工具调用作为拒绝解</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">数据层</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">模型目录元数据、凭据存储</text>
+<rect x="182.0" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="338.8" cy="466" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">pi-目录 模型元</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Factory Droid </text>
+<text x="340.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">修复 Muse Spark </text>
+<rect x="368.8" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="525.6" cy="466" r="5" fill="var(--live)"></circle>
+<text x="382.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">使用量统计</text>
+<text x="382.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">OpenAI Decisio</text>
+<text x="527.6" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">兼容两种 token 字段命</text>
+<rect x="555.6" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="712.4" cy="466" r="5" fill="var(--live)"></circle>
+<text x="569.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">凭据解析</text>
+<text x="569.6" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Exa/Firecrawl </text>
+<text x="714.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">报告凭据错误，不再静默回退</text>
+<rect x="742.4" y="450" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="756.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">配置数据</text>
+<text x="756.4" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="929.2" y="450" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="943.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">会话存储</text>
+<text x="943.2" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">未变更</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">升级判断</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">值得升级：本次包含 #19580 远程压缩通道等新能力，并集中修复了凭据轮换、压缩推理丢失、Git 提交正确性等多个影响稳定性的缺陷，但注意 eval commit 参数严格校验属重大变更，依赖额外选项的脚本需先适配。</text>
+</svg></div> <figcaption>STAGS 研究组绘制</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1 id="oh-my-pi-v18221">oh-my-pi v18.22.1</h1>
+
+<h2 id="oh-my-pipi-agent-core">@oh-my-pi/pi-agent-core</h2>
+<h3 id="添加">添加</h3>
+<ul>
+<li>扩展的自定义 api 上的模型可以通过声明 <code>remoteCompaction: { api: "anthropic-messages", enabled: true }</code> 来采用 Anthropic 按需压缩通道；请求像任何回合一样通过自己的流（<a href="https://github.com/can1357/oh-my-pi/pull/19580">#19580</a> by <a href="https://github.com/ryanskidmore">@ryanskidmore</a>）</li>
+</ul>
+<h3 id="已修复">已修复</h3>
+<ul>
+<li>修复了提供者错误处理，因此失败的工具调用不再作为拒绝解释反馈给模型。</li>
+<li>修复了自定义智普编码计划提供商的一次性重试和标题生成问题，以便遵守北京时间的配额重置。</li>
+<li>修复了 OpenAI 远程压缩（V1 和 V2）删除 models.yml 和扩展注册模型的配置标头，因此标头身份验证的网关返回 401 (<a href="https://github.com/can1357/oh-my-pi/pull/19579">#19579</a> by <a href="https://github.com/ryanskidmore">@ryanskidmore</a>)</li>
+</ul>
+<h2 id="oh-my-pipi-ai">@oh-my-pi/pi-ai</h2>
+<h3 id="添加-1">添加</h3>
+<ul>
+<li>通过 <code>buildAnthropicSearchHeaders</code> 中的 <code>extraBetas</code> 选项添加了对请求特定的 Anthropic beta 标头的支持。</li>
+<li>将 <code>omitDemotedReasoning</code> 添加到 <code>StreamOptions</code>，允许 Anthropic 请求省略其他模型的推理，否则这些推理将作为文本重播； refused requests report the omitted block count in <code>demotedReasoningBlocks</code>.</li>
+<li>使用情况报告现在可以包括 API-key 或 OAuth 凭据使用的凭据 ID，并且 <code>AuthStorage.sessions.sticky</code> 为服务会话的凭据提供只读查找。</li>
+<li>将 <code>riskAcknowledgement</code> 添加到 <code>OAuthPrompt</code>，允许主机显示登录警告接受文本，即使他们在显示授权 URL 之前取消 cline 输入。</li>
+<li><code>remoteCompaction: { api: "anthropic-messages", enabled: true }</code> 在已知部署之外的网关 <code>baseUrl</code> 处选择 Anthropic 模型进行按需压缩； <code>enabled</code> 单独排除了此类网关，并且远离配置的端点的重新路由仍然必须到达已知的部署。 <code>isBuiltinApi()</code> tells a built-in request adapter from an extension’s custom api (<a href="https://github.com/can1357/oh-my-pi/pull/19580">#19580</a> by <a href="https://github.com/ryanskidmore">@ryanskidmore</a>)</li>
+</ul>
+<h3 id="已更改">已更改</h3>
+<ul>
+<li>OpenAI Codex 请求现在自动跟踪最新的兼容 <code>@openai/codex</code> client 版本，并具有可选的 <code>PI_AI_CODEX_CLIENT_VERSION</code> 覆盖，因此可以使用新提供的 Codex 模型而无需更新 omp。</li>
+<li>Updated OpenAI Codex request formatting and ChatGPT token-refresh reporting to match Codex CLI 0.169.</li>
+<li>将 Claude Code 和 Gemini CLI client 版本标识符分别更新为 2.1.326 和 0.68.0。</li>
+</ul>
+<h3 id="已修复-1">已修复</h3>
+<ul>
+<li>Fixed OpenAI Decisions usage accounting for gateways that report <code>prompt_tokens</code> and <code>completion_tokens</code> instead of <code>input_tokens</code> and <code>output_tokens</code>.</li>
+<li>改进了包含非常长的不间断行的围栏思维内容的流性能。</li>
+<li>修复了人为请求重放具有不支持的线程元数据的签名服务器压缩块的问题，避免在重试之前拒绝请求。</li>
+<li>通过报告经过的时间、上传状态和请求大小，改进了对在响应之前断开的人为连接的诊断。</li>
+<li>修正了人择对话失去早期非克劳德回合或通过压缩保留的回合的推理。</li>
+<li>修复了使用zhipu编码计划端点的自定义提供商的凭证轮换和重试时间，以便遵守北京时间的配额重置。</li>
+<li>修复了克劳德寓言和神话的使用限制错误，以便轮换尽可能选择具有可用配额的同级帐户。</li>
+<li>无效的反重力 CLI 工具参数现在将验证错误和预期模式返回到模型，而不是结束回合。</li>
+<li>Abandoned Antigravity CLI login directories without credentials are automatically cleaned up after 24 hours.</li>
+<li>提高了慢速连接上托管反重力 CLI 下载的可靠性，并提供了更有用的进度和超时错误。</li>
+<li>修复了具有混合类型联合模式的反重力 CLI 主机工具发布不正确的问题，允许子代理提交结果。</li>
+<li>修复了 <code>partial_answer</code> 阶段中的 Codex 助理消息在存储和重播时丢失其阶段的问题。</li>
+</ul>
+<h2 id="oh-my-pi浏览器中继">@oh-my-pi/浏览器中继</h2>
+<h3 id="已修复-2">已修复</h3>
+<ul>
+<li>修复了浏览器中继可能无法识别其清空并隐藏在选项卡中的框架的页面和标题的问题。</li>
+</ul>
+<h2 id="oh-my-pipi-目录">@oh-my-pi/pi-目录</h2>
+<h3 id="已修复-3">已修复</h3>
+<ul>
+<li>修复了 Factory Droid 的 Muse Spark 1.3 支持，以便图像输入正常工作并且模型无需停用功能标志即可使用。</li>
+<li>修复了 GitLab Duo Claude 模型，以便在后续转弯和压实过程中正确处理早期推理上下文。</li>
+<li>修复了过时的命令代码模型元数据，包括图像输入支持、推理控制、令牌定价和部署上下文限制。</li>
+<li>修复了使用zhipu编码计划端点的自定义提供程序的重试重置时区处理，包括带有尾部斜杠的基本URL。</li>
+</ul>
+<h2 id="oh-my-pipi-coding-agent">@oh-my-pi/pi-coding-agent</h2>
+<h3 id="重大变化">重大变化</h3>
+<ul>
+<li>The JavaScript eval <code>commit</code> helper now validates its arguments strictly: unknown option names and non-object options throw a <code>TypeError</code> that lists the supported options.更新传递额外选项的脚本。现在提交未更改的草稿存储库会报告它未更改，而不是建议 <code>take()</code>。</li>
+</ul>
+<h3 id="添加-2">添加</h3>
+<ul>
+<li>添加了默认启用的 <code>providers.webKeyless</code> 设置，以控制网络搜索和 URL 读取是否可以使用无密钥服务。禁用它以将这些操作限制为已配置的提供程序；单独的 <code>omp q --model web/&#x3C;engine></code> 请求仍然可以显式运行无钥匙引擎。</li>
+<li>通过 <code>live.endpoint</code> 和 <code>live.apiKey</code> 添加了可配置的实时语音端点和 API 按键。 Live voice can now connect to any OpenAI Realtime WebRTC-compatible server without Codex or ChatGPT sign-in, including offline use, and <code>live.voice</code> accepts arbitrary voice names.</li>
+<li>Computer <code>el.setValue()</code> now accepts finite safe integer and decimal numbers and writes them as text, while continuing to reject unsupported values such as booleans, objects, <code>NaN</code>, and <code>Infinity</code>.</li>
+<li>On macOS, browser results now report relevant native windows—such as pickers, print or save sheets, sign-in prompts, passkey dialogs, and permission bubbles—with their <code>computer.window()</code> identifiers.</li>
+<li>Browser <code>select()</code> now accepts label-, value-, and zero-based index-based choices, including mixed choices for multi-select controls, across Chromium, Tern, and cmux tabs.</li>
+</ul>
+<h3 id="已更改-1">已更改</h3>
+<ul>
+<li>无钥匙并行搜索不再发送会话或模型标识符；仅发送搜索查询。</li>
+<li><code>computer</code> 工具的 macOS 接管消息现在描述实际的键盘切换状态，并解释后台窗口移动和仅悬停控件的行为。</li>
+<li>Chromium <code>tab.observe()</code> 和 <code>tab.ariaSnapshot()</code> 现在会短暂等待先前操作触发的页面更新，从而产生更可靠的操作后结果。</li>
+<li>当另一个代理控制桌面时，<code>InputBusy</code> 现在会识别该代理及其 omp 进程。</li>
+<li>子代理现在默认使用自己的浏览器上下文，而不是在用户的 Chrome、Tern 或 cmux 会话中打开选项卡；仍然可以明确请求中继或 Tern 访问。</li>
+<li>现在，浏览器任务指导会在第一次浏览器调用后自动提供，并在第一次调用前提供安全指导，并在压缩或倒带后恢复。</li>
+<li>命名菜单读取现在包括嵌套命令及其完整命令路径。</li>
+<li>eval <code>commit</code> 帮助程序现在除了 <code>.git/hooks/</code> 中的钩子之外还运行配置的 Git 钩子，匹配 <code>git commit</code> 行为。配置的挂钩可能会导致提交花费更长的时间或被拒绝。</li>
+<li>服务就绪模式现在可以正确匹配行边界，并且 shell 文件时间命令遵循配置的 <code>TZ</code> 时区。</li>
+<li>大型 <code>write</code> 和 <code>edit</code> 调用在其参数流时保持响应。</li>
+<li>选择性提交现在可以更准确地处理初始化的子模块指针和稀疏检出，并显式报告不匹配的路径。</li>
+<li>Git 提交操作现在提供更清晰的状态和挂钩反馈，包括未更改的存储库、挂钩输出、挂钩修改的提交主题以及具有正在进行的操作或未解决的冲突的存储库。</li>
+<li>当最近的会话在收到第一条消息之前在其他地方创建时，<code>/continue</code> 现在会恢复当前目录的最新会话。</li>
+<li><code>/copy</code> 现在复制 <code>out://</code> 回复中显示的内容并保留其代码块。</li>
+<li>在目标模式下启用的工具在离开该模式后仍然可用。</li>
+<li>状态行使用情况现在反映了为多凭证提供者实际选择的凭证。</li>
+<li>使用Zhipu Coding Plan端点的自定义提供商现在在正确的北京时间配额重置处重试。</li>
+<li><code>^model</code> 引用后跟句子标点符号现在解析为模型代理引用。</li>
+<li><code>/restart</code> 现在通过原始启动器重新启动，因此恢复的会话将使用升级的安装。</li>
+<li>RPC 主机在配额错误后可靠地接收完成事件，并且 OSC 7501 终端在较新的运行期间不再播放过时的成功通知。</li>
+</ul>
+<h3 id="已修复-4">已修复</h3>
+<ul>
+<li>修复了配置的 Exa 和 Firecrawl 凭证在凭证解析失败时默默回退到无密钥端点的问题；现在报告凭据错误。</li>
+<li>修复了评估单元绕过 <code>yield</code> 完成委托任务的问题；请改用直接工具。</li>
+<li>修复了 <code>/commit</code> 和 eval 提交在合并和其他 Git 操作期间创建不正确的单父提交；现在，当操作正在进行或冲突仍然存在时，提交会被拒绝。</li>
+<li>修复了 <code>apply_patch</code> 工具文档错误地将其描述为 shell 命令并不允许绝对路径。</li>
+<li>修复了 shell <code>rg</code> 内置忽略包含斜杠的 <code>--glob</code> 模式。</li>
+<li>修复了当选定路径或全局匹配未更改文件时 <code>eval commit only(...)</code> 失败的问题。</li>
+<li>修复了浏览器调用在中断页面评估后变得永久繁忙的问题，并修复了过时的 JavaScript <code>confirm</code> 或 <code>prompt</code> 对话框导致后续调用失败的问题。</li>
+<li>修复了 macOS Chrome 和 Electron <code>computer.setValue()</code> 无法从空选项列表中选择选项的问题。</li>
+<li>修复了当另一个扩展（例如密码管理器）持有该选项卡时浏览器中继选项卡被关闭的问题；该选项卡现在仍然可以重新连接。</li>
+<li>修复了当用户继续键入时 macOS 计算机接管无法报告用户干预的问题。</li>
+<li>通过识别涉及的框架、扩展和页面，改进了隐藏扩展框架的浏览器中继错误。</li>
+<li>修复了 <code>site:</code> 查询和安全拒绝搜索的人类网络搜索，包括更清晰的拒绝和提供者错误报告以及适当的重试行为。</li>
+<li>没有输出模式的子代理不再接收不必要的 <code>yield</code> 工具，并且没有数据的 <code>yield</code> 不再错误地使用最后一条消息作为其结果。</li>
+<li>修复了 macOS 弹出窗口和菜单交互，可能导致菜单打开或按下错误的控件。</li>
+<li>修正了克劳德在模型切换或压缩后从早期非克劳德模型转向中丢失推理的问题，并防止拒绝文本污染以后的请求。</li>
+<li>修复了选择性提交跳过更新的子模块指针并错误地将稀疏签出路径报告为删除的问题。</li>
+<li>修复了当后台 Git 进程保持输出管道打开时 Git 状态扫描挂起的问题。</li>
+<li>修复了 macOS 上首次启动 WebKit 启动时引擎仍在初始化时回落到 Chromium 的问题。</li>
+<li>修复了拒绝从提交错误中忽略的预提交挂钩输出。</li>
+<li>修复了 Mach-O 二进制文件中 Objective-C 消息结果和 arm64 保留寄存器数据的 Ghidra 分析，包括缓存的框架。</li>
+<li>修复了模式对话框后面的浏览器交互错误地报告成功的问题；覆盖的字段和禁用的元素现在被拒绝，并检测覆盖的拖动端点。</li>
+<li>修复了需要自担风险确认的提供商的 RPC 登录问题；现在会向主持人提交确认信息，并且只有在获得批准后才能继续登录。</li>
+<li>在 Linux 上，<code>node_modules</code> 和 <code>.git/objects</code> 中的语言服务器文件监视不再消耗过多的 inotify 监视。</li>
+</ul>
+<h2 id="oh-my-pipi-mnemopi">@oh-my-pi/pi-mnemopi</h2>
+<h3 id="已修复-5">已修复</h3>
+<ul>
+<li>修复了当超大输入在表情符号或其他 Unicode 字符中间使用 cli 时嵌入请求失败的问题。</li>
+</ul>
+<h2 id="oh-my-pipi-natives">@oh-my-pi/pi-natives</h2>
+<h3 id="添加-3">添加</h3>
+<ul>
+<li>添加了 <code>DesktopFocusReturn.keyboard</code>，它报告 macOS 接管后用户键盘发生的情况：交回、按选择保留、保留、仅带到前面或不发送。</li>
+<li>添加了 <code>desktopWindowRoster()</code> 以枚举所有屏幕上的 macOS 窗口，包括弹出窗口、选择器和系统提示，及其所有者、图层以及对 <code>listWindows</code> 的可见性。</li>
+<li>添加了稀疏签出感知的 Git 树操作，以便选择性提交保留稀疏锥体之外的文件和折叠的稀疏目录条目。</li>
+</ul>
+<h3 id="已更改-2">已更改</h3>
+<ul>
+<li>macOS 滚动现在与 Windows 和 Linux 匹配：正 <code>dy</code> 向下滚动，正 <code>dx</code> 向右滚动。</li>
+<li>当该信息可用时，<code>InputBusy</code> 现在可以识别持有输入或焦点控制的代理和 OMP 进程。</li>
+<li>Wayland 文本输入现在支持在提供 libei 文本支持的合成器上通过活动键盘布局无法使用的字符，包括重音字符、CJK 文本和表情符号。</li>
+<li>改进了大型 GTK、Qt 和其他应用程序的 Linux 可访问性性能和可扩展性，包括更快的元素查找和非常大的表和列表的有界树读取。</li>
+<li>树列表现在公开 gitlink 模式，因此选择性提交可以区分子模块指针和普通文件。</li>
+</ul>
+<h3 id="已修复-6">已修复</h3>
+<ul>
+<li>修复了计算机接管和后台输入后 macOS 和 Windows 焦点恢复的问题，包括目标应用程序自行前进的情况；原始应用程序现在再次激活，并准确报告焦点结果。</li>
+<li>修复了当目标使用不同的键盘布局或大写锁定、粘滞键或其他布局处于活动状态时 Windows 和 X11 上的键盘输入。</li>
+<li>修复了 X11 输入被传递到另一个应用程序的菜单、屏幕锁定或其他键盘抓取的问题；输入现在等待瞬态抓取结束或失败而不发送密钥。</li>
+<li>修复了 Linux 文本输入在代理输入期间影响用户活动字段的问题。支持的 GTK 和 Qt 文本字段现在尽可能使用基于安全辅助功能的输入，而不受支持的字段则继续使用现有的键盘路径。</li>
+<li>修复了 Linux 与组合框的交互，以便安全地拒绝不支持的弹出打开操作，同时可以在不接管键盘的情况下进行支持的 GTK 3 和 Chromium 选择。</li>
+<li>修复了 SwiftUI 切换的 macOS 辅助功能标签，包括将其相邻标签与 <code>find({ title })</code> 匹配。</li>
+<li>修复了刷新表（包括活动监视器）中的 macOS 元素引用，因此行操作遵循未更改的行，安全地拒绝更改的行，并在无法匹配行时提供有用的前后详细信息。</li>
+<li>修复了当目标被隐藏、不可用、被纸张覆盖或无法 clickable 时，macOS click 和按下被报告为成功的问题。</li>
+<li>修复了 macOS Chromium <code>&#x3C;select></code> 交互，包括选项匹配、菜单清理以及可用选项不完整时的安全处理。</li>
+<li>修复了 macOS <code>setValue</code> 的数字控件（例如滑块和步进器），包括报告控件钳位或舍入的值；不受支持但可步进的控件现在解释如何使用其增量和减量操作。</li>
+<li>修复了当用户主动键入或按住输入控件时 macOS 接管和发送按键的后台输入；此类操作现在等待安全空闲点，或者在不发送输入的情况下失败。</li>
+<li>修复了 macOS 菜单和弹出按钮交互，导致菜单打开或在后台输入完成后将按键发送到用户的应用程序。</li>
+<li>修复了当用户的应用程序短暂按下键盘时 macOS 后台操作错误停止的问题，并改进了拖放或远程控制交互后的目标选择。</li>
+<li>修复了已发布 Linux 版本中的 Wayland 屏幕截图和依赖于屏幕截图的 click、拖动和滚动。 <code>capabilities()</code> 现在会在捕获不可用时报告，并在缺少 PipeWire 时显示解释性错误。</li>
+<li>修复了 Windows 本机 IPC 崩溃，该崩溃可能导致守护进程服务的工具在另一个会话关闭其连接后挂起。</li>
+<li>修复了因忽略拒绝 <code>pre-commit</code> 或 <code>commit-msg</code> 挂钩输出而导致的 <code>commitCreate()</code> 错误；现在与 <code>git commit</code> 一致地包含挂钩输出。</li>
+<li>修复了锚定在第一个属性或文档注释上的 Rust 块编辑，以便它们覆盖整个项目，而不是被视为单行编辑。</li>
+</ul>
+<h3 id="已删除">已删除</h3>
+<ul>
+<li>删除了过时的 <code>wayland-pipewire</code> 货物功能和 <code>OMP_NATIVE_FEATURES</code> 配置变量。</li>
+</ul>
+<h2 id="oh-my-piomp-stats">@oh-my-pi/omp-stats</h2>
+<h3 id="已修复-7">已修复</h3>
+<ul>
+<li>修复了“增益”选项卡低估了使用 snapcompact 上下文压缩的会话的节省，包括升级后回填最近的压缩历史记录。</li>
+</ul>
+<h2 id="oh-my-pipi-tui">@oh-my-pi/pi-tui</h2>
+<h3 id="添加-4">添加</h3>
+<ul>
+<li>任务工具和代理中心行现在对主代理和子代理使用不同的、主题感知的颜色；主题可以选择自定义六种子代理颜色。</li>
+<li>添加了表格列和行的自动换行，保留硬换行符，以便长时间的表格内容保持可读。</li>
+</ul>
+<h3 id="已更改-3">已更改</h3>
+<ul>
+<li>改进了终端 UI 响应能力并减少了 CPU 使用率，同时传输长响应、监控事件循环以及启用 macOS 拼写检查的情况下打字。</li>
+<li>状态帐户身份现在可以包含可选的凭据 ID，允许将使用情况归因于 API 密钥帐户，并允许在凭据更改时刷新缓存的使用情况。</li>
+</ul>
+<h3 id="已修复-8">已修复</h3>
+<ul>
+<li>Ask 表单中的图像现在可以在 Kitty 协议终端（包括 Kitty、Ghostty 和 herdr）中正确呈现。</li>
+<li>修正了模型提及后的标点符号，以便它们成为可编辑的芯片而不消耗标点符号。</li>
+<li>修复了 /copy 以复制中间结果://回复中的可见散文，包括通过命令发送的回复，而不是工具的内部结果文本。</li>
+</ul></section>  <p class="upstream-link"> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.22.1" target="_blank" rel="noopener"> 变更清单 · GitHub 原文 <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> 来源 · 已校对 </h2>  </div> <dl class="trust-source-dl"> <div> <dt>上游仓库</dt> <dd><a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener">can1357/oh-my-pi<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>变更清单</dt> <dd><a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.22.1" target="_blank" rel="noopener">GitHub 原文<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>来源</dt> <dd>上游仓库</dd> </div> </dl> </section> </div> <p class="muted attribution"> 版本记录按项目公开发布说明整理；升级判断、架构图与解读由 STAGS 撰写，版权归原作者。 </p> <nav class="pager" aria-label="Release navigation"> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v18.22.2/"> <span class="k">← 下一个</span> <span class="t">v18.22.2</span> </a> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v18.22.0/"> <span class="k">上一个 →</span> <span class="t">v18.22.0</span> </a> </nav> <aside class="ad-slot" aria-label="广告"><div class="ad-slot-label">广告</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">来源</div> <ul class="rail-list"> <li> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v18.22.1" target="_blank" rel="noopener"> <span>GitHub 原文</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener"> <span>can1357/oh-my-pi</span> <span class="d" aria-hidden="true">↗</span> </a> </li>   </ul> </div>  <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">本页目录</summary> <nav> <a href="#变更架构图" class>变更架构图</a><a href="#oh-my-pipi-agent-core" class>@oh-my-pi/pi-agent-core</a><a href="#添加" class="lv3">添加</a><a href="#已修复" class="lv3">已修复</a><a href="#oh-my-pipi-ai" class>@oh-my-pi/pi-ai</a><a href="#添加-1" class="lv3">添加</a><a href="#已更改" class="lv3">已更改</a><a href="#已修复-1" class="lv3">已修复</a><a href="#oh-my-pi浏览器中继" class>@oh-my-pi/浏览器中继</a><a href="#已修复-2" class="lv3">已修复</a><a href="#oh-my-pipi-目录" class>@oh-my-pi/pi-目录</a><a href="#已修复-3" class="lv3">已修复</a><a href="#oh-my-pipi-coding-agent" class>@oh-my-pi/pi-coding-agent</a><a href="#重大变化" class="lv3">重大变化</a><a href="#添加-2" class="lv3">添加</a><a href="#已更改-1" class="lv3">已更改</a><a href="#已修复-4" class="lv3">已修复</a><a href="#oh-my-pipi-mnemopi" class>@oh-my-pi/pi-mnemopi</a><a href="#已修复-5" class="lv3">已修复</a><a href="#oh-my-pipi-natives" class>@oh-my-pi/pi-natives</a><a href="#添加-3" class="lv3">添加</a><a href="#已更改-2" class="lv3">已更改</a><a href="#已修复-6" class="lv3">已修复</a><a href="#已删除" class="lv3">已删除</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">版本历史</summary> <ul class="rail-list"> <li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v19.1.1/"> <span class="v">v19.1.1</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v19.1.0/"> <span class="v">v19.1.0</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v19.0.1/"> <span class="v">v19.0.1</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v19.0.0/"> <span class="v">v19.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v18.22.2/"> <span class="v">v18.22.2</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v18.22.1/" aria-current="true"> <span class="v">v18.22.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v18.22.0/"> <span class="v">v18.22.0</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v18.21.0/"> <span class="v">v18.21.0</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/zh/releases/oh-my-pi/" class="mono rail-all"> 查看全部 40 条 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/zh/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>开源项目版本发布情报，每日更新。</p> </div> <div class="footer-col"> <h3>追踪</h3> <ul> <li><a href="/zh/releases/">版本发布</a></li> <li><a href="/zh/projects/">项目</a></li> <li><a href="/zh/releases.xml">RSS 订阅</a></li> </ul> </div> <div class="footer-col"> <h3>归档</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">中文归档</a></li>   <li><a href="/zh/chapters/">技术笔记</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li>  </ul> </div> <div class="footer-col"> <h3>关于</h3> <ul> <li><a href="/zh/privacy/">隐私政策</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release Note 版权归上游项目所有。</span> <a href="/zh/privacy/">隐私政策</a> <span>静态站点 · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="搜索版本"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="搜索发布记录、项目、版本号…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ 选择</span> <span>↵ 打开</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>
